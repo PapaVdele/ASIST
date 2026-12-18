@@ -1,26 +1,32 @@
 {
  "sent_news_urls": [
   "https://forklog.com/cryptorium/chto-takoe-vredonosnye-navyki-ii-agentov-i-kak-oni-kradut-kriptovalyutu",
+  "https://forklog.com/news/ai/na-ilona-maska-podali-v-sud-posle-smerti-polzovatelya-grok",
+  "https://forklog.com/sud-odobril-prodazhu-platformy-character-ai-za-25-mln",
   "https://forklog.com/krupnejshij-korporativnyj-derzhatel-sol-otchitalsya-ob-ubytke-v-548-mln",
-  "https://forklog.com/news/ai/na-ilona-maska-podali-v-sud-posle-smerti-polzovatelya-grok"
+  "https://forklog.com/carrefour-vpervye-ispolzovala-usdc-dlya-perevoda-mezhdu-podrazdeleniyami",
+  "https://forklog.com/mistral-ai-vypustila-dve-modeli-pyatogo-pokoleniya-s-uchastiem-nvidia"
  ],
  "sent_news_titles": [
-  "крупнейший корпоративный держатель sol отчитался об убытке в $548 млн",
   "что такое вредоносные навыки ии-агентов и как они крадут криптовалюту",
-  "на илона маска подали в суд после смерти пользователя grok"
+  "суд одобрил продажу платформы character․ai за $25 млн",
+  "на илона маска подали в суд после смерти пользователя grok",
+  "mistral ai выпустила две модели пятого поколения с участием nvidia",
+  "крупнейший корпоративный держатель sol отчитался об убытке в $548 млн",
+  "carrefour впервые использовала usdc для перевода между подразделениями"
  ],
  "last_published_news": [
   [
-   "Крупнейший корпоративный держатель SOL отчитался об убытке в $548 млн",
-   "https://forklog.com/krupnejshij-korporativnyj-derzhatel-sol-otchitalsya-ob-ubytke-v-548-mln"
+   "Mistral AI выпустила две модели пятого поколения с участием Nvidia",
+   "https://forklog.com/mistral-ai-vypustila-dve-modeli-pyatogo-pokoleniya-s-uchastiem-nvidia"
   ],
   [
-   "На Илона Маска подали в суд после смерти пользователя Grok",
-   "https://forklog.com/news/ai/na-ilona-maska-podali-v-sud-posle-smerti-polzovatelya-grok"
+   "Суд одобрил продажу платформы Character․AI за $25 млн",
+   "https://forklog.com/sud-odobril-prodazhu-platformy-character-ai-za-25-mln"
   ],
   [
-   "Что такое вредоносные навыки ИИ-агентов и как они крадут криптовалюту",
-   "https://forklog.com/cryptorium/chto-takoe-vredonosnye-navyki-ii-agentov-i-kak-oni-kradut-kriptovalyutu"
+   "Carrefour впервые использовала USDC для перевода между подразделениями",
+   "https://forklog.com/carrefour-vpervye-ispolzovala-usdc-dlya-perevoda-mezhdu-podrazdeleniyami"
   ]
  ],
  "last_alerts": {},
@@ -28,8 +34,8 @@
  "balances": {},
  "daily_sent": null,
  "final_sent": null,
- "tg_offset": 0,
- "last_run": "2026-12-18T15:25:49+00:00",
+ "tg_offset": 227452594,
+ "last_run": "2026-12-18T18:38:56+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
