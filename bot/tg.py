@@ -54,3 +54,24 @@ def get_updates(offset):
     except Exception as e:
         log.error("Ошибка getUpdates: %s", e)
         return []
+
+
+def send_photo(chat_id, photo_bytes, caption=None):
+    """Отправка изображения с подписью. Возвращает True/False."""
+    if not config.BOT_TOKEN or not photo_bytes:
+        return False
+    try:
+        resp = requests.post(
+            f"https://api.telegram.org/bot{config.BOT_TOKEN}/sendPhoto",
+            data={"chat_id": chat_id, "caption": (caption or "")[:1000]},
+            files={"photo": ("chart.png", photo_bytes, "image/png")},
+            timeout=60,
+        )
+        data = resp.json()
+        if not data.get("ok"):
+            log.error("Ошибка Telegram sendPhoto %s: %s", resp.status_code, data)
+            return False
+        return True
+    except Exception as e:
+        log.error("Ошибка Telegram sendPhoto: %s", e)
+        return False

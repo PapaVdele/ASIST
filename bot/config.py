@@ -18,6 +18,10 @@ sources = [
     ("Cointelegraph EN", "https://cointelegraph.com/rss"),
     ("Coindesk", "https://www.coindesk.com/arc/outboundfeeds/rss/"),
     ("CryptoPotato", "https://cryptopotato.com/feed/"),
+    ("Decrypt", "https://decrypt.co/feed"),
+    ("U.Today", "https://u.today/rss"),
+    ("AmbCrypto", "https://ambcrypto.com/feed/"),
+    ("Bitcoinist", "https://bitcoinist.com/feed/"),
 ]
 
 # Ключевые слова стейблов и обёрток, исключаемые из топов роста/падения
@@ -126,6 +130,7 @@ HELP_TEXT = (
     "/новости — свежие новости крипты\n"
     "/ссылка — ссылки на последние новости\n"
     "/трансфер (или /tx) — крупные перемещения кошельков\n"
+    "/фьючерсы — funding rates и перекосы толпы на Binance\n"
     "/сигналы — открытые сигналы и статистика закрытых\n"
     "/закрыть ТИКЕР — закрыть сигнал вручную\n"
     "/живой — проверить, что бот работает\n"

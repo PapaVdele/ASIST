@@ -3,7 +3,7 @@ import logging
 import sys
 from datetime import datetime, timedelta, timezone
 
-from . import config, market, news, alerts, transfers, signals, tg
+from . import config, market, news, alerts, transfers, signals, charts, binance, tg
 from .state import load_state, save_state
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
@@ -26,7 +26,7 @@ TASK_BY_HOUR = {
     17: "final",
 }
 
-AVAILABLE = ["daily", "news", "alerts", "transfers", "analysis", "final", "signals"]
+AVAILABLE = ["daily", "news", "alerts", "transfers", "analysis", "final", "signals", "funding"]
 
 
 def run_task(task, st):
@@ -38,7 +38,12 @@ def run_task(task, st):
         st["daily_sent"] = today
         data = market.get_crypto_data()
         text = market.daily_report(data)
-        text += signals.fear_greed_line(st)
+        fg = signals.fear_greed_line(st)
+        if fg:
+            text += fg
+        fu = binance.funding_extremes()
+        if fu:
+            text += "\n\n" + fu
         extra = signals.track_signals(st, data)
         return (text + "\n\n" + extra) if extra else text
 
@@ -48,9 +53,11 @@ def run_task(task, st):
     if task == "alerts":
         data = market.get_crypto_data()
         parts = []
-        for block in (alerts.anomaly_alerts(st, data), signals.track_signals(st, data), signals.scan_candidates(st, data)):
+        scan_msg, chart_targets = signals.scan_candidates(st, data)
+        for block in (alerts.anomaly_alerts(st, data), signals.track_signals(st, data), scan_msg):
             if block:
                 parts.append(block)
+        send_results(parts, chart_targets)
         return "\n\n".join(parts) if parts else None
 
     if task == "transfers":
@@ -69,7 +76,13 @@ def run_task(task, st):
         return "\n\n".join(parts) if parts else None
 
     if task == "signals":
-        return signals.signals_task(st, market.get_crypto_data())
+        msg, chart_targets = signals.signals_task(st, market.get_crypto_data())
+        parts = [msg] if msg else []
+        send_results(parts, chart_targets)
+        return "\n\n".join(parts) if parts else None
+
+    if task == "funding":
+        return binance.funding_extremes()
 
     if task == "final":
         today = datetime.now(MSK).date().isoformat()
@@ -79,7 +92,12 @@ def run_task(task, st):
         st["final_sent"] = today
         data = market.get_crypto_data()
         text = market.final_report(data)
-        text += signals.fear_greed_line(st)
+        fg = signals.fear_greed_line(st)
+        if fg:
+            text += fg
+        fu = binance.funding_extremes()
+        if fu:
+            text += "\n\n" + fu
         extra = signals.track_signals(st, data)
         return (text + "\n\n" + extra) if extra else text
 
@@ -133,6 +151,7 @@ def handle_commands(st):
         "/трансфер": lambda: transfers_report_for_command(st),
         "/tx": lambda: transfers_report_for_command(st),
         "/сигналы": lambda: signals.signals_report(st, data()),
+        "/фьючерсы": lambda: binance.funding_extremes() or "Фьючерсы сейчас недоступны — попробуй позже.",
         "/живой": lambda: alive_report(st),
         "/помощь": lambda: config.HELP_TEXT,
         "/help": lambda: config.HELP_TEXT,
@@ -167,6 +186,24 @@ def handle_commands(st):
             tg.send_message(chat_id, "⚠️ Ошибка при выполнении команды — попробуй позже.")
 
 
+def send_results(parts, chart_targets):
+    """Отправляет график нового сигнала с подписью; при успехе текст уходит с фото, а не отдельным постом."""
+    if not chart_targets:
+        return
+    tgt = chart_targets[0]
+    try:
+        png = charts.build_signal_chart(tgt["id"], tgt["name"], tgt["entry_price"])
+    except Exception as e:
+        log.error("Ошибка построения графика: %s", e)
+        return
+    if not png:
+        return
+    ok = tg.send_photo(config.GROUP_CHAT_ID, png, caption=(parts[-1] if parts else None))
+    if ok and parts:
+        parts.pop()
+        log.info("Сигнал %s отправлен графиком", tgt.get("name"))
+
+
 def main():
     args = sys.argv[1:]
     if not args or args[0] in ("-h", "--help"):
@@ -195,6 +232,10 @@ def main():
                 log.error("Задача %s: отправка в Telegram не удалась — проверь BOT_TOKEN", task)
         else:
             log.info("Задача %s: нечего отправлять", task)
+    except SystemExit:
+        raise
+    except Exception as e:
+        log.exception("Ошибка выполнения задачи %s: %s", task, e)
     except Exception as e:
         log.exception("Ошибка выполнения задачи %s: %s", task, e)
 

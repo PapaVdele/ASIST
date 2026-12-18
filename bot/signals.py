@@ -72,13 +72,14 @@ def scan_candidates(st, data):
     капитализации, объёмы копятся >= SIGNAL_MIN_DAYS дней без затухания, цена не рухнула
     дальше чем на 10% от первой зафиксированной. После сигнала монета уходит в open_signals.
     """
-    if not data.get("all_coins"):
-        return None
+    if not data or not data.get("all_coins"):
+        return None, None
     now = _now()
     cands = st.setdefault("signals_candidates", {})
     opens = st.setdefault("open_signals", {})
     new_signals = []
 
+    chart_ids = []
     for coin in data["all_coins"]:
         cid = coin["id"]
         if cid in opens:
@@ -147,22 +148,44 @@ def scan_candidates(st, data):
             }
             opens[cid] = sig
             cands.pop(cid, None)
+            chart_ids.append(cid)
             new_signals.append(sig)
             log.info("Сигнал открыт: %s (дно %.0f%%, копилось %s дн.)", cid, ath_change, days)
 
     if not new_signals:
-        return None
+        return None, None
+    btc_change = None
+    for coin in data.get("all_coins") or []:
+        if coin.get("id") == "bitcoin":
+            btc_change = coin.get("price_change_percentage_24h")
+    fng = fear_greed()
+
     msg = "🎯 НОВЫЕ СИГНАЛЫ — монета на дне, объёмы копились 🎯\n\n"
     for s in new_signals:
         msg += f"🪙 {s['name']} ({s['symbol']})\n"
         msg += f"Цена сигнала: {market.format_price(s['entry_price'])}\n"
         msg += f"На дне: {s['ath_change']:.0f}% от ATH\n"
         msg += f"Объём: {s['vol_ratio'] * 100:.1f}% капитализации, копился {s['observe_days']} дн.\n"
-        msg += "Возможная аккумуляция китами на дне.\n\n"
+        msg += "Возможная аккумуляция китами на дне.\n"
+        ctx = []
+        if fng:
+            ctx.append(f"настроение рынка: {LABEL_RU.get(fng[1], fng[1])} {fng[0]}/100")
+        if btc_change is not None:
+            sign = "+" if btc_change >= 0 else ""
+            ctx.append(f"BTC за 24ч: {sign}{btc_change:.1f}%")
+            if btc_change <= -5:
+                msg += "⚠️ Контекст: BTC падает — алт-сигнал шумный, объёмы могут быть паникой, а не аккумуляцией. Размер позиции решай осторожно.\n"
+        if ctx:
+            msg += "Контекст: " + ", ".join(ctx) + ".\n"
+        msg += "\n"
         msg += "Дальше слежу сам: +10% — подтверждение, +25% и выше — тема фиксации профита, "
         msg += "-20% — предупреждение о риске.\n\n"
     msg = msg.rstrip("\n") + "\n" + DISCLAIMER
-    return msg
+    chart_targets = [
+        {"id": cid, "name": s["name"], "symbol": s["symbol"], "entry_price": s["entry_price"]}
+        for cid, s in zip(chart_ids, new_signals)
+    ]
+    return msg, chart_targets
 
 
 def _fetch_prices(ids):
@@ -324,6 +347,9 @@ def signals_report(st, data=None):
         msg += f"   подтверждено уровней: {levels}\n\n"
     if not opens:
         msg = "📋 Открытых сигналов нет.\n\n"
+    fng = fear_greed()
+    if fng:
+        msg += f"🧭 Настроение рынка сейчас: {LABEL_RU.get(fng[1], fng[1])} {fng[0]}/100\n\n"
     if closed_log:
         changes = [c.get("final_change", 0) for c in closed_log]
         wins = sum(1 for c in changes if c > 0)
@@ -338,14 +364,17 @@ def signals_report(st, data=None):
 
 
 def signals_task(st, data):
-    """Задача signals для ручного запуска: трекинг + сканирование; если пусто — сводка."""
+    """Задача signals для ручного запуска. Возвращает (текст, chart_targets)."""
     parts = []
+    chart_targets = None
     track = track_signals(st, data)
     if track:
         parts.append(track)
-    scan = scan_candidates(st, data)
-    if scan:
-        parts.append(scan)
+    scan_msg, scan_charts = scan_candidates(st, data)
+    if scan_charts:
+        chart_targets = scan_charts
+    if scan_msg:
+        parts.append(scan_msg)
     if not parts:
         parts.append(signals_report(st, data))
-    return "\n\n".join(parts)
+    return "\n\n".join(parts), chart_targets
