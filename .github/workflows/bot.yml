@@ -1,0 +1,48 @@
+name: CryptoAssist bot
+
+on:
+  schedule:
+    # Каждый час с 4:00 до 14:00 UTC = 7:00-17:00 по Москве.
+    # GitHub иногда задерживает запуск на несколько минут — это нормально.
+    - cron: "0 4-14 * * *"
+  workflow_dispatch:
+    inputs:
+      task:
+        description: "Задача: auto, daily, news, alerts, transfers, analysis, final"
+        required: false
+        default: "auto"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bot
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Установка зависимостей
+        run: pip install -r requirements.txt
+      - name: Запуск бота
+        run: python -m bot.main ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.task || 'auto' }}
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          GROUP_CHAT_ID: ${{ secrets.GROUP_CHAT_ID }}
+          ETHERSCAN_API_KEY: ${{ secrets.ETHERSCAN_API_KEY }}
+      - name: Сохранить состояние
+        run: |
+          git config user.name "crypto-assist-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add bot/state.json
+          if git diff --cached --quiet; then
+            echo "Состояние не изменилось"
+          else
+            git commit -m "state update [skip ci]"
+            git push
+          fi
