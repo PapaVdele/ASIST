@@ -1,6 +1,7 @@
 
 import logging
 import random
+import time
 from difflib import SequenceMatcher
 
 import feedparser
@@ -24,7 +25,8 @@ def is_en_source(name, url):
 def get_news(st, mark_sent=True):
     sent_urls = set(st.get("sent_news_urls") or [])
     sent_titles = set(st.get("sent_news_titles") or [])
-    fresh = []
+    fresh_ru = []
+    fresh_en_raw = []
     used_sources = set()
     for source_name, url in config.sources:
         try:
@@ -39,20 +41,31 @@ def get_news(st, mark_sent=True):
                 continue
             if "?" in title:
                 title = title.split("?")[0].strip()
-            if is_en_source(source_name, url):
-                if translator is None:
-                    continue
-                try:
-                    title = translator.translate(title) or title
-                except Exception as e:
-                    log.error("Ошибка перевода: %s", e)
-                    continue
             if link in sent_urls:
                 continue
             if any(SequenceMatcher(None, title.lower(), t).ratio() > 0.8 for t in sent_titles):
                 continue
-            fresh.append((title, link, source_name))
-            used_sources.add(source_name)
+            if is_en_source(source_name, url):
+                if translator is not None:
+                    fresh_en_raw.append((title, link, source_name))
+            else:
+                fresh_ru.append((title, link, source_name))
+                used_sources.add(source_name)
+    # Русских новостей стараемся набрать с запасом; EN переводим только если не хватает,
+    # и с паузой, чтобы не попасть под лимит переводчика.
+    fresh = list(fresh_ru)
+    need = max(0, 6 - len(fresh))
+    if need and fresh_en_raw:
+        random.shuffle(fresh_en_raw)
+        for title, link, source_name in fresh_en_raw[:need]:
+            try:
+                time.sleep(1.2)
+                translated = translator.translate(title) or title
+                fresh.append((translated, link, source_name))
+                used_sources.add(source_name)
+            except Exception as e:
+                log.error("Ошибка перевода: %s", e)
+                continue
     if not fresh:
         return None
     random.shuffle(fresh)

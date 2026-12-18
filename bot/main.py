@@ -3,7 +3,7 @@ import logging
 import sys
 from datetime import datetime, timedelta, timezone
 
-from . import config, market, news, alerts, transfers, tg
+from . import config, market, news, alerts, transfers, signals, tg
 from .state import load_state, save_state
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
@@ -26,7 +26,7 @@ TASK_BY_HOUR = {
     17: "final",
 }
 
-AVAILABLE = ["daily", "news", "alerts", "transfers", "analysis", "final"]
+AVAILABLE = ["daily", "news", "alerts", "transfers", "analysis", "final", "signals"]
 
 
 def run_task(task, st):
@@ -36,13 +36,22 @@ def run_task(task, st):
             log.info("Утренний отчёт уже был (%s) — пропуск", today)
             return None
         st["daily_sent"] = today
-        return market.daily_report(market.get_crypto_data())
+        data = market.get_crypto_data()
+        text = market.daily_report(data)
+        text += signals.fear_greed_line(st)
+        extra = signals.track_signals(st, data)
+        return (text + "\n\n" + extra) if extra else text
 
     if task == "news":
         return news.get_news(st, mark_sent=True)
 
     if task == "alerts":
-        return alerts.anomaly_alerts(st, market.get_crypto_data())
+        data = market.get_crypto_data()
+        parts = []
+        for block in (alerts.anomaly_alerts(st, data), signals.track_signals(st, data), signals.scan_candidates(st, data)):
+            if block:
+                parts.append(block)
+        return "\n\n".join(parts) if parts else None
 
     if task == "transfers":
         data = market.get_crypto_data()
@@ -52,7 +61,15 @@ def run_task(task, st):
         return transfers.wallet_balances_report(st, data.get("eth_price", 0), data.get("btc_price", 0))
 
     if task == "analysis":
-        return alerts.past_analysis(st, market.get_crypto_data())
+        data = market.get_crypto_data()
+        parts = []
+        for block in (alerts.past_analysis(st, data), signals.track_signals(st, data)):
+            if block:
+                parts.append(block)
+        return "\n\n".join(parts) if parts else None
+
+    if task == "signals":
+        return signals.signals_task(st, market.get_crypto_data())
 
     if task == "final":
         today = datetime.now(MSK).date().isoformat()
@@ -60,7 +77,11 @@ def run_task(task, st):
             log.info("Финальный отчёт уже был (%s) — пропуск", today)
             return None
         st["final_sent"] = today
-        return market.final_report(market.get_crypto_data())
+        data = market.get_crypto_data()
+        text = market.final_report(data)
+        text += signals.fear_greed_line(st)
+        extra = signals.track_signals(st, data)
+        return (text + "\n\n" + extra) if extra else text
 
     return None
 
@@ -111,6 +132,7 @@ def handle_commands(st):
         "/ссылка": lambda: links_report(st),
         "/трансфер": lambda: transfers_report_for_command(st),
         "/tx": lambda: transfers_report_for_command(st),
+        "/сигналы": lambda: signals.signals_report(st, data()),
         "/живой": lambda: alive_report(st),
         "/помощь": lambda: config.HELP_TEXT,
         "/help": lambda: config.HELP_TEXT,
@@ -125,10 +147,14 @@ def handle_commands(st):
         msg = upd.get("message")
         if not msg or not msg.get("text"):
             continue
-        text = msg["text"].split()[0]
+        full_text = (msg["text"] or "").strip()
+        text = full_text.split()[0]
         if "@" in text:
             text = text.split("@")[0]
-        handler = table.get(text.lower())
+        if text.lower() in ("/закрыть", "/close"):
+            handler = (lambda t=full_text: signals.close_signal_command(st, t))
+        else:
+            handler = table.get(text.lower())
         if not handler:
             continue
         chat_id = msg["chat"]["id"]
@@ -162,8 +188,11 @@ def main():
     try:
         text = run_task(task, st)
         if text:
-            tg.send_message(config.GROUP_CHAT_ID, text)
-            log.info("Задача %s: сообщение отправлено", task)
+            ok = tg.send_message(config.GROUP_CHAT_ID, text)
+            if ok:
+                log.info("Задача %s: сообщение отправлено", task)
+            else:
+                log.error("Задача %s: отправка в Telegram не удалась — проверь BOT_TOKEN", task)
         else:
             log.info("Задача %s: нечего отправлять", task)
     except Exception as e:

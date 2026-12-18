@@ -19,6 +19,10 @@ DEFAULT_STATE = {
     "final_sent": None,
     "tg_offset": 0,
     "last_run": None,
+    "signals_candidates": {},
+    "open_signals": {},
+    "signals_log": [],
+    "fng_last": None,
 }
 
 
@@ -43,6 +47,19 @@ def save_state(st, path=None):
     txs = st.get("checked_txs") or {}
     if len(txs) > 2000:
         st["checked_txs"] = dict(list(txs.items())[-2000:])
+    if len(st.get("signals_log") or []) > 1000:
+        st["signals_log"] = st["signals_log"][-1000:]
+    for cid in list((st.get("signals_candidates") or {}).keys()):
+        info = st["signals_candidates"][cid]
+        if isinstance(info, dict):
+            seen = info.get("last_seen")
+            dt = None
+            try:
+                dt = datetime.fromisoformat(seen)
+            except Exception:
+                pass
+            if dt is None:
+                st["signals_candidates"].pop(cid, None)
     for info in (st.get("last_alerts") or {}).values():
         if isinstance(info, dict):
             h = info.get("history") or []
