@@ -1,0 +1,33 @@
+{
+ "sent_news_urls": [
+  "https://forklog.com/cryptorium/chto-takoe-vredonosnye-navyki-ii-agentov-i-kak-oni-kradut-kriptovalyutu",
+  "https://forklog.com/krupnejshij-korporativnyj-derzhatel-sol-otchitalsya-ob-ubytke-v-548-mln",
+  "https://forklog.com/news/ai/na-ilona-maska-podali-v-sud-posle-smerti-polzovatelya-grok"
+ ],
+ "sent_news_titles": [
+  "крупнейший корпоративный держатель sol отчитался об убытке в $548 млн",
+  "что такое вредоносные навыки ии-агентов и как они крадут криптовалюту",
+  "на илона маска подали в суд после смерти пользователя grok"
+ ],
+ "last_published_news": [
+  [
+   "Крупнейший корпоративный держатель SOL отчитался об убытке в $548 млн",
+   "https://forklog.com/krupnejshij-korporativnyj-derzhatel-sol-otchitalsya-ob-ubytke-v-548-mln"
+  ],
+  [
+   "На Илона Маска подали в суд после смерти пользователя Grok",
+   "https://forklog.com/news/ai/na-ilona-maska-podali-v-sud-posle-smerti-polzovatelya-grok"
+  ],
+  [
+   "Что такое вредоносные навыки ИИ-агентов и как они крадут криптовалюту",
+   "https://forklog.com/cryptorium/chto-takoe-vredonosnye-navyki-ii-agentov-i-kak-oni-kradut-kriptovalyutu"
+  ]
+ ],
+ "last_alerts": {},
+ "checked_txs": {},
+ "balances": {},
+ "daily_sent": null,
+ "final_sent": null,
+ "tg_offset": 0,
+ "last_run": "2026-12-18T13:53:44+00:00"
+}
