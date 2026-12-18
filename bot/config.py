@@ -1,0 +1,114 @@
+
+import os
+
+BOT_TOKEN = os.environ.get("BOT_TOKEN", "")
+GROUP_CHAT_ID = int(os.environ.get("GROUP_CHAT_ID") or "-1001922647461")
+ETHERSCAN_API_KEY = os.environ.get("ETHERSCAN_API_KEY", "")
+
+STATE_PATH = os.environ.get("STATE_PATH") or os.path.join(os.path.dirname(__file__), "state.json")
+
+# RSS-источники новостей: (название, url). Источники с EN переводятся на русский.
+sources = [
+    ("ForkLog", "https://forklog.com/feed"),
+    ("Bits.media", "https://bits.media/rss/"),
+    ("RBC Crypto", "https://www.rbc.ru/crypto/rss"),
+    ("Cointelegraph RU", "https://cointelegraph.com/ru/rss"),
+    ("BeInCrypto RU", "https://beincrypto.com/ru/rss"),
+    ("Crypto.ru", "https://crypto.ru/rss"),
+    ("Cointelegraph EN", "https://cointelegraph.com/rss"),
+    ("Coindesk", "https://www.coindesk.com/arc/outboundfeeds/rss/"),
+    ("CryptoPotato", "https://cryptopotato.com/feed/"),
+]
+
+# Ключевые слова стейблов и обёрток, исключаемые из топов роста/падения
+STABLE_KEYWORDS = [
+    "USDT", "USDC", "DAI", "BUSD", "TUSD", "USDP", "GUSD", "FDUSD", "PYUSD",
+    "FRAX", "USDE", "USD", "BSC-USD", "BRIDGED", "WRAPPED", "STETH", "WBTC",
+    "CBBTC", "WETH", "WSTETH", "CBETH",
+]
+
+# В старой версии адрес bc1ql49ydapnjafl5t2cp9zqpjwe6pdgmxy98859v2 числился
+# и как Robinhood Cold Wallet, и как US Government Seized Wallet (дубль затирал
+# первую запись). Здесь один адрес с меткой Robinhood.
+KNOWN_ADDRESSES = {
+    "34xp4vRoCGJym3xR7yCVPFHoCNxv4Twseo": {"name": "Binance Cold Wallet 1", "asset": "BTC"},
+    "bc1qazcm763858nkj2dj986etajv6wquslv8uxwcz4rrt2k4m86ff0gd6f6jd": {"name": "Binance Cold Wallet 2", "asset": "BTC"},
+    "bc1qgdjqv0av3q56jvd82tkdjpy7gdp9ut8tlqmgrpmv24sq90ecnvqqjwvw97": {"name": "Bitfinex Cold Wallet", "asset": "BTC"},
+    "bc1ql49ydapnjafl5t2cp9zqpjwe6pdgmxy98859v2": {"name": "Robinhood Cold Wallet", "asset": "BTC"},
+    "bc1qm34lsc65zpw79lxes69zkq26np2re8dtcn7wga94emk6a2d9mx5wgyrgvg": {"name": "BlackRock iShares Bitcoin Trust", "asset": "BTC"},
+    "1FzWLkAahHooV3kzTgyx6qssEa69cWPbud": {"name": "MicroStrategy Corporate Wallet", "asset": "BTC"},
+    "3QxTDbxp4fh64qcoR7nY1WYZW4kR7U9p4W": {"name": "Coinbase Cold Wallet", "asset": "BTC"},
+    "3JzDRUoYkD7A2Gym3aAkcn9egcUqHHyFs9": {"name": "Kraken Cold Wallet", "asset": "BTC"},
+    "0x220866b1a2219f40e72f5c628b65d54268ca3a9d": {"name": "Vitalik Buterin Wallet", "asset": "ETH"},
+    "1FeexV6bAHb8ybZjqQMJircCrHGW9sb6uF": {"name": "Dormant Whale 1 (Satoshi-era)", "asset": "BTC"},
+    "1LdRcdxfbSnmCYYNdeYpUnztiYzvfBEQeC": {"name": "Anonymous Whale 2", "asset": "BTC"},
+    "1AC4fMwgY8j9onSbXEWeH6Zan8QGMSdmtA": {"name": "Anonymous Whale 3", "asset": "BTC"},
+    "1LruNZjwamxwtaDX5K2DBpe8f83fNTMQWL": {"name": "Anonymous Whale 4", "asset": "BTC"},
+    "bc1q3w5e8u2lhulg5pdpv7vn0gcjfh9k6vlp0tm4se": {"name": "Anonymous Whale 5", "asset": "BTC"},
+}
+
+daily_report_titles = [
+    "Ежедневный отчёт по рынку.",
+    "Обзор текущих цен на основные монеты.",
+    "Сводка изменений за 24 часа.",
+    "Топ роста и падения на сегодня.",
+    "Анализ рынка на утро.",
+]
+
+final_report_phrases = [
+    "Итоги дня по рынку.",
+    "Лидеры роста и падения за день.",
+    "Закрытие торгов: основные показатели.",
+    "Обзор дневных изменений.",
+    "Финальная сводка рынка.",
+]
+
+alert_phrases = [
+    "Обнаружен аномальный объём.",
+    "Возможная аккумуляция в монете.",
+    "Изменение объёма в проекте.",
+    "Сигнал по капитализации и цене.",
+    "Анализ текущего состояния монеты.",
+]
+
+humor_headers = [
+    "Свежие новости рынка.",
+    "Обзор крипто-событий.",
+    "Актуальные обновления.",
+    "Новости из источников.",
+    "Дайджест крипто-новостей.",
+]
+
+tx_phrases = [
+    "Перемещение средств на биржу.",
+    "Вывод активов с кошелька.",
+    "Движение капитала кита.",
+    "Транзакция институционала.",
+    "Крупный перевод.",
+]
+
+analysis_comments = [
+    "Изменение цены от прошлого сигнала.",
+    "Анализ истории монеты.",
+    "Среднее изменение за период.",
+    "Общий рост от первого сигнала.",
+    "Сводка по сигналам.",
+]
+
+NEWS_EMOJIS = ["\U0001F4E2", "\U0001F525", "\U0001F680", "\U0001F4A5", "\U0001F4F0", "\u26A1", "\U0001F336", "\U0001F3AF"]
+
+HELP_TEXT = (
+    "\U0001F916 КриптоАСИСТ — крипто-помощник в «Криптобомжах»\n\n"
+    "Команды (ответ приходит при ближайшем запуске бота, обычно до часа):\n"
+    "/курс — отчёт по рынку\n"
+    "/топ — топ капитализации\n"
+    "/рост — топ роста за 24ч\n"
+    "/падение — топ падения за 24ч\n"
+    "/алерт — аномалии с анализом\n"
+    "/новости — свежие новости крипты\n"
+    "/ссылка — ссылки на последние новости\n"
+    "/трансфер (или /tx) — крупные перемещения кошельков\n"
+    "/живой — проверить, что бот работает\n"
+    "/помощь — эта справка\n\n"
+    "Посты по расписанию (по Москве): отчёт 7:00, новости 8/10/12/14/16, алерты 9/15, транзакции 11, анализ 13, финал 17:00."
+)

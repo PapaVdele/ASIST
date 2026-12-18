@@ -1,0 +1,182 @@
+
+import logging
+import sys
+from datetime import datetime, timedelta, timezone
+
+from . import config, market, news, alerts, transfers, tg
+from .state import load_state, save_state
+
+logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
+log = logging.getLogger(__name__)
+
+MSK = timezone(timedelta(hours=3))
+
+# Расписание по московскому времени (см. cron в .github/workflows/bot.yml)
+TASK_BY_HOUR = {
+    7: "daily",
+    8: "news",
+    9: "alerts",
+    10: "news",
+    11: "transfers",
+    12: "news",
+    13: "analysis",
+    14: "news",
+    15: "alerts",
+    16: "news",
+    17: "final",
+}
+
+AVAILABLE = ["daily", "news", "alerts", "transfers", "analysis", "final"]
+
+
+def run_task(task, st):
+    if task == "daily":
+        today = datetime.now(MSK).date().isoformat()
+        if st.get("daily_sent") == today:
+            log.info("Утренний отчёт уже был (%s) — пропуск", today)
+            return None
+        st["daily_sent"] = today
+        return market.daily_report(market.get_crypto_data())
+
+    if task == "news":
+        return news.get_news(st, mark_sent=True)
+
+    if task == "alerts":
+        return alerts.anomaly_alerts(st, market.get_crypto_data())
+
+    if task == "transfers":
+        data = market.get_crypto_data()
+        txs = transfers.get_large_transfers(st, data.get("eth_price", 0), data.get("btc_price", 0))
+        if txs:
+            return "🐋 Крупные транзакции:\n\n" + "\n\n".join(txs[:10])
+        return transfers.wallet_balances_report(st, data.get("eth_price", 0), data.get("btc_price", 0))
+
+    if task == "analysis":
+        return alerts.past_analysis(st, market.get_crypto_data())
+
+    if task == "final":
+        today = datetime.now(MSK).date().isoformat()
+        if st.get("final_sent") == today:
+            log.info("Финальный отчёт уже был (%s) — пропуск", today)
+            return None
+        st["final_sent"] = today
+        return market.final_report(market.get_crypto_data())
+
+    return None
+
+
+def transfers_report_for_command(st):
+    data = market.get_crypto_data()
+    eth, btc = data.get("eth_price", 0), data.get("btc_price", 0)
+    periods = [
+        ("за последние 24 часа", timedelta(hours=24)),
+        ("за последнюю неделю", timedelta(days=7)),
+        ("за последний месяц", timedelta(days=30)),
+        ("за последние полгода", timedelta(days=182)),
+        ("за последний год", timedelta(days=365)),
+    ]
+    now_utc = datetime.now(timezone.utc)
+    for period_name, delta in periods:
+        txs = transfers.get_large_transfers(st, eth, btc, start_time=now_utc - delta)
+        if txs:
+            return f"🔥 Крупные транзакции {period_name}:\n\n" + "\n\n".join(txs[:10])
+    return transfers.wallet_balances_report(st, eth, btc)
+
+
+def links_report(st):
+    published = st.get("last_published_news") or []
+    if not published:
+        return "Последних новостей пока нет — попробуй /новости."
+    msg = "Ссылки на последние новости:\n\n"
+    for i, item in enumerate(published, 1):
+        msg += f"{i}. {item[0]}\n{item[1]}\n\n"
+    return msg
+
+
+def alive_report(st):
+    last_run = st.get("last_run")
+    tail = f" Последний запуск: {last_run} (UTC)." if last_run else ""
+    return "✅ КриптоАСИСТ на связи." + tail + " Расписание держу, команды отвечаю."
+
+
+def handle_commands(st):
+    data = market.get_crypto_data
+    table = {
+        "/курс": lambda: market.daily_report(data()),
+        "/топ": lambda: market.top_cap(data(), 10),
+        "/рост": lambda: market.top_growth(data(), 10),
+        "/падение": lambda: market.top_drop(data(), 10),
+        "/алерт": lambda: alerts.anomaly_alerts(st, data()) or "😴 Сейчас нет значимых аномалий — рынок спокойный.",
+        "/новости": lambda: news.get_news(st, mark_sent=False) or "⚠️ Нет новых новостей — попробуй позже",
+        "/ссылка": lambda: links_report(st),
+        "/трансфер": lambda: transfers_report_for_command(st),
+        "/tx": lambda: transfers_report_for_command(st),
+        "/живой": lambda: alive_report(st),
+        "/помощь": lambda: config.HELP_TEXT,
+        "/help": lambda: config.HELP_TEXT,
+    }
+    offset = st.get("tg_offset") or 0
+    updates = tg.get_updates(offset)
+    if not updates:
+        return
+    for upd in updates:
+        st["tg_offset"] = max(offset, upd.get("update_id", 0) + 1)
+        offset = st["tg_offset"]
+        msg = upd.get("message")
+        if not msg or not msg.get("text"):
+            continue
+        text = msg["text"].split()[0]
+        if "@" in text:
+            text = text.split("@")[0]
+        handler = table.get(text.lower())
+        if not handler:
+            continue
+        chat_id = msg["chat"]["id"]
+        try:
+            reply = handler()
+            if reply:
+                tg.send_message(chat_id, reply)
+        except Exception as e:
+            log.error("Ошибка обработки команды %s: %s", text, e)
+            tg.send_message(chat_id, "⚠️ Ошибка при выполнении команды — попробуй позже.")
+
+
+def main():
+    args = sys.argv[1:]
+    if not args or args[0] in ("-h", "--help"):
+        print("Использование: python -m bot.main <daily|news|alerts|transfers|analysis|final>")
+        sys.exit(2)
+    task = args[0].strip().lower()
+    if task == "auto":
+        hour = datetime.now(MSK).hour
+        task = TASK_BY_HOUR.get(hour, "news")
+    if task not in AVAILABLE:
+        print(f"Неизвестная задача: {task}. Доступно: {', '.join(AVAILABLE)}")
+        sys.exit(2)
+    if not config.BOT_TOKEN:
+        log.error("BOT_TOKEN не задан. Укажите его в GitHub Secrets или в переменных окружения.")
+        sys.exit(1)
+
+    st = load_state()
+    log.info("КриптоАСИСТ: запуск задачи %s", task)
+    try:
+        text = run_task(task, st)
+        if text:
+            tg.send_message(config.GROUP_CHAT_ID, text)
+            log.info("Задача %s: сообщение отправлено", task)
+        else:
+            log.info("Задача %s: нечего отправлять", task)
+    except Exception as e:
+        log.exception("Ошибка выполнения задачи %s: %s", task, e)
+
+    try:
+        handle_commands(st)
+    except Exception as e:
+        log.error("Ошибка обработки команд: %s", e)
+
+    save_state(st)
+    log.info("Готово")
+
+
+if __name__ == "__main__":
+    main()

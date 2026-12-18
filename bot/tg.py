@@ -1,0 +1,56 @@
+
+import logging
+import requests
+
+from . import config
+
+log = logging.getLogger(__name__)
+
+
+def send_message(chat_id, text, disable_preview=True):
+    if not config.BOT_TOKEN:
+        log.error("BOT_TOKEN не задан — сообщение не отправлено")
+        return False
+    chunks = []
+    while text:
+        chunks.append(text[:4000])
+        text = text[4000:]
+    ok = True
+    for chunk in chunks:
+        try:
+            r = requests.post(
+                f"https://api.telegram.org/bot{config.BOT_TOKEN}/sendMessage",
+                json={
+                    "chat_id": chat_id,
+                    "text": chunk,
+                    "disable_web_page_preview": disable_preview,
+                },
+                timeout=30,
+            )
+            if not r.ok:
+                log.error("Ошибка Telegram %s: %s", r.status_code, r.text[:300])
+                ok = False
+        except Exception as e:
+            log.error("Ошибка отправки в Telegram: %s", e)
+            ok = False
+    return ok
+
+
+def get_updates(offset):
+    if not config.BOT_TOKEN:
+        return []
+    try:
+        r = requests.get(
+            f"https://api.telegram.org/bot{config.BOT_TOKEN}/getUpdates",
+            params={"offset": offset, "timeout": 0, "limit": 25},
+            timeout=30,
+        )
+        data = r.json()
+        if not data.get("ok"):
+            # 409 — конфликт с polling на другой машине; просто пропускаем
+            log.error("getUpdates ошибка: %s", str(data)[:300])
+            return []
+        return data.get("result", [])
+    except Exception as e:
+        log.error("Ошибка getUpdates: %s", e)
+        return []
