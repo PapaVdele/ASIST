@@ -1,3 +1,9 @@
+"""Фьючерсы и klines: Binance -> фоллбеки Bybit / CoinGecko + ретраи.
+
+fapi.binance.com из раннеров GitHub иногда недоступен (гео-ограничения/сбои) —
+поэтому каждый запрос дублирован альтернативным источником. Отчёт честно
+показывает, какой источник сработал.
+"""
 import logging
 from datetime import datetime, timezone
 
@@ -5,13 +11,27 @@ import requests
 
 log = logging.getLogger(__name__)
 
-BASE = "https://fapi.binance.com/fapi/v1"
+UA = {"User-Agent": "Mozilla/5.0 (crypto-assist bot)"}
 
 
-def _funding_all():
-    r = requests.get(f"{BASE}/premiumIndex", timeout=30)
-    r.raise_for_status()
-    rows = r.json() or []
+def _get(url, params=None, timeout=30, tries=3):
+    """GET с ретраями. Возвращает json или поднимает последнее исключение."""
+    last = None
+    for i in range(tries):
+        try:
+            r = requests.get(url, params=params, timeout=timeout, headers=UA)
+            r.raise_for_status()
+            return r.json()
+        except Exception as e:
+            last = e
+            log.warning("GET %s попытка %d/%d: %s", url, i + 1, tries, e.__class__.__name__)
+    raise last
+
+
+# ---------- funding ----------
+
+def _funding_binance():
+    rows = _get("https://fapi.binance.com/fapi/v1/premiumIndex", timeout=30) or []
     out = []
     for d in rows:
         sym = d.get("symbol") or ""
@@ -25,14 +45,57 @@ def _funding_all():
     return out
 
 
+def _funding_bybit():
+    data = _get("https://api.bybit.com/v5/market/tickers", params={"category": "linear"}, timeout=30) or {}
+    out = []
+    for d in (data.get("result") or {}).get("list") or []:
+        sym = d.get("symbol") or ""
+        if not sym.endswith("USDT"):
+            continue
+        try:
+            rate = float(d.get("fundingRate") or 0) * 100
+        except (TypeError, ValueError):
+            continue
+        out.append((sym[:-4], rate))
+    return out
+
+
+def _funding_coingecko():
+    rows = _get("https://api.coingecko.com/api/v3/derivatives", timeout=30) or []
+    out = []
+    for d in rows:
+        sym = (d.get("symbol") or "").upper().replace("-", "")
+        base = sym[:-4] if sym.endswith("USDT") else sym
+        if not base:
+            continue
+        try:
+            rate = float(d.get("funding_rate") or 0) * 100
+        except (TypeError, ValueError):
+            continue
+        out.append((base, rate))
+    return out
+
+
+FUNDING_SOURCES = [
+    ("Binance", _funding_binance),
+    ("Bybit", _funding_bybit),
+    ("CoinGecko", _funding_coingecko),
+]
+
+
 def funding_extremes():
     """Экстремальные funding rates на фьючерсах. Строка отчёта или None."""
-    try:
-        rows = _funding_all()
-    except Exception as e:
-        log.error("Ошибка Binance funding: %s", e)
-        return None
+    rows = None
+    for name, fn in FUNDING_SOURCES:
+        try:
+            rows = fn()
+            if rows:
+                source = name
+                break
+        except Exception as e:
+            log.warning("Funding источник %s недоступен: %s", name, e.__class__.__name__)
     if not rows:
+        log.error("Funding: все источники недоступны")
         return None
 
     def fmt(pair):
@@ -40,15 +103,15 @@ def funding_extremes():
         sign = "+" if rate >= 0 else ""
         return f"{base} {sign}{rate:.3f}%"
 
-    parts = ["🔄 Фьючерсы (Binance):"]
-    for base_name, label in (("BTC", "BTC"), ("ETH", "ETH")):
+    parts = [f"🔄 Фьючерсы ({source}):"]
+    for base_name, label in (("BTC", "BTC"), ("ETH", "ETH"), ("SOL", "SOL"), ("HYPE", "HYPE")):
         pair = next((r for r in rows if r[0] == base_name), None)
         if pair:
             _, rate = pair
             sign = "+" if rate >= 0 else ""
             parts.append(f"  {label} funding: {sign}{rate:.3f}%")
 
-    others = [r for r in rows if r[0] not in ("BTC", "ETH")]
+    others = [r for r in rows if r[0] not in ("BTC", "ETH", "SOL", "HYPE")]
     top_pos = sorted(others, key=lambda x: x[1], reverse=True)[:3]
     top_neg = sorted(others, key=lambda x: x[1])[:3]
     hot = [p for p in top_pos if p[1] >= 0.05]
@@ -64,29 +127,45 @@ def funding_extremes():
     return "\n".join(parts)
 
 
+# ---------- klines с фоллбеком ----------
+
+BYBIT_INTERVAL = {"1h": "60", "1d": "D", "1w": "W"}
+
+
+def klines(symbol, interval, limit):
+    """Список [ms, open, high, low, close, volume]; фоллбек Binance -> Bybit."""
+    try:
+        kl = _get("https://api.binance.com/api/v3/klines",
+                  params={"symbol": symbol, "interval": interval, "limit": limit},
+                  timeout=25) or []
+        return [[int(k[0]), float(k[1]), float(k[2]), float(k[3]), float(k[4]), float(k[5])] for k in kl]
+    except Exception as e:
+        log.warning("Klines %s %s: Binance недоступен (%s), пробую Bybit", symbol, interval, e.__class__.__name__)
+    data = _get("https://api.bybit.com/v5/market/kline",
+                params={"category": "linear", "symbol": symbol,
+                        "interval": BYBIT_INTERVAL.get(interval, interval), "limit": limit},
+                timeout=25) or {}
+    rows = (data.get("result") or {}).get("list") or []
+    # Bybit отдаёт от свежих к старым — переворачиваем
+    return [[int(k[0]), float(k[1]), float(k[2]), float(k[3]), float(k[4]), float(k[5])] for k in reversed(rows)]
+
+
 SWEEP_SYMBOLS = {"BTCUSDT": "BTC", "ETHUSDT": "ETH", "SOLUSDT": "SOL", "HYPEUSDT": "HYPE"}
 
 
 def sweep_report(symbols=None, days=30):
     """Снятия ликвидности: дневной прокол минимума предыдущего дня с возвратом."""
-    import requests as _requests
     out = ["🧹 Снятия ликвидности (свипы) за последние %d дней:" % days]
     found = False
     for sym, name in (symbols or SWEEP_SYMBOLS).items():
         try:
-            r = _requests.get(
-                "https://api.binance.com/api/v3/klines",
-                params={"symbol": sym, "interval": "1d", "limit": days + 1},
-                timeout=25,
-            )
-            r.raise_for_status()
-            kl = r.json()
+            kl = klines(sym, "1d", days + 1)
         except Exception as e:
             out.append(f"  {name}: данные недоступны ({e.__class__.__name__})")
             continue
-        lows = [float(k[3]) for k in kl]
-        closes = [float(k[4]) for k in kl]
-        times = [int(k[0]) for k in kl]
+        lows = [k[3] for k in kl]
+        closes = [k[4] for k in kl]
+        times = [k[0] for k in kl]
         for i in range(1, len(lows)):
             if lows[i] < lows[i - 1] and closes[i] > lows[i - 1]:
                 d = datetime.fromtimestamp(times[i] / 1000, tz=timezone.utc).strftime("%d.%m")

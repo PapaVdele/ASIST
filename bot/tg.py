@@ -17,21 +17,27 @@ def send_message(chat_id, text, disable_preview=True):
         text = text[4000:]
     ok = True
     for chunk in chunks:
-        try:
-            r = requests.post(
-                f"https://api.telegram.org/bot{config.BOT_TOKEN}/sendMessage",
-                json={
-                    "chat_id": chat_id,
-                    "text": chunk,
-                    "disable_web_page_preview": disable_preview,
-                },
-                timeout=30,
-            )
-            if not r.ok:
+        sent = False
+        for attempt in range(2):  # одна повторная попытка при сетевом сбое
+            try:
+                r = requests.post(
+                    f"https://api.telegram.org/bot{config.BOT_TOKEN}/sendMessage",
+                    json={
+                        "chat_id": chat_id,
+                        "text": chunk,
+                        "disable_web_page_preview": disable_preview,
+                    },
+                    timeout=30,
+                )
+                if r.ok:
+                    sent = True
+                    break
                 log.error("Ошибка Telegram %s: %s", r.status_code, r.text[:300])
-                ok = False
-        except Exception as e:
-            log.error("Ошибка отправки в Telegram: %s", e)
+                if r.status_code < 500:
+                    break  # 4xx — повтор не поможет (неверный токен/чат)
+            except Exception as e:
+                log.error("Ошибка отправки в Telegram (попытка %d): %s", attempt + 1, e)
+        if not sent:
             ok = False
     return ok
 

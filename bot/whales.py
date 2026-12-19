@@ -23,10 +23,23 @@ def _num(x):
         return 0.0
 
 
+UA = {"User-Agent": "Mozilla/5.0 (crypto-assist bot)"}
+
+
 def _fetch_state(addr):
-    r = requests.post(INFO_URL, json={"type": "clearinghouseState", "user": addr}, timeout=30)
-    r.raise_for_status()
-    return r.json()
+    """Позиции кита: POST с ретраями — облака (GitHub Actions) иногда дают сбой."""
+    last = None
+    for i in range(3):
+        try:
+            r = requests.post(INFO_URL, json={"type": "clearinghouseState", "user": addr},
+                              timeout=30, headers=UA)
+            r.raise_for_status()
+            return r.json()
+        except Exception as e:
+            last = e
+            import time
+            time.sleep(2 * (i + 1))
+    raise last
 
 
 def _fmt_pos(p):
@@ -132,8 +145,9 @@ def whale_changes(st, whales=None):
     return "🐋 Движения известных китов:\n" + "\n\n".join(blocks)
 
 
-def whales_report(st):
+def whales_report(st=None):
     """Полный отчёт /киты: известные киты с позициями + топ платформы из последнего скана."""
+    st = st or {}
     from . import config
     lines = ["🛰 Кит-радар Hyperliquid:", ""]
     for item in config.WHALES:
@@ -153,7 +167,7 @@ def whales_report(st):
                 got = True
         if not got:
             lines.append("    (активных позиций нет)")
-    discovered = st.get("whale_discovered") or []
+    discovered = (st or {}).get("whale_discovered") or []
     if discovered:
         lines.append("")
         lines.append("🔍 Новые крупные киты (авто-поиск по лидерборду):")
@@ -170,11 +184,18 @@ def whale_discovery(st):
     today = date.today().isoformat()
     if st.get("whale_scan_date") == today:
         return None
-    try:
-        r = requests.get(LB_URL, timeout=120)
-        r.raise_for_status()
-        rows = r.json()["leaderboardRows"]
-    except Exception as e:
+    rows = None
+    last_err = None
+    for i in range(2):
+        try:
+            r = requests.get(LB_URL, timeout=120, headers=UA)
+            r.raise_for_status()
+            rows = r.json()["leaderboardRows"]
+            break
+        except Exception as e:
+            last_err = e
+    if rows is None:
+        e = last_err
         st["whale_scan_date"] = today
         return f"Кит-скан: лидерборд недоступен ({e.__class__.__name__}) — попробую завтра."
     st["whale_scan_date"] = today

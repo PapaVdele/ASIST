@@ -3,7 +3,7 @@ import logging
 import sys
 from datetime import datetime, timedelta, timezone
 
-from . import config, market, news, alerts, transfers, signals, charts, binance, unlocks, magnets, whales, tg
+from . import config, market, news, alerts, transfers, signals, charts, binance, unlocks, magnets, whales, momentum, tg
 from .state import load_state, save_state
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
@@ -11,7 +11,9 @@ log = logging.getLogger(__name__)
 
 MSK = timezone(timedelta(hours=3))
 
-# Расписание по московскому времени (см. cron в .github/workflows/bot.yml)
+# Расписание по московскому времени (cron в bot.yml задан в UTC: 4-14 UTC = 7-17 МСК).
+# ВАЖНО: задачи выбираются по МСК-часу, а не по UTC — в v4 был сдвиг на 3 часа,
+# из-за которого daily уходил в 10:00 МСК, а final вообще никогда не запускался.
 TASK_BY_HOUR = {
     7: "daily",
     8: "news",
@@ -47,6 +49,12 @@ def run_task(task, st):
         ul = unlocks.upcoming_line(10)
         if ul:
             text += "\n\n" + ul
+        mo = momentum.macd_block()
+        if mo:
+            text += "\n\n" + mo
+        gl = momentum.gold_line(st, data)
+        if gl:
+            text += "\n\n" + gl
         mg = magnets.check_magnets(st, data)
         if mg:
             text += "\n\n" + mg
@@ -60,8 +68,9 @@ def run_task(task, st):
         data = market.get_crypto_data()
         parts = []
         scan_msg, chart_targets = signals.scan_candidates(st, data)
+        gold = momentum.gold_alert(st, data)
         for block in (alerts.anomaly_alerts(st, data), magnets.check_magnets(st, data),
-                     whales.whale_changes(st), signals.track_signals(st, data), scan_msg):
+                      gold, whales.whale_changes(st), signals.track_signals(st, data), scan_msg):
             if block:
                 parts.append(block)
         disc = whales.whale_discovery(st)
@@ -118,6 +127,12 @@ def run_task(task, st):
         ul = unlocks.upcoming_line(10)
         if ul:
             text += "\n\n" + ul
+        mo = momentum.macd_block()
+        if mo:
+            text += "\n\n" + mo
+        gl = momentum.gold_line(st, data)
+        if gl:
+            text += "\n\n" + gl
         mg = magnets.check_magnets(st, data)
         if mg:
             text += "\n\n" + mg
@@ -177,8 +192,8 @@ def handle_commands(st):
         "/фьючерсы": lambda: binance.funding_extremes() or "Фьючерсы сейчас недоступны — попробуй позже.",
         "/разблок": lambda: unlocks.report(),
         "/unlocks": lambda: unlocks.report(),
-        "/киты": lambda: whales.whales_report(),
-        "/whales": lambda: whales.whales_report(),
+        "/киты": lambda: whales.whales_report(st),
+        "/whales": lambda: whales.whales_report(st),
         "/магниты": lambda: magnets.magnets_report(),
         "/свипы": lambda: binance.sweep_report(),
         "/sweeps": lambda: binance.sweep_report(),
@@ -247,15 +262,16 @@ def main():
     st = load_state()
 
     if task == "auto":
-        now_utc = datetime.now(timezone.utc)
-        hour = now_utc.hour
-        key = f"{now_utc.date().isoformat()}-{hour}"
+        now_msk = datetime.now(MSK)
+        hour = now_msk.hour
+        key = f"{now_msk.date().isoformat()}-{hour}"
         if st.get("auto_done") == key:
             log.info("Час %s уже отработан — режим дежурства: только команды, без постов", key)
             task = "night"
         else:
+            # Ключ НЕ ставим заранее: если задача упадёт с ошибкой, следующий
+            # получасовой запуск того же часа повторит её, а не потеряет отчёт.
             task = TASK_BY_HOUR.get(hour, "news")
-            st["auto_done"] = key
 
     if task not in AVAILABLE:
         print(f"Неизвестная задача: {task}. Доступно: {', '.join(AVAILABLE)}")
@@ -268,20 +284,43 @@ def main():
             ok = tg.send_message(config.GROUP_CHAT_ID, text)
             if ok:
                 log.info("Задача %s: сообщение отправлено", task)
+                done = True
             else:
-                log.error("Задача %s: отправка в Telegram не удалась — проверь BOT_TOKEN", task)
+                done = False
+                log.error("Задача %s: отправка в Telegram не удалась — повторю в следующий запуск", task)
         else:
             log.info("Задача %s: нечего отправлять", task)
+            done = True
+        if done and task in ("daily", "news", "alerts", "transfers", "analysis", "final"):
+            # Час отмечаем отработанным только после УСПЕШНОЙ отправки
+            # (или честного «нечего отправлять»). Упавшая задача будет повторена
+            # следующим полчасовым запуском того же часа — отчёт не теряется.
+            now_msk = datetime.now(MSK)
+            st["auto_done"] = f"{now_msk.date().isoformat()}-{now_msk.hour}"
     except SystemExit:
         raise
     except Exception as e:
         log.exception("Ошибка выполнения задачи %s: %s", task, e)
+        # Пользователь должен видеть, что бот жив и что сломалось, а не тишину.
+        try:
+            now_msk = datetime.now(MSK)
+            ekey = f"{now_msk.date().isoformat()}-{now_msk.hour}"
+            if st.get("last_error_key") != ekey:
+                st["last_error_key"] = ekey
+                tg.send_message(
+                    config.GROUP_CHAT_ID,
+                    f"⚠️ Плановая задача {task} не удалась ({e.__class__.__name__}). "
+                    "Повторю в следующий запуск — отчёт не потерян.",
+                )
+        except Exception:
+            pass
 
     try:
         handle_commands(st)
     except Exception as e:
         log.error("Ошибка обработки команд: %s", e)
 
+    st["last_run"] = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M")
     save_state(st)
     log.info("Готово")
 
