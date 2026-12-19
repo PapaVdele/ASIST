@@ -2,13 +2,17 @@ name: CryptoAssist bot
 
 on:
   schedule:
-    # Каждый час с 4:00 до 14:00 UTC = 7:00-17:00 по Москве.
-    # GitHub иногда задерживает запуск на несколько минут — это нормально.
-    - cron: "0 4-14 * * *"
+    # Дневные задачи каждые полчаса с 4:00 до 14:00 UTC = 7:00-17:00 МСК.
+    # Полчаса — страховка от пропусков крона GitHub; бот сам не постит
+    # дважды в один час (дедупликация по state, задача auto -> night).
+    - cron: "0,30 4-14 * * *"
+    # Ночное дежурство: 16:00, 18:00, 20:00 UTC = 19:00, 21:00, 23:00 МСК —
+    # только чтение чата и ответы на команды, без постов.
+    - cron: "0 16,18,20 * * *"
   workflow_dispatch:
     inputs:
       task:
-        description: "Задача: auto, daily, news, alerts, transfers, analysis, final"
+        description: "Задача: auto, night, daily, news, alerts, transfers, analysis, final, signals, funding, unlocks"
         required: false
         default: "auto"
 
@@ -27,10 +31,17 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - name: Определить задачу
+        run: |
+          if [ "${{ github.event.schedule }}" = "0 16,18,20 * * *" ]; then
+            echo "TASK=night" >> $GITHUB_ENV
+          else
+            echo "TASK=${{ github.event_name == 'workflow_dispatch' && github.event.inputs.task || 'auto' }}" >> $GITHUB_ENV
+          fi
       - name: Установка зависимостей
         run: pip install -r requirements.txt
       - name: Запуск бота
-        run: python -m bot.main ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.task || 'auto' }}
+        run: python -m bot.main $TASK
         env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
           GROUP_CHAT_ID: ${{ secrets.GROUP_CHAT_ID }}
