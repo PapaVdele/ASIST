@@ -1,0 +1,228 @@
+"""Кит-радар Hyperliquid: слежение за известными китами + авто-поиск новых.
+
+Все данные публичные (Hyperliquid on-chain):
+- Позиция адреса: POST https://api.hyperliquid.xyz/info {"type":"clearinghouseState"}
+- Лидерборд (все трейдеры): GET https://stats-data.hyperliquid.xyz/Mainnet/leaderboard
+
+Известные киты — в config.WHALES (адреса подтверждены публично).
+Новые киты — обнаруживаются автоматически раз в день по лидерборду.
+"""
+import requests
+from datetime import date
+
+INFO_URL = "https://api.hyperliquid.xyz/info"
+LB_URL = "https://stats-data.hyperliquid.xyz/Mainnet/leaderboard"
+USD = 1_000_000
+BIG_CHANGE = 0.30  # изменение позиции >30% — заметка
+
+
+def _num(x):
+    try:
+        return float(x)
+    except Exception:
+        return 0.0
+
+
+def _fetch_state(addr):
+    r = requests.post(INFO_URL, json={"type": "clearinghouseState", "user": addr}, timeout=30)
+    r.raise_for_status()
+    return r.json()
+
+
+def _fmt_pos(p):
+    pos = p.get("position", {})
+    coin = pos.get("coin", "?")
+    szi = _num(pos.get("szi"))
+    if abs(szi) < 1e-12:
+        return None
+    side = "ЛОНГ" if szi > 0 else "ШОРТ"
+    entry = _num(pos.get("entryPx"))
+    liq = pos.get("liquidationPx")
+    liq_s = f"{_num(liq):,.2f}" if liq else "—"
+    pnl = _num(pos.get("unrealizedPnl"))
+    lev = (pos.get("leverage") or {}).get("value", "?")
+    val = _num(pos.get("positionValue"))
+    pnl_s = f"+{pnl/USD:.2f}M$" if pnl >= 0 else f"{pnl/USD:.2f}M$"
+    return (f"    {coin} {side} {lev}x | ${val/USD:,.1f}M | вход {entry:,.2f} | "
+            f"ликвидация {liq_s} | PnL {pnl_s}")
+
+
+def _positions(state):
+    out = []
+    for p in state.get("assetPositions") or []:
+        pos = p.get("position", {})
+        szi = _num(pos.get("szi"))
+        if abs(szi) < 1e-12:
+            continue
+        out.append({
+            "coin": pos.get("coin", "?"),
+            "side": "long" if szi > 0 else "short",
+            "value": _num(pos.get("positionValue")),
+            "entry": _num(pos.get("entryPx")),
+            "liq": pos.get("liquidationPx"),
+        })
+    return out
+
+
+def _snapshot_pos(st, addr):
+    prev = (st.get("whale_snap") or {}).get(addr) or {}
+    snaps = {}
+    lines = []
+    if not prev:
+        # первый раз видим кита — создаём базу без ложных "открыл лонг"
+        try:
+            state = _fetch_state(addr)
+        except Exception as e:
+            return prev, []
+        snaps["__eq"] = _num(state.get("marginSummary", {}).get("accountValue"))
+        snaps["__ts"] = date.today().isoformat()
+        for p in _positions(state):
+            snaps[f"{p['coin']}-{p['side']}"] = p
+        return snaps, lines
+    try:
+        state = _fetch_state(addr)
+    except Exception as e:
+        return prev, [f"    {addr[:6]}…: ошибка запроса ({e.__class__.__name__})"]
+    equity = _num(state.get("marginSummary", {}).get("accountValue"))
+    snaps["__eq"] = equity
+    snaps["__ts"] = date.today().isoformat()
+    for p in _positions(state):
+        snaps[f"{p['coin']}-{p['side']}"] = p
+    old_eq = prev.get("__eq") or 0
+    if prev and old_eq:
+        delta = (equity / old_eq - 1) * 100
+        if abs(delta) > 50:
+            lines.append(f"    equity {'взлетел' if delta > 0 else 'просел'} на {abs(delta):.0f}%: ${old_eq/USD:,.0f}M -> ${equity/USD:,.0f}M")
+    for key, p in snaps.items():
+        if key.startswith("__"):
+            continue
+        old = prev.get(key)
+        if not old:
+            side_ru = "ЛОНГ" if p["side"] == "long" else "ШОРТ"
+            lines.append(f"    🆕 ОТКРЫЛ {side_ru} {p['coin']} на ${p['value']/USD:,.1f}M (вход {p['entry']:,.2f}, ликвидация {_num(p['liq']):,.2f})")
+        else:
+            dv = p["value"] - old["value"]
+            if old["value"] and abs(dv / old["value"]) > BIG_CHANGE:
+                verb = "НАРАСТИЛ" if dv > 0 else "СОКРАТИЛ"
+                lines.append(f"    {verb} {p['coin']} {p['side']}: ${old['value']/USD:,.1f}M -> ${p['value']/USD:,.1f}M")
+    for key, p in prev.items():
+        if key.startswith("__"):
+            continue
+        if key not in snaps:
+            side_ru = "лонг" if p["side"] == "long" else "шорт"
+            lines.append(f"    ✅ ЗАКРЫЛ {side_ru} {p['coin']} (${p['value']/USD:,.1f}M)")
+    return snaps, lines
+
+
+def whale_changes(st, whales=None):
+    """Сравнение позиций китов с прошлым снапшотом. Возвращает алерт-текст или None."""
+    if whales is None:
+        from . import config
+        whales = config.WHALES
+    snap_all = st.setdefault("whale_snap", {})
+    blocks = []
+    for item in whales:
+        addr, label = (item if isinstance(item, (list, tuple)) else (item, "кит"))
+        snaps, lines = _snapshot_pos(st, addr)
+        if lines:
+            blocks.append(f"  ▸ {label} ({addr[:6]}…{addr[-4:]}):\n" + "\n".join(lines))
+        snap_all[addr] = snaps
+    if not blocks:
+        return None
+    return "🐋 Движения известных китов:\n" + "\n\n".join(blocks)
+
+
+def whales_report(st):
+    """Полный отчёт /киты: известные киты с позициями + топ платформы из последнего скана."""
+    from . import config
+    lines = ["🛰 Кит-радар Hyperliquid:", ""]
+    for item in config.WHALES:
+        addr, label = (item if isinstance(item, (list, tuple)) else (item, "кит"))
+        try:
+            state = _fetch_state(addr)
+        except Exception as e:
+            lines.append(f"  ▸ {label}: данные недоступны ({e.__class__.__name__})")
+            continue
+        equity = _num(state.get("marginSummary", {}).get("accountValue"))
+        lines.append(f"  ▸ {label} ({addr[:6]}…{addr[-4:]}) — equity ${equity/USD:,.2f}M")
+        got = False
+        for p in state.get("assetPositions") or []:
+            s = _fmt_pos(p)
+            if s:
+                lines.append(s)
+                got = True
+        if not got:
+            lines.append("    (активных позиций нет)")
+    discovered = st.get("whale_discovered") or []
+    if discovered:
+        lines.append("")
+        lines.append("🔍 Новые крупные киты (авто-поиск по лидерборду):")
+        for d in discovered[:10]:
+            lines.append(f"    {d['addr'][:6]}…{d['addr'][-4:]} — equity ${d['eq']/USD:,.1f}M, день ${d['day']/USD:+,.2f}M ({d['date']})")
+    lines.append("")
+    lines.append("Позиции публичны on-chain; китовый шорт может быть хеджем — не копируй вслепую.")
+    return "\n".join(lines)
+
+
+def whale_discovery(st):
+    """Раз в день: лидерборд -> крупнейшие и лучшие по дневному PnL, которых нет в списке."""
+    from . import config
+    today = date.today().isoformat()
+    if st.get("whale_scan_date") == today:
+        return None
+    try:
+        r = requests.get(LB_URL, timeout=120)
+        r.raise_for_status()
+        rows = r.json()["leaderboardRows"]
+    except Exception as e:
+        st["whale_scan_date"] = today
+        return f"Кит-скан: лидерборд недоступен ({e.__class__.__name__}) — попробую завтра."
+    st["whale_scan_date"] = today
+
+    known = {w[0] if isinstance(w, (list, tuple)) else w for w in config.WHALES}
+    known |= {d.get("addr") for d in st.get("whale_discovered", [])}
+    known |= {r["ethAddress"] for r in rows[:50]}  # исключаем топ-50 казн/платформ
+
+    def perf(r):
+        return {w[0]: w[1] for w in r.get("windowPerformances", [])}
+
+    # топ-15 по equity вне известного списка
+    by_eq = sorted(rows, key=lambda r: _num(r.get("accountValue")), reverse=True)
+    picks = []
+    for r in by_eq:
+        a = r["ethAddress"]
+        if len(picks) >= 15:
+            break
+        if a in known:
+            continue
+        eq = _num(r.get("accountValue"))
+        if eq < 10 * USD:
+            break
+        picks.append({"addr": a, "eq": eq, "day": _num(perf(r).get("day", {}).get("pnl")),
+                      "week": _num(perf(r).get("week", {}).get("pnl"))})
+
+    # свежие с большой дневной прибылью (equity > $1M, день > $2M)
+    for r in rows:
+        a = r["ethAddress"]
+        if a in known:
+            continue
+        eq = _num(r.get("accountValue"))
+        day = _num(perf(r).get("day", {}).get("pnl"))
+        if eq > USD and day > 2 * USD:
+            if not any(p["addr"] == a for p in picks):
+                picks.append({"addr": a, "eq": eq, "day": day, "week": _num(perf(r).get("week", {}).get("pnl"))})
+        if len(picks) >= 25:
+            break
+
+    old_list = st.get("whale_discovered") or []
+    known_addr = {d["addr"] for d in old_list}
+    new = [p for p in picks if p["addr"] not in known_addr]
+    st["whale_discovered"] = (new + old_list)[:25]
+
+    lines = ["🔍 Ежедневный скан китов Hyperliquid:"]
+    known_now = {p["addr"] for p in new}
+    for p in picks[:10]:
+        tag = " (НОВЫЙ!)" if p["addr"] in known_now else ""
+        lines.append(f"    {p['addr'][:6]}…{p['addr'][-4:]} — equity ${p['eq']/USD:,.1f}M, день ${p['day']/USD:+,.2f}M{tag}")
+    lines.append("\nСмотри позиции: /киты. Добавить в постоянное наблюдение — пришли адрес мне.")
+    return "\n".join(lines)

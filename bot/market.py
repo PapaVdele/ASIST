@@ -20,12 +20,13 @@ def get_crypto_data():
         try:
             price_url = (
                 "https://api.coingecko.com/api/v3/simple/price"
-                "?ids=bitcoin,ethereum,solana&vs_currencies=usd&include_24hr_change=true"
+                "?ids=bitcoin,ethereum,solana,hyperliquid&vs_currencies=usd&include_24hr_change=true"
             )
             price_data = requests.get(price_url, timeout=30).json()
             btc = price_data.get("bitcoin", {})
             eth = price_data.get("ethereum", {})
             sol = price_data.get("solana", {})
+            hype = price_data.get("hyperliquid", {})
             markets_url = (
                 "https://api.coingecko.com/api/v3/coins/markets"
                 "?vs_currency=usd&order=market_cap_desc&per_page=250&page=1"
@@ -48,6 +49,8 @@ def get_crypto_data():
                 "eth_change": round(eth.get("usd_24h_change") or 0, 2),
                 "sol_price": sol.get("usd", 0),
                 "sol_change": round(sol.get("usd_24h_change") or 0, 2),
+                "hype_price": hype.get("usd", 0),
+                "hype_change": round(hype.get("usd_24h_change") or 0, 2),
                 "all_coins": filtered,
                 "top_growth": sorted_growth[:5],
                 "top_drop": sorted_drop[:5],

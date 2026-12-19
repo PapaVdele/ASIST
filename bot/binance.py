@@ -1,4 +1,5 @@
 import logging
+from datetime import datetime, timezone
 
 import requests
 
@@ -61,3 +62,38 @@ def funding_extremes():
     if len(parts) == 1:
         parts.append("  Экстремумов нет — настроения толпы умеренные.")
     return "\n".join(parts)
+
+
+SWEEP_SYMBOLS = {"BTCUSDT": "BTC", "ETHUSDT": "ETH", "SOLUSDT": "SOL", "HYPEUSDT": "HYPE"}
+
+
+def sweep_report(symbols=None, days=30):
+    """Снятия ликвидности: дневной прокол минимума предыдущего дня с возвратом."""
+    import requests as _requests
+    out = ["🧹 Снятия ликвидности (свипы) за последние %d дней:" % days]
+    found = False
+    for sym, name in (symbols or SWEEP_SYMBOLS).items():
+        try:
+            r = _requests.get(
+                "https://api.binance.com/api/v3/klines",
+                params={"symbol": sym, "interval": "1d", "limit": days + 1},
+                timeout=25,
+            )
+            r.raise_for_status()
+            kl = r.json()
+        except Exception as e:
+            out.append(f"  {name}: данные недоступны ({e.__class__.__name__})")
+            continue
+        lows = [float(k[3]) for k in kl]
+        closes = [float(k[4]) for k in kl]
+        times = [int(k[0]) for k in kl]
+        for i in range(1, len(lows)):
+            if lows[i] < lows[i - 1] and closes[i] > lows[i - 1]:
+                d = datetime.fromtimestamp(times[i] / 1000, tz=timezone.utc).strftime("%d.%m")
+                bounce = (closes[i] / lows[i] - 1) * 100
+                out.append(f"  {name} {d}: пробил {lows[i-1]:,.2f} -> закрытие {closes[i]:,.2f} (+{bounce:.1f}%)".replace(",", " "))
+                found = True
+    if not found:
+        out.append("  свежих чистых свипов нет — цена держится выше последних снятий.")
+    out.append("\nСвип = снятие ликвидности: пробой поддержек выносит стопы, затем цена возвращается. Часто предвещает разворот.")
+    return "\n".join(out)

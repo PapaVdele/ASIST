@@ -23,6 +23,11 @@ DEFAULT_STATE = {
     "open_signals": {},
     "signals_log": [],
     "fng_last": None,
+    "auto_done": "",
+    "magnets_alerted": [],
+    "whale_snap": {},
+    "whale_scan_date": "",
+    "whale_discovered": [],
 }
 
 
