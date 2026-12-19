@@ -1,32 +1,38 @@
 {
  "sent_news_urls": [
-  "https://forklog.com/cryptorium/chto-takoe-vredonosnye-navyki-ii-agentov-i-kak-oni-kradut-kriptovalyutu",
+  "https://forklog.com/ethereum-poluchil-luchshuyu-otsenku-v-analize-riskov-ot-s-amp-p",
+  "https://decrypt.co/385215/xqc-rage-coding-ai-prompt-engineering-officially-dead",
+  "https://forklog.com/mistral-ai-vypustila-dve-modeli-pyatogo-pokoleniya-s-uchastiem-nvidia",
   "https://forklog.com/news/ai/na-ilona-maska-podali-v-sud-posle-smerti-polzovatelya-grok",
-  "https://forklog.com/sud-odobril-prodazhu-platformy-character-ai-za-25-mln",
+  "https://forklog.com/news/fbr-raskrylo-podstavnuyu-kriptokompaniyu-hakerov-iz-kndr",
   "https://forklog.com/krupnejshij-korporativnyj-derzhatel-sol-otchitalsya-ob-ubytke-v-548-mln",
+  "https://forklog.com/sud-odobril-prodazhu-platformy-character-ai-za-25-mln",
   "https://forklog.com/carrefour-vpervye-ispolzovala-usdc-dlya-perevoda-mezhdu-podrazdeleniyami",
-  "https://forklog.com/mistral-ai-vypustila-dve-modeli-pyatogo-pokoleniya-s-uchastiem-nvidia"
+  "https://forklog.com/cryptorium/chto-takoe-vredonosnye-navyki-ii-agentov-i-kak-oni-kradut-kriptovalyutu"
  ],
  "sent_news_titles": [
   "что такое вредоносные навыки ии-агентов и как они крадут криптовалюту",
   "суд одобрил продажу платформы character․ai за $25 млн",
   "на илона маска подали в суд после смерти пользователя grok",
+  "ethereum получил лучшую оценку в анализе рисков от s&p",
   "mistral ai выпустила две модели пятого поколения с участием nvidia",
-  "крупнейший корпоративный держатель sol отчитался об убытке в $548 млн",
-  "carrefour впервые использовала usdc для перевода между подразделениями"
+  "xqc’s rage coding session shows why ai prompt engineering is officially dead",
+  "фбр раскрыло подставную криптокомпанию хакеров из кндр",
+  "carrefour впервые использовала usdc для перевода между подразделениями",
+  "крупнейший корпоративный держатель sol отчитался об убытке в $548 млн"
  ],
  "last_published_news": [
   [
-   "Mistral AI выпустила две модели пятого поколения с участием Nvidia",
-   "https://forklog.com/mistral-ai-vypustila-dve-modeli-pyatogo-pokoleniya-s-uchastiem-nvidia"
+   "Ethereum получил лучшую оценку в анализе рисков от S&P",
+   "https://forklog.com/ethereum-poluchil-luchshuyu-otsenku-v-analize-riskov-ot-s-amp-p"
   ],
   [
-   "Суд одобрил продажу платформы Character․AI за $25 млн",
-   "https://forklog.com/sud-odobril-prodazhu-platformy-character-ai-za-25-mln"
+   "xQc’s Rage Coding Session Shows Why AI Prompt Engineering Is Officially Dead",
+   "https://decrypt.co/385215/xqc-rage-coding-ai-prompt-engineering-officially-dead"
   ],
   [
-   "Carrefour впервые использовала USDC для перевода между подразделениями",
-   "https://forklog.com/carrefour-vpervye-ispolzovala-usdc-dlya-perevoda-mezhdu-podrazdeleniyami"
+   "ФБР раскрыло подставную криптокомпанию хакеров из КНДР",
+   "https://forklog.com/news/fbr-raskrylo-podstavnuyu-kriptokompaniyu-hakerov-iz-kndr"
   ]
  ],
  "last_alerts": {
@@ -62,8 +68,8 @@
  "balances": {},
  "daily_sent": "2026-12-19",
  "final_sent": "2026-12-19",
- "tg_offset": 227452602,
- "last_run": "2026-12-19T14:30:20+00:00",
+ "tg_offset": 227452603,
+ "last_run": "2026-12-19T18:46:05+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -861,7 +867,7 @@
  "open_signals": {},
  "signals_log": [],
  "fng_last": 12,
- "auto_done": "2026-12-19-17",
+ "auto_done": "2026-12-19-21",
  "magnets_alerted": [],
  "whale_snap": {
   "0x5078C2fBeA2b2aD61bc840Bc023E35Fce56BeDb6": {
