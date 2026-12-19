@@ -23,7 +23,8 @@ UNLOCKS = [
     ("2027-01-25", "XPL",  228_000_000,  "4.78%", "$14.2M",  "Plasma, ранние аллокации", False),
 ]
 
-DISCLAIMER = "\n\n⚠️ Разблокировка ≠ мгновенная распродажа: токены становятся передаваемыми, давление зависит от решений получателей."
+DISCLAIMER = ("\n\n💡 Разблокировка ≠ распродажа: токены лишь становятся передаваемыми. "
+              "Показатель день X — рост объёма без роста цены: значит, распродают.")
 
 
 def _parse(dstr):
@@ -31,29 +32,66 @@ def _parse(dstr):
     return date(y, m, d)
 
 
-def upcoming(days=30):
+def _fmt_usd(usd):
+    return usd.lstrip("$")
+
+
+def _items(days=30):
     today = date.today()
     out = []
     for dstr, tick, amt, pct, usd, who, big in UNLOCKS:
         d = _parse(dstr)
         delta = (d - today).days
         if 0 <= delta <= days:
-            when = "сегодня" if delta == 0 else f"через {delta} дн."
-            flag = "🔴 " if big else "• "
-            out.append(f"{flag}{when} — {tick}: {amt:,.0f} токенов ({pct} supply), ~{usd} — {who}".replace(",", " "))
+            out.append({
+                "delta": delta, "date": d.strftime("%d.%m"), "tick": tick,
+                "pct": pct, "usd": usd.lstrip("$"), "who": who, "big": big,
+            })
     return out
 
 
+def _short(i):
+    return f"{i['tick']} {i['date']}"
+
+
 def upcoming_line(days=10):
-    items = upcoming(days)
+    items = _items(days)
     if not items:
+        nxt = _items(60)
+        if nxt:
+            i = nxt[0]
+            return f"📅 Разблокировки: тихо. Ближайшее — {i['tick']} {i['date']} (через {i['delta']} дн.): {i['pct']} supply, ~${i['usd']}"
         return None
-    return f"📅 Разблокировки (ближайшие {days} дн.):\n" + "\n".join("  " + i for i in items)
+    big = [i for i in items if i["big"]]
+    small = [i for i in items if not i["big"]]
+    if big:
+        lines = [f"📅 Разблокировки ({days} дн.): 🔥 {', '.join(_short(i) for i in big)}"
+                 + (f" + мелочь: {', '.join(_short(i) for i in small)}" if small else "")]
+    else:
+        lines = [f"📅 Разблокировки ({days} дн.): тихо, фон — {', '.join(_short(i) for i in small)}"]
+    return "\n".join(lines)
 
 
 def report(days=60):
-    items = upcoming(days)
+    items = _items(days)
     if not items:
-        return f"В ближайшие {days} дней крупных разблокировок нет."
-    return (f"📅 Крупные разблокировки токенов (ближайшие {days} дн.):\n\n"
-            + "\n".join("  " + i for i in items) + DISCLAIMER)
+        return f"📆 В ближайшие {days} дней разблокировок нет — чистое небо."
+    big = [i for i in items if i["big"]]
+    small = [i for i in items if not i["big"]]
+
+    parts = [f"📆 Разблокировки: {len(items)} событий в {days} дн." + (", из них крупных — " + str(len(big)) if big else ", все мелкие")]
+
+    if big:
+        parts.append("🔥 Главное:")
+        for i in big:
+            parts.append(f"  {i['tick']} — {i['date']} ({i['delta']} дн.): {i['pct']} supply, ~${i['usd']} — {i['who']}")
+
+    if small:
+        first3 = small[:3]
+        rest = small[3:]
+        parts.append("  А ещё в фоне: " + ", ".join(_short(i) for i in first3)
+                     + (f" и ещё {len(rest)} шт. суммарно на ~${sum(float(r['usd'].rstrip('M')) for r in rest):.0f}M"
+                        if rest else "") + " — фон, не событие.")
+
+    parts.append("📌 На что смотреть: не сам факт разблокировки, а день X — если объём вырос при том, что цена держится, значит, распределяют спокойно; объём + падение — смывают.")
+    return "\n\n".join(parts) + DISCLAIMER
