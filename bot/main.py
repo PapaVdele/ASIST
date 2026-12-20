@@ -228,7 +228,7 @@ def handle_commands(st):
                 tg.send_message(chat_id, reply)
         except Exception as e:
             log.error("Ошибка обработки команды %s: %s", text, e)
-            tg.send_message(chat_id, "⚠️ Ошибка при выполнении команды — попробуй позже.")
+            tg.send_message(chat_id, f"⚠️ Ошибка при выполнении {text} ({e.__class__.__name__}) — попробуй позже.")
 
 
 def send_results(parts, chart_targets):

@@ -7,7 +7,10 @@
 Известные киты — в config.WHALES (адреса подтверждены публично).
 Новые киты — обнаруживаются автоматически раз в день по лидерборду.
 """
+import logging
 import requests
+
+log = logging.getLogger("whales")
 from datetime import date
 
 INFO_URL = "https://api.hyperliquid.xyz/info"
@@ -39,7 +42,8 @@ def _fetch_state(addr):
             last = e
             import time
             time.sleep(2 * (i + 1))
-    raise last
+    log.warning("Состояние кита недоступно: %s", last.__class__.__name__)
+    return None
 
 
 def _fmt_pos(p):
@@ -83,19 +87,17 @@ def _snapshot_pos(st, addr):
     lines = []
     if not prev:
         # первый раз видим кита — создаём базу без ложных "открыл лонг"
-        try:
-            state = _fetch_state(addr)
-        except Exception as e:
+        state = _fetch_state(addr)
+        if state is None:
             return prev, []
         snaps["__eq"] = _num(state.get("marginSummary", {}).get("accountValue"))
         snaps["__ts"] = date.today().isoformat()
         for p in _positions(state):
             snaps[f"{p['coin']}-{p['side']}"] = p
         return snaps, lines
-    try:
-        state = _fetch_state(addr)
-    except Exception as e:
-        return prev, [f"    {addr[:6]}…: ошибка запроса ({e.__class__.__name__})"]
+    state = _fetch_state(addr)
+    if state is None:
+        return prev, [f"    {addr[:6]}…: Hyperliquid не отвечает"]
     equity = _num(state.get("marginSummary", {}).get("accountValue"))
     snaps["__eq"] = equity
     snaps["__ts"] = date.today().isoformat()
@@ -147,15 +149,23 @@ def whale_changes(st, whales=None):
 
 def whales_report(st=None):
     """Полный отчёт /киты: известные киты с позициями + топ платформы из последнего скана."""
+    try:
+        return _whales_report_inner(st)
+    except Exception as e:
+        log.error("whales_report: %s: %s", e.__class__.__name__, e)
+        return ("🛰 Кит-радар: внутренний сбой отчёта (%s). Команда жива — попробуй позже.\n"
+                "Ничего не потеряно: это только просмотр." % e.__class__.__name__)
+
+
+def _whales_report_inner(st=None):
     st = st or {}
     from . import config
     lines = ["🛰 Кит-радар Hyperliquid:", ""]
     for item in config.WHALES:
         addr, label = (item if isinstance(item, (list, tuple)) else (item, "кит"))
-        try:
-            state = _fetch_state(addr)
-        except Exception as e:
-            lines.append(f"  ▸ {label}: данные недоступны ({e.__class__.__name__})")
+        state = _fetch_state(addr)
+        if state is None:
+            lines.append(f"  ▸ {label}: Hyperliquid не отвечает — позиции покажу при следующем запуске")
             continue
         equity = _num(state.get("marginSummary", {}).get("accountValue"))
         lines.append(f"  ▸ {label} ({addr[:6]}…{addr[-4:]}) — equity ${equity/USD:,.2f}M")
