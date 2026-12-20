@@ -202,13 +202,11 @@ def whale_discovery(st):
 
     known = {w[0] if isinstance(w, (list, tuple)) else w for w in config.WHALES}
     known |= {d.get("addr") for d in st.get("whale_discovered", [])}
-    known |= {r["ethAddress"] for r in rows[:50]}  # исключаем топ-50 казн/платформ
-
     def perf(r):
         return {w[0]: w[1] for w in r.get("windowPerformances", [])}
 
-    # топ-15 по equity вне известного списка
     by_eq = sorted(rows, key=lambda r: _num(r.get("accountValue")), reverse=True)
+    plat_eq = 1_000_000_000  # выше $1B — казна/платформа, не трейдер
     picks = []
     for r in by_eq:
         a = r["ethAddress"]
@@ -217,6 +215,8 @@ def whale_discovery(st):
         if a in known:
             continue
         eq = _num(r.get("accountValue"))
+        if eq >= plat_eq:
+            continue
         if eq < 10 * USD:
             break
         picks.append({"addr": a, "eq": eq, "day": _num(perf(r).get("day", {}).get("pnl")),
@@ -229,6 +229,8 @@ def whale_discovery(st):
             continue
         eq = _num(r.get("accountValue"))
         day = _num(perf(r).get("day", {}).get("pnl"))
+        if eq >= plat_eq:
+            continue
         if eq > USD and day > 2 * USD:
             if not any(p["addr"] == a for p in picks):
                 picks.append({"addr": a, "eq": eq, "day": day, "week": _num(perf(r).get("week", {}).get("pnl"))})
