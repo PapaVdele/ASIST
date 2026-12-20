@@ -38,8 +38,11 @@ def run_task(task, st):
             log.info("Утренний отчёт уже был (%s) — пропуск", today)
             return None
         st["daily_sent"] = today
+        catchup = st.pop("_daily_catchup", False)
         data = market.get_crypto_data()
         text = market.daily_report(data)
+        if catchup:
+            text = "☀️ Догнали утренний отчёт после пропуска крона:\n\n" + text
         fg = signals.fear_greed_line(st)
         if fg:
             text += fg
@@ -249,6 +252,17 @@ def send_results(parts, chart_targets):
         log.info("Сигнал %s отправлен графиком", tgt.get("name"))
 
 
+def _pick_task(st, now_msk):
+    """Выбор задачи для auto: план часа + догоняющий daily (auto_done проверяется до вызова)."""
+    hour = now_msk.hour
+    task = TASK_BY_HOUR.get(hour, "news")
+    # Догоняющий daily: если утренний отчёт не ушёл к 8:00 МСК (крон пропустил),
+    # первый запуск окна 8:00–14:00 шлёт daily вместо планового часа.
+    if task != "daily" and 8 <= hour <= 14 and st.get("daily_sent") != now_msk.date().isoformat():
+        st["_daily_catchup"] = True
+        task = "daily"
+    return task
+
 def main():
     args = sys.argv[1:]
     if not args or args[0] in ("-h", "--help"):
@@ -271,7 +285,7 @@ def main():
         else:
             # Ключ НЕ ставим заранее: если задача упадёт с ошибкой, следующий
             # получасовой запуск того же часа повторит её, а не потеряет отчёт.
-            task = TASK_BY_HOUR.get(hour, "news")
+            task = _pick_task(st, now_msk)
 
     if task not in AVAILABLE:
         print(f"Неизвестная задача: {task}. Доступно: {', '.join(AVAILABLE)}")

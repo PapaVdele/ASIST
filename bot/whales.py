@@ -67,7 +67,9 @@ def _fmt_pos(p):
 def _positions(state):
     out = []
     for p in state.get("assetPositions") or []:
-        pos = p.get("position", {})
+        if not isinstance(p, dict):
+            continue
+        pos = p.get("position") or {}
         szi = _num(pos.get("szi"))
         if abs(szi) < 1e-12:
             continue
@@ -98,7 +100,7 @@ def _snapshot_pos(st, addr):
     state = _fetch_state(addr)
     if state is None:
         return prev, [f"    {addr[:6]}…: Hyperliquid не отвечает"]
-    equity = _num(state.get("marginSummary", {}).get("accountValue"))
+    equity = _num((state.get("marginSummary") or {}).get("accountValue"))
     snaps["__eq"] = equity
     snaps["__ts"] = date.today().isoformat()
     for p in _positions(state):
@@ -112,20 +114,25 @@ def _snapshot_pos(st, addr):
         if key.startswith("__"):
             continue
         old = prev.get(key)
-        if not old:
-            side_ru = "ЛОНГ" if p["side"] == "long" else "ШОРТ"
-            lines.append(f"    🆕 ОТКРЫЛ {side_ru} {p['coin']} на ${p['value']/USD:,.1f}M (вход {p['entry']:,.2f}, ликвидация {_num(p['liq']):,.2f})")
+        if not isinstance(old, dict):
+            old = None
+        old_val = _num((old or {}).get("value"))
+        if not old or old_val <= 0:
+            side_ru = "ЛОНГ" if p.get("side") == "long" else "ШОРТ"
+            lines.append(f"    🆕 ОТКРЫЛ {side_ru} {p.get('coin', '?')} на ${_num(p.get('value'))/USD:,.1f}M (вход {_num(p.get('entry')):,.2f}, ликвидация {_num(p.get('liq')):,.2f})")
         else:
-            dv = p["value"] - old["value"]
-            if old["value"] and abs(dv / old["value"]) > BIG_CHANGE:
+            dv = _num(p.get("value")) - old_val
+            if abs(dv / old_val) > BIG_CHANGE:
                 verb = "НАРАСТИЛ" if dv > 0 else "СОКРАТИЛ"
-                lines.append(f"    {verb} {p['coin']} {p['side']}: ${old['value']/USD:,.1f}M -> ${p['value']/USD:,.1f}M")
+                lines.append(f"    {verb} {p.get('coin', '?')} {p.get('side', '?')}: ${old_val/USD:,.1f}M -> ${_num(p.get('value'))/USD:,.1f}M")
     for key, p in prev.items():
         if key.startswith("__"):
             continue
+        if not isinstance(p, dict):
+            continue
         if key not in snaps:
-            side_ru = "лонг" if p["side"] == "long" else "шорт"
-            lines.append(f"    ✅ ЗАКРЫЛ {side_ru} {p['coin']} (${p['value']/USD:,.1f}M)")
+            side_ru = "лонг" if p.get("side") == "long" else "шорт"
+            lines.append(f"    ✅ ЗАКРЫЛ {side_ru} {p.get('coin', '?')} (${_num(p.get('value'))/USD:,.1f}M)")
     return snaps, lines
 
 
@@ -167,10 +174,12 @@ def _whales_report_inner(st=None):
         if state is None:
             lines.append(f"  ▸ {label}: Hyperliquid не отвечает — позиции покажу при следующем запуске")
             continue
-        equity = _num(state.get("marginSummary", {}).get("accountValue"))
+        equity = _num((state.get("marginSummary") or {}).get("accountValue"))
         lines.append(f"  ▸ {label} ({addr[:6]}…{addr[-4:]}) — equity ${equity/USD:,.2f}M")
         got = False
         for p in state.get("assetPositions") or []:
+            if not isinstance(p, dict):
+                continue
             s = _fmt_pos(p)
             if s:
                 lines.append(s)
@@ -182,7 +191,12 @@ def _whales_report_inner(st=None):
         lines.append("")
         lines.append("🔍 Новые крупные киты (авто-поиск по лидерборду):")
         for d in discovered[:10]:
-            lines.append(f"    {d['addr'][:6]}…{d['addr'][-4:]} — equity ${d['eq']/USD:,.1f}M, день ${d['day']/USD:+,.2f}M ({d['date']})")
+            if not isinstance(d, dict):
+                continue
+            a = d.get("addr") or "?"
+            eq = _num(d.get("eq"))
+            day = _num(d.get("day"))
+            lines.append(f"    {a[:6]}…{a[-4:]} — equity ${eq/USD:,.1f}M, день ${day/USD:+,.2f}M ({d.get('date', '—')})")
     lines.append("")
     lines.append("Позиции публичны on-chain; китовый шорт может быть хеджем — не копируй вслепую.")
     return "\n".join(lines)
@@ -213,13 +227,21 @@ def whale_discovery(st):
     known = {w[0] if isinstance(w, (list, tuple)) else w for w in config.WHALES}
     known |= {d.get("addr") for d in st.get("whale_discovered", [])}
     def perf(r):
-        return {w[0]: w[1] for w in r.get("windowPerformances", [])}
+        out = {}
+        for w in r.get("windowPerformances", []):
+            if isinstance(w, (list, tuple)) and len(w) >= 2:
+                out[w[0]] = w[1]
+            elif isinstance(w, dict) and "window" in w:
+                out[w["window"]] = w
+        return out
 
     by_eq = sorted(rows, key=lambda r: _num(r.get("accountValue")), reverse=True)
     plat_eq = 1_000_000_000  # выше $1B — казна/платформа, не трейдер
     picks = []
     for r in by_eq:
-        a = r["ethAddress"]
+        a = r.get("ethAddress")
+        if not a:
+            continue
         if len(picks) >= 15:
             break
         if a in known:
@@ -229,12 +251,14 @@ def whale_discovery(st):
             continue
         if eq < 10 * USD:
             break
-        picks.append({"addr": a, "eq": eq, "day": _num(perf(r).get("day", {}).get("pnl")),
+        picks.append({"addr": a, "eq": eq, "date": today, "day": _num(perf(r).get("day", {}).get("pnl")),
                       "week": _num(perf(r).get("week", {}).get("pnl"))})
 
     # свежие с большой дневной прибылью (equity > $1M, день > $2M)
     for r in rows:
-        a = r["ethAddress"]
+        a = r.get("ethAddress")
+        if not a:
+            continue
         if a in known:
             continue
         eq = _num(r.get("accountValue"))
@@ -243,7 +267,7 @@ def whale_discovery(st):
             continue
         if eq > USD and day > 2 * USD:
             if not any(p["addr"] == a for p in picks):
-                picks.append({"addr": a, "eq": eq, "day": day, "week": _num(perf(r).get("week", {}).get("pnl"))})
+                picks.append({"addr": a, "eq": eq, "date": today, "day": day, "week": _num(perf(r).get("week", {}).get("pnl"))})
         if len(picks) >= 25:
             break
 
