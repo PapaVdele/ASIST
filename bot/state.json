@@ -115,8 +115,8 @@
  "balances": {},
  "daily_sent": "2026-12-21",
  "final_sent": "2026-12-20",
- "tg_offset": 227452609,
- "last_run": "2026-12-21T19:01:23+00:00",
+ "tg_offset": 227452610,
+ "last_run": "2026-12-21T19:17:54+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -1148,5 +1148,6 @@
    "day": 7241817.550747,
    "week": 15753903.228674
   }
- ]
+ ],
+ "news_trans": {}
 }
