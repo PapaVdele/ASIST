@@ -26,10 +26,9 @@ except Exception:
     translator = None
     log.warning("deep_translator недоступен — английские новости будут пропускаться")
 
+# Шапка-бренд фиксирована: посты новостей всегда начинаются с «Шумно в космосе».
+# Разнообразие — в самих строках (эмодзи, рифмы, панчи), а не в шапке.
 _HEADERS = [
-    "🔫 Три выстрела",
-    "💀 Залп по рынку",
-    "🧨 Свежий залп",
     "⚡ Шумно в космосе",
 ]
 
@@ -88,73 +87,71 @@ _PUNCH_MAX = 80
 
 # ---- известные имена (ищем в заголовке как есть) ----
 _KNOWN_SUBJ = [
-    "MicroStrategy", "BlackRock", "Bitcoin", "Биткоин", "Ethereum", "ETH",
-    "Эфириум", "Solana", "SOL", "XRP", "Ripple", "Dogecoin", "DOGE",
-    "Shiba Inu", "Shiba", "SHIB", "Ondo", "Lido", "LDO", "Hyperliquid",
+    "MicroStrategy", "Strategy", "MSTR", "BlackRock", "Bitcoin", "Биткоин",
+    "Ethereum", "ETH", "Эфириум", "Solana", "SOL", "XRP", "Ripple", "Dogecoin",
+    "DOGE", "Shiba Inu", "Shiba", "SHIB", "Ondo", "Lido", "LDO", "Hyperliquid",
     "HYPE", "Toncoin", "TON", "Tron", "TRX", "Cardano", "ADA", "Avalanche",
     "AVAX", "Binance", "Coinbase", "Bybit", "Kraken", "OKX", "Bitfinex",
-    "Google", "Apple", "Tesla", "Grayscale", "Fidelity", "SEC", "ФРС",
-    "JPMorgan", "Goldman", "Visa", "Mastercard", "PayPal", "Trump", "Трамп",
-    "Coldcard", "Shibarium", "Litecoin", "Лайткоин", "LTC", "BNB", "FTX",
-    "Polygon", "Polkadot", "Chainlink", "Aptos", "Sui", "Tether", "USDT",
+    "KuCoin", "Gate", "Robinhood", "Revolut", "Google", "Apple", "Tesla",
+    "Grayscale", "Fidelity", "SEC", "ФРС", "JPMorgan", "Goldman", "Visa",
+    "Mastercard", "PayPal", "Trump", "Трамп", "Shibarium", "Litecoin",
+    "Лайткоин", "LTC", "BNB", "FTX", "Polygon", "MATIC", "Polkadot",
+    "Chainlink", "LINK", "Aptos", "Sui", "IOTA", "Tether", "USDT", "USDC",
+    "Circle", "Pompliano", "Buterin", "Маск", "Musk", "Kusama", "Shytoshi",
+    "Curve", "Uniswap", "Arbitrum", "Base", "Ronin", "Polymarket", "Kalshi",
+    "Genesis", "DCG", "Monero", "XMR", "Zcash", "Pepe", "PEPE", "WIF",
+    "Bonk", "FLOKI", "Notcoin", "Jupiter", "JUP", "Pyth", "Starknet",
+    "zkSync", "Monad", "Berachain", "Cathie Wood",
 ]
 
 # ---- бомж-шаблоны: строка собирается из фактов заголовка ----
 _TPL = {
     "hack": [
-        "{сумма} слито. Дыры не штопают.",
-        "Взлом: {сумма} мимо. Сирены напрасны.",
-        "{сумма} испарилось. Магия.",
+        "{сумма} ушло в закат — вряд ли кто вернёт назад.",
+        "Пароли в пепел — кидалы при деле.",
+        "Дыра глубока — скам издалека.",
+        "{сумма} сбежало в туман — снова в чате серый обман.",
         "Про {суб} говорят: взлом.",
-        "Взлом. Классика жанра.",
     ],
     "regulator": [
         "{суб} в центре внимания регулятора.",
-        "Регулятор навестил {суб}.",
-        "Дядя присматривается к {суб}.",
-        "{суб} и закон: расклад не в его пользу.",
+        "Бумаги пыхтят — хомяки не спят.",
+        "Регулятор в игре — рынок в миноре.",
     ],
     "regulator_court": [
         "Суд навестил {суб}. Следим за исходом.",
-        "Суд решил за {суб}. Прецедент.",
         "{суб} и суд: счёт ещё не закрыт.",
     ],
     "etf": [
+        "Кран открыли — институционалы налили.",
         "{суб} одобрили ETF. Ларёк открыт.",
-        "Кран открыли: {суб}.",
-        "{суб} + ETF. Конвейер не остановить.",
+        "ETF в деле — {суб} в канале.",
         "Зелёный свет: {суб} в списке.",
+    ],
+    "market_up": [
+        "{суб} +{процент}. Лифт наверх.",
+        "{суб} +{процент}. Поезд ушёл.",
+        "Курс рвёт вверх — толпа отстала от всех.",
     ],
     "market_down": [
         "{суб} −{процент}. Кровь по полу.",
-        "Дно найдено: {суб}. Копаем глубже.",
-        "{суб} тонирует. Лопаты наготове.",
-        "Минус {процент}: {суб}. Стакан красный.",
-        "{суб} пробил дно. Тапочки у бабушки.",
-    ],
-    "market_up": [
-        "{суб} +{процент}. Поезд ушёл.",
-        "Пампит {суб}. Успел кто смелый.",
-        "{суб} в зелёном. Толпа ещё спит.",
-        "{суб} +{процент}. Лифт наверх.",
-        "{суб} разгоняется. Успевай, пока дают.",
+        "{суб} −{процент}. Дно найдено. Копаем глубже.",
+        "Кровь на стенах — пусто на счетах.",
+        "Стакан красный — рынок в панике напрасной.",
     ],
     "market": [
         "{суб} качает {процент}. Держись за ремни.",
-        "Рынок кипит: {суб}.",
-        "{суб} качает. Стиралка на отжиме.",
-        "Ветер в боку: {суб}.",
+        "Качает в бок — держись, голубок.",
     ],
     "ai": [
-        "ИИ не спит: {суб}.",
+        "ИИ строит планы — рынок в тумане.",
         "{суб} и ИИ: будущее уже тут.",
-        "{суб} качает ИИ. Прогресс не спросил.",
     ],
     "misc": [
         "{суб} на радаре.",
         "{суб} шуршит. Кто услышал — тот в теме.",
-        "Свежак: {суб}. Понюхали — доложили.",
-        "{суб} шепчет. Слушаем.",
+        "Фон гудит — толпа молчит.",
+        "Шум в космосе — рынок в минусе.",
     ],
 }
 
@@ -252,14 +249,34 @@ def _fill(tpl, sub, amt, pct):
                .replace("{процент}", pct or _MISS))
 
 
+# Эмодзи-пулы по категориям: одна и та же категория не должна машинально
+# лепить один и тот же значок (взломы — не только черепа).
+_EMOJI_POOL = {
+    "hack": ["💀", "🩸", "🕳️", "💣", "🚨", "🪦"],
+    "regulator": ["⚖️", "📜", "🕵️", "🏛️", "🚩"],
+    "regulator_court": ["⚖️", "🧑‍⚖️", "📜", "🔔"],
+    "etf": ["💸", "🏦", "🐋", "🧱"],
+    "market": ["📊", "🌊", "🎯"],
+    "market_down": ["🩸", "📉", "🧊", "🪤"],
+    "market_up": ["🚀", "📈", "🔥", "✅"],
+    "ai": ["🤖", "🧠", "🤯"],
+    "misc": ["📰", "🌐", "📡", "🔔", "🛰️"],
+}
+
+
+def _pick_emo(cat):
+    pool = _EMOJI_POOL.get(cat)
+    return random.choice(pool) if pool else "📰"
+
+
 def _punch(title, cat, tail_budget=None):
     """Перефразирование в одну строку-выстрел: факты из заголовка +
-    случайная бомж-формула. Не копия заголовка, а пересказ."""
+    случайная бомж-формула (панч, рифма, метафора). Не копия заголовка."""
     t = _clean_headline(title)
     if not t:
         t = (title or "").strip()
     if not t:
-        return f"{_EMOJI.get(cat, '📰')} —"
+        return f"{_pick_emo(cat)} —"
     used = tail_budget.get("lines", set()) if tail_budget else set()
 
     sub = _find_subj(t)
@@ -270,29 +287,22 @@ def _punch(title, cat, tail_budget=None):
     key = cat
     if cat == "market":
         key = _mkt_key(t)
-    elif cat == "misc":
-        # процент или явный ход цены в заголовке → это рыночная новость
-        low = t.lower()
-        if pct or any(k in low for k in _UP_KEYS) or any(k in low for k in _DOWN_KEYS):
-            key = _mkt_key(t)
         if pct:
             try:
                 if float(pct.rstrip("%").replace(",", ".")) > 30:
-                    key = "market"  # огромные проценты — это дисбаланс, не ход цены
+                    key = "market"  # огромный процент — дисбаланс, не ход цены
             except Exception:
                 pass
+    elif cat == "misc":
+        low = t.lower()
+        if pct or any(k in low for k in _UP_KEYS) or any(k in low for k in _DOWN_KEYS):
+            key = _mkt_key(t)
     if cat == "regulator" and "суд" in t.lower():
         key = "regulator_court"
 
+    emo = _pick_emo(key)
+
     pool = list(_TPL.get(key, _TPL["misc"])) if sub else []
-
-    def _cyr(s):
-        return any("\u0410" <= ch <= "\u044F" or ch in "\u0451\u0401" for ch in (s or ""))
-
-    if sub and _cyr(sub):
-        # кириллические имена не склоняем: убираем шаблоны с падежами
-        _CASED = (" у {суб}", "навестил {суб}", "за {суб}.", "к {суб}", "на {суб}")
-        pool = [tpl for tpl in pool if not any(c in tpl for c in _CASED)]
 
     def _tpl_score(tpl):
         s = 0
@@ -304,9 +314,6 @@ def _punch(title, cat, tail_budget=None):
     random.shuffle(pool)
     pool.sort(key=_tpl_score, reverse=True)
 
-    emo = _EMOJI.get(cat, "📰")
-    if key.startswith("market"):
-        emo = _EMOJI["market"]
     for tpl in pool:
         line = _fill(tpl, sub, amt, pct)
         if _MISS in line:
@@ -319,25 +326,14 @@ def _punch(title, cat, tail_budget=None):
         if not line.endswith((".", "!", "?")):
             line += "."
         full = f"{emo} {line}"
-        if full in used:
+        if full in used or line in used:
             continue
         if tail_budget is not None:
             tail_budget.setdefault("lines", set()).add(full)
+            tail_budget["lines"].add(line)
         return full
 
-    # безличные заготовки: когда факты не вытащили, но категория ясна
-    emo2 = _EMOJI.get(cat, "📰")
-    if key.startswith("market"):
-        emo2 = _EMOJI["market"]
-    for line in _SLITLESS_TPL.get(key, []):
-        full = f"{emo2} {line}"
-        if full in used:
-            continue
-        if tail_budget is not None:
-            tail_budget.setdefault("lines", set()).add(full)
-        return full
-
-    # фоллбек: ядро заголовка + хвост-мнение
+    # фоллбек: ядро заголовка + хвост-мнение — несёт хоть какой-то факт
     core = t.split(",")[0].strip(" .,;-–—")
     if len(core) > 42:
         cut = core[:40]
@@ -347,21 +343,36 @@ def _punch(title, cat, tail_budget=None):
     core = _trim_hanging(core) if "…" not in core else core
     if not core:
         core = t[:42]
-    tail = None
-    if tail_budget is not None:
-        pool_t = list(_PUNCH_TAILS.get(cat, _PUNCH_TAILS["misc"]))
-        for cand in pool_t:
-            if cand not in tail_budget.get("used", set()):
-                tail = cand
-                break
-        if tail:
-            tail_budget["used"].add(tail)
-    if core and not core.endswith((".", "!", "?", "…")):
-        core += "."
-    line = f"{_EMOJI.get(cat, '📰')} {core}"
-    if tail and len(line) + len(tail) + 2 <= _PUNCH_MAX:
-        line += " " + tail
-    return line
+    if len(core.strip(" .,…")) >= 12:
+        tail = None
+        if tail_budget is not None:
+            for cand in _PUNCH_TAILS.get(key, _PUNCH_TAILS["misc"]):
+                if cand not in tail_budget.get("used", set()):
+                    tail = cand
+                    break
+            if tail:
+                tail_budget["used"].add(tail)
+        if core and not core.endswith((".", "!", "?", "…")):
+            core += "."
+        full = f"{emo} {core}"
+        if tail and len(full) + len(tail) + 2 <= _PUNCH_MAX:
+            full += " " + tail
+        if full not in used and core not in used:
+            if tail_budget is not None:
+                tail_budget.setdefault("lines", set()).add(full)
+                tail_budget["lines"].add(core)
+            return full
+
+    # совсем короткое ядро — безличная заготовка
+    for line in _SLITLESS_TPL.get(key, []):
+        full = f"{emo} {line}"
+        if full in used or line in used:
+            continue
+        if tail_budget is not None:
+            tail_budget.setdefault("lines", set()).add(full)
+            tail_budget["lines"].add(line)
+        return full
+    return f"{emo} —"
 
 
 def _score(title):
@@ -430,6 +441,25 @@ def _mymemory_translate(text):
     return None
 
 
+def _lingva_translate(text):
+    """Третий канал: Lingva (открытый фронтенд Google-перевода). None — не вышло."""
+    try:
+        import requests
+        import urllib3
+        urllib3.disable_warnings()
+        r = requests.get(
+            "https://lingva.ml/api/v1/en/ru/" + (text[:400] or "").replace(" ", "%20"),
+            timeout=12, verify=False,
+        )
+        if r.status_code == 200:
+            out = ((r.json() or {}).get("translation") or "").strip()
+            if out:
+                return out
+    except Exception as e:
+        log.warning("Lingva: %s", e.__class__.__name__)
+    return None
+
+
 def _translate_cached(text, st, budget):
     """Перевод с кешем в state и ретраями. Бюджет на прогон — чтобы не упереться в лимиты."""
     if not text or not text.strip():
@@ -461,6 +491,13 @@ def _translate_cached(text, st, budget):
                 for k in list(cache)[: len(cache) - 400]:
                     cache.pop(k)
             return out2, False
+    out3 = _lingva_translate(text)
+    if out3:
+        cache[text] = out3
+        if len(cache) > 400:
+            for k in list(cache)[: len(cache) - 400]:
+                cache.pop(k)
+        return out3, False
     return text, True
 
 

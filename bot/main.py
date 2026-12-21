@@ -68,7 +68,7 @@ def run_task(task, st):
         text, png = news.build_news(st, mark_sent=True)
         if png:
             try:
-                tg.send_photo(config.GROUP_CHAT_ID, png, caption=text.splitlines()[0])
+                tg.send_photo(config.GROUP_CHAT_ID, png)  # шапка уже в тексте поста — без дубля
             except Exception as e:
                 log.error("Ошибка отправки карточки новости: %s", e)
         return text
@@ -232,7 +232,7 @@ def handle_commands(st):
             try:
                 reply, png = news.build_news(st, mark_sent=False)
                 if png:
-                    tg.send_photo(chat_id, png, caption=(reply or "📰 Новости").splitlines()[0])
+                    tg.send_photo(chat_id, png)  # шапка уже в тексте поста — без дубля
                 if reply:
                     tg.send_message(chat_id, reply, parse_mode="HTML")
                 else:
