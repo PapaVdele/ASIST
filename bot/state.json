@@ -1,68 +1,74 @@
 {
  "sent_news_urls": [
   "https://forklog.com/cryptorium/chto-takoe-vredonosnye-navyki-ii-agentov-i-kak-oni-kradut-kriptovalyutu",
-  "https://forklog.com/news/kriptonalogi-i-sroki-za-majning-v-rf-chto-izmenilos",
-  "https://decrypt.co/385258/chinese-researcher-uses-openai-attack-bitcoin-cryptography",
-  "https://forklog.com/carrefour-vpervye-ispolzovala-usdc-dlya-perevoda-mezhdu-podrazdeleniyami",
-  "https://decrypt.co/385204/sec-clears-wisdomtree-etf-shares-onchain",
-  "https://decrypt.co/385389/coinbase-drops-identity-verification-provider-customer-data-breach",
-  "https://u.today/shiba-inu-shibarium-explorer-is-suddenly-inaccessible-here-is-what-we-know",
   "https://forklog.com/sud-odobril-prodazhu-platformy-character-ai-za-25-mln",
-  "https://u.today/xrp-left-off-grayscales-7-coin-post-quantum-list-main-crypto-news-this-morning",
-  "https://forklog.com/krupnejshij-korporativnyj-derzhatel-sol-otchitalsya-ob-ubytke-v-548-mln",
-  "https://forklog.com/news/canton-network-vnedrila-postkvantovuyu-zashhitu-tranzaktsij",
-  "https://u.today/gala-exploit-alert-uniswap-aave-and-curve-tokens-reportedly-stolen",
-  "https://u.today/tom-lees-bitmine-now-controls-5-of-all-ethereum-eth",
-  "https://forklog.com/mercado-bitcoin-vozobnovila-vyvod-kriptovalyut-cherez-poltora-mesyatsa-posle-vzloma",
   "https://forklog.com/news/ai/na-ilona-maska-podali-v-sud-posle-smerti-polzovatelya-grok",
-  "https://forklog.com/news/fbr-raskrylo-podstavnuyu-kriptokompaniyu-hakerov-iz-kndr",
-  "https://decrypt.co/385215/xqc-rage-coding-ai-prompt-engineering-officially-dead",
-  "https://forklog.com/news/ai/mvd-avstralii-otklyuchilo-chast-onlajn-servisov-iz-za-kiberintsidenta",
-  "https://ambcrypto.com/ethereums-buterin-explains-why-bitcoins-recovery-will-be-hard-after-worst-sell-off-since-2024/",
-  "https://u.today/501-million-xrp-evernorth-keeps-adding-after-271-million-write-down",
-  "https://forklog.com/mistral-ai-vypustila-dve-modeli-pyatogo-pokoleniya-s-uchastiem-nvidia",
+  "https://forklog.com/carrefour-vpervye-ispolzovala-usdc-dlya-perevoda-mezhdu-podrazdeleniyami",
+  "https://forklog.com/wsj-mat-pokojnogo-osnovatelya-ondo-vyigrala-sud-za-kontrol-nad-kompaniej",
+  "https://u.today/shiba-inu-shibarium-explorer-is-suddenly-inaccessible-here-is-what-we-know",
   "https://forklog.com/ethereum-poluchil-luchshuyu-otsenku-v-analize-riskov-ot-s-amp-p",
+  "https://forklog.com/news/canton-network-vnedrila-postkvantovuyu-zashhitu-tranzaktsij",
+  "https://u.today/litecoins-ltc-flip-the-switch-plan-for-quantum-threats-is-now-live-on-github",
+  "https://u.today/501-million-xrp-evernorth-keeps-adding-after-271-million-write-down",
+  "https://u.today/tom-lees-bitmine-now-controls-5-of-all-ethereum-eth",
+  "https://forklog.com/news/kriptonalogi-i-sroki-za-majning-v-rf-chto-izmenilos",
+  "https://forklog.com/mercado-bitcoin-vozobnovila-vyvod-kriptovalyut-cherez-poltora-mesyatsa-posle-vzloma",
+  "https://forklog.com/news/ai/mvd-avstralii-otklyuchilo-chast-onlajn-servisov-iz-za-kiberintsidenta",
+  "https://forklog.com/krupnejshij-korporativnyj-derzhatel-sol-otchitalsya-ob-ubytke-v-548-mln",
+  "https://forklog.com/mistral-ai-vypustila-dve-modeli-pyatogo-pokoleniya-s-uchastiem-nvidia",
+  "https://forklog.com/news/fbr-raskrylo-podstavnuyu-kriptokompaniyu-hakerov-iz-kndr",
+  "https://u.today/gala-exploit-alert-uniswap-aave-and-curve-tokens-reportedly-stolen",
+  "https://u.today/xrp-left-off-grayscales-7-coin-post-quantum-list-main-crypto-news-this-morning",
+  "https://ambcrypto.com/ethereums-buterin-explains-why-bitcoins-recovery-will-be-hard-after-worst-sell-off-since-2024/",
+  "https://u.today/138-billion-shib-in-24-hours-shiba-inu-netflow-diverts-from-market-trend",
+  "https://decrypt.co/385215/xqc-rage-coding-ai-prompt-engineering-officially-dead",
+  "https://decrypt.co/385258/chinese-researcher-uses-openai-attack-bitcoin-cryptography",
+  "https://forklog.com/news/vzlom-serverov-etherscan-cherv-ai-hulud-v-ii-agentah-i-drugie-sobytiya-kiberbezopasnosti",
+  "https://decrypt.co/385389/coinbase-drops-identity-verification-provider-customer-data-breach",
   "https://decrypt.co/385254/anthropic-refuses-share-full-ai-safety-report-uk-lawmakers",
-  "https://u.today/litecoins-ltc-flip-the-switch-plan-for-quantum-threats-is-now-live-on-github"
+  "https://decrypt.co/385204/sec-clears-wisdomtree-etf-shares-onchain"
  ],
  "sent_news_titles": [
-  "anthropic refuses to share full ai safety report with uk lawmakers, even in confidence",
+  "litecoin's (ltc) 'flip the switch' plan for quantum threats is now live on github",
   "shiba inu: shibarium explorer is suddenly inaccessible, here is what we know",
-  "mistral ai выпустила две модели пятого поколения с участием nvidia",
-  "ethereum получил лучшую оценку в анализе рисков от s&p",
-  "суд одобрил продажу платформы character․ai за $25 млн",
-  "фбр раскрыло подставную криптокомпанию хакеров из кндр",
-  "gala exploit alert: uniswap, aave and curve tokens reportedly stolen",
-  "крупнейший корпоративный держатель sol отчитался об убытке в $548 млн",
-  "tom lee’s bitmine now controls 5% of all ethereum (eth)",
-  "что такое вредоносные навыки ии-агентов и как они крадут криптовалюту",
-  "xqc’s rage coding session shows why ai prompt engineering is officially dead",
-  "the sec just cleared the way for wisdomtree to put etf shares directly onchain",
-  "мвд австралии отключило часть онлайн-сервисов из-за киберинцидента",
-  "ethereum’s buterin explains why bitcoin’s recovery will be hard after worst sell-off since 2024",
+  "501 million xrp: evernorth keeps adding after $271 million write-down",
   "криптоналоги и сроки за майнинг в рф: что изменилось",
   "chinese researcher uses openai to attack bitcoin's cryptography—should holders be worried",
-  "mercado bitcoin возобновила вывод криптовалют через полтора месяца после взлома",
+  "фбр раскрыло подставную криптокомпанию хакеров из кндр",
+  "gala exploit alert: uniswap, aave and curve tokens reportedly stolen",
+  "взлом серверов etherscan, червь ai-hulud в ии-агентах и другие события кибербезопасности",
+  "wsj: мать покойного основателя ondo выиграла суд за контроль над компанией",
+  "anthropic refuses to share full ai safety report with uk lawmakers, even in confidence",
   "coinbase drops identity verification provider after customer data breach",
-  "501 million xrp: evernorth keeps adding after $271 million write-down",
+  "мвд австралии отключило часть онлайн-сервисов из-за киберинцидента",
+  "mercado bitcoin возобновила вывод криптовалют через полтора месяца после взлома",
+  "ethereum получил лучшую оценку в анализе рисков от s&p",
+  "tom lee’s bitmine now controls 5% of all ethereum (eth)",
   "canton network внедрила постквантовую защиту транзакций",
   "на илона маска подали в суд после смерти пользователя grok",
-  "litecoin's (ltc) 'flip the switch' plan for quantum threats is now live on github",
   "carrefour впервые использовала usdc для перевода между подразделениями",
-  "xrp left off grayscale's 7-coin post-quantum list: main crypto news this morning"
+  "the sec just cleared the way for wisdomtree to put etf shares directly onchain",
+  "крупнейший корпоративный держатель sol отчитался об убытке в $548 млн",
+  "суд одобрил продажу платформы character․ai за $25 млн",
+  "что такое вредоносные навыки ии-агентов и как они крадут криптовалюту",
+  "mistral ai выпустила две модели пятого поколения с участием nvidia",
+  "xrp left off grayscale's 7-coin post-quantum list: main crypto news this morning",
+  "xqc’s rage coding session shows why ai prompt engineering is officially dead",
+  "138 billion shib in 24 hours: shiba inu netflow diverts from market trend",
+  "ethereum’s buterin explains why bitcoin’s recovery will be hard after worst sell-off since 2024"
  ],
  "last_published_news": [
   [
-   "Криптоналоги и сроки за майнинг в РФ: что изменилось",
-   "https://forklog.com/news/kriptonalogi-i-sroki-za-majning-v-rf-chto-izmenilos"
+   "Взлом серверов Etherscan, червь AI-Hulud в ИИ-агентах и другие события кибербезопасности",
+   "https://forklog.com/news/vzlom-serverov-etherscan-cherv-ai-hulud-v-ii-agentah-i-drugie-sobytiya-kiberbezopasnosti"
   ],
   [
-   "Tom Lee’s Bitmine Now Controls 5% of All Ethereum (ETH)",
-   "https://u.today/tom-lees-bitmine-now-controls-5-of-all-ethereum-eth"
+   "WSJ: мать покойного основателя Ondo выиграла суд за контроль над компанией",
+   "https://forklog.com/wsj-mat-pokojnogo-osnovatelya-ondo-vyigrala-sud-za-kontrol-nad-kompaniej"
   ],
   [
-   "Shiba Inu: Shibarium Explorer Is Suddenly Inaccessible, Here Is What We Know",
-   "https://u.today/shiba-inu-shibarium-explorer-is-suddenly-inaccessible-here-is-what-we-know"
+   "138 Billion SHIB in 24 Hours: Shiba Inu Netflow Diverts From Market Trend",
+   "https://u.today/138-billion-shib-in-24-hours-shiba-inu-netflow-diverts-from-market-trend"
   ]
  ],
  "last_alerts": {
@@ -116,7 +122,7 @@
  "daily_sent": "2026-12-21",
  "final_sent": "2026-12-20",
  "tg_offset": 227452610,
- "last_run": "2026-12-21T19:31:34+00:00",
+ "last_run": "2026-12-21T19:59:54+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -1148,5 +1154,6 @@
    "day": 7241817.550747,
    "week": 15753903.228674
   }
- ]
+ ],
+ "news_trans": {}
 }
