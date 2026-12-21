@@ -1,62 +1,68 @@
 {
  "sent_news_urls": [
-  "https://forklog.com/news/ai/na-ilona-maska-podali-v-sud-posle-smerti-polzovatelya-grok",
   "https://forklog.com/cryptorium/chto-takoe-vredonosnye-navyki-ii-agentov-i-kak-oni-kradut-kriptovalyutu",
-  "https://u.today/litecoins-ltc-flip-the-switch-plan-for-quantum-threats-is-now-live-on-github",
-  "https://forklog.com/news/ai/mvd-avstralii-otklyuchilo-chast-onlajn-servisov-iz-za-kiberintsidenta",
-  "https://decrypt.co/385254/anthropic-refuses-share-full-ai-safety-report-uk-lawmakers",
-  "https://decrypt.co/385389/coinbase-drops-identity-verification-provider-customer-data-breach",
-  "https://ambcrypto.com/ethereums-buterin-explains-why-bitcoins-recovery-will-be-hard-after-worst-sell-off-since-2024/",
+  "https://forklog.com/news/kriptonalogi-i-sroki-za-majning-v-rf-chto-izmenilos",
   "https://decrypt.co/385258/chinese-researcher-uses-openai-attack-bitcoin-cryptography",
-  "https://forklog.com/mercado-bitcoin-vozobnovila-vyvod-kriptovalyut-cherez-poltora-mesyatsa-posle-vzloma",
-  "https://forklog.com/krupnejshij-korporativnyj-derzhatel-sol-otchitalsya-ob-ubytke-v-548-mln",
+  "https://forklog.com/carrefour-vpervye-ispolzovala-usdc-dlya-perevoda-mezhdu-podrazdeleniyami",
   "https://decrypt.co/385204/sec-clears-wisdomtree-etf-shares-onchain",
+  "https://decrypt.co/385389/coinbase-drops-identity-verification-provider-customer-data-breach",
+  "https://u.today/shiba-inu-shibarium-explorer-is-suddenly-inaccessible-here-is-what-we-know",
+  "https://forklog.com/sud-odobril-prodazhu-platformy-character-ai-za-25-mln",
+  "https://u.today/xrp-left-off-grayscales-7-coin-post-quantum-list-main-crypto-news-this-morning",
+  "https://forklog.com/krupnejshij-korporativnyj-derzhatel-sol-otchitalsya-ob-ubytke-v-548-mln",
+  "https://forklog.com/news/canton-network-vnedrila-postkvantovuyu-zashhitu-tranzaktsij",
+  "https://u.today/gala-exploit-alert-uniswap-aave-and-curve-tokens-reportedly-stolen",
+  "https://u.today/tom-lees-bitmine-now-controls-5-of-all-ethereum-eth",
+  "https://forklog.com/mercado-bitcoin-vozobnovila-vyvod-kriptovalyut-cherez-poltora-mesyatsa-posle-vzloma",
+  "https://forklog.com/news/ai/na-ilona-maska-podali-v-sud-posle-smerti-polzovatelya-grok",
+  "https://forklog.com/news/fbr-raskrylo-podstavnuyu-kriptokompaniyu-hakerov-iz-kndr",
+  "https://decrypt.co/385215/xqc-rage-coding-ai-prompt-engineering-officially-dead",
+  "https://forklog.com/news/ai/mvd-avstralii-otklyuchilo-chast-onlajn-servisov-iz-za-kiberintsidenta",
+  "https://ambcrypto.com/ethereums-buterin-explains-why-bitcoins-recovery-will-be-hard-after-worst-sell-off-since-2024/",
+  "https://u.today/501-million-xrp-evernorth-keeps-adding-after-271-million-write-down",
   "https://forklog.com/mistral-ai-vypustila-dve-modeli-pyatogo-pokoleniya-s-uchastiem-nvidia",
   "https://forklog.com/ethereum-poluchil-luchshuyu-otsenku-v-analize-riskov-ot-s-amp-p",
-  "https://forklog.com/sud-odobril-prodazhu-platformy-character-ai-za-25-mln",
-  "https://forklog.com/news/canton-network-vnedrila-postkvantovuyu-zashhitu-tranzaktsij",
-  "https://decrypt.co/385215/xqc-rage-coding-ai-prompt-engineering-officially-dead",
-  "https://forklog.com/news/fbr-raskrylo-podstavnuyu-kriptokompaniyu-hakerov-iz-kndr",
-  "https://u.today/xrp-left-off-grayscales-7-coin-post-quantum-list-main-crypto-news-this-morning",
-  "https://forklog.com/carrefour-vpervye-ispolzovala-usdc-dlya-perevoda-mezhdu-podrazdeleniyami",
-  "https://u.today/501-million-xrp-evernorth-keeps-adding-after-271-million-write-down",
-  "https://u.today/gala-exploit-alert-uniswap-aave-and-curve-tokens-reportedly-stolen"
+  "https://decrypt.co/385254/anthropic-refuses-share-full-ai-safety-report-uk-lawmakers",
+  "https://u.today/litecoins-ltc-flip-the-switch-plan-for-quantum-threats-is-now-live-on-github"
  ],
  "sent_news_titles": [
-  "coinbase drops identity verification provider after customer data breach",
-  "мвд австралии отключило часть онлайн-сервисов из-за киберинцидента",
-  "xrp left off grayscale's 7-coin post-quantum list: main crypto news this morning",
+  "anthropic refuses to share full ai safety report with uk lawmakers, even in confidence",
+  "shiba inu: shibarium explorer is suddenly inaccessible, here is what we know",
+  "mistral ai выпустила две модели пятого поколения с участием nvidia",
   "ethereum получил лучшую оценку в анализе рисков от s&p",
-  "фбр раскрыло подставную криптокомпанию хакеров из кндр",
-  "что такое вредоносные навыки ии-агентов и как они крадут криптовалюту",
-  "крупнейший корпоративный держатель sol отчитался об убытке в $548 млн",
-  "canton network внедрила постквантовую защиту транзакций",
-  "501 million xrp: evernorth keeps adding after $271 million write-down",
-  "mercado bitcoin возобновила вывод криптовалют через полтора месяца после взлома",
-  "gala exploit alert: uniswap, aave and curve tokens reportedly stolen",
-  "the sec just cleared the way for wisdomtree to put etf shares directly onchain",
-  "chinese researcher uses openai to attack bitcoin's cryptography—should holders be worried",
   "суд одобрил продажу платформы character․ai за $25 млн",
+  "фбр раскрыло подставную криптокомпанию хакеров из кндр",
+  "gala exploit alert: uniswap, aave and curve tokens reportedly stolen",
+  "крупнейший корпоративный держатель sol отчитался об убытке в $548 млн",
+  "tom lee’s bitmine now controls 5% of all ethereum (eth)",
+  "что такое вредоносные навыки ии-агентов и как они крадут криптовалюту",
   "xqc’s rage coding session shows why ai prompt engineering is officially dead",
+  "the sec just cleared the way for wisdomtree to put etf shares directly onchain",
+  "мвд австралии отключило часть онлайн-сервисов из-за киберинцидента",
+  "ethereum’s buterin explains why bitcoin’s recovery will be hard after worst sell-off since 2024",
+  "криптоналоги и сроки за майнинг в рф: что изменилось",
+  "chinese researcher uses openai to attack bitcoin's cryptography—should holders be worried",
+  "mercado bitcoin возобновила вывод криптовалют через полтора месяца после взлома",
+  "coinbase drops identity verification provider after customer data breach",
+  "501 million xrp: evernorth keeps adding after $271 million write-down",
+  "canton network внедрила постквантовую защиту транзакций",
   "на илона маска подали в суд после смерти пользователя grok",
   "litecoin's (ltc) 'flip the switch' plan for quantum threats is now live on github",
-  "mistral ai выпустила две модели пятого поколения с участием nvidia",
-  "ethereum’s buterin explains why bitcoin’s recovery will be hard after worst sell-off since 2024",
   "carrefour впервые использовала usdc для перевода между подразделениями",
-  "anthropic refuses to share full ai safety report with uk lawmakers, even in confidence"
+  "xrp left off grayscale's 7-coin post-quantum list: main crypto news this morning"
  ],
  "last_published_news": [
   [
-   "Ethereum’s Buterin explains why Bitcoin’s recovery will be hard after worst sell-off since 2024",
-   "https://ambcrypto.com/ethereums-buterin-explains-why-bitcoins-recovery-will-be-hard-after-worst-sell-off-since-2024/"
+   "Криптоналоги и сроки за майнинг в РФ: что изменилось",
+   "https://forklog.com/news/kriptonalogi-i-sroki-za-majning-v-rf-chto-izmenilos"
   ],
   [
-   "Anthropic Refuses to Share Full AI Safety Report With UK Lawmakers, Even in Confidence",
-   "https://decrypt.co/385254/anthropic-refuses-share-full-ai-safety-report-uk-lawmakers"
+   "Tom Lee’s Bitmine Now Controls 5% of All Ethereum (ETH)",
+   "https://u.today/tom-lees-bitmine-now-controls-5-of-all-ethereum-eth"
   ],
   [
-   "Litecoin's (LTC) 'Flip the Switch' Plan for Quantum Threats Is Now Live on GitHub",
-   "https://u.today/litecoins-ltc-flip-the-switch-plan-for-quantum-threats-is-now-live-on-github"
+   "Shiba Inu: Shibarium Explorer Is Suddenly Inaccessible, Here Is What We Know",
+   "https://u.today/shiba-inu-shibarium-explorer-is-suddenly-inaccessible-here-is-what-we-know"
   ]
  ],
  "last_alerts": {
@@ -110,7 +116,7 @@
  "daily_sent": "2026-12-21",
  "final_sent": "2026-12-20",
  "tg_offset": 227452609,
- "last_run": "2026-12-21T18:31:39+00:00",
+ "last_run": "2026-12-21T19:01:23+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -952,7 +958,7 @@
  "open_signals": {},
  "signals_log": [],
  "fng_last": 14,
- "auto_done": "2026-12-21-21",
+ "auto_done": "2026-12-21-22",
  "magnets_alerted": [],
  "whale_snap": {
   "0x5078C2fBeA2b2aD61bc840Bc023E35Fce56BeDb6": {
