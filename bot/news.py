@@ -105,7 +105,8 @@ _TPL = {
         "{сумма} слито. Дыры не штопают.",
         "Взлом: {сумма} мимо. Сирены напрасны.",
         "{сумма} испарилось. Магия.",
-        "{суб} дырявый. {сумма} мимо.",
+        "Про {суб} говорят: взлом.",
+        "Взлом. Классика жанра.",
     ],
     "regulator": [
         "{суб} в центре внимания регулятора.",
@@ -155,6 +156,18 @@ _TPL = {
         "Свежак: {суб}. Понюхали — доложили.",
         "{суб} шепчет. Слушаем.",
     ],
+}
+
+_SLITLESS_TPL = {
+    "hack": ["Взлом. Классика жанра.", "Опять взлом. Сюрприз нулевой.", "Хакеры не дремлют."],
+    "regulator": ["Регулятор проснулся.", "Бюрократия в строю."],
+    "regulator_court": ["Суд в деле.", "Юристы не пропьют."],
+    "etf": ["Кран открыли. Конвейер гудит."],
+    "market": ["Рынок кипит.", "Волны. Приливы."],
+    "market_down": ["Кровь по полу.", "Стакан красный."],
+    "market_up": ["Зелёный градиент."],
+    "ai": ["ИИ не спит."],
+    "misc": ["Фон гудит."],
 }
 
 _PUNCH_TAILS = {
@@ -257,6 +270,11 @@ def _punch(title, cat, tail_budget=None):
     key = cat
     if cat == "market":
         key = _mkt_key(t)
+    elif cat == "misc":
+        # процент или явный ход цены в заголовке → это рыночная новость
+        low = t.lower()
+        if pct or any(k in low for k in _UP_KEYS) or any(k in low for k in _DOWN_KEYS):
+            key = _mkt_key(t)
         if pct:
             try:
                 if float(pct.rstrip("%").replace(",", ".")) > 30:
@@ -286,6 +304,9 @@ def _punch(title, cat, tail_budget=None):
     random.shuffle(pool)
     pool.sort(key=_tpl_score, reverse=True)
 
+    emo = _EMOJI.get(cat, "📰")
+    if key.startswith("market"):
+        emo = _EMOJI["market"]
     for tpl in pool:
         line = _fill(tpl, sub, amt, pct)
         if _MISS in line:
@@ -293,14 +314,28 @@ def _punch(title, cat, tail_budget=None):
         line = line.replace("  ", " ").strip()
         if line and line[-1] in ",;:-–—":
             line = line[:-1].rstrip()
-        if not line or line in used:
+        if not line:
             continue
         if not line.endswith((".", "!", "?")):
             line += "."
-        line = f"{_EMOJI.get(cat, '📰')} {line}"
+        full = f"{emo} {line}"
+        if full in used:
+            continue
         if tail_budget is not None:
-            tail_budget.setdefault("lines", set()).add(line)
-        return line
+            tail_budget.setdefault("lines", set()).add(full)
+        return full
+
+    # безличные заготовки: когда факты не вытащили, но категория ясна
+    emo2 = _EMOJI.get(cat, "📰")
+    if key.startswith("market"):
+        emo2 = _EMOJI["market"]
+    for line in _SLITLESS_TPL.get(key, []):
+        full = f"{emo2} {line}"
+        if full in used:
+            continue
+        if tail_budget is not None:
+            tail_budget.setdefault("lines", set()).add(full)
+        return full
 
     # фоллбек: ядро заголовка + хвост-мнение
     core = t.split(",")[0].strip(" .,;-–—")
@@ -374,6 +409,27 @@ def _clean_summary(raw, limit=200):
     return cut + "…"
 
 
+def _mymemory_translate(text):
+    """Запасной канал перевода: MyMemory API, без ключей. None — не вышло."""
+    try:
+        import requests
+        import urllib3
+        urllib3.disable_warnings()
+        r = requests.get(
+            "https://api.mymemory.translated.net/get",
+            params={"q": text[:450], "langpair": "en|ru"},
+            timeout=10, verify=False,
+        )
+        if r.status_code == 200:
+            out = ((r.json() or {}).get("responseData") or {}).get("translatedText") or ""
+            out = (out or "").strip()
+            if out and not out.upper().startswith(("MYMEMORY WARNING", "QUERY LENGTH", "INVALID")):
+                return out
+    except Exception as e:
+        log.warning("MyMemory: %s", e.__class__.__name__)
+    return None
+
+
 def _translate_cached(text, st, budget):
     """Перевод с кешем в state и ретраями. Бюджет на прогон — чтобы не упереться в лимиты."""
     if not text or not text.strip():
@@ -381,21 +437,30 @@ def _translate_cached(text, st, budget):
     cache = st.setdefault("news_trans", {})
     if text in cache:
         return cache[text], False
-    if translator is None or budget["left"] <= 0:
+    if budget["left"] <= 0:
         return text, True
     budget["left"] -= 1
     for attempt in range(2):
         try:
-            time.sleep(1.2)
-            out = translator.translate(text)
-            if out:
-                cache[text] = out
-                if len(cache) > 400:
-                    for k in list(cache)[: len(cache) - 400]:
-                        cache.pop(k)
-                return out, False
+            if translator is not None:
+                time.sleep(1.2)
+                out = translator.translate(text)
+                if out:
+                    cache[text] = out
+                    if len(cache) > 400:
+                        for k in list(cache)[: len(cache) - 400]:
+                            cache.pop(k)
+                    return out, False
         except Exception as e:
             log.warning("Перевод (попытка %d/2): %s", attempt + 1, e.__class__.__name__)
+        # запасной канал: MyMemory (без ключей, спасает, когда Google режет IP Actions)
+        out2 = _mymemory_translate(text)
+        if out2:
+            cache[text] = out2
+            if len(cache) > 400:
+                for k in list(cache)[: len(cache) - 400]:
+                    cache.pop(k)
+            return out2, False
     return text, True
 
 
@@ -434,13 +499,18 @@ def build_news(st, mark_sent=True):
     en_items = [it for it in raw_items if it[4]]
     items = []  # (score, title, summary, link, source, cat, fallback)
     fallback_used = False
+    fallback_titles = False
     for title_raw, summary_raw, link, source_name, _en in ru_items:
         items.append([_score(title_raw), title_raw, summary_raw, link, source_name, _category(title_raw), False])
     if en_items:
         if not ru_items:
             for title_raw, summary_raw, link, source_name, _en in en_items:
-                items.append([_score(title_raw), title_raw, summary_raw, link, source_name, _category(title_raw), True])
-                fallback_used = True
+                title, fb = _translate_cached(title_raw, st, budget)
+                if not fb:
+                    items.append([_score(title), title, summary_raw, link, source_name, _category(title), False])
+                else:
+                    items.append([_score(title_raw), title_raw, summary_raw, link, source_name, _category(title_raw), True])
+                    fallback_used = True
         else:
             for title_raw, summary_raw, link, source_name, _en in en_items:
                 title, fb = _translate_cached(title_raw, st, budget)
@@ -464,7 +534,7 @@ def build_news(st, mark_sent=True):
     title, summary, link, source_name = main[1], main[2], main[3], main[4]
     if summary:
         summary, fb2 = _translate_cached(summary, st, budget) if is_en_source(source_name, "") else (summary, False)
-        fallback_used = fallback_used or fb2
+        pass  # резюме не считаем провалом перевода
     tb = {"used": set()}
     msg += f"<b>{_punch(title, cat, tb)}</b>\n"
     for _score_, r_title, _sum, r_link, _src, r_cat, _fb in rest:
