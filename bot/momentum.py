@@ -91,7 +91,7 @@ def _fear_value(st):
     return st.get("fng_last")
 
 
-def gold_state(st, data, collect=None):
+def gold_state(st, data):
     """Оценка «золотой зоны» по каждой монете.
 
     Возвращает список строк по монетам, где совпали условия (может быть пуст).
@@ -126,8 +126,6 @@ def gold_state(st, data, collect=None):
             pos = "цена в зоне магнита лонгов" if near_ok else f"до магнита {abs(dist_pct):.1f}%"
             fear_note = "" if fear_ok else f", Fear {fear} > {GOLD_FEAR_MAX}"
             hits.append(f"  🟡 {name}: недельный MACD разворачивается из ямы ({pos}{fear_note})")
-            if collect is not None:
-                collect.append((name, price, levels))
     if fear_ok and hits:
         pass  # полная зона; частичные совпадения показываем с пометкой выше
     return hits
@@ -167,13 +165,8 @@ def gold_alert(st, data):
     key = f"gold-{today}"
     if st.get("gold_alerted") == key:
         return None
-    seen = []
-    raw = gold_state(st, data, collect=seen)
-    pairs = [(h, p) for h, p in zip(raw, seen)]
-    hits = [h for h, _p in pairs if "Fear" not in h]
+    hits = [h for h in gold_state(st, data) if "Fear" not in h]
     if not hits:
         return None
     st["gold_alerted"] = key
-    st["_gold_chart_targets"] = [{"name": n, "price": price, "levels": [lv for lv, _w in levels[:3]]}
-                                 for _h, (n, price, levels) in pairs][:2]
     return "🟡 ЗОЛОТАЯ ЗОНА (все три условия совпали):\n" + "\n".join(hits) + "\n  Редкое сочетание: неделя разворачивается, цена у магнита, рынок в панике. Не инвестрекомендация."

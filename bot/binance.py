@@ -3,13 +3,8 @@
 fapi.binance.com из раннеров GitHub иногда недоступен (гео-ограничения/сбои) —
 поэтому каждый запрос дублирован альтернативным источником. Отчёт честно
 показывает, какой источник сработал.
-поэтому каждый запрос дублирован альтернативным источником. Отчёт честно
-показывает, какой источник сработал. v6: у klines третий фоллбек — CoinGecko
-market_chart: 1h — часовые точки, 1d — суточные свечи из часовых точек
-(реальные минимумы дня), 1w — недельные свечи из дневных.
 """
 import logging
-import time
 from datetime import datetime, timezone
 
 import requests
@@ -137,87 +132,8 @@ def funding_extremes():
 BYBIT_INTERVAL = {"1h": "60", "1d": "D", "1w": "W"}
 
 
-CG_IDS = {"BTCUSDT": "bitcoin", "ETHUSDT": "ethereum", "SOLUSDT": "solana", "HYPEUSDT": "hyperliquid"}
-
-
-def _cg_market_chart(cg_id, days):
-    """CoinGecko market_chart с паузами (лимиты бесплатного API ценны)."""
-    url = f"https://api.coingecko.com/api/v3/coins/{cg_id}/market_chart"
-    last = None
-    for i in range(3):
-        r = None
-        try:
-            time.sleep(2)
-            r = requests.get(url, params={"vs_currency": "usd", "days": days}, timeout=30, headers=UA)
-            r.raise_for_status()
-            return r.json() or {}
-        except Exception as e:
-            last = e
-            log.warning("CoinGecko market_chart %s days=%s (попытка %d/3): %s",
-                        cg_id, days, i + 1, e.__class__.__name__)
-            try:
-                if r is not None and r.status_code == 429:
-                    time.sleep(30)
-                else:
-                    time.sleep(3)
-            except Exception:
-                pass
-    raise last
-
-
-def _daily_candles(prices, limit):
-    """Суточные свечи [ms, open, high, low, close, 0] из серии [ts, price] по UTC-дням."""
-    from collections import OrderedDict
-    by_day = OrderedDict()
-    for ts, v in prices:
-        try:
-            by_day.setdefault(int(ts) // 86400000, []).append((int(ts), float(v)))
-        except (TypeError, ValueError):
-            continue
-    rows = []
-    for day, pts in by_day.items():
-        vals = [v for _, v in pts]
-        rows.append([pts[-1][0], vals[0], max(vals), min(vals), vals[-1], 0.0])
-    return rows[-limit:] if limit else rows
-
-
-def _cg_klines(symbol, interval, limit):
-    """Фоллбек klines на CoinGecko: список [ms, open, high, low, close, volume]."""
-    cg = CG_IDS.get(symbol)
-    if not cg:
-        raise ValueError(f"CoinGecko-фоллбека нет для {symbol}")
-    if interval == "1h":
-        days = max(2, min(30, (limit + 23) // 24 + 1))
-        prices = (_cg_market_chart(cg, days).get("prices") or [])
-        rows = [[int(ts), float(v), float(v), float(v), float(v), 0.0] for ts, v in prices]
-        if len(rows) < 5:
-            raise ValueError("мало точек истории")
-        return rows[-limit:]
-    if interval == "1d":
-        days = max(2, min(90, limit + 2))
-        prices = (_cg_market_chart(cg, days).get("prices") or [])
-        if len(prices) < 5:
-            raise ValueError("мало точек истории")
-        return _daily_candles(prices, limit)
-    if interval == "1w":
-        days = max(95, min(365, limit * 7 + 7))
-        prices = (_cg_market_chart(cg, days).get("prices") or [])
-        if len(prices) < 40:
-            raise ValueError("мало точек истории")
-        daily = _daily_candles(prices, None)
-        out = []
-        for i in range(0, len(daily) - 6, 7):
-            chunk = daily[i:i + 7]
-            out.append([chunk[-1][0], chunk[0][1], max(c[2] for c in chunk),
-                        min(c[3] for c in chunk), chunk[-1][4], 0.0])
-        if len(out) < 5:
-            raise ValueError("мало недельных свечей")
-        return out
-    raise ValueError(f"интервал {interval} не поддержан фоллбеком")
-
-
 def klines(symbol, interval, limit):
-    """Список [ms, open, high, low, close, volume]; фоллбеки Binance -> Bybit -> CoinGecko."""
+    """Список [ms, open, high, low, close, volume]; фоллбек Binance -> Bybit."""
     try:
         kl = _get("https://api.binance.com/api/v3/klines",
                   params={"symbol": symbol, "interval": interval, "limit": limit},
@@ -225,20 +141,13 @@ def klines(symbol, interval, limit):
         return [[int(k[0]), float(k[1]), float(k[2]), float(k[3]), float(k[4]), float(k[5])] for k in kl]
     except Exception as e:
         log.warning("Klines %s %s: Binance недоступен (%s), пробую Bybit", symbol, interval, e.__class__.__name__)
-    try:
-        data = _get("https://api.bybit.com/v5/market/kline",
-                    params={"category": "linear", "symbol": symbol,
-                            "interval": BYBIT_INTERVAL.get(interval, interval), "limit": limit},
-                    timeout=25) or {}
-        rows = (data.get("result") or {}).get("list") or []
-        # Bybit отдаёт от свежих к старым — переворачиваем
-        out = [[int(k[0]), float(k[1]), float(k[2]), float(k[3]), float(k[4]), float(k[5])] for k in reversed(rows)]
-        if out:
-            return out
-        raise ValueError("Bybit вернул пустой список")
-    except Exception as e:
-        log.warning("Klines %s %s: Bybit недоступен (%s), пробую CoinGecko", symbol, interval, e.__class__.__name__)
-        return _cg_klines(symbol, interval, limit)
+    data = _get("https://api.bybit.com/v5/market/kline",
+                params={"category": "linear", "symbol": symbol,
+                        "interval": BYBIT_INTERVAL.get(interval, interval), "limit": limit},
+                timeout=25) or {}
+    rows = (data.get("result") or {}).get("list") or []
+    # Bybit отдаёт от свежих к старым — переворачиваем
+    return [[int(k[0]), float(k[1]), float(k[2]), float(k[3]), float(k[4]), float(k[5])] for k in reversed(rows)]
 
 
 SWEEP_SYMBOLS = {"BTCUSDT": "BTC", "ETHUSDT": "ETH", "SOLUSDT": "SOL", "HYPEUSDT": "HYPE"}

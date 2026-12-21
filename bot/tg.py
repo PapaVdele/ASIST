@@ -7,7 +7,7 @@ from . import config
 log = logging.getLogger(__name__)
 
 
-def send_message(chat_id, text, disable_preview=True):
+def send_message(chat_id, text, disable_preview=True, parse_mode=None):
     if not config.BOT_TOKEN:
         log.error("BOT_TOKEN не задан — сообщение не отправлено")
         return False
@@ -26,6 +26,7 @@ def send_message(chat_id, text, disable_preview=True):
                         "chat_id": chat_id,
                         "text": chunk,
                         "disable_web_page_preview": disable_preview,
+                        **({"parse_mode": parse_mode} if parse_mode else {}),
                     },
                     timeout=30,
                 )

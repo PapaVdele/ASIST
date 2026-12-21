@@ -30,9 +30,6 @@ TASK_BY_HOUR = {
 
 AVAILABLE = ["daily", "news", "alerts", "transfers", "analysis", "final", "signals", "funding", "unlocks", "night"]
 
-# CoinGecko-идентификаторы для графиков золотой зоны
-GOLD_CG_IDS = {"BTC": "bitcoin", "ETH": "ethereum", "SOL": "solana", "HYPE": "hyperliquid"}
-
 
 def run_task(task, st):
     if task == "daily":
@@ -68,14 +65,19 @@ def run_task(task, st):
         return (text + "\n\n" + extra) if extra else text
 
     if task == "news":
-        return news.get_news(st, mark_sent=True)
+        text, png = news.build_news(st, mark_sent=True)
+        if png:
+            try:
+                tg.send_photo(config.GROUP_CHAT_ID, png, caption=text.splitlines()[0])
+            except Exception as e:
+                log.error("Ошибка отправки карточки новости: %s", e)
+        return text
 
     if task == "alerts":
         data = market.get_crypto_data()
         parts = []
         scan_msg, chart_targets = signals.scan_candidates(st, data)
         gold = momentum.gold_alert(st, data)
-        gold_targets = st.pop("_gold_chart_targets", None) or []
         for block in (alerts.anomaly_alerts(st, data), magnets.check_magnets(st, data),
                       gold, whales.whale_changes(st), signals.track_signals(st, data), scan_msg):
             if block:
@@ -84,7 +86,6 @@ def run_task(task, st):
         if disc:
             parts.append(disc)
         send_results(parts, chart_targets)
-        send_gold_charts(gold_targets)
         return "\n\n".join(parts) if parts else None
 
     if task == "transfers":
@@ -239,19 +240,6 @@ def handle_commands(st):
             tg.send_message(chat_id, f"⚠️ Ошибка при выполнении {text} ({e.__class__.__name__}) — попробуй позже.")
 
 
-def send_gold_charts(targets):
-    """Графики «золотой зоны»: цена + магниты лонгов. Максимум 2, чтобы не заспамить."""
-    for tgt in list(targets)[:2]:
-        try:
-            png = charts.build_gold_chart(GOLD_CG_IDS.get(tgt["name"], ""), tgt["name"],
-                                          tgt.get("price"), tgt.get("levels"))
-        except Exception as e:
-            log.error("Ошибка gold-графика %s: %s", tgt.get("name"), e)
-            continue
-        if png:
-            tg.send_photo(config.GROUP_CHAT_ID, png, caption=f"🟡 Золотая зона: {tgt['name']}")
-
-
 def send_results(parts, chart_targets):
     """Отправляет график нового сигнала с подписью; при успехе текст уходит с фото, а не отдельным постом."""
     if not chart_targets:
@@ -313,7 +301,8 @@ def main():
     try:
         text = run_task(task, st)
         if text:
-            ok = tg.send_message(config.GROUP_CHAT_ID, text)
+            ok = tg.send_message(config.GROUP_CHAT_ID, text,
+                                 parse_mode="HTML" if task == "news" else None)
             if ok:
                 log.info("Задача %s: сообщение отправлено", task)
                 done = True
