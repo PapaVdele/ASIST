@@ -70,8 +70,20 @@ _TICKERS = [
 ]
 
 
+# Домены англоязычных источников. ВАЖНО: раньше решала подстрока "EN" в имени —
+# из-за этого Decrypt, U.Today, Bitcoinist и AmbCrypto считались «русскими»,
+# и их английские заголовки попадали в пост без перевода. Теперь по URL.
+_EN_DOMAINS = (
+    "coindesk", "cryptopotato", "decrypt.co", "u.today",
+    "ambcrypto", "bitcoinist", "cointelegraph.com",
+)
+
+
 def is_en_source(name, url):
-    return "EN" in name or "coindesk" in url or "cryptopotato" in url
+    u = (url or "").lower()
+    if "/ru" in u:  # русская версия зеркала (например, cointelegraph.com/ru/rss)
+        return False
+    return any(d in u for d in _EN_DOMAINS) or "EN" in (name or "")
 
 
 _FILLER_RE = [
@@ -101,7 +113,8 @@ _KNOWN_SUBJ = [
     "Curve", "Uniswap", "Arbitrum", "Base", "Ronin", "Polymarket", "Kalshi",
     "Genesis", "DCG", "Monero", "XMR", "Zcash", "Pepe", "PEPE", "WIF",
     "Bonk", "FLOKI", "Notcoin", "Jupiter", "JUP", "Pyth", "Starknet",
-    "zkSync", "Monad", "Berachain", "Cathie Wood",
+    "zkSync", "Monad", "Berachain", "Cathie Wood", "Северная Корея",
+    "Северокорей", "Chainalysis", "МВФ", "G7",
 ]
 
 # ---- бомж-шаблоны: строка собирается из фактов заголовка ----
@@ -307,9 +320,11 @@ def _punch(title, cat, tail_budget=None):
     def _tpl_score(tpl):
         s = 0
         if "{процент}" in tpl and pct:
-            s += 1
+            s += 2
         if "{сумма}" in tpl and amt:
-            s += 1
+            s += 2
+        if "{суб}" in tpl and sub:
+            s += 1  # шаблон с субъектом ценнее безликой заготовки
         return s
     random.shuffle(pool)
     pool.sort(key=_tpl_score, reverse=True)
@@ -441,22 +456,45 @@ def _mymemory_translate(text):
     return None
 
 
-def _lingva_translate(text):
-    """Третий канал: Lingva (открытый фронтенд Google-перевода). None — не вышло."""
+def _gtx_translate(text):
+    """Канал 2: публичный gtx-эндпоинт Google (не deep_translator). None — не вышло."""
     try:
         import requests
         import urllib3
         urllib3.disable_warnings()
         r = requests.get(
-            "https://lingva.ml/api/v1/en/ru/" + (text[:400] or "").replace(" ", "%20"),
+            "https://translate.googleapis.com/translate_a/single",
+            params={"client": "gtx", "sl": "en", "tl": "ru", "dt": "t", "q": (text or "")[:450]},
             timeout=12, verify=False,
         )
         if r.status_code == 200:
-            out = ((r.json() or {}).get("translation") or "").strip()
-            if out:
-                return out
+            data = r.json()
+            out = "".join(seg[0] for seg in (data[0] or []) if seg and seg[0])
+            if out.strip():
+                return out.strip()
     except Exception as e:
-        log.warning("Lingva: %s", e.__class__.__name__)
+        log.warning("gtx: %s", e.__class__.__name__)
+    return None
+
+
+_LINGVA_HOSTS = ["lingva.ml", "lingva.garudalinux.org"]
+
+
+def _lingva_translate(text):
+    """Канал 4: Lingva (открытый фронтенд Google-перевода), несколько хостов."""
+    import requests
+    import urllib3
+    urllib3.disable_warnings()
+    frag = (text or "")[:400].replace(" ", "%20")
+    for host in _LINGVA_HOSTS:
+        try:
+            r = requests.get("https://" + host + "/api/v1/en/ru/" + frag, timeout=10, verify=False)
+            if r.status_code == 200:
+                out = ((r.json() or {}).get("translation") or "").strip()
+                if out:
+                    return out
+        except Exception as e:
+            log.warning("Lingva %s: %s", host, e.__class__.__name__)
     return None
 
 
@@ -483,7 +521,15 @@ def _translate_cached(text, st, budget):
                     return out, False
         except Exception as e:
             log.warning("Перевод (попытка %d/2): %s", attempt + 1, e.__class__.__name__)
-        # запасной канал: MyMemory (без ключей, спасает, когда Google режет IP Actions)
+        # канал 2: gtx-эндпоинт Google — терпимее к облачным IP
+        out_g = _gtx_translate(text)
+        if out_g:
+            cache[text] = out_g
+            if len(cache) > 400:
+                for k in list(cache)[: len(cache) - 400]:
+                    cache.pop(k)
+            return out_g, False
+        # канал 3: MyMemory (без ключей, спасает, когда Google режет IP Actions)
         out2 = _mymemory_translate(text)
         if out2:
             cache[text] = out2
@@ -502,7 +548,10 @@ def _translate_cached(text, st, budget):
 
 
 def build_news(st, mark_sent=True):
-    """Собирает новости. Возвращает (html-текст, png-карточка или None)."""
+    """Собирает новости. Возвращает (html-текст, png-карточка или None).
+    Правила: русский — первичен; EN-заголовки всегда через перевод, сырой
+    английский в пост НЕ выходит никогда; главный панч живёт на карточке
+    (в тексте — только если карточку собрать не удалось), дублей нет."""
     sent_urls = set(st.get("sent_news_urls") or [])
     sent_titles = set(st.get("sent_news_titles") or [])
     budget = {"left": 8}
@@ -530,31 +579,21 @@ def build_news(st, mark_sent=True):
             en = is_en_source(source_name, url)
             raw_items.append([title, summary, link, source_name, en])
 
-    # Русский — первичен. EN: переводим; если переводчик мёртв, а русские есть —
-    # EN пропускаем целиком; если русских новостей вообще нет — пускаем EN в оригинале с пометкой.
+    # Русский — первичен. EN переводим всегда; непереведённые заголовки НЕ публикуем —
+    # тишина до следующего цикла лучше, чем «дно» на английском.
     ru_items = [it for it in raw_items if not it[4]]
     en_items = [it for it in raw_items if it[4]]
-    items = []  # (score, title, summary, link, source, cat, fallback)
-    fallback_used = False
-    fallback_titles = False
+    items = []  # (score, title, summary_raw, link, source, cat, is_en)
     for title_raw, summary_raw, link, source_name, _en in ru_items:
         items.append([_score(title_raw), title_raw, summary_raw, link, source_name, _category(title_raw), False])
-    if en_items:
-        if not ru_items:
-            for title_raw, summary_raw, link, source_name, _en in en_items:
-                title, fb = _translate_cached(title_raw, st, budget)
-                if not fb:
-                    items.append([_score(title), title, summary_raw, link, source_name, _category(title), False])
-                else:
-                    items.append([_score(title_raw), title_raw, summary_raw, link, source_name, _category(title_raw), True])
-                    fallback_used = True
-        else:
-            for title_raw, summary_raw, link, source_name, _en in en_items:
-                title, fb = _translate_cached(title_raw, st, budget)
-                if not fb:
-                    items.append([_score(title), title, summary_raw, link, source_name, _category(title), False])
-                else:
-                    fallback_used = True
+    for title_raw, summary_raw, link, source_name, _en in en_items:
+        title, fb = _translate_cached(title_raw, st, budget)
+        if fb:
+            continue  # сырой английский не выходит в пост никогда
+        # один и тот же сюжет в русской и английской подаче не дублируем
+        if any(SequenceMatcher(None, title.lower(), it[1].lower()).ratio() > 0.7 for it in items):
+            continue
+        items.append([_score(title), title, summary_raw, link, source_name, _category(title), True])
 
     if not items:
         return None, None
@@ -566,33 +605,37 @@ def build_news(st, mark_sent=True):
 
     cat = main[5]
     header = random.choice(_HEADERS)
-    msg = header + "\n\n"
 
-    title, summary, link, source_name = main[1], main[2], main[3], main[4]
-    if summary:
-        summary, fb2 = _translate_cached(summary, st, budget) if is_en_source(source_name, "") else (summary, False)
-        pass  # резюме не считаем провалом перевода
-    tb = {"used": set()}
-    msg += f"<b>{_punch(title, cat, tb)}</b>\n"
-    for _score_, r_title, _sum, r_link, _src, r_cat, _fb in rest:
-        msg += f'{_punch(r_title, r_cat, tb)}\n'
+    title, link, source_name = main[1], main[3], main[4]
+    summary = None
+    if main[2]:
+        if main[6]:  # EN-источник: на карточку только перевод
+            s, _fb2 = _translate_cached(main[2], st, budget)
+            if not _fb2:
+                summary = s
+        else:
+            summary = main[2]
 
-    msg += "\nИсточники: " + ", ".join(sorted(set(it[4] for it in items[:3])))
-    msg += f'\n<a href="{_html.escape(main[3])}">ссылка →</a>' 
-    if fallback_used:
-        msg += "\n\n<i>Некоторые заголовки — в оригинале: переводчик недоступен.</i>"
-
+    # карточка строится первой: панч главного — один на весь пост
+    main_punch = _punch(title, cat)
     png = None
     try:
         from . import newscard
         sym, tag = _ticker_for(title)
-        card_title = _punch(title, cat)
-        if sym:
-            png = newscard.build_news_card(card_title, summary, source_name, sym, tag)
-        else:
-            png = newscard.build_news_card(card_title, summary, source_name, None, None)
+        png = newscard.build_news_card(main_punch, summary, source_name, sym, tag)
     except Exception as e:
         log.error("Ошибка карточки новости: %s", e)
+
+    msg = header + "\n\n"
+    if png is None or not rest:
+        # карточки нет (или кроме главной ловить нечего) — панч главного идёт в текст
+        msg += f"<b>{main_punch}</b>\n"
+    tb = {"used": set()}
+    for _score_, r_title, _sum, r_link, _src, r_cat, _en in rest:
+        msg += f"{_punch(r_title, r_cat, tb)}\n"
+
+    msg += "\nИсточники: " + ", ".join(sorted(set(it[4] for it in items[:3])))
+    msg += f'\n<a href="{_html.escape(link)}">ссылка →</a>'
 
     if mark_sent:
         published = [(main[1], main[3])] + [(it[1], it[3]) for it in rest]
@@ -604,7 +647,6 @@ def build_news(st, mark_sent=True):
         st["last_published_news"] = [list(p) for p in published]
 
     return msg, png
-
 
 def get_news(st, mark_sent=True):
     """Совместимая обёртка: для /новости возвращает простой текст без HTML."""
