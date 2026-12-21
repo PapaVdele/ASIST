@@ -27,11 +27,10 @@ except Exception:
     log.warning("deep_translator недоступен — английские новости будут пропускаться")
 
 _HEADERS = [
+    "🔫 Три выстрела",
+    "💀 Залп по рынку",
+    "🧨 Свежий залп",
     "⚡ Шумно в космосе",
-    "👾 Бомжи-дайджест",
-    "🧨 Плотность дня",
-    "📰 Что стряслось",
-    "🔥 Горячее из ленты",
 ]
 
 # Вес заголовка: чем выше суммарный вес, тем выше место. Ключевые слова в нижнем регистре.
@@ -76,6 +75,260 @@ def is_en_source(name, url):
     return "EN" in name or "coindesk" in url or "cryptopotato" in url
 
 
+_FILLER_RE = [
+    re.compile(r"(?i)\bhere('s| is|'re| are)?\s*(what|why|how)[^.!?]*$"),
+    re.compile(r"(?i)\bwhat we know so far\b[,.!]?\s*"),
+    re.compile(r"(?i)\bhere is what we know\b[,.!]?\s*"),
+    re.compile(r"(?i)\bis suddenly\b"),
+    re.compile(r"(?i)\bsuddenly\s+"),
+    re.compile(r"(?i)^(breaking|report|just in|update)[:\s]+"),
+]
+
+_PUNCH_MAX = 80
+
+# ---- известные имена (ищем в заголовке как есть) ----
+_KNOWN_SUBJ = [
+    "MicroStrategy", "BlackRock", "Bitcoin", "Биткоин", "Ethereum", "ETH",
+    "Эфириум", "Solana", "SOL", "XRP", "Ripple", "Dogecoin", "DOGE",
+    "Shiba Inu", "Shiba", "SHIB", "Ondo", "Lido", "LDO", "Hyperliquid",
+    "HYPE", "Toncoin", "TON", "Tron", "TRX", "Cardano", "ADA", "Avalanche",
+    "AVAX", "Binance", "Coinbase", "Bybit", "Kraken", "OKX", "Bitfinex",
+    "Google", "Apple", "Tesla", "Grayscale", "Fidelity", "SEC", "ФРС",
+    "JPMorgan", "Goldman", "Visa", "Mastercard", "PayPal", "Trump", "Трамп",
+    "Coldcard", "Shibarium", "Litecoin", "Лайткоин", "LTC", "BNB", "FTX",
+    "Polygon", "Polkadot", "Chainlink", "Aptos", "Sui", "Tether", "USDT",
+]
+
+# ---- бомж-шаблоны: строка собирается из фактов заголовка ----
+_TPL = {
+    "hack": [
+        "{сумма} слито. Дыры не штопают.",
+        "Взлом: {сумма} мимо. Сирены напрасны.",
+        "{сумма} испарилось. Магия.",
+        "{суб} дырявый. {сумма} мимо.",
+    ],
+    "regulator": [
+        "{суб} в центре внимания регулятора.",
+        "Регулятор навестил {суб}.",
+        "Дядя присматривается к {суб}.",
+        "{суб} и закон: расклад не в его пользу.",
+    ],
+    "regulator_court": [
+        "Суд навестил {суб}. Следим за исходом.",
+        "Суд решил за {суб}. Прецедент.",
+        "{суб} и суд: счёт ещё не закрыт.",
+    ],
+    "etf": [
+        "{суб} одобрили ETF. Ларёк открыт.",
+        "Кран открыли: {суб}.",
+        "{суб} + ETF. Конвейер не остановить.",
+        "Зелёный свет: {суб} в списке.",
+    ],
+    "market_down": [
+        "{суб} −{процент}. Кровь по полу.",
+        "Дно найдено: {суб}. Копаем глубже.",
+        "{суб} тонирует. Лопаты наготове.",
+        "Минус {процент}: {суб}. Стакан красный.",
+        "{суб} пробил дно. Тапочки у бабушки.",
+    ],
+    "market_up": [
+        "{суб} +{процент}. Поезд ушёл.",
+        "Пампит {суб}. Успел кто смелый.",
+        "{суб} в зелёном. Толпа ещё спит.",
+        "{суб} +{процент}. Лифт наверх.",
+        "{суб} разгоняется. Успевай, пока дают.",
+    ],
+    "market": [
+        "{суб} качает {процент}. Держись за ремни.",
+        "Рынок кипит: {суб}.",
+        "{суб} качает. Стиралка на отжиме.",
+        "Ветер в боку: {суб}.",
+    ],
+    "ai": [
+        "ИИ не спит: {суб}.",
+        "{суб} и ИИ: будущее уже тут.",
+        "{суб} качает ИИ. Прогресс не спросил.",
+    ],
+    "misc": [
+        "{суб} на радаре.",
+        "{суб} шуршит. Кто услышал — тот в теме.",
+        "Свежак: {суб}. Понюхали — доложили.",
+        "{суб} шепчет. Слушаем.",
+    ],
+}
+
+_PUNCH_TAILS = {
+    "hack": ["Деньги не вернёшь.", "Классика жанра.", "Сирены напрасны."],
+    "regulator": ["Правила меняются.", "Прецедент.", "Следим за исходом."],
+    "etf": ["Смарт-деньги зашли.", "Ларёк открыт.", "Поток открыт."],
+    "ai": ["Технологии не ждут.", "Будущее уже тут."],
+    "market": ["Толпа не права.", "Терпение решает.", "Рынок рассудит."],
+    "misc": ["Фиксируем.", "На радар.", "Замечено."],
+}
+
+_AMT_RE = re.compile(
+    r"(\$?\s?\d[\d.,]*\s?(?:млн|млрд|миллион\w*|миллиард\w*|тыс\.|трлн|billion|million|bn|b\b|m\b))"
+)
+_PCT_RE = re.compile(r"\d+(?:[.,]\d+)?\s?%")
+_DOWN_KEYS = ["пад", "минус", "сниж", "обвал", "крах", "минимум", "рухн", "дешев",
+              "утрат", "slump", "plunge", "crash", "fall", "drop", "low", "dip", "dump", "sink"]
+_UP_KEYS = ["раст", "подск", "рале", "максим", "восстан", "взлет", "рост", "прыг",
+            "surge", "rally", "jump", "rise", "gain", "record", "soar", "pump", "hit a high"]
+
+
+_STOP_WORDS = {
+    "за", "на", "в", "по", "с", "и", "о", "от", "до", "к", "у", "при", "об", "что", "как",
+    "the", "of", "to", "a", "an", "for", "in", "on", "with", "is", "are", "and", "all",
+}
+
+
+def _trim_hanging(s):
+    words = s.split()
+    while len(words) > 1 and words[-1].lower().strip(".,;:…") in _STOP_WORDS:
+        words.pop()
+    return " ".join(words)
+
+
+def _clean_headline(title):
+    t = (title or "").strip()
+    if ":" in t:
+        tail_part = t.split(":", 1)[1].strip()
+        if len(tail_part) >= 20:
+            t = tail_part
+    for rx in _FILLER_RE:
+        t = rx.sub(" ", t)
+    t = re.sub(r"\s+", " ", t).strip(" .,;-–—\u2012\u2013\u2014")
+    return t
+
+
+def _find_subj(t):
+    best_idx, best = None, None
+    low = t.lower()
+    for name in _KNOWN_SUBJ:
+        idx = low.find(name.lower())
+        if idx == -1:
+            continue
+        if best_idx is None or idx < best_idx or (idx == best_idx and len(name) > len(best)):
+            best_idx, best = idx, name
+    if best:
+        return best
+    return None
+
+
+def _find_amount(t):
+    m = _AMT_RE.search(t)
+    return m.group(1).strip() if m else None
+
+
+def _mkt_key(t):
+    low = t.lower()
+    down = any(k in low for k in _DOWN_KEYS)
+    up = any(k in low for k in _UP_KEYS)
+    if down and not up:
+        return "market_down"
+    if up and not down:
+        return "market_up"
+    return "market"
+
+
+_MISS = "\u27C2"
+
+
+def _fill(tpl, sub, amt, pct):
+    return (tpl.replace("{суб}", sub or _MISS).replace("{сумма}", amt or _MISS)
+               .replace("{процент}", pct or _MISS))
+
+
+def _punch(title, cat, tail_budget=None):
+    """Перефразирование в одну строку-выстрел: факты из заголовка +
+    случайная бомж-формула. Не копия заголовка, а пересказ."""
+    t = _clean_headline(title)
+    if not t:
+        t = (title or "").strip()
+    if not t:
+        return f"{_EMOJI.get(cat, '📰')} —"
+    used = tail_budget.get("lines", set()) if tail_budget else set()
+
+    sub = _find_subj(t)
+    amt = _find_amount(t)
+    pct_m = _PCT_RE.search(t)
+    pct = pct_m.group(0).replace(" ", "") if pct_m else None
+
+    key = cat
+    if cat == "market":
+        key = _mkt_key(t)
+        if pct:
+            try:
+                if float(pct.rstrip("%").replace(",", ".")) > 30:
+                    key = "market"  # огромные проценты — это дисбаланс, не ход цены
+            except Exception:
+                pass
+    if cat == "regulator" and "суд" in t.lower():
+        key = "regulator_court"
+
+    pool = list(_TPL.get(key, _TPL["misc"])) if sub else []
+
+    def _cyr(s):
+        return any("\u0410" <= ch <= "\u044F" or ch in "\u0451\u0401" for ch in (s or ""))
+
+    if sub and _cyr(sub):
+        # кириллические имена не склоняем: убираем шаблоны с падежами
+        _CASED = (" у {суб}", "навестил {суб}", "за {суб}.", "к {суб}", "на {суб}")
+        pool = [tpl for tpl in pool if not any(c in tpl for c in _CASED)]
+
+    def _tpl_score(tpl):
+        s = 0
+        if "{процент}" in tpl and pct:
+            s += 1
+        if "{сумма}" in tpl and amt:
+            s += 1
+        return s
+    random.shuffle(pool)
+    pool.sort(key=_tpl_score, reverse=True)
+
+    for tpl in pool:
+        line = _fill(tpl, sub, amt, pct)
+        if _MISS in line:
+            continue  # слот не заполнен фактом — шаблон не подошёл
+        line = line.replace("  ", " ").strip()
+        if line and line[-1] in ",;:-–—":
+            line = line[:-1].rstrip()
+        if not line or line in used:
+            continue
+        if not line.endswith((".", "!", "?")):
+            line += "."
+        line = f"{_EMOJI.get(cat, '📰')} {line}"
+        if tail_budget is not None:
+            tail_budget.setdefault("lines", set()).add(line)
+        return line
+
+    # фоллбек: ядро заголовка + хвост-мнение
+    core = t.split(",")[0].strip(" .,;-–—")
+    if len(core) > 42:
+        cut = core[:40]
+        if " " in cut:
+            cut = cut.rsplit(" ", 1)[0]
+        core = cut.rstrip(" ,.;:-–—") + "…"
+    core = _trim_hanging(core) if "…" not in core else core
+    if not core:
+        core = t[:42]
+    tail = None
+    if tail_budget is not None:
+        pool_t = list(_PUNCH_TAILS.get(cat, _PUNCH_TAILS["misc"]))
+        for cand in pool_t:
+            if cand not in tail_budget.get("used", set()):
+                tail = cand
+                break
+        if tail:
+            tail_budget["used"].add(tail)
+    if core and not core.endswith((".", "!", "?", "…")):
+        core += "."
+    line = f"{_EMOJI.get(cat, '📰')} {core}"
+    if tail and len(line) + len(tail) + 2 <= _PUNCH_MAX:
+        line += " " + tail
+    return line
+
+
 def _score(title):
     t = title.lower()
     w = 0
@@ -104,7 +357,8 @@ def _ticker_for(title):
 _TAG_RE = re.compile(r"<[^>]+>")
 
 
-def _clean_summary(raw, limit=170):
+def _clean_summary(raw, limit=200):
+    """Суть из RSS. Обрезаем по границе предложения, а не по слову."""
     s = _TAG_RE.sub(" ", raw or "")
     import html as h2
     s = h2.unescape(s)
@@ -112,6 +366,9 @@ def _clean_summary(raw, limit=170):
     if len(s) <= limit:
         return s
     cut = s[:limit]
+    m = max(cut.rfind(". "), cut.rfind("! "), cut.rfind("? "))
+    if m > 40:
+        return cut[: m + 1]
     if " " in cut:
         cut = cut.rsplit(" ", 1)[0]
     return cut + "…"
@@ -198,37 +455,35 @@ def build_news(st, mark_sent=True):
     random.shuffle(items)
     items.sort(key=lambda it: it[0], reverse=True)
     main = items[0]
-    rest = items[1:4]
+    rest = items[1:3]
 
     cat = main[5]
-    header = _CATEGORY_HEADERS.get(cat, random.choice(_HEADERS))
+    header = random.choice(_HEADERS)
     msg = header + "\n\n"
 
     title, summary, link, source_name = main[1], main[2], main[3], main[4]
-    if main[6] is False and summary:
+    if summary:
         summary, fb2 = _translate_cached(summary, st, budget) if is_en_source(source_name, "") else (summary, False)
         fallback_used = fallback_used or fb2
-    block = f"<b>{_EMOJI.get(cat, '📰')} {_html.escape(title)}</b>"
-    if summary:
-        block += f"\n{_html.escape(summary)}"
-    block += f'\n<a href="{_html.escape(link)}">{_html.escape(source_name)}</a>'
-    msg += block + "\n\n"
+    tb = {"used": set()}
+    msg += f"<b>{_punch(title, cat, tb)}</b>\n"
+    for _score_, r_title, _sum, r_link, _src, r_cat, _fb in rest:
+        msg += f'{_punch(r_title, r_cat, tb)}\n'
 
-    for _score_, title, _sum, link, source_name, cat, _fb in rest:
-        msg += f'<blockquote>{_EMOJI.get(cat, "📰")} <a href="{link}">{_html.escape(title)}</a> — {_html.escape(source_name)}</blockquote>\n'
-
-    msg += "\nИсточники: " + ", ".join(sorted(set(it[4] for it in items[:4])))
+    msg += "\nИсточники: " + ", ".join(sorted(set(it[4] for it in items[:3])))
+    msg += f'\n<a href="{_html.escape(main[3])}">ссылка →</a>' 
     if fallback_used:
-        msg += "\n⚠️ Часть заголовков не переведена — переводчик молчит."
+        msg += "\n\n<i>Некоторые заголовки — в оригинале: переводчик недоступен.</i>"
 
     png = None
     try:
         from . import newscard
         sym, tag = _ticker_for(title)
+        card_title = _punch(title, cat)
         if sym:
-            png = newscard.build_news_card(title, summary, source_name, sym, tag)
+            png = newscard.build_news_card(card_title, summary, source_name, sym, tag)
         else:
-            png = newscard.build_news_card(title, summary, source_name, None, None)
+            png = newscard.build_news_card(card_title, summary, source_name, None, None)
     except Exception as e:
         log.error("Ошибка карточки новости: %s", e)
 

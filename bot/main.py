@@ -18,13 +18,13 @@ TASK_BY_HOUR = {
     7: "daily",
     8: "news",
     9: "alerts",
-    10: "news",
-    11: "transfers",
-    12: "news",
+    10: "transfers",
+    11: "news",
+    12: "signals",
     13: "analysis",
     14: "news",
     15: "alerts",
-    16: "news",
+    16: "transfers",
     17: "final",
 }
 
@@ -226,6 +226,21 @@ def handle_commands(st):
             text = text.split("@")[0]
         if text.lower() in ("/закрыть", "/close"):
             handler = (lambda t=full_text: signals.close_signal_command(st, t))
+        elif text.lower() == "/новости":
+            # Новости v7: карточка + HTML-цитаты, как в плановом посте.
+            chat_id = msg["chat"]["id"]
+            try:
+                reply, png = news.build_news(st, mark_sent=False)
+                if png:
+                    tg.send_photo(chat_id, png, caption=(reply or "📰 Новости").splitlines()[0])
+                if reply:
+                    tg.send_message(chat_id, reply, parse_mode="HTML")
+                else:
+                    tg.send_message(chat_id, "⚠️ Нет новых новостей — попробуй позже")
+            except Exception as e:
+                log.error("Ошибка обработки команды %s: %s", text, e)
+                tg.send_message(chat_id, f"⚠️ Ошибка при выполнении {text} ({e.__class__.__name__}) — попробуй позже.")
+            continue
         else:
             handler = table.get(text.lower())
         if not handler:
