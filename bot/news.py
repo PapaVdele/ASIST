@@ -105,7 +105,11 @@ _KNOWN_SUBJ = [
     "HYPE", "Toncoin", "TON", "Tron", "TRX", "Cardano", "ADA", "Avalanche",
     "AVAX", "Binance", "Coinbase", "Bybit", "Kraken", "OKX", "Bitfinex",
     "KuCoin", "Gate", "Robinhood", "Revolut", "Google", "Apple", "Tesla",
-    "Grayscale", "Fidelity", "SEC", "ФРС", "JPMorgan", "Goldman", "Visa",
+    "Grayscale", "Fidelity", "SEC", "Microsoft", "Наделла", "Сатья",
+    "Amazon", "Stripe", "OpenAI", "Saylor", "Майкл Сейлор", "Invesco",
+    "WisdomTree", "Bitwise", "Riot", "Marathon", "Galaxy Digital",
+    "Bitget", "HTX", "MEXC", "BingX", "Deribit", "WazirX", "BitMEX",
+    "CME", "CBOE", "Vanguard", "Nvidia", "Anthropic", "Visa", "ФРС", "JPMorgan", "Goldman", "Visa",
     "Mastercard", "PayPal", "Trump", "Трамп", "Shibarium", "Litecoin",
     "Лайткоин", "LTC", "BNB", "FTX", "Polygon", "MATIC", "Polkadot",
     "Chainlink", "LINK", "Aptos", "Sui", "IOTA", "Tether", "USDT", "USDC",
@@ -648,11 +652,23 @@ def build_news(st, mark_sent=True):
 
     if png:
         # газета несёт факты (заголовки + описания),
-        # текст — только комменты бомжа, без пересказа заголовков
+        # текст — комментарии: перепев запрещён, судья выбирает лучший вариант
         tb = {"used": set()}
+        used = st.get("_used_comments") or []
         lines = ["💬 Разбор бомжа:"]
+        chosen = []
         for k, it in enumerate(paper, 1):
-            lines.append(f"{k}. {_punch(it['title'], it['cat'], tb)}")
+            c, _sc = _best_comment(it["title"], it["cat"],
+                                   _find_subj(it["title"]) or _guess_subj(it["title"]),
+                                   _find_amount(it["title"]), _find_pct(it["title"]),
+                                   used, tb)
+            chosen.append(c)
+            lines.append(f"{k}. {c}")
+        if mark_sent:
+            for c in chosen:
+                if c:
+                    used.append(c.strip().lower())
+            st["_used_comments"] = used[-60:]
         msg = "\n".join(lines) + "\n\n🤝 Ю андестенд ми."
     else:
         # газеты нет — полный текст: заголовок + панч под ним (старый формат)
@@ -684,3 +700,188 @@ def get_news(st, mark_sent=True):
     plain = _TAG_RE.sub(" ", msg)
     plain = re.sub(r"\n{3,}", "\n\n", plain)
     return plain
+
+# ---------- Комментарий-движок: перепев запрещён ----------
+# Глагольно-смысловая карта: у крипто-заголовков ~40 повторяющихся действий.
+# Переписываем действие в живой русский, иначе комментарий считается эхом.
+_VERB_MAP = {
+    "снизить стоимость": "уронить цену",
+    "получила лицензию": "получила пропуск",
+    "получил лицензию": "получил пропуск",
+    "подал в суд": "таскает по судам",
+    "подаёт в суд": "таскает по судам",
+    "подают в суд": "таскают по судам",
+    "призвала": "давит", "призвал": "просит", "призвали": "давят",
+    "одобрила": "пропустила", "одобрил": "пропустил", "одобрили": "пропустили",
+    "взломал": "вскрыл", "взломала": "вскрыла", "взломали": "вскрыли",
+    "украл": "утащил", "украла": "утащила", "украли": "утащили",
+    "запустила": "выкатила", "запустил": "выкатил", "запустили": "выкатили",
+    "приобрёл": "затарился", "приобрел": "затарился", "приобрела": "затарилась",
+    "купил": "затарился", "купила": "затарилась", "купили": "затарились",
+    "продал": "сливает", "продала": "сливает",
+    "предложил": "выкатил идею", "предложила": "выкатила идею", "предлагает": "выкатил идею",
+    "подписал": "подмахнул", "подписала": "подмахнула",
+    "планирует": "собирается", "планируют": "собираются",
+    "раскрыл": "вскрыл", "раскрыла": "вскрыла", "обнаружили": "вскрыли",
+    "предупредил": "предупреждает", "предупредила": "предупреждает",
+    "прогнозирует": "ставит на", "ожидает": "ставит на",
+    "продлил": "тянет срок", "расширил": "тянет срок",
+    "поднял": "подкрутил", "повысил": "подкрутил",
+    "упал": "присел", "упала": "присела", "снизился": "присел",
+    "вырос": "подрос", "выросла": "подросла", "подорожал": "подрос",
+    "арестовал": "прихватил", "арестовали": "прихватили",
+    "обвинил": "грозит", "обвинила": "грозит",
+    "заявил": "заявляет", "заявила": "заявляет",
+    "объявила": "заявляет", "объявил": "заявляет",
+    "судится": "таскает по судам", "подав в суд": "таскает по судам",
+}
+
+
+def _verb_swap(text):
+    """Переписывает глаголы из карты в живой русский (все найденные ключи)."""
+    t = text
+    changed = False
+    for k in sorted(_VERB_MAP, key=len, reverse=True):
+        if k in t.lower():
+            t = re.sub(re.escape(k), _VERB_MAP[k], t, flags=re.IGNORECASE)
+            changed = True
+    return t, changed
+
+
+def _tidy(s):
+    s = re.sub(r"\s+", " ", s).strip()
+    if not s:
+        return s
+    if s[0].islower():
+        s = s[0].upper() + s[1:]
+    if not s.endswith((".", "!", "?", "…")):
+        s += "."
+    return s
+
+
+def _judge(cand, title, sub, amt, pct, used, rewrite=False):
+    """Судья-оценщик: перечитывает кандидатов как редактор.
+    Факты решают, эхо и пустышки штрафуются."""
+    score = 0.0
+    low = cand.lower()
+    if sub and sub.lower() in low:
+        score += 3
+    if (amt and amt.lower() in low) or (pct and pct.lower() in low):
+        score += 3
+    # фактическое содержание: сколько слов заголовка (не субъект) дошло до кандидата
+    toks = [w for w in re.findall(r"\w+", (title or "").lower())
+            if len(w) >= 4 and w not in _STOP_WORDS
+            and (not sub or w not in sub.lower())]
+    overlap = sum(1 for w in set(toks) if w[:4] in low)
+    score += 1.5 * min(overlap, 3)
+    words = len(cand.split())
+    if 6 <= words <= 16:
+        score += 2
+    elif words <= 20:
+        score += 1
+    else:
+        score -= 2
+    run = _copy_run(cand, title)
+    if run >= 7:
+        score -= 6  # перепёв предложения целиком — брак
+    elif run == 6:
+        score -= 3
+    else:
+        score += 1  # факты на месте, форма своя
+    if rewrite and run <= 6:
+        score += 2  # честное переписывание ценнее заготовки
+    if any(u.strip().lower() == low for u in used):
+        score -= 8  # повтор самого себя — брак
+    return score
+
+
+def _best_comment(title, cat, sub, amt, pct, used, tb):
+    """Генерирует варианты комментария и судит каждый.
+    Побеждает тот, что не эхо, несёт факты и звучит в голос."""
+    core = _clean_headline(title)
+    cands = []
+
+    swapped, changed = _verb_swap(core)
+    if changed:
+        cands.append((_tidy(swapped), True))
+        if sub and sub.lower() in swapped.lower():
+            idx = swapped.lower().find(sub.lower())
+            if idx != -1 and idx <= max(12, len(swapped) * 0.4):
+                detail = swapped[idx + len(sub):].lstrip(" ,—-")
+                detail = re.sub(r"^(?:и|а|но|что|который|которая|которое)\s+", "",
+                                detail, flags=re.IGNORECASE)
+                detail = detail.replace(" — ", ", ")
+                if len(detail) > 12:
+                    tail = random.choice([
+                        f" — теперь с подачи {sub}",
+                        f" (по наводке {sub})",
+                        f" — тут {sub} рулит",
+                    ])
+                    cands.append((_tidy(f"{detail}{tail}"), True))
+    # страховка: старая панч-машина
+    cands.append((_punch(title, cat, tb), False))
+
+    best, best_score = None, -1e9
+    for c, rw in cands:
+        if not c:
+            continue
+        s = _judge(c, title, sub, amt, pct, used, rewrite=rw)
+        if s > best_score:
+            best, best_score = c, s
+    return best, best_score
+
+    swapped, changed = _verb_swap(core)
+    if changed:
+        cands.append((_tidy(swapped), True))
+        if sub and sub.lower() in swapped.lower():
+            idx = swapped.lower().find(sub.lower())
+            if idx != -1 and idx <= max(12, len(swapped) * 0.4):
+                detail = swapped[idx + len(sub):].lstrip(" ,—-")
+                detail = re.sub(r"^(?:и|а|но|что|который|которая|которое)\s+", "", detail, flags=re.IGNORECASE)
+                if len(detail) > 12:
+                    cands.append((_tidy(f"{detail} — теперь с подачи {sub}"), True))
+    # страховка: старая панч-машина
+    cands.append((_punch(title, cat, tb), False))
+
+    best, best_score = None, -1e9
+    for c, rw in cands:
+        if not c:
+            continue
+        s = _judge(c, title, sub, amt, pct, used, rewrite=rw)
+        if s > best_score:
+            best, best_score = c, s
+    return best, best_score
+
+
+def _find_pct(t):
+    """Процент из заголовка в чистом виде."""
+    m = _PCT_RE.search(t or "")
+    return m.group(0).replace(" ", "") if m else None
+
+_UNIT_WORDS = {"тыс", "млн", "млрд", "usd", "usdt", "btc", "eth", "sol",
+               "xrp", "doge", "trx", "ton", "hype", "ada", "uni", "sui"}
+
+
+def _copy_run(cand, title):
+    """Сколько слов подряд кандидат скопировал из заголовка.
+    Цифры и единицы (факты) не считаем — их можно повторять.
+    5 и меньше слов — форма своя (хорошо), 6-7+ — перепёв (брак)."""
+    def words(s):
+        w = re.findall(r"\w+", s.lower())
+        return [x for x in w
+                if not any(ch.isdigit() for ch in x) and x not in _UNIT_WORDS]
+    cw, tw = words(cand), words(title)
+    if not cw or not tw:
+        return 0
+    sm = SequenceMatcher(None, tw, cw, autojunk=False)
+    return sm.find_longest_match(0, len(tw), 0, len(cw)).size
+
+
+def _guess_subj(title):
+    """Подсказка субъекта, когда имени нет в словаре: первое латинское слово."""
+    for m in re.finditer(r"\b[A-Z][A-Za-z0-9]{2,}\b", title or ""):
+        w = m.group(0)
+        if w.lower() in {"the", "btc", "etf", "mi", "x"}:
+            continue
+        return w
+    return None

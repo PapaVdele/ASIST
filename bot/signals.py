@@ -316,7 +316,8 @@ def close_signal_command(st, full_text):
 
 
 def signals_report(st, data=None):
-    """Для команды /сигналы: открытые сигналы + статистика закрытых."""
+    """Для команды /сигналы: только значимое. Мелкие качели не мусорим —
+    если все в боку, говорим об этом одной строкой."""
     opens = st.get("open_signals") or {}
     closed_log = st.get("signals_log") or []
     if not opens and not closed_log:
@@ -331,36 +332,68 @@ def signals_report(st, data=None):
         missing = [cid for cid in opens if not prices.get(cid)]
         if missing:
             prices.update(_fetch_prices(missing))
-    msg = "📋 Открытые сигналы:\n\n"
     now = _now()
+    rows = []
     for cid, s in opens.items():
         entry = s.get("entry_price") or 0
         price = prices.get(cid, 0)
         change = (price - entry) / entry * 100 if entry and price else 0.0
         opened_dt = _parse(s.get("opened"))
         days = (now - opened_dt).days if opened_dt else 0
-        levels = ", ".join(f"{'+' if l > 0 else ''}{l}%" for l in (s.get("notified") or [])) or "—"
-        msg += f"🪙 {s.get('name', cid)} ({s.get('symbol', '?')})\n"
-        msg += f"   открыт {s.get('opened', '?')[:10]}, {days} дн. назад\n"
-        msg += f"   вход {market.format_price(entry)} → сейчас {market.format_price(price) or '?'}\n"
-        msg += f"   изменение: {change:+.1f}% (макс. {s.get('max_change', 0):+.1f}%)\n"
-        msg += f"   подтверждено уровней: {levels}\n\n"
-    if not opens:
-        msg = "📋 Открытых сигналов нет.\n\n"
+        rows.append((s, change, days))
+    rows.sort(key=lambda r: abs(r[1]), reverse=True)
+
+    MIN_MOVE = 2.0  # % — ниже уже не новость
+    hot = [r for r in rows if abs(r[1]) >= MIN_MOVE or abs(r[0].get("max_change") or 0) >= 5.0]
+
+    def _when(days):
+        if days <= 0:
+            return "с открытием сегодня"
+        return f"в позиции {days} дн."
+
+    def _state_line(s, change):
+        notified = [l for l in (s.get("notified") or [])]
+        if notified:
+            lvl = notified[-1]
+            return f"уровень {'+' if lvl > 0 else ''}{lvl}% уже взят"
+        if change <= -3:
+            return "проседает глубже плана — следим"
+        if change < -MIN_MOVE:
+            return "в минусе, копим выдержку"
+        if abs(s.get("max_change") or 0) >= 5:
+            return "уже топтал +5% — жадничать не надо"
+        return "неспешно копит силу"
+
+    lines = []
+    if hot:
+        lines.append(f"📋 Сигналы ({len(rows)} в работе):\n")
+        for s, change, days in hot:
+            lines.append(
+                f"• {s.get('name', '?')} ({s.get('symbol', '?')}): {change:+.1f}% "
+                f"{_when(days)} — {_state_line(s, change)}"
+            )
+        quiet = len(rows) - len(hot)
+        if quiet:
+            lines.append(f"\nЕщё {quiet} тихо сидят в копилке — не дёргаемся, копят силу.")
+    else:
+        lines.append(f"📋 Сигналы тихие: {len(rows)} монет у дна и никто не дёргается.")
+        lines.append("Мелкие качели не новость — ждём настоящий ход.")
+
+    msg = "\n".join(lines) + "\n\n"
     fng = fear_greed()
     if fng:
-        msg += f"🧭 Настроение рынка сейчас: {LABEL_RU.get(fng[1], fng[1])} {fng[0]}/100\n\n"
+        msg += f"🧭 Настроение рынка: {LABEL_RU.get(fng[1], fng[1])} {fng[0]}/100\n\n"
     if closed_log:
         changes = [c.get("final_change", 0) for c in closed_log]
         wins = sum(1 for c in changes if c > 0)
         avg = sum(changes) / len(changes)
-        msg += f"📚 Закрыто сигналов: {len(closed_log)}\n"
-        msg += f"   прибыльных: {wins}, средний результат: {avg:+.1f}%\n\n"
+        msg += f"📚 Закрыто: {len(closed_log)}, прибыльных: {wins}, средний: {avg:+.1f}%\n\n"
         msg += "Последние закрытия:\n"
         for c in closed_log[-5:]:
             opened = (c.get("opened") or "?")[:10]
-            msg += f"• {c['name']} ({c['symbol']}): {c['final_change']:+.1f}% (открыт {opened}, {c.get('reason', '')})\n"
+            msg += f"• {c['name']} ({c['symbol']}): {c['final_change']:+.1f}% (закрыт {opened}, {c.get('reason', '')})\n"
     return msg.rstrip() + DISCLAIMER
+
 
 
 def signals_task(st, data):

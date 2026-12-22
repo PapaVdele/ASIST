@@ -92,14 +92,21 @@ def top_cap(data, n=10):
     return msg
 
 
+MIN_MOVE_PCT = 2.0  # % — движения мельче не новость
+
+
 def top_growth(data, n=10):
     if not data["all_coins"]:
         return "⚠️ Проблема с данными — попробуй позже"
-    msg = f"🚀 Топ-{n} роста за 24ч:\n\n"
-    top = sorted(data["all_coins"], key=lambda x: x.get("price_change_percentage_24h") or 0, reverse=True)[:n]
-    for i, coin in enumerate(top, 1):
+    movers = [c for c in data["all_coins"] if (c.get("price_change_percentage_24h") or 0) >= MIN_MOVE_PCT]
+    movers.sort(key=lambda x: x.get("price_change_percentage_24h") or 0, reverse=True)
+    movers = movers[:n]
+    if not movers:
+        return "🚀 Тихо: ростушек больше 2% за сутки нет. Рынок в боку — гоняться за пылью не будем."
+    msg = f"🚀 Ростушки (от +2% за 24ч, всего {len(movers)}):\n\n"
+    for i, coin in enumerate(movers, 1):
         change = coin.get("price_change_percentage_24h") or 0
-        msg += f"{i}. {coin['name']} ({coin['symbol'].upper()}) — {change:+.2f}% ({format_price(coin['current_price'])})\n"
+        msg += f"{i}. {coin['name']} ({coin['symbol'].upper()}) — {change:+.1f}% ({format_price(coin['current_price'])})\n"
     msg += "\nИсточник: CoinGecko"
     return msg
 
@@ -107,11 +114,15 @@ def top_growth(data, n=10):
 def top_drop(data, n=10):
     if not data["all_coins"]:
         return "⚠️ Проблема с данными — попробуй позже"
-    msg = f"📉 Топ-{n} падения за 24ч:\n\n"
-    top = sorted(data["all_coins"], key=lambda x: x.get("price_change_percentage_24h") or 0)[:n]
-    for i, coin in enumerate(top, 1):
+    movers = [c for c in data["all_coins"] if (c.get("price_change_percentage_24h") or 0) <= -MIN_MOVE_PCT]
+    movers.sort(key=lambda x: x.get("price_change_percentage_24h") or 0)
+    movers = movers[:n]
+    if not movers:
+        return "📉 Тихо: падений больше 2% за сутки нет. Стакан спокойный — и хорошо."
+    msg = f"📉 Падальщики (от −2% за 24ч, всего {len(movers)}):\n\n"
+    for i, coin in enumerate(movers, 1):
         change = coin.get("price_change_percentage_24h") or 0
-        msg += f"{i}. {coin['name']} ({coin['symbol'].upper()}) — {change:+.2f}% ({format_price(coin['current_price'])})\n"
+        msg += f"{i}. {coin['name']} ({coin['symbol'].upper()}) — {change:+.1f}% ({format_price(coin['current_price'])})\n"
     msg += "\nИсточник: CoinGecko"
     return msg
 
