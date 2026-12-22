@@ -185,12 +185,12 @@ _SLITLESS_TPL = {
 }
 
 _PUNCH_TAILS = {
-    "hack": ["Деньги не вернёшь.", "Классика жанра.", "Сирены напрасны."],
-    "regulator": ["Правила меняются.", "Прецедент.", "Следим за исходом."],
-    "etf": ["Смарт-деньги зашли.", "Ларёк открыт.", "Поток открыт."],
-    "ai": ["Технологии не ждут.", "Будущее уже тут."],
-    "market": ["Толпа не права.", "Терпение решает.", "Рынок рассудит."],
-    "misc": ["Фиксируем.", "На радар.", "Замечено."],
+    "hack": ["Деньги не вернёшь.", "Классика жанра.", "Касса уехала.", "Активы в закат.", "Дырка нашлась — касса унеслась."],
+    "regulator": ["Правила меняются.", "Прецедент.", "Гайки крутятся.", "Бумажки решают."],
+    "etf": ["Смарт-деньги зашли.", "Ларёк открыт.", "Мясо на входе.", "Поток открыт.", "Ларёк открыт — поток летит."],
+    "ai": ["Роботы не спят.", "Будущее уже тут.", "Технологии не ждут."],
+    "market": ["Толпа не права.", "Терпение решает.", "Жадность — не стратегия.", "Терпение — тоже позиция.", "Стеклотару сдал — в дело попал.", "Кто в стекле — тот в деле.",],
+    "misc": ["Фиксируем.", "На радар.", "Не пыль.", "Чилим.", "Замечено.", "Всё по чести."],
 }
 
 _AMT_RE = re.compile(
@@ -620,6 +620,17 @@ def build_news(st, mark_sent=True):
     if not items:
         return None, None
 
+    # внутри-цикловый дедуп: одна новость у трёх источников — не три блока,
+    # оставляем самую сильную подачу
+    seen_run = []
+    unique_items = []
+    for it in sorted(items, key=lambda x: -x[0]):
+        if any(SequenceMatcher(None, it[1].lower(), t).ratio() > 0.75 for t in seen_run):
+            continue
+        seen_run.append(it[1].lower())
+        unique_items.append(it)
+    items = unique_items
+
     random.shuffle(items)
     items.sort(key=lambda it: it[0], reverse=True)
 
@@ -643,6 +654,18 @@ def build_news(st, mark_sent=True):
     if not paper:
         return None, None
 
+    # текст не голодает: если в газете меньше трёх новостей (у части нет
+    # описаний), добираем комментарии за счёт остальных новостей выпуска
+    paper_links = {x["link"] for x in paper}
+    text_items = list(paper)
+    for it in items:
+        if len(text_items) >= 3:
+            break
+        if it[3] in paper_links:
+            continue
+        text_items.append({"title": it[1], "source": it[4],
+                           "cat": it[5], "link": it[3]})
+
     png = None
     try:
         from . import newscard
@@ -655,9 +678,9 @@ def build_news(st, mark_sent=True):
         # текст — комментарии: перепев запрещён, судья выбирает лучший вариант
         tb = {"used": set()}
         used = st.get("_used_comments") or []
-        lines = ["💬 Разбор бомжа:"]
+        lines = [_post_header(st)]
         chosen = []
-        for k, it in enumerate(paper, 1):
+        for k, it in enumerate(text_items, 1):
             c, _sc = _best_comment(it["title"], it["cat"],
                                    _find_subj(it["title"]) or _guess_subj(it["title"]),
                                    _find_amount(it["title"]), _find_pct(it["title"]),
@@ -678,11 +701,11 @@ def build_news(st, mark_sent=True):
         for it in paper:
             msg += f"<b>{_html.escape(it['title'])}</b>\n{_punch(it['title'], it['cat'], tb)}\n\n"
 
-    msg += "\nИсточники: " + ", ".join(sorted(set(x["source"] for x in paper)))
-    msg += f'\n<a href="{_html.escape(paper[0]["link"])}">ссылка →</a>'
+    msg += "\nИсточники: " + ", ".join(sorted(set(x["source"] for x in text_items)))
+    msg += f'\n<a href="{_html.escape(text_items[0]["link"])}">ссылка →</a>'
 
     if mark_sent:
-        published = [(x["title"], x["link"]) for x in paper]
+        published = [(x["title"], x["link"]) for x in text_items]
         for t, l in published:
             sent_urls.add(l)
             sent_titles.add(t.lower())
@@ -734,6 +757,8 @@ _VERB_MAP = {
     "заявил": "заявляет", "заявила": "заявляет",
     "объявила": "заявляет", "объявил": "заявляет",
     "судится": "таскает по судам", "подав в суд": "таскает по судам",
+    "инвестирует": "вливает", "привлекла": "затащила", "привлек": "затащил",
+    "выпустил": "выкатил", "выпустила": "выкатила",
 }
 
 
@@ -745,6 +770,9 @@ def _verb_swap(text):
         if k in t.lower():
             t = re.sub(re.escape(k), _VERB_MAP[k], t, flags=re.IGNORECASE)
             changed = True
+    # фишка: эмитенты стейблов «выпускают» = «печатать», как на самом деле
+    if changed and "usdt" in t.lower() or "stablecoin" in t.lower():
+        t = re.sub(r"\bвыкатил(а)?\b", "напечатал", t, flags=re.IGNORECASE)
     return t, changed
 
 
@@ -821,37 +849,16 @@ def _best_comment(title, cat, sub, amt, pct, used, tb):
     # страховка: старая панч-машина
     cands.append((_punch(title, cat, tb), False))
 
-    best, best_score = None, -1e9
+    best, best_score, best_rw = None, -1e9, False
     for c, rw in cands:
         if not c:
             continue
         s = _judge(c, title, sub, amt, pct, used, rewrite=rw)
         if s > best_score:
-            best, best_score = c, s
+            best, best_score, best_rw = c, s, rw
+    if best and best_rw:
+        best = _maybe_tail(best, cat)
     return best, best_score
-
-    swapped, changed = _verb_swap(core)
-    if changed:
-        cands.append((_tidy(swapped), True))
-        if sub and sub.lower() in swapped.lower():
-            idx = swapped.lower().find(sub.lower())
-            if idx != -1 and idx <= max(12, len(swapped) * 0.4):
-                detail = swapped[idx + len(sub):].lstrip(" ,—-")
-                detail = re.sub(r"^(?:и|а|но|что|который|которая|которое)\s+", "", detail, flags=re.IGNORECASE)
-                if len(detail) > 12:
-                    cands.append((_tidy(f"{detail} — теперь с подачи {sub}"), True))
-    # страховка: старая панч-машина
-    cands.append((_punch(title, cat, tb), False))
-
-    best, best_score = None, -1e9
-    for c, rw in cands:
-        if not c:
-            continue
-        s = _judge(c, title, sub, amt, pct, used, rewrite=rw)
-        if s > best_score:
-            best, best_score = c, s
-    return best, best_score
-
 
 def _find_pct(t):
     """Процент из заголовка в чистом виде."""
@@ -885,3 +892,36 @@ def _guess_subj(title):
             continue
         return w
     return None
+
+# Шапки «разбора» — вайбовые, ротация без повторов подряд
+_POST_HEADERS = [
+    "🚽 Бомжатское чтиво:",
+    "🧻 Новости для сартира (у кого есть квартира):",
+    "💬 Разбор бомжа:",
+    "🗞 Слово бомжа:",
+    "☕ Каша с рынка:",
+    "🚬 Дым под забором:",
+    "🧻 Новости для сартира — у кого есть квартира:",
+    "🚽 Бомжатское чтиво — по краю, но красиво:",
+]
+
+
+def _post_header(st):
+    """Случайная шапка разбора, не как в прошлый раз."""
+    last = st.get("_last_post_header")
+    cands = [h for h in _POST_HEADERS if h != last] or _POST_HEADERS
+    h = random.choice(cands)
+    st["_last_post_header"] = h
+    return h
+
+
+def _maybe_tail(c, cat):
+    """Кандидату без короткого хвоста иногда доклеиваем сленговый панч."""
+    sents = re.split(r"(?<=[.!?…])\s+", c)
+    last = sents[-1] if sents else ""
+    if len(last.split()) <= 3:  # хвост уже есть
+        return c
+    if random.random() < 0.5:
+        tails = _PUNCH_TAILS.get(cat) or _PUNCH_TAILS["misc"]
+        return c + " " + random.choice(tails)
+    return c
