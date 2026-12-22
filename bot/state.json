@@ -153,9 +153,13 @@
     {
      "t": "2026-12-20T12:12:43+00:00",
      "price": 4.5
+    },
+    {
+     "t": "2026-12-22T06:01:23+00:00",
+     "price": 4.2
     }
    ],
-   "last_volume": 192649173
+   "last_volume": 174325728
   },
   "ethena": {
    "history": [
@@ -166,9 +170,13 @@
     {
      "t": "2026-12-20T12:12:43+00:00",
      "price": 0.125597
+    },
+    {
+     "t": "2026-12-22T06:01:23+00:00",
+     "price": 0.118056
     }
    ],
-   "last_volume": 377893209
+   "last_volume": 165237832
   },
   "arbitrum": {
    "history": [
@@ -184,9 +192,13 @@
     {
      "t": "2026-12-20T12:12:43+00:00",
      "price": 0.251903
+    },
+    {
+     "t": "2026-12-22T06:01:23+00:00",
+     "price": 0.240746
     }
    ],
-   "last_volume": 135851491
+   "last_volume": 98796846
   }
  },
  "checked_txs": {},
@@ -194,205 +206,95 @@
  "daily_sent": "2026-12-22",
  "final_sent": "2026-12-20",
  "tg_offset": 227452611,
- "last_run": "2026-12-22T05:31:35+00:00",
+ "last_run": "2026-12-22T06:01:32+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
    "symbol": "DOGE",
-   "first_seen": "2026-12-18T15:25:48+00:00",
-   "last_seen": "2026-12-20T12:12:42+00:00",
-   "first_price": 0.04634852,
-   "last_price": 0.050044,
-   "first_vol": 453906693,
-   "last_vol": 243148256,
-   "vol_ratio_max": 0.06229676773524829
-  },
-  "cardano": {
-   "name": "Cardano",
-   "symbol": "ADA",
-   "first_seen": "2026-12-18T15:25:48+00:00",
-   "last_seen": "2026-12-20T12:12:42+00:00",
-   "first_price": 0.127901,
-   "last_price": 0.132482,
-   "first_vol": 211473508,
-   "last_vol": 152880993,
-   "vol_ratio_max": 0.04779741944321252
+   "first_seen": "2026-12-22T06:01:22+00:00",
+   "last_seen": "2026-12-22T06:01:22+00:00",
+   "first_price": 0.04712681,
+   "last_price": 0.04712681,
+   "first_vol": 295542579,
+   "last_vol": 295542579,
+   "vol_ratio_max": 0.039894521016381954
   },
   "litecoin": {
    "name": "Litecoin",
    "symbol": "LTC",
-   "first_seen": "2026-12-18T15:25:48+00:00",
-   "last_seen": "2026-12-20T12:12:42+00:00",
-   "first_price": 40.84,
-   "last_price": 42.75,
-   "first_vol": 210149491,
-   "last_vol": 161794610,
-   "vol_ratio_max": 0.0686027695682712
+   "first_seen": "2026-12-22T06:01:22+00:00",
+   "last_seen": "2026-12-22T06:01:22+00:00",
+   "first_price": 41.34,
+   "last_price": 41.34,
+   "first_vol": 165601562,
+   "last_vol": 165601562,
+   "vol_ratio_max": 0.051394909121633796
   },
   "near": {
    "name": "NEAR Protocol",
    "symbol": "NEAR",
-   "first_seen": "2026-12-18T15:25:48+00:00",
-   "last_seen": "2026-12-20T12:12:42+00:00",
-   "first_price": 2.29,
-   "last_price": 2.36,
-   "first_vol": 239860174,
-   "last_vol": 202203972,
-   "vol_ratio_max": 0.0913724612488715
+   "first_seen": "2026-12-22T06:01:22+00:00",
+   "last_seen": "2026-12-22T06:01:22+00:00",
+   "first_price": 2.1,
+   "last_price": 2.1,
+   "first_vol": 182407543,
+   "last_vol": 182407543,
+   "vol_ratio_max": 0.06595776624130055
   },
   "avalanche-2": {
    "name": "Avalanche",
    "symbol": "AVAX",
-   "first_seen": "2026-12-18T15:25:48+00:00",
-   "last_seen": "2026-12-20T12:12:42+00:00",
-   "first_price": 5.95,
-   "last_price": 6.04,
-   "first_vol": 136118717,
-   "last_vol": 93024667,
-   "vol_ratio_max": 0.051957221627233485
-  },
-  "uniswap": {
-   "name": "Uniswap",
-   "symbol": "UNI",
-   "first_seen": "2026-12-18T15:25:48+00:00",
-   "last_seen": "2026-12-20T12:12:42+00:00",
-   "first_price": 4.08,
-   "last_price": 4.5,
-   "first_vol": 167919304,
-   "last_vol": 192649173,
-   "vol_ratio_max": 0.11534074146232008
-  },
-  "sui": {
-   "name": "Sui",
-   "symbol": "SUI",
-   "first_seen": "2026-12-18T15:25:48+00:00",
-   "last_seen": "2026-12-20T12:12:42+00:00",
-   "first_price": 0.571841,
-   "last_price": 0.594253,
-   "first_vol": 186775555,
-   "last_vol": 202330192,
-   "vol_ratio_max": 0.09450480983325692
+   "first_seen": "2026-12-22T06:01:22+00:00",
+   "last_seen": "2026-12-22T06:01:22+00:00",
+   "first_price": 5.65,
+   "last_price": 5.65,
+   "first_vol": 106999813,
+   "last_vol": 106999813,
+   "vol_ratio_max": 0.04236563165289067
   },
   "pepe": {
    "name": "Pepe",
    "symbol": "PEPE",
-   "first_seen": "2026-12-18T15:25:48+00:00",
-   "last_seen": "2026-12-20T12:12:42+00:00",
-   "first_price": 3.78e-06,
-   "last_price": 4.08e-06,
-   "first_vol": 266173762,
-   "last_vol": 175807512,
-   "vol_ratio_max": 0.21844653645824733
+   "first_seen": "2026-12-22T06:01:22+00:00",
+   "last_seen": "2026-12-22T06:01:22+00:00",
+   "first_price": 3.87e-06,
+   "last_price": 3.87e-06,
+   "first_vol": 157238522,
+   "last_vol": 157238522,
+   "vol_ratio_max": 0.09655450087562166
   },
   "ethena": {
    "name": "Ethena",
    "symbol": "ENA",
-   "first_seen": "2026-12-18T15:25:48+00:00",
-   "last_seen": "2026-12-20T12:12:42+00:00",
-   "first_price": 0.113813,
-   "last_price": 0.125597,
-   "first_vol": 280269302,
-   "last_vol": 377893209,
-   "vol_ratio_max": 0.22137705523020645
-  },
-  "aave": {
-   "name": "Aave",
-   "symbol": "AAVE",
-   "first_seen": "2026-12-18T15:25:48+00:00",
-   "last_seen": "2026-12-20T12:12:42+00:00",
-   "first_price": 92.92,
-   "last_price": 95.62,
-   "first_vol": 110664904,
-   "last_vol": 79863464,
-   "vol_ratio_max": 0.0936817576822586
-  },
-  "ondo-finance": {
-   "name": "Ondo",
-   "symbol": "ONDO",
-   "first_seen": "2026-12-18T15:25:48+00:00",
-   "last_seen": "2026-12-20T12:12:42+00:00",
-   "first_price": 0.206732,
-   "last_price": 0.217735,
-   "first_vol": 49912655,
-   "last_vol": 38815373,
-   "vol_ratio_max": 0.07132831179473419
+   "first_seen": "2026-12-22T06:01:22+00:00",
+   "last_seen": "2026-12-22T06:01:22+00:00",
+   "first_price": 0.118056,
+   "last_price": 0.118056,
+   "first_vol": 165237832,
+   "last_vol": 165237832,
+   "vol_ratio_max": 0.10305730986479703
   },
   "polkadot": {
    "name": "Polkadot",
    "symbol": "DOT",
-   "first_seen": "2026-12-18T15:25:48+00:00",
-   "last_seen": "2026-12-20T12:12:42+00:00",
-   "first_price": 0.574871,
-   "last_price": 0.592264,
-   "first_vol": 61081625,
-   "last_vol": 38270683,
-   "vol_ratio_max": 0.0618727441999444
-  },
-  "algorand": {
-   "name": "Algorand",
-   "symbol": "ALGO",
-   "first_seen": "2026-12-18T15:25:48+00:00",
-   "last_seen": "2026-12-20T12:12:42+00:00",
-   "first_price": 0.103053,
-   "last_price": 0.108498,
-   "first_vol": 71154337,
-   "last_vol": 48849603,
-   "vol_ratio_max": 0.07597374147067354
+   "first_seen": "2026-12-22T06:01:22+00:00",
+   "last_seen": "2026-12-22T06:01:22+00:00",
+   "first_price": 0.540712,
+   "last_price": 0.540712,
+   "first_vol": 43952520,
+   "last_vol": 43952520,
+   "vol_ratio_max": 0.04732292079029437
   },
   "worldcoin-wld": {
    "name": "Worldcoin",
    "symbol": "WLD",
-   "first_seen": "2026-12-18T15:25:48+00:00",
-   "last_seen": "2026-12-20T12:12:42+00:00",
-   "first_price": 0.221365,
-   "last_price": 0.251903,
-   "first_vol": 218166455,
-   "last_vol": 135851491,
-   "vol_ratio_max": 0.2569064035904231
-  },
-  "internet-computer": {
-   "name": "Internet Computer",
-   "symbol": "ICP",
-   "first_seen": "2026-12-18T15:25:48+00:00",
-   "last_seen": "2026-12-19T12:30:31+00:00",
-   "first_price": 1.46,
-   "last_price": 1.55,
-   "first_vol": 29453435,
-   "last_vol": 28005042,
-   "vol_ratio_max": 0.03595114864603679
-  },
-  "arbitrum": {
-   "name": "Arbitrum",
-   "symbol": "ARB",
-   "first_seen": "2026-12-18T15:25:48+00:00",
-   "last_seen": "2026-12-20T12:12:42+00:00",
-   "first_price": 0.105888,
-   "last_price": 0.11229,
-   "first_vol": 97499196,
-   "last_vol": 111211103,
-   "vol_ratio_max": 0.13746008765241394
-  },
-  "jupiter-exchange-solana": {
-   "name": "Jupiter",
-   "symbol": "JUP",
-   "first_seen": "2026-12-18T15:25:48+00:00",
-   "last_seen": "2026-12-20T12:12:42+00:00",
-   "first_price": 0.195091,
-   "last_price": 0.198124,
-   "first_vol": 31684825,
-   "last_vol": 23840227,
-   "vol_ratio_max": 0.049587770173405765
-  },
-  "polygon-ecosystem-token": {
-   "name": "POL (ex-MATIC)",
-   "symbol": "POL",
-   "first_seen": "2026-12-18T15:25:48+00:00",
-   "last_seen": "2026-12-20T12:12:42+00:00",
-   "first_price": 0.059567,
-   "last_price": 0.059125,
-   "first_vol": 36706276,
-   "last_vol": 22051547,
-   "vol_ratio_max": 0.06275841650339091
+   "first_seen": "2026-12-22T06:01:22+00:00",
+   "last_seen": "2026-12-22T06:01:22+00:00",
+   "first_price": 0.240746,
+   "last_price": 0.240746,
+   "first_vol": 98796846,
+   "last_vol": 98796846,
+   "vol_ratio_max": 0.1068993500080479
   },
   "mantle": {
    "name": "Mantle",
@@ -408,101 +310,57 @@
   "render-token": {
    "name": "Render",
    "symbol": "RENDER",
-   "first_seen": "2026-12-18T15:25:48+00:00",
-   "last_seen": "2026-12-19T12:30:31+00:00",
-   "first_price": 1.042,
-   "last_price": 1.085,
-   "first_vol": 23628996,
-   "last_vol": 22441801,
-   "vol_ratio_max": 0.04074312928453201
-  },
-  "cosmos": {
-   "name": "Cosmos Hub",
-   "symbol": "ATOM",
-   "first_seen": "2026-12-18T15:25:48+00:00",
-   "last_seen": "2026-12-20T12:12:42+00:00",
-   "first_price": 0.938919,
-   "last_price": 0.969665,
-   "first_vol": 22799003,
-   "last_vol": 16287221,
-   "vol_ratio_max": 0.04431602907470118
-  },
-  "injective-protocol": {
-   "name": "Injective",
-   "symbol": "INJ",
-   "first_seen": "2026-12-18T15:25:48+00:00",
-   "last_seen": "2026-12-20T12:12:42+00:00",
-   "first_price": 4.82,
-   "last_price": 5.06,
-   "first_vol": 49644110,
-   "last_vol": 41161524,
-   "vol_ratio_max": 0.11405439064624669
-  },
-  "pancakeswap-token": {
-   "name": "PancakeSwap",
-   "symbol": "CAKE",
-   "first_seen": "2026-12-18T15:25:48+00:00",
-   "last_seen": "2026-12-20T12:12:42+00:00",
-   "first_price": 1.41,
-   "last_price": 1.43,
-   "first_vol": 25768047,
-   "last_vol": 19009534,
-   "vol_ratio_max": 0.05461010060415535
+   "first_seen": "2026-12-22T06:01:22+00:00",
+   "last_seen": "2026-12-22T06:01:22+00:00",
+   "first_price": 0.989199,
+   "last_price": 0.989199,
+   "first_vol": 16769170,
+   "last_vol": 16769170,
+   "vol_ratio_max": 0.03046448913184691
   },
   "layerzero": {
    "name": "LayerZero",
    "symbol": "ZRO",
-   "first_seen": "2026-12-18T15:25:48+00:00",
-   "last_seen": "2026-12-20T12:12:42+00:00",
-   "first_price": 0.658391,
-   "last_price": 0.707802,
-   "first_vol": 32368333,
-   "last_vol": 19619322,
-   "vol_ratio_max": 0.07501005167918776
+   "first_seen": "2026-12-22T06:01:22+00:00",
+   "last_seen": "2026-12-22T06:01:22+00:00",
+   "first_price": 0.639838,
+   "last_price": 0.639838,
+   "first_vol": 21677887,
+   "last_vol": 21677887,
+   "vol_ratio_max": 0.051693459914341024
   },
   "ether-fi": {
    "name": "Ether.fi",
    "symbol": "ETHFI",
-   "first_seen": "2026-12-18T15:25:48+00:00",
-   "last_seen": "2026-12-19T12:30:31+00:00",
-   "first_price": 0.376322,
-   "last_price": 0.3844,
-   "first_vol": 16772148,
-   "last_vol": 12529071,
-   "vol_ratio_max": 0.04463400642605864
+   "first_seen": "2026-12-22T06:01:22+00:00",
+   "last_seen": "2026-12-22T06:01:22+00:00",
+   "first_price": 0.350714,
+   "last_price": 0.350714,
+   "first_vol": 11522537,
+   "last_vol": 11522537,
+   "vol_ratio_max": 0.032900931252550634
   },
   "filecoin": {
    "name": "Filecoin",
    "symbol": "FIL",
-   "first_seen": "2026-12-18T15:25:48+00:00",
-   "last_seen": "2026-12-20T12:12:42+00:00",
-   "first_price": 0.426094,
-   "last_price": 0.454433,
-   "first_vol": 93139435,
-   "last_vol": 30475889,
-   "vol_ratio_max": 0.2546049398786178
-  },
-  "bittorrent": {
-   "name": "BitTorrent",
-   "symbol": "BTT",
-   "first_seen": "2026-12-18T15:25:48+00:00",
-   "last_seen": "2026-12-19T12:30:31+00:00",
-   "first_price": 3.72649e-07,
-   "last_price": 3.77901e-07,
-   "first_vol": 14393656,
-   "last_vol": 15058645,
-   "vol_ratio_max": 0.041149637861123606
+   "first_seen": "2026-12-22T06:01:22+00:00",
+   "last_seen": "2026-12-22T06:01:22+00:00",
+   "first_price": 0.42781,
+   "last_price": 0.42781,
+   "first_vol": 31924950,
+   "last_vol": 31924950,
+   "vol_ratio_max": 0.08671984077576668
   },
   "dash": {
    "name": "Dash",
    "symbol": "DASH",
-   "first_seen": "2026-12-18T15:25:48+00:00",
-   "last_seen": "2026-12-20T12:12:42+00:00",
-   "first_price": 28.03,
-   "last_price": 28.8,
-   "first_vol": 28038546,
-   "last_vol": 21551063,
-   "vol_ratio_max": 0.0777337060933608
+   "first_seen": "2026-12-22T06:01:22+00:00",
+   "last_seen": "2026-12-22T06:01:22+00:00",
+   "first_price": 27.29,
+   "last_price": 27.29,
+   "first_vol": 19184909,
+   "last_vol": 19184909,
+   "vol_ratio_max": 0.05455514549411617
   },
   "blockstack": {
    "name": "Stacks",
@@ -515,27 +373,16 @@
    "last_vol": 17163433,
    "vol_ratio_max": 0.06021466614729226
   },
-  "starknet": {
-   "name": "Starknet",
-   "symbol": "STRK",
-   "first_seen": "2026-12-18T15:25:48+00:00",
-   "last_seen": "2026-12-20T12:12:42+00:00",
-   "first_price": 0.04135771,
-   "last_price": 0.04972741,
-   "first_vol": 109477540,
-   "last_vol": 149391402,
-   "vol_ratio_max": 0.37205502341056873
-  },
   "raydium": {
    "name": "Raydium",
    "symbol": "RAY",
-   "first_seen": "2026-12-18T15:25:48+00:00",
-   "last_seen": "2026-12-19T12:30:31+00:00",
-   "first_price": 1.22,
-   "last_price": 1.3,
-   "first_vol": 18135817,
-   "last_vol": 14381894,
-   "vol_ratio_max": 0.055011813645321817
+   "first_seen": "2026-12-22T06:01:22+00:00",
+   "last_seen": "2026-12-22T06:01:22+00:00",
+   "first_price": 1.19,
+   "last_price": 1.19,
+   "first_vol": 9850309,
+   "last_vol": 9850309,
+   "vol_ratio_max": 0.030665247924067534
   },
   "pyth-network": {
    "name": "Pyth Network",
@@ -551,167 +398,79 @@
   "aptos": {
    "name": "Aptos",
    "symbol": "APT",
-   "first_seen": "2026-12-18T15:25:48+00:00",
-   "last_seen": "2026-12-20T12:12:42+00:00",
-   "first_price": 0.349548,
-   "last_price": 0.362032,
-   "first_vol": 18920767,
-   "last_vol": 12671792,
-   "vol_ratio_max": 0.06491768075061499
+   "first_seen": "2026-12-22T06:01:22+00:00",
+   "last_seen": "2026-12-22T06:01:22+00:00",
+   "first_price": 0.339268,
+   "last_price": 0.339268,
+   "first_vol": 12098325,
+   "last_vol": 12098325,
+   "vol_ratio_max": 0.03983181430360482
   },
   "official-trump": {
    "name": "Official Trump",
    "symbol": "TRUMP",
-   "first_seen": "2026-12-18T15:25:48+00:00",
-   "last_seen": "2026-12-20T12:12:42+00:00",
-   "first_price": 0.747437,
-   "last_price": 0.749626,
-   "first_vol": 90934495,
-   "last_vol": 41355785,
-   "vol_ratio_max": 0.34380563904267253
-  },
-  "sun-token": {
-   "name": "Sun Token",
-   "symbol": "SUN",
-   "first_seen": "2026-12-18T15:25:48+00:00",
-   "last_seen": "2026-12-20T12:12:42+00:00",
-   "first_price": 0.01301502,
-   "last_price": 0.01309343,
-   "first_vol": 12134049,
-   "last_vol": 7850897,
-   "vol_ratio_max": 0.04905855472772916
-  },
-  "celestia": {
-   "name": "Celestia",
-   "symbol": "TIA",
-   "first_seen": "2026-12-18T15:25:48+00:00",
-   "last_seen": "2026-12-20T12:12:42+00:00",
-   "first_price": 0.243892,
-   "last_price": 0.248278,
-   "first_vol": 18079458,
-   "last_vol": 12402824,
-   "vol_ratio_max": 0.07412601729374928
-  },
-  "grass": {
-   "name": "Grass",
-   "symbol": "GRASS",
-   "first_seen": "2026-12-18T15:25:48+00:00",
-   "last_seen": "2026-12-20T12:12:42+00:00",
-   "first_price": 0.294194,
-   "last_price": 0.310266,
-   "first_vol": 10579931,
-   "last_vol": 8677624,
-   "vol_ratio_max": 0.052737560295787925
+   "first_seen": "2026-12-22T06:01:22+00:00",
+   "last_seen": "2026-12-22T06:01:22+00:00",
+   "first_price": 0.712582,
+   "last_price": 0.712582,
+   "first_vol": 50111226,
+   "last_vol": 50111226,
+   "vol_ratio_max": 0.19080632624581897
   },
   "beam-2": {
    "name": "Beam",
    "symbol": "BEAM",
-   "first_seen": "2026-12-18T15:25:48+00:00",
-   "last_seen": "2026-12-19T12:30:31+00:00",
-   "first_price": 0.00364119,
-   "last_price": 0.00351349,
-   "first_vol": 16941705,
-   "last_vol": 7054879,
-   "vol_ratio_max": 0.08093786499440833
-  },
-  "curve-dao-token": {
-   "name": "Curve DAO",
-   "symbol": "CRV",
-   "first_seen": "2026-12-18T15:25:48+00:00",
-   "last_seen": "2026-12-20T12:12:42+00:00",
-   "first_price": 0.129935,
-   "last_price": 0.133645,
-   "first_vol": 26520078,
-   "last_vol": 17665071,
-   "vol_ratio_max": 0.1278800829362585
-  },
-  "fetch-ai": {
-   "name": "Artificial Superintelligence Alliance",
-   "symbol": "FET",
-   "first_seen": "2026-12-18T15:25:48+00:00",
-   "last_seen": "2026-12-20T12:12:42+00:00",
-   "first_price": 0.088716,
-   "last_price": 0.083064,
-   "first_vol": 60324770,
-   "last_vol": 85339700,
-   "vol_ratio_max": 0.44436605902822435
-  },
-  "pudgy-penguins": {
-   "name": "Pudgy Penguins",
-   "symbol": "PENGU",
-   "first_seen": "2026-12-18T15:25:48+00:00",
-   "last_seen": "2026-12-20T12:12:42+00:00",
-   "first_price": 0.00325364,
-   "last_price": 0.0033258,
-   "first_vol": 20085338,
-   "last_vol": 11716654,
-   "vol_ratio_max": 0.10973396793446538
-  },
-  "sei-network": {
-   "name": "Sei",
-   "symbol": "SEI",
-   "first_seen": "2026-12-18T15:25:48+00:00",
-   "last_seen": "2026-12-20T12:12:42+00:00",
-   "first_price": 0.03018657,
-   "last_price": 0.03080843,
-   "first_vol": 17006041,
-   "last_vol": 14064995,
-   "vol_ratio_max": 0.08682173465013689
+   "first_seen": "2026-12-22T06:01:22+00:00",
+   "last_seen": "2026-12-22T06:01:22+00:00",
+   "first_price": 0.00345299,
+   "last_price": 0.00345299,
+   "first_vol": 7510145,
+   "last_vol": 7510145,
+   "vol_ratio_max": 0.03783678833555549
   },
   "falcon-finance-ff": {
    "name": "Falcon Finance",
    "symbol": "FF",
-   "first_seen": "2026-12-18T15:25:48+00:00",
-   "last_seen": "2026-12-20T12:12:42+00:00",
-   "first_price": 0.051015,
-   "last_price": 0.04940963,
-   "first_vol": 18702082,
-   "last_vol": 13673381,
-   "vol_ratio_max": 0.24882622016394298
-  },
-  "virtual-protocol": {
-   "name": "Virtuals Protocol",
-   "symbol": "VIRTUAL",
-   "first_seen": "2026-12-18T15:25:48+00:00",
-   "last_seen": "2026-12-20T12:12:42+00:00",
-   "first_price": 0.275452,
-   "last_price": 0.311969,
-   "first_vol": 13005182,
-   "last_vol": 22824001,
-   "vol_ratio_max": 0.2673299637899382
+   "first_seen": "2026-12-22T06:01:22+00:00",
+   "last_seen": "2026-12-22T06:01:22+00:00",
+   "first_price": 0.04334356,
+   "last_price": 0.04334356,
+   "first_vol": 7021566,
+   "last_vol": 7021566,
+   "vol_ratio_max": 0.04320944547199545
   },
   "world-liberty-financial": {
    "name": "World Liberty Financial",
    "symbol": "WLFI",
-   "first_seen": "2026-12-18T15:25:48+00:00",
-   "last_seen": "2026-12-20T12:12:42+00:00",
-   "first_price": 0.00675261,
-   "last_price": 0.006835,
-   "first_vol": 24630234,
-   "last_vol": 27670244,
-   "vol_ratio_max": 0.15172375084914105
+   "first_seen": "2026-12-22T06:01:22+00:00",
+   "last_seen": "2026-12-22T06:01:22+00:00",
+   "first_price": 0.00609229,
+   "last_price": 0.00609229,
+   "first_vol": 16606342,
+   "last_vol": 16606342,
+   "vol_ratio_max": 0.10222540480081883
   },
   "lido-dao": {
    "name": "Lido DAO",
    "symbol": "LDO",
-   "first_seen": "2026-12-18T15:25:48+00:00",
-   "last_seen": "2026-12-20T12:12:42+00:00",
-   "first_price": 0.207467,
-   "last_price": 0.223113,
-   "first_vol": 23040991,
-   "last_vol": 12576682,
-   "vol_ratio_max": 0.13495588113576162
+   "first_seen": "2026-12-22T06:01:22+00:00",
+   "last_seen": "2026-12-22T06:01:22+00:00",
+   "first_price": 0.198622,
+   "last_price": 0.198622,
+   "first_vol": 11893510,
+   "last_vol": 11893510,
+   "vol_ratio_max": 0.07280130703990771
   },
   "bonk": {
    "name": "Bonk",
    "symbol": "BONK",
-   "first_seen": "2026-12-18T15:25:48+00:00",
-   "last_seen": "2026-12-20T12:12:42+00:00",
-   "first_price": 1.92e-06,
-   "last_price": 2.01e-06,
-   "first_vol": 20259910,
-   "last_vol": 14135407,
-   "vol_ratio_max": 0.12056526626857696
+   "first_seen": "2026-12-22T06:01:22+00:00",
+   "last_seen": "2026-12-22T06:01:22+00:00",
+   "first_price": 1.89e-06,
+   "last_price": 1.89e-06,
+   "first_vol": 13507346,
+   "last_vol": 13507346,
+   "vol_ratio_max": 0.08140207876069809
   },
   "conflux-token": {
    "name": "Conflux",
@@ -724,159 +483,82 @@
    "last_vol": 5076918,
    "vol_ratio_max": 0.03321661663610797
   },
-  "pendle": {
-   "name": "Pendle",
-   "symbol": "PENDLE",
-   "first_seen": "2026-12-18T15:25:48+00:00",
-   "last_seen": "2026-12-20T12:12:42+00:00",
-   "first_price": 0.876692,
-   "last_price": 0.931485,
-   "first_vol": 25517652,
-   "last_vol": 23645870,
-   "vol_ratio_max": 0.17527094389925843
-  },
   "floki": {
    "name": "FLOKI",
    "symbol": "FLOKI",
-   "first_seen": "2026-12-18T15:25:48+00:00",
-   "last_seen": "2026-12-20T12:12:42+00:00",
-   "first_price": 1.538e-05,
-   "last_price": 1.59e-05,
-   "first_vol": 57576286,
-   "last_vol": 11771356,
-   "vol_ratio_max": 0.41577636503865867
-  },
-  "optimism": {
-   "name": "Optimism",
-   "symbol": "OP",
-   "first_seen": "2026-12-18T15:25:48+00:00",
-   "last_seen": "2026-12-20T12:12:42+00:00",
-   "first_price": 0.064266,
-   "last_price": 0.061619,
-   "first_vol": 23802622,
-   "last_vol": 21291819,
-   "vol_ratio_max": 0.17216961168940498
-  },
-  "thorchain": {
-   "name": "THORChain",
-   "symbol": "RUNE",
-   "first_seen": "2026-12-18T15:25:48+00:00",
-   "last_seen": "2026-12-20T12:12:42+00:00",
-   "first_price": 0.435622,
-   "last_price": 0.458855,
-   "first_vol": 70877232,
-   "last_vol": 50477293,
-   "vol_ratio_max": 0.49512674751272395
-  },
-  "soon-2": {
-   "name": "SOON",
-   "symbol": "SOON",
-   "first_seen": "2026-12-18T15:25:48+00:00",
-   "last_seen": "2026-12-20T12:12:42+00:00",
-   "first_price": 0.21082,
-   "last_price": 0.202895,
-   "first_vol": 5751081,
-   "last_vol": 5036941,
-   "vol_ratio_max": 0.043800623074563755
+   "first_seen": "2026-12-22T06:01:22+00:00",
+   "last_seen": "2026-12-22T06:01:22+00:00",
+   "first_price": 1.501e-05,
+   "last_price": 1.501e-05,
+   "first_vol": 7487972,
+   "last_vol": 7487972,
+   "vol_ratio_max": 0.05171445524709063
   },
   "jasmycoin": {
    "name": "JasmyCoin",
    "symbol": "JASMY",
-   "first_seen": "2026-12-18T15:25:48+00:00",
-   "last_seen": "2026-12-20T12:12:42+00:00",
-   "first_price": 0.00281118,
-   "last_price": 0.00277501,
-   "first_vol": 5688534,
-   "last_vol": 4208524,
-   "vol_ratio_max": 0.040925056284835594
-  },
-  "arweave": {
-   "name": "Arweave",
-   "symbol": "AR",
-   "first_seen": "2026-12-18T15:25:48+00:00",
-   "last_seen": "2026-12-20T12:12:42+00:00",
-   "first_price": 1.9,
-   "last_price": 2.17,
-   "first_vol": 4252440,
-   "last_vol": 6569532,
-   "vol_ratio_max": 0.061640086024362425
+   "first_seen": "2026-12-22T06:01:22+00:00",
+   "last_seen": "2026-12-22T06:01:22+00:00",
+   "first_price": 0.00259948,
+   "last_price": 0.00259948,
+   "first_vol": 4326727,
+   "last_vol": 4326727,
+   "vol_ratio_max": 0.03366141762300325
   },
   "ethereum-name-service": {
    "name": "Ethereum Name Service",
    "symbol": "ENS",
-   "first_seen": "2026-12-18T15:25:48+00:00",
-   "last_seen": "2026-12-20T12:12:42+00:00",
-   "first_price": 2.9,
-   "last_price": 2.98,
-   "first_vol": 7879789,
-   "last_vol": 4336513,
-   "vol_ratio_max": 0.06426927845738378
-  },
-  "plasma": {
-   "name": "Plasma",
-   "symbol": "XPL",
-   "first_seen": "2026-12-18T15:25:48+00:00",
-   "last_seen": "2026-12-20T12:12:42+00:00",
-   "first_price": 0.02454684,
-   "last_price": 0.0257112,
-   "first_vol": 34677302,
-   "last_vol": 24122177,
-   "vol_ratio_max": 0.3077272630131789
+   "first_seen": "2026-12-22T06:01:22+00:00",
+   "last_seen": "2026-12-22T06:01:22+00:00",
+   "first_price": 2.81,
+   "last_price": 2.81,
+   "first_vol": 5401650,
+   "last_vol": 5401650,
+   "vol_ratio_max": 0.04555720685594869
   },
   "iota": {
    "name": "IOTA",
    "symbol": "IOTA",
-   "first_seen": "2026-12-18T15:25:48+00:00",
-   "last_seen": "2026-12-20T12:12:42+00:00",
-   "first_price": 0.02420213,
-   "last_price": 0.02461255,
-   "first_vol": 5870346,
-   "last_vol": 3921287,
-   "vol_ratio_max": 0.08556497251171276
+   "first_seen": "2026-12-22T06:01:22+00:00",
+   "last_seen": "2026-12-22T06:01:22+00:00",
+   "first_price": 0.0230327,
+   "last_price": 0.0230327,
+   "first_vol": 4309490,
+   "last_vol": 4309490,
+   "vol_ratio_max": 0.03906115350251377
   },
   "dogwifcoin": {
    "name": "dogwifhat",
    "symbol": "WIF",
-   "first_seen": "2026-12-18T15:25:48+00:00",
-   "last_seen": "2026-12-20T12:12:42+00:00",
-   "first_price": 0.112547,
-   "last_price": 0.116407,
-   "first_vol": 38170806,
-   "last_vol": 29450897,
-   "vol_ratio_max": 0.3395201215237558
-  },
-  "sonic-3": {
-   "name": "Sonic",
-   "symbol": "S",
-   "first_seen": "2026-12-18T15:25:48+00:00",
-   "last_seen": "2026-12-20T12:12:42+00:00",
-   "first_price": 0.02547973,
-   "last_price": 0.02537721,
-   "first_vol": 17263278,
-   "last_vol": 11573225,
-   "vol_ratio_max": 0.15462977080426626
+   "first_seen": "2026-12-22T06:01:22+00:00",
+   "last_seen": "2026-12-22T06:01:22+00:00",
+   "first_price": 0.104983,
+   "last_price": 0.104983,
+   "first_vol": 23782227,
+   "last_vol": 23782227,
+   "vol_ratio_max": 0.2267287907665691
   },
   "compound-governance-token": {
    "name": "Compound",
    "symbol": "COMP",
-   "first_seen": "2026-12-18T15:25:48+00:00",
-   "last_seen": "2026-12-20T12:12:42+00:00",
-   "first_price": 10.05,
-   "last_price": 10.07,
-   "first_vol": 12656750,
-   "last_vol": 11034667,
-   "vol_ratio_max": 0.13875151405443936
+   "first_seen": "2026-12-22T06:01:22+00:00",
+   "last_seen": "2026-12-22T06:01:22+00:00",
+   "first_price": 9.33,
+   "last_price": 9.33,
+   "first_vol": 9646744,
+   "last_vol": 9646744,
+   "vol_ratio_max": 0.10343817923986437
   },
   "decentraland": {
    "name": "Decentraland",
    "symbol": "MANA",
-   "first_seen": "2026-12-18T15:25:48+00:00",
-   "last_seen": "2026-12-20T12:12:42+00:00",
-   "first_price": 0.04916081,
-   "last_price": 0.04962626,
-   "first_vol": 6611244,
-   "last_vol": 4358521,
-   "vol_ratio_max": 0.06867434680885641
+   "first_seen": "2026-12-22T06:01:22+00:00",
+   "last_seen": "2026-12-22T06:01:22+00:00",
+   "first_price": 0.04599412,
+   "last_price": 0.04599412,
+   "first_vol": 5209867,
+   "last_vol": 5209867,
+   "vol_ratio_max": 0.05782011877199274
   },
   "instadapp": {
    "name": "Fluid",
@@ -892,57 +574,24 @@
   "pons": {
    "name": "Pons",
    "symbol": "PONS",
-   "first_seen": "2026-12-18T15:25:48+00:00",
-   "last_seen": "2026-12-18T21:00:34+00:00",
-   "first_price": 0.142249,
-   "last_price": 0.142076,
-   "first_vol": 21800011,
-   "last_vol": 19887709,
-   "vol_ratio_max": 0.23000868155724535
-  },
-  "vaulta": {
-   "name": "Vaulta",
-   "symbol": "A",
-   "first_seen": "2026-12-18T15:25:48+00:00",
-   "last_seen": "2026-12-20T12:12:42+00:00",
-   "first_price": 0.055883,
-   "last_price": 0.055351,
-   "first_vol": 4838575,
-   "last_vol": 3630399,
-   "vol_ratio_max": 0.05765225793256991
-  },
-  "axie-infinity": {
-   "name": "Axie Infinity",
-   "symbol": "AXS",
-   "first_seen": "2026-12-18T15:25:48+00:00",
-   "last_seen": "2026-12-20T12:12:42+00:00",
-   "first_price": 0.533249,
-   "last_price": 0.530269,
-   "first_vol": 15990970,
-   "last_vol": 10071295,
-   "vol_ratio_max": 0.17332254006349088
+   "first_seen": "2026-12-22T06:01:22+00:00",
+   "last_seen": "2026-12-22T06:01:22+00:00",
+   "first_price": 0.135313,
+   "last_price": 0.135313,
+   "first_vol": 14776395,
+   "last_vol": 14776395,
+   "vol_ratio_max": 0.1640009820261904
   },
   "basic-attention-token": {
    "name": "Basic Attention",
    "symbol": "BAT",
-   "first_seen": "2026-12-18T15:25:48+00:00",
-   "last_seen": "2026-12-20T12:12:42+00:00",
-   "first_price": 0.062308,
-   "last_price": 0.06568,
-   "first_vol": 7728356,
-   "last_vol": 5796347,
-   "vol_ratio_max": 0.11881602067477683
-  },
-  "ecash": {
-   "name": "eCash",
-   "symbol": "XEC",
-   "first_seen": "2026-12-18T15:25:48+00:00",
-   "last_seen": "2026-12-19T12:30:31+00:00",
-   "first_price": 4.43e-06,
-   "last_price": 4.58e-06,
-   "first_vol": 3048216,
-   "last_vol": 2952198,
-   "vol_ratio_max": 0.03422529033351597
+   "first_seen": "2026-12-22T06:01:22+00:00",
+   "last_seen": "2026-12-22T06:01:22+00:00",
+   "first_price": 0.060204,
+   "last_price": 0.060204,
+   "first_vol": 5028926,
+   "last_vol": 5028926,
+   "vol_ratio_max": 0.05584468229316187
   },
   "chainlink": {
    "name": "Chainlink",
@@ -1031,36 +680,603 @@
    "first_vol": 30442980,
    "last_vol": 30442980,
    "vol_ratio_max": 0.3319812636949313
+  },
+  "bitcoin-cash": {
+   "name": "Bitcoin Cash",
+   "symbol": "BCH",
+   "first_seen": "2026-12-22T06:01:22+00:00",
+   "last_seen": "2026-12-22T06:01:22+00:00",
+   "first_price": 179.61,
+   "last_price": 179.61,
+   "first_vol": 111983168,
+   "last_vol": 111983168,
+   "vol_ratio_max": 0.03096980422068961
+  },
+  "kucoin-shares": {
+   "name": "KuCoin",
+   "symbol": "KCS",
+   "first_seen": "2026-12-22T06:01:22+00:00",
+   "last_seen": "2026-12-22T06:01:22+00:00",
+   "first_price": 2.44,
+   "last_price": 2.44,
+   "first_vol": 12702624,
+   "last_vol": 12702624,
+   "vol_ratio_max": 0.03732593121625441
+  },
+  "bitcoin-cash-sv": {
+   "name": "Bitcoin SV",
+   "symbol": "BSV",
+   "first_seen": "2026-12-22T06:01:22+00:00",
+   "last_seen": "2026-12-22T06:01:22+00:00",
+   "first_price": 13.37,
+   "last_price": 13.37,
+   "first_vol": 8292007,
+   "last_vol": 8292007,
+   "vol_ratio_max": 0.030887562676704686
+  },
+  "tezos": {
+   "name": "Tezos",
+   "symbol": "XTZ",
+   "first_seen": "2026-12-22T06:01:22+00:00",
+   "last_seen": "2026-12-22T06:01:22+00:00",
+   "first_price": 0.18037,
+   "last_price": 0.18037,
+   "first_vol": 9485123,
+   "last_vol": 9485123,
+   "vol_ratio_max": 0.04757476044675777
+  },
+  "terra-luna": {
+   "name": "Terra Luna Classic",
+   "symbol": "LUNC",
+   "first_seen": "2026-12-22T06:01:22+00:00",
+   "last_seen": "2026-12-22T06:01:22+00:00",
+   "first_price": 3.596e-05,
+   "last_price": 3.596e-05,
+   "first_vol": 6137758,
+   "last_vol": 6137758,
+   "vol_ratio_max": 0.03090312246877248
+  },
+  "chain-2": {
+   "name": "Onyxcoin",
+   "symbol": "XCN",
+   "first_seen": "2026-12-22T06:01:22+00:00",
+   "last_seen": "2026-12-22T06:01:22+00:00",
+   "first_price": 0.00251357,
+   "last_price": 0.00251357,
+   "first_vol": 4983779,
+   "last_vol": 4983779,
+   "vol_ratio_max": 0.05009007165127595
+  },
+  "trust-wallet-token": {
+   "name": "Trust Wallet",
+   "symbol": "TWT",
+   "first_seen": "2026-12-22T06:01:22+00:00",
+   "last_seen": "2026-12-22T06:01:22+00:00",
+   "first_price": 0.238352,
+   "last_price": 0.238352,
+   "first_vol": 4601260,
+   "last_vol": 4601260,
+   "vol_ratio_max": 0.046327017763398766
   }
  },
- "open_signals": {},
+ "open_signals": {
+  "cardano": {
+   "name": "Cardano",
+   "symbol": "ADA",
+   "opened": "2026-12-22T06:01:22+00:00",
+   "entry_price": 0.123716,
+   "ath_change": -95.99223,
+   "vol_ratio": 0.04029978066028615,
+   "observe_days": 3,
+   "notified": [],
+   "max_change": 0.0,
+   "dd_notified": false
+  },
+  "uniswap": {
+   "name": "Uniswap",
+   "symbol": "UNI",
+   "opened": "2026-12-22T06:01:22+00:00",
+   "entry_price": 4.2,
+   "ath_change": -90.65078,
+   "vol_ratio": 0.06855389832506807,
+   "observe_days": 3,
+   "notified": [],
+   "max_change": 0.0,
+   "dd_notified": false
+  },
+  "sui": {
+   "name": "Sui",
+   "symbol": "SUI",
+   "opened": "2026-12-22T06:01:22+00:00",
+   "entry_price": 0.549935,
+   "ath_change": -89.71425,
+   "vol_ratio": 0.07725858337171876,
+   "observe_days": 3,
+   "notified": [],
+   "max_change": 0.0,
+   "dd_notified": false
+  },
+  "aave": {
+   "name": "Aave",
+   "symbol": "AAVE",
+   "opened": "2026-12-22T06:01:22+00:00",
+   "entry_price": 91.3,
+   "ath_change": -86.20171,
+   "vol_ratio": 0.08161862392882166,
+   "observe_days": 3,
+   "notified": [],
+   "max_change": 0.0,
+   "dd_notified": false
+  },
+  "algorand": {
+   "name": "Algorand",
+   "symbol": "ALGO",
+   "opened": "2026-12-22T06:01:22+00:00",
+   "entry_price": 0.095285,
+   "ath_change": -97.32432,
+   "vol_ratio": 0.06862998335508809,
+   "observe_days": 3,
+   "notified": [],
+   "max_change": 0.0,
+   "dd_notified": false
+  },
+  "internet-computer": {
+   "name": "Internet Computer",
+   "symbol": "ICP",
+   "opened": "2026-12-22T06:01:22+00:00",
+   "entry_price": 1.42,
+   "ath_change": -99.79698,
+   "vol_ratio": 0.031584046800753995,
+   "observe_days": 3,
+   "notified": [],
+   "max_change": 0.0,
+   "dd_notified": false
+  },
+  "arbitrum": {
+   "name": "Arbitrum",
+   "symbol": "ARB",
+   "opened": "2026-12-22T06:01:22+00:00",
+   "entry_price": 0.101811,
+   "ath_change": -95.74063,
+   "vol_ratio": 0.12160158281999346,
+   "observe_days": 3,
+   "notified": [],
+   "max_change": 0.0,
+   "dd_notified": false
+  },
+  "jupiter-exchange-solana": {
+   "name": "Jupiter",
+   "symbol": "JUP",
+   "opened": "2026-12-22T06:01:22+00:00",
+   "entry_price": 0.185598,
+   "ath_change": -90.72017,
+   "vol_ratio": 0.04472430746968772,
+   "observe_days": 3,
+   "notified": [],
+   "max_change": 0.0,
+   "dd_notified": false
+  },
+  "polygon-ecosystem-token": {
+   "name": "POL (ex-MATIC)",
+   "symbol": "POL",
+   "opened": "2026-12-22T06:01:22+00:00",
+   "entry_price": 0.05536,
+   "ath_change": -95.70036,
+   "vol_ratio": 0.049972007130616496,
+   "observe_days": 3,
+   "notified": [],
+   "max_change": 0.0,
+   "dd_notified": false
+  },
+  "injective-protocol": {
+   "name": "Injective",
+   "symbol": "INJ",
+   "opened": "2026-12-22T06:01:22+00:00",
+   "entry_price": 4.9,
+   "ath_change": -90.68403,
+   "vol_ratio": 0.11302669731829193,
+   "observe_days": 3,
+   "notified": [],
+   "max_change": 0.0,
+   "dd_notified": false
+  },
+  "cosmos": {
+   "name": "Cosmos Hub",
+   "symbol": "ATOM",
+   "opened": "2026-12-22T06:01:22+00:00",
+   "entry_price": 0.89285,
+   "ath_change": -97.96362,
+   "vol_ratio": 0.04080701795126022,
+   "observe_days": 3,
+   "notified": [],
+   "max_change": 0.0,
+   "dd_notified": false
+  },
+  "pancakeswap-token": {
+   "name": "PancakeSwap",
+   "symbol": "CAKE",
+   "opened": "2026-12-22T06:01:22+00:00",
+   "entry_price": 1.4,
+   "ath_change": -96.82291,
+   "vol_ratio": 0.06243815266750043,
+   "observe_days": 3,
+   "notified": [],
+   "max_change": 0.0,
+   "dd_notified": false
+  },
+  "starknet": {
+   "name": "Starknet",
+   "symbol": "STRK",
+   "opened": "2026-12-22T06:01:22+00:00",
+   "entry_price": 0.04933886,
+   "ath_change": -98.88213,
+   "vol_ratio": 0.3322523278562262,
+   "observe_days": 3,
+   "notified": [],
+   "max_change": 0.0,
+   "dd_notified": false
+  },
+  "bittorrent": {
+   "name": "BitTorrent",
+   "symbol": "BTT",
+   "opened": "2026-12-22T06:01:22+00:00",
+   "entry_price": 3.93025e-07,
+   "ath_change": -88.54603,
+   "vol_ratio": 0.05552312003583179,
+   "observe_days": 3,
+   "notified": [],
+   "max_change": 0.0,
+   "dd_notified": false
+  },
+  "sun-token": {
+   "name": "Sun Token",
+   "symbol": "SUN",
+   "opened": "2026-12-22T06:01:22+00:00",
+   "entry_price": 0.01292256,
+   "ath_change": -99.98055,
+   "vol_ratio": 0.04838018578960639,
+   "observe_days": 3,
+   "notified": [],
+   "max_change": 0.0,
+   "dd_notified": false
+  },
+  "grass": {
+   "name": "Grass",
+   "symbol": "GRASS",
+   "opened": "2026-12-22T06:01:22+00:00",
+   "entry_price": 0.312826,
+   "ath_change": -91.96286,
+   "vol_ratio": 0.04419173155429806,
+   "observe_days": 3,
+   "notified": [],
+   "max_change": 0.0,
+   "dd_notified": false
+  },
+  "celestia": {
+   "name": "Celestia",
+   "symbol": "TIA",
+   "opened": "2026-12-22T06:01:22+00:00",
+   "entry_price": 0.226651,
+   "ath_change": -98.91301,
+   "vol_ratio": 0.06512163770838113,
+   "observe_days": 3,
+   "notified": [],
+   "max_change": 0.0,
+   "dd_notified": false
+  },
+  "curve-dao-token": {
+   "name": "Curve DAO",
+   "symbol": "CRV",
+   "opened": "2026-12-22T06:01:22+00:00",
+   "entry_price": 0.127993,
+   "ath_change": -99.16737,
+   "vol_ratio": 0.10990506058475212,
+   "observe_days": 3,
+   "notified": [],
+   "max_change": 0.0,
+   "dd_notified": false
+  },
+  "sei-network": {
+   "name": "Sei",
+   "symbol": "SEI",
+   "opened": "2026-12-22T06:01:22+00:00",
+   "entry_price": 0.0292146,
+   "ath_change": -97.43668,
+   "vol_ratio": 0.07526050444538275,
+   "observe_days": 3,
+   "notified": [],
+   "max_change": 0.0,
+   "dd_notified": false
+  },
+  "pudgy-penguins": {
+   "name": "Pudgy Penguins",
+   "symbol": "PENGU",
+   "opened": "2026-12-22T06:01:22+00:00",
+   "entry_price": 0.00308589,
+   "ath_change": -95.49155,
+   "vol_ratio": 0.09211223515154958,
+   "observe_days": 3,
+   "notified": [],
+   "max_change": 0.0,
+   "dd_notified": false
+  },
+  "virtual-protocol": {
+   "name": "Virtuals Protocol",
+   "symbol": "VIRTUAL",
+   "opened": "2026-12-22T06:01:22+00:00",
+   "entry_price": 0.280863,
+   "ath_change": -94.45483,
+   "vol_ratio": 0.10321698876955204,
+   "observe_days": 3,
+   "notified": [],
+   "max_change": 0.0,
+   "dd_notified": false
+  },
+  "fetch-ai": {
+   "name": "Artificial Superintelligence Alliance",
+   "symbol": "FET",
+   "opened": "2026-12-22T06:01:22+00:00",
+   "entry_price": 0.079852,
+   "ath_change": -97.68823,
+   "vol_ratio": 0.27176075531955396,
+   "observe_days": 3,
+   "notified": [],
+   "max_change": 0.0,
+   "dd_notified": false
+  },
+  "pendle": {
+   "name": "Pendle",
+   "symbol": "PENDLE",
+   "opened": "2026-12-22T06:01:22+00:00",
+   "entry_price": 0.910878,
+   "ath_change": -87.86058,
+   "vol_ratio": 0.15774446639227047,
+   "observe_days": 3,
+   "notified": [],
+   "max_change": 0.0,
+   "dd_notified": false
+  },
+  "thorchain": {
+   "name": "THORChain",
+   "symbol": "RUNE",
+   "opened": "2026-12-22T06:01:22+00:00",
+   "entry_price": 0.437705,
+   "ath_change": -97.90246,
+   "vol_ratio": 0.4799747422648551,
+   "observe_days": 3,
+   "notified": [],
+   "max_change": 0.0,
+   "dd_notified": false
+  },
+  "optimism": {
+   "name": "Optimism",
+   "symbol": "OP",
+   "opened": "2026-12-22T06:01:22+00:00",
+   "entry_price": 0.058685,
+   "ath_change": -98.78858,
+   "vol_ratio": 0.17833175024588602,
+   "observe_days": 3,
+   "notified": [],
+   "max_change": 0.0,
+   "dd_notified": false
+  },
+  "arweave": {
+   "name": "Arweave",
+   "symbol": "AR",
+   "opened": "2026-12-22T06:01:22+00:00",
+   "entry_price": 1.98,
+   "ath_change": -97.77991,
+   "vol_ratio": 0.03369056692146289,
+   "observe_days": 3,
+   "notified": [],
+   "max_change": 0.0,
+   "dd_notified": false
+  },
+  "soon-2": {
+   "name": "SOON",
+   "symbol": "SOON",
+   "opened": "2026-12-22T06:01:22+00:00",
+   "entry_price": 0.194051,
+   "ath_change": -95.48794,
+   "vol_ratio": 0.03696306704555601,
+   "observe_days": 3,
+   "notified": [],
+   "max_change": 0.0,
+   "dd_notified": false
+  },
+  "plasma": {
+   "name": "Plasma",
+   "symbol": "XPL",
+   "opened": "2026-12-22T06:01:22+00:00",
+   "entry_price": 0.02267491,
+   "ath_change": -98.6524,
+   "vol_ratio": 0.2502819052923071,
+   "observe_days": 3,
+   "notified": [],
+   "max_change": 0.0,
+   "dd_notified": false
+  },
+  "sonic-3": {
+   "name": "Sonic",
+   "symbol": "S",
+   "opened": "2026-12-22T06:01:22+00:00",
+   "entry_price": 0.02397258,
+   "ath_change": -97.67137,
+   "vol_ratio": 0.1402929284120886,
+   "observe_days": 3,
+   "notified": [],
+   "max_change": 0.0,
+   "dd_notified": false
+  },
+  "vaulta": {
+   "name": "Vaulta",
+   "symbol": "A",
+   "opened": "2026-12-22T06:01:22+00:00",
+   "entry_price": 0.052351,
+   "ath_change": -93.27742,
+   "vol_ratio": 0.04805738500250993,
+   "observe_days": 3,
+   "notified": [],
+   "max_change": 0.0,
+   "dd_notified": false
+  },
+  "axie-infinity": {
+   "name": "Axie Infinity",
+   "symbol": "AXS",
+   "opened": "2026-12-22T06:01:22+00:00",
+   "entry_price": 0.499136,
+   "ath_change": -99.69731,
+   "vol_ratio": 0.16760680451054422,
+   "observe_days": 3,
+   "notified": [],
+   "max_change": 0.0,
+   "dd_notified": false
+  },
+  "ecash": {
+   "name": "eCash",
+   "symbol": "XEC",
+   "opened": "2026-12-22T06:01:22+00:00",
+   "entry_price": 4.35e-06,
+   "ath_change": -98.85535,
+   "vol_ratio": 0.0332649183739876,
+   "observe_days": 3,
+   "notified": [],
+   "max_change": 0.0,
+   "dd_notified": false
+  }
+ },
  "signals_log": [],
  "fng_last": 12,
- "auto_done": "2026-12-22-8",
+ "auto_done": "2026-12-22-9",
  "magnets_alerted": [],
  "whale_snap": {
   "0x5078C2fBeA2b2aD61bc840Bc023E35Fce56BeDb6": {
    "__eq": 0.0,
-   "__ts": "2026-12-20"
+   "__ts": "2026-12-22"
   },
   "0x7ab8c59db7b959bb8c3481d5b9836dfbc939af21": {
    "__eq": 0.0,
-   "__ts": "2026-12-20"
+   "__ts": "2026-12-22"
   },
   "0x0ddf9bae2af4b874b96d287a5ad42eb47138a902": {
-   "__eq": 11702009.008163,
-   "__ts": "2026-12-20",
-   "BTC-short": {
-    "coin": "BTC",
-    "side": "short",
-    "value": 23216500.0,
-    "entry": 47136.8,
-    "liq": "91248.8653184909"
-   }
+   "__eq": 0.0,
+   "__ts": "2026-12-22"
   }
  },
- "whale_scan_date": "2026-12-20",
+ "whale_scan_date": "2026-12-22",
  "whale_discovered": [
+  {
+   "addr": "0x05cafe987297448f21a3c7ae0ae815fddecac655",
+   "eq": 153053146.628527,
+   "date": "2026-12-22",
+   "day": 0.0,
+   "week": 9848967.117528
+  },
+  {
+   "addr": "0xdfc24b077bc1425ad1dea75bcb6f8158e10df303",
+   "eq": 135003668.556054,
+   "date": "2026-12-22",
+   "day": 18650.522441,
+   "week": 422530.256921
+  },
+  {
+   "addr": "0x527366e601d2e378aa0e6f488ce318be4948065f",
+   "eq": 131418495.615,
+   "date": "2026-12-22",
+   "day": 0.0,
+   "week": 0.0
+  },
+  {
+   "addr": "0x85530f0ff6496c72a619f37a60f3c1a59077737f",
+   "eq": 124560471.271981,
+   "date": "2026-12-22",
+   "day": 0.0,
+   "week": 8189056.221475
+  },
+  {
+   "addr": "0x1ab185be5ff61f7b678d6a871d439307cd0752e3",
+   "eq": 116925088.764799,
+   "date": "2026-12-22",
+   "day": 0.0,
+   "week": 8307477.2814
+  },
+  {
+   "addr": "0x856c35038594767646266bc7fd68dc26480e910d",
+   "eq": 58623009.70933199,
+   "date": "2026-12-22",
+   "day": 1463027.069184,
+   "week": 3901820.2898239996
+  },
+  {
+   "addr": "0xfc667adba8d4837586078f4fdcdc29804337ca06",
+   "eq": 56299235.1594,
+   "date": "2026-12-22",
+   "day": -914032.219575,
+   "week": -4139728.379359
+  },
+  {
+   "addr": "0xf9693821d9235a3c08b1c5abfd8dd6d908ee9e12",
+   "eq": 55738049.067148,
+   "date": "2026-12-22",
+   "day": 0.0,
+   "week": 3606596.442434
+  },
+  {
+   "addr": "0xef406d8e729b6de82852912289f8b70bbdc49956",
+   "eq": 53992662.786091,
+   "date": "2026-12-22",
+   "day": 0.0,
+   "week": 3417707.61129
+  },
+  {
+   "addr": "0x85ecf584f25db6f146718b86d493e33c5af72052",
+   "eq": 53586281.32830699,
+   "date": "2026-12-22",
+   "day": -183256.600527,
+   "week": 1067293.4283509993
+  },
+  {
+   "addr": "0xdf954bbe619273a56e0cfa90dad8382195dc7d72",
+   "eq": 51525145.69279999,
+   "date": "2026-12-22",
+   "day": 1259646.861224,
+   "week": -4775123.078660999
+  },
+  {
+   "addr": "0x03b9a189e2480d1e4c3007080b29f362282130fa",
+   "eq": 50170125.06938099,
+   "date": "2026-12-22",
+   "day": -887.756817,
+   "week": 2835321.944842
+  },
+  {
+   "addr": "0xf47aad93dbdd5cfae218fe02ede7fe6e503cb942",
+   "eq": 49818078.809889,
+   "date": "2026-12-22",
+   "day": 0.0,
+   "week": 3160588.154828
+  },
+  {
+   "addr": "0x45d26f28196d226497130c4bac709d808fed4029",
+   "eq": 49184572.0904,
+   "date": "2026-12-22",
+   "day": 2260797.654813,
+   "week": -3144739.372868
+  },
+  {
+   "addr": "0x5a264a3c43e7c4a7355f15af76f865cfde8c2208",
+   "eq": 46962560.13176,
+   "date": "2026-12-22",
+   "day": 0.0,
+   "week": 3022155.025063
+  },
+  {
+   "addr": "0x484bc1608211d0604bf70bae72792a56884562f8",
+   "eq": 33453228.796445,
+   "date": "2026-12-22",
+   "day": 2256793.4177039997,
+   "week": -3622988.4472379996
+  },
   {
    "addr": "0x87f9cd15f5050a9283b8896300f7c8cf69ece2cf",
    "eq": 102097112.56693801,
@@ -1123,108 +1339,6 @@
    "date": "2026-12-20",
    "day": -65644.764537,
    "week": 4477240.637209
-  },
-  {
-   "addr": "0x0d446c3372a9ba9cddef0eef7a1afab6dc0e8c0b",
-   "eq": 72925475.849675,
-   "date": "2026-12-20",
-   "day": 0.0,
-   "week": 0.0
-  },
-  {
-   "addr": "0xf8e3128c778a828f079049eefb89a9041cb4af4d",
-   "eq": 67238333.999752,
-   "date": "2026-12-20",
-   "day": 0.0,
-   "week": 5281041.480666
-  },
-  {
-   "addr": "0x4e14fc11f58b64740e66e4b1aa188a4b007c0eab",
-   "eq": 66456068.768748,
-   "date": "2026-12-20",
-   "day": 0.0,
-   "week": 5366683.915183
-  },
-  {
-   "addr": "0xd0e2842e830f2107f151ec0bd307c5871a3b4018",
-   "eq": 64218079.894739,
-   "date": "2026-12-20",
-   "day": 0.0,
-   "week": 4917736.675714
-  },
-  {
-   "addr": "0x659ddde484fd9dc313917d5de92a52b6a74a9d63",
-   "eq": 63268040.9946,
-   "date": "2026-12-20",
-   "day": 0.0,
-   "week": 5112649.3347
-  },
-  {
-   "addr": "0xbdfa4f4492dd7b7cf211209c4791af8d52bf5c50",
-   "eq": 62707310.259587,
-   "date": "2026-12-20",
-   "day": 0.0,
-   "week": 5290775.770482
-  },
-  {
-   "addr": "0xa822a9ceb6d6cb5b565bd10098abcfa9cf18d748",
-   "eq": 13600516039.393799,
-   "day": 275916463.555087,
-   "week": 690341164.400501
-  },
-  {
-   "addr": "0x1c498a93b145e7a73d69691e9023f6f308e1cc3f",
-   "eq": 4451907286.388758,
-   "day": 213535187.358763,
-   "week": 224477260.39316
-  },
-  {
-   "addr": "0x24de6b77e8bc31c40aa452926daa6bbab7a71b0f",
-   "eq": 887588245.674642,
-   "day": 62023594.414025,
-   "week": 266981353.05387
-  },
-  {
-   "addr": "0x393d0b87ed38fc779fd9611144ae649ba6082109",
-   "eq": 561619525.932769,
-   "day": 24898125.044718,
-   "week": 54223615.326855
-  },
-  {
-   "addr": "0xaacda0c3abb5da3d13cd5c1429b0a7410aa481a6",
-   "eq": 319662027.1869,
-   "day": 0.0,
-   "week": 0.0
-  },
-  {
-   "addr": "0x8d68efbf06fb8cf932518bcb53705e674c4852dc",
-   "eq": 312380847.005826,
-   "day": 42343544.943657,
-   "week": 52540327.617382
-  },
-  {
-   "addr": "0xe6111266afdcdf0b1fe8505028cc1f7419d798a7",
-   "eq": 254495170.94425,
-   "day": 13802461.66098,
-   "week": 9534524.124927
-  },
-  {
-   "addr": "0x875783b13e6157e8fb70985c9602afa18e7a31d1",
-   "eq": 208375796.131079,
-   "day": 8558532.776601,
-   "week": 19570593.599057
-  },
-  {
-   "addr": "0x488d2a9b70cc18ef66057a48ab3d59da1c59fe08",
-   "eq": 204808900.954103,
-   "day": 9522161.080367,
-   "week": 19796277.99584
-  },
-  {
-   "addr": "0x4eb8d907136189a34c9b087950211b6a566f7819",
-   "eq": 163365683.403123,
-   "day": 7241817.550747,
-   "week": 15753903.228674
   }
  ]
 }
