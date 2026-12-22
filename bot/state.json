@@ -343,7 +343,7 @@
  "daily_sent": "2026-12-22",
  "final_sent": "2026-12-22",
  "tg_offset": 227452615,
- "last_run": "2026-12-22T23:02:09+00:00",
+ "last_run": "2026-12-22T23:31:15+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -1510,21 +1510,5 @@
    "day": -65644.764537,
    "week": 4477240.637209
   }
- ],
- "news_trans": {
-  "Gemini expands prediction market business as crypto trading slows": "Gemini расширяет бизнес на рынке прогнозов на фоне замедления темпов торговли криптовалютами",
-  "Nomura’s crypto trading freeze sends staff to padel courts: Report": "Из-за приостановки криптотрейдинга в Nomura сотрудники переключились на падел-теннис: отчет",
-  "CoinDesk sale talk surfaces 3 years after Bullish takeover": "Информация о продаже CoinDesk появилась спустя 3 года после поглощения компанией Bullish",
-  "Bitcoin’s quantum dilemma could split the network in two, Shaulov says": "По словам Шаулова, квантовая дилемма Биткоина может разделить сеть на две части",
-  "Russia passes bill with up to 5 years in prison for illegal crypto mining": "В России принят законопроект, предусматривающий до 5 лет тюрьмы за незаконный майнинг криптовалют",
-  "Bangladesh banks begin restoring online services after cyberattack fears": "Банки Бангладеш начинают восстанавливать онлайн-сервисы после опасений по поводу кибератак",
-  "Bank cyber incidents double in Europe as ECB flags AI, crypto risks": "Количество киберинцидентов в банках Европы удвоилось, и ЕЦБ предупреждает об угрозах, связанных с ИИ и криптовалютами",
-  "Bitcoin jumps to $48,000 as Anthropic's Claude has good things to say on cryptography upgrades": "Биткоин подскочил до 48 000 $, поскольку у чат-бота Claude от Anthropic есть что сказать об обновлениях в области криптографии"
- },
- "_last_post_header": "🧻 Новости для сартира (у кого есть квартира):",
- "_used_comments": [
-  "🔔 команда stacks ускорила переход на… фиксируем.",
-  "🌐 в россии принят законопроект. на радар.",
-  "🤖 биткоин и ии: будущее уже тут."
  ]
 }
