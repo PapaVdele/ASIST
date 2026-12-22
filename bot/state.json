@@ -185,10 +185,10 @@
  },
  "checked_txs": {},
  "balances": {},
- "daily_sent": "2026-12-21",
+ "daily_sent": "2026-12-22",
  "final_sent": "2026-12-20",
  "tg_offset": 227452610,
- "last_run": "2026-12-22T03:31:13+00:00",
+ "last_run": "2026-12-22T04:01:28+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -1029,8 +1029,8 @@
  },
  "open_signals": {},
  "signals_log": [],
- "fng_last": 14,
- "auto_done": "2026-12-22-6",
+ "fng_last": 12,
+ "auto_done": "2026-12-22-7",
  "magnets_alerted": [],
  "whale_snap": {
   "0x5078C2fBeA2b2aD61bc840Bc023E35Fce56BeDb6": {
