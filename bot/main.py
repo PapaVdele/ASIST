@@ -241,6 +241,19 @@ def handle_commands(st):
                 log.error("Ошибка обработки команды %s: %s", text, e)
                 tg.send_message(chat_id, f"⚠️ Ошибка при выполнении {text} ({e.__class__.__name__}) — попробуй позже.")
             continue
+        elif text.lower() in ("/киты", "/whales"):
+            # Кит-радар: отчёт с балансами + график PnL позиций
+            chat_id = msg["chat"]["id"]
+            try:
+                reply, png = whales.whales_full(st)
+                if png:
+                    tg.send_photo(chat_id, png)  # график без подписи — все факты в тексте
+                if reply:
+                    tg.send_message(chat_id, reply)
+            except Exception as e:
+                log.error("Ошибка обработки команды %s: %s", text, e)
+                tg.send_message(chat_id, f"⚠️ Ошибка при выполнении {text} ({e.__class__.__name__}) — попробуй позже.")
+            continue
         else:
             handler = table.get(text.lower())
         if not handler:
@@ -295,6 +308,7 @@ def main():
         sys.exit(1)
 
     st = load_state()
+    st.pop("chat_log", None)  # журнал группы в публичный репо не пишем
 
     if task == "auto":
         now_msk = datetime.now(MSK)

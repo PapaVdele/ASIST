@@ -148,7 +148,7 @@ HELP_TEXT = (
 # Новые крупные киты находятся автоматически (whale_discovery по лидерборду Hyperliquid).
 WHALES = [
     ("0x5078C2fBeA2b2aD61bc840Bc023E35Fce56BeDb6",
-     "James Wynn — легенда: $4K -> $87M -> $23, вернулся"),
+     "James Wynn — легенда: $4K в $87 млн, вернулся"),
     ("0x7ab8c59db7b959bb8c3481d5b9836dfbc939af21",
      "@qwatio «MELANIA» — 40x BTC-шортист, битва с толпой"),
     ("0x0ddf9bae2af4b874b96d287a5ad42eb47138a902",

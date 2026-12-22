@@ -29,6 +29,23 @@ def _num(x):
 UA = {"User-Agent": "Mozilla/5.0 (crypto-assist bot)"}
 
 
+def _money(x):
+    """Однозначный формат денег: всегда $ и русские единицы ($23.4 млн, -$450 тыс)."""
+    x = _num(x)
+    sign = "-" if x < 0 else ""
+    a = abs(x)
+    if a >= USD:
+        return f"{sign}${a/USD:,.1f} млн"
+    if a >= 1_000:
+        return f"{sign}${a/1_000:,.0f} тыс"
+    return f"{sign}${a:,.0f}"
+
+
+def _pnls(x):
+    x = _num(x)
+    return ("+" + _money(x)) if x >= 0 else _money(x)
+
+
 def _fetch_state(addr):
     """Позиции кита: POST с ретраями — облака (GitHub Actions) иногда дают сбой."""
     last = None
@@ -54,14 +71,21 @@ def _fmt_pos(p):
         return None
     side = "ЛОНГ" if szi > 0 else "ШОРТ"
     entry = _num(pos.get("entryPx"))
-    liq = pos.get("liquidationPx")
-    liq_s = f"{_num(liq):,.2f}" if liq else "—"
+    liq_raw = pos.get("liquidationPx")
+    liq = _num(liq_raw)
     pnl = _num(pos.get("unrealizedPnl"))
     lev = (pos.get("leverage") or {}).get("value", "?")
     val = _num(pos.get("positionValue"))
-    pnl_s = f"+{pnl/USD:.2f}M$" if pnl >= 0 else f"{pnl/USD:.2f}M$"
-    return (f"    {coin} {side} {lev}x | ${val/USD:,.1f}M | вход {entry:,.2f} | "
-            f"ликвидация {liq_s} | PnL {pnl_s}")
+    margin = _num(pos.get("marginUsed"))
+    mark = val / abs(szi) if abs(szi) else 0.0
+    liq_s = f" → ликвидация {liq:,.2f} (до неё {abs(liq/mark - 1)*100:.0f}%)" if liq else ""
+    if liq and mark:
+        liq_s = f" → ликвидация {liq:,.2f} (до неё {abs(liq/mark - 1)*100:.0f}%)"
+    elif liq:
+        liq_s = f" → ликвидация {liq:,.2f}"
+    roe = f" · ROE {pnl/margin*100:+.0f}%" if margin else ""
+    return (f"  • {coin} {side} {lev}x · {_money(val)} · вход {entry:,.2f}{liq_s}"
+            f" · PnL {_pnls(pnl)}{roe}")
 
 
 def _positions(state):
@@ -91,15 +115,15 @@ def _snapshot_pos(st, addr):
         # первый раз видим кита — создаём базу без ложных "открыл лонг"
         state = _fetch_state(addr)
         if state is None:
-            return prev, []
+            return {}, [], False
         snaps["__eq"] = _num(state.get("marginSummary", {}).get("accountValue"))
         snaps["__ts"] = date.today().isoformat()
         for p in _positions(state):
             snaps[f"{p['coin']}-{p['side']}"] = p
-        return snaps, lines
+        return snaps, lines, True
     state = _fetch_state(addr)
     if state is None:
-        return prev, [f"    {addr[:6]}…: Hyperliquid не отвечает"]
+        return prev, [], False  # молчим — покажем всё при следующем запуске
     equity = _num((state.get("marginSummary") or {}).get("accountValue"))
     snaps["__eq"] = equity
     snaps["__ts"] = date.today().isoformat()
@@ -109,7 +133,7 @@ def _snapshot_pos(st, addr):
     if prev and old_eq:
         delta = (equity / old_eq - 1) * 100
         if abs(delta) > 50:
-            lines.append(f"    equity {'взлетел' if delta > 0 else 'просел'} на {abs(delta):.0f}%: ${old_eq/USD:,.0f}M -> ${equity/USD:,.0f}M")
+            lines.append(f"    Капитал {'вырос' if delta > 0 else 'просел'} на {abs(delta):.0f}%: {_money(old_eq)} → {_money(equity)}")
     for key, p in snaps.items():
         if key.startswith("__"):
             continue
@@ -119,12 +143,12 @@ def _snapshot_pos(st, addr):
         old_val = _num((old or {}).get("value"))
         if not old or old_val <= 0:
             side_ru = "ЛОНГ" if p.get("side") == "long" else "ШОРТ"
-            lines.append(f"    🆕 ОТКРЫЛ {side_ru} {p.get('coin', '?')} на ${_num(p.get('value'))/USD:,.1f}M (вход {_num(p.get('entry')):,.2f}, ликвидация {_num(p.get('liq')):,.2f})")
+            lines.append(f"    🆕 ОТКРЫЛ {side_ru} {p.get('coin', '?')} на {_money(_num(p.get('value')))} (вход {_num(p.get('entry')):,.2f}, ликвидация {_num(p.get('liq')):,.2f})")
         else:
             dv = _num(p.get("value")) - old_val
             if abs(dv / old_val) > BIG_CHANGE:
                 verb = "НАРАСТИЛ" if dv > 0 else "СОКРАТИЛ"
-                lines.append(f"    {verb} {p.get('coin', '?')} {p.get('side', '?')}: ${old_val/USD:,.1f}M -> ${_num(p.get('value'))/USD:,.1f}M")
+                lines.append(f"    {verb} {p.get('coin', '?')} {p.get('side', '?')}: {_money(old_val)} → {_money(_num(p.get('value')))}")
     for key, p in prev.items():
         if key.startswith("__"):
             continue
@@ -132,8 +156,8 @@ def _snapshot_pos(st, addr):
             continue
         if key not in snaps:
             side_ru = "лонг" if p.get("side") == "long" else "шорт"
-            lines.append(f"    ✅ ЗАКРЫЛ {side_ru} {p.get('coin', '?')} (${_num(p.get('value'))/USD:,.1f}M)")
-    return snaps, lines
+            lines.append(f"    ✅ ЗАКРЫЛ {side_ru} {p.get('coin', '?')} ({_money(_num(p.get('value')))})")
+    return snaps, lines, True
 
 
 def whale_changes(st, whales=None):
@@ -143,15 +167,20 @@ def whale_changes(st, whales=None):
         whales = config.WHALES
     snap_all = st.setdefault("whale_snap", {})
     blocks = []
+    ok = 0
     for item in whales:
         addr, label = (item if isinstance(item, (list, tuple)) else (item, "кит"))
-        snaps, lines = _snapshot_pos(st, addr)
+        snaps, lines, api_ok = _snapshot_pos(st, addr)
         if lines:
             blocks.append(f"  ▸ {label} ({addr[:6]}…{addr[-4:]}):\n" + "\n".join(lines))
+        if api_ok:
+            ok += 1
         snap_all[addr] = snaps
     if not blocks:
-        return None
-    return "🐋 Движения известных китов:\n" + "\n\n".join(blocks)
+        if ok == 0:
+            return "🛰 Hyperliquid не отвечает — киты не проверены. Покажу движения при следующем запуске."
+        return None  # спят — и не будем будить ленту
+    return "🐋 Киты проснулись:\n" + "\n\n".join(blocks)
 
 
 def whales_report(st=None):
@@ -164,42 +193,119 @@ def whales_report(st=None):
                 "Ничего не потеряно: это только просмотр." % e.__class__.__name__)
 
 
-def _whales_report_inner(st=None):
+def _position_summary(state):
+    """Лучшая (по размеру) активная позиция кита или None, если кит спит."""
+    if not isinstance(state, dict):
+        return None
+    best = None
+    for p in state.get("assetPositions") or []:
+        if not isinstance(p, dict):
+            continue
+        pos = p.get("position") or {}
+        szi = _num(pos.get("szi"))
+        if abs(szi) < 1e-12:
+            continue
+        val = abs(_num(pos.get("positionValue")))
+        rec = {"coin": pos.get("coin", "?"),
+               "side": "long" if szi > 0 else "short",
+               "value": val,
+               "entry": _num(pos.get("entryPx"))}
+        if best is None or val > best["value"]:
+            best = rec
+    return best
+
+
+def _whales_report_inner(st=None, collect=None):
     st = st or {}
     from . import config
-    lines = ["🛰 Кит-радар Hyperliquid:", ""]
+    lines = ["🛰 КИТ-РАДАР Hyperliquid", ""]
+    active = 0
     for item in config.WHALES:
         addr, label = (item if isinstance(item, (list, tuple)) else (item, "кит"))
         state = _fetch_state(addr)
         if state is None:
-            lines.append(f"  ▸ {label}: Hyperliquid не отвечает — позиции покажу при следующем запуске")
-            continue
-        equity = _num((state.get("marginSummary") or {}).get("accountValue"))
-        lines.append(f"  ▸ {label} ({addr[:6]}…{addr[-4:]}) — equity ${equity/USD:,.2f}M")
-        got = False
-        for p in state.get("assetPositions") or []:
-            if not isinstance(p, dict):
+            continue  # не отвечающий адрес — не пишем, вернёмся при следующем запуске
+        pos_list = []
+        for pr in state.get("assetPositions") or []:
+            if not isinstance(pr, dict):
                 continue
-            s = _fmt_pos(p)
+            s = _fmt_pos(pr)
             if s:
-                lines.append(s)
-                got = True
-        if not got:
-            lines.append("    (активных позиций нет)")
+                pos_list.append((pr, s))
+        if not pos_list:
+            continue  # кит спит — о нём вообще не пишем
+        active += 1
+        ms = state.get("marginSummary") or {}
+        equity = _num(ms.get("accountValue"))
+        margin_used = _num(ms.get("totalMarginUsed"))
+        free = _num(state.get("withdrawable"))
+        lines.append(f"▸ {label} ({addr[:6]}…{addr[-4:]})")
+        lines.append(f"  💰 Капитал {_money(equity)} · маржа {_money(margin_used)} · свободно {_money(free)}")
+        pos_list.sort(key=lambda ps: abs(_num((ps[0].get("position") or {}).get("positionValue"))), reverse=True)
+        for pr, s in pos_list:
+            lines.append(s)
+            if collect is not None:
+                pos = pr.get("position") or {}
+                collect.append({
+                    "label": label,
+                    "coin": pos.get("coin", "?"),
+                    "side": "ЛОНГ" if _num(pos.get("szi")) > 0 else "ШОРТ",
+                    "pnl": _num(pos.get("unrealizedPnl")),
+                })
+
     discovered = (st or {}).get("whale_discovered") or []
-    if discovered:
+    disc_lines = []
+    fetches = 0
+    for d in discovered:
+        if len(disc_lines) >= 5:
+            break
+        if not isinstance(d, dict):
+            continue
+        a = d.get("addr") or "?"
+        pos = d.get("pos") if isinstance(d.get("pos"), dict) else None
+        if pos is None and a != "?" and fetches < 6:
+            fetches += 1
+            sstate = _fetch_state(a)
+            pos = _position_summary(sstate)
+        if not pos or _num(pos.get("value")) < USD:
+            continue  # спит — мимо
+        disc_lines.append(
+            f"  {a[:6]}…{a[-4:]} · {pos.get('coin', '?')} "
+            f"{'ЛОНГ' if pos.get('side') == 'long' else 'ШОРТ'} {_money(pos.get('value'))}"
+            f" · капитал {_money(d.get('eq'))} · день {_pnls(d.get('day'))}"
+        )
+    if disc_lines:
+        active += len(disc_lines)
         lines.append("")
-        lines.append("🔍 Новые крупные киты (авто-поиск по лидерборду):")
-        for d in discovered[:10]:
-            if not isinstance(d, dict):
-                continue
-            a = d.get("addr") or "?"
-            eq = _num(d.get("eq"))
-            day = _num(d.get("day"))
-            lines.append(f"    {a[:6]}…{a[-4:]} — equity ${eq/USD:,.1f}M, день ${day/USD:+,.2f}M ({d.get('date', '—')})")
+        lines.append("🔍 Новые крупные киты (авто-поиск, только с позициями):")
+        lines.extend(disc_lines)
+
+    if not active:
+        return ("😴 Все киты спят: активных позиций нет. "
+                "Кто проснётся — покажу сразу в алертах и /киты.")
     lines.append("")
-    lines.append("Позиции публичны on-chain; китовый шорт может быть хеджем — не копируй вслепую.")
+    lines.append("Позиции публичны on-chain. Китовый шорт может быть хеджем — не копируй вслепую.")
     return "\n".join(lines)
+
+
+
+def whales_full(st=None):
+    """Отчёт /киты + график PnL позиций. Возвращает (текст, png|None)."""
+    st = st or {}
+    collected = []
+    try:
+        text = _whales_report_inner(st, collect=collected)
+    except Exception as e:
+        log.error("whales_report: %s: %s", e.__class__.__name__, e)
+        return ("🛰 Кит-радар: внутренний сбой отчёта (%s). Команда жива — попробуй позже.\n"
+                "Ничего не потеряно: это только просмотр." % e.__class__.__name__), None
+    png = None
+    try:
+        from . import charts
+        png = charts.build_whale_chart(collected)
+    except Exception as e:
+        log.error("График китов: %s: %s", e.__class__.__name__, e)
+    return text, png
 
 
 def whale_discovery(st):
@@ -251,8 +357,12 @@ def whale_discovery(st):
             continue
         if eq < 10 * USD:
             break
-        picks.append({"addr": a, "eq": eq, "date": today, "day": _num(perf(r).get("day", {}).get("pnl")),
-                      "week": _num(perf(r).get("week", {}).get("pnl"))})
+        day = _num(perf(r).get("day", {}).get("pnl"))
+        week = _num(perf(r).get("week", {}).get("pnl"))
+        # деньги без движения — касса, не трейдер: нужен живой сигнал
+        if abs(day) < USD and abs(week) < 3 * USD:
+            continue
+        picks.append({"addr": a, "eq": eq, "date": today, "day": day, "week": week})
 
     # свежие с большой дневной прибылью (equity > $1M, день > $2M)
     for r in rows:
@@ -272,14 +382,31 @@ def whale_discovery(st):
             break
 
     old_list = st.get("whale_discovered") or []
-    known_addr = {d["addr"] for d in old_list}
-    new = [p for p in picks if p["addr"] not in known_addr]
+    known_addr = {d["addr"] for d in old_list if isinstance(d, dict)}
+    new = []
+    # Проверка в Hyperliquid: кандидат обязан иметь активную позицию от $1 млн.
+    # Деньги без позиций (казна, кэш) не кит-трейдер — мимо.
+    for p in picks:
+        if len(new) >= 10:
+            break
+        if p["addr"] in known_addr:
+            continue
+        state = _fetch_state(p["addr"])
+        pos = _position_summary(state)
+        if not pos or _num(pos.get("value")) < USD:
+            continue
+        p["pos"] = pos
+        new.append(p)
     st["whale_discovered"] = (new + old_list)[:25]
 
-    lines = ["🔍 Ежедневный скан китов Hyperliquid:"]
-    known_now = {p["addr"] for p in new}
-    for p in picks[:10]:
-        tag = " (НОВЫЙ!)" if p["addr"] in known_now else ""
-        lines.append(f"    {p['addr'][:6]}…{p['addr'][-4:]} — equity ${p['eq']/USD:,.1f}M, день ${p['day']/USD:+,.2f}M{tag}")
-    lines.append("\nСмотри позиции: /киты. Добавить в постоянное наблюдение — пришли адрес мне.")
+    if not new:
+        return "🔍 Скан китов: новых активных китов не нашлось. Спокойный день."
+    lines = ["🔍 Скан китов Hyperliquid — кто реально в игре:"]
+    for p in new[:10]:
+        pos = p.get("pos") or {}
+        side_ru = "ЛОНГ" if pos.get("side") == "long" else "ШОРТ"
+        lines.append(f"    {p['addr'][:6]}…{p['addr'][-4:]} · {pos.get('coin', '?')} {side_ru} "
+                     f"{_money(pos.get('value'))} · капитал {_money(p['eq'])} · день {_pnls(p['day'])}")
+    lines.append("")
+    lines.append("Позиции проверены в Hyperliquid. /киты — детали по известным китам.")
     return "\n".join(lines)

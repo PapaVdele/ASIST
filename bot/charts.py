@@ -59,3 +59,55 @@ def build_signal_chart(cid, name, entry_price, days=90):
     plt.close(fig)
     buf.seek(0)
     return buf.getvalue()
+
+def build_whale_chart(rows):
+    """Тёмный горизонтальный график: нереализованный PnL позиций китов. bytes или None."""
+    try:
+        rows = [r for r in (rows or [])
+                if isinstance(r, dict) and r.get("pnl") is not None and abs(_num2(r.get("pnl"))) > 1]
+        if not rows:
+            return None
+        labels = [f"{r.get('label', '?')} · {r.get('coin', '?')} {r.get('side', '?')}" for r in rows]
+        vals = [float(r["pnl"]) / 1e6 for r in rows]
+        order = sorted(range(len(vals)), key=lambda i: vals[i])
+        labels = [labels[i] for i in order]
+        vals = [vals[i] for i in order]
+        colors = ["#3fb950" if v >= 0 else "#f85149" for v in vals]
+
+        fig, ax = plt.subplots(figsize=(8, max(2.4, 0.55 * len(vals))), dpi=110)
+        fig.patch.set_facecolor("#141821")
+        ax.set_facecolor("#141821")
+        bars = ax.barh(labels, vals, color=colors, height=0.62)
+        span = max(abs(v) for v in vals) or 1.0
+        ax.set_xlim(-span * 1.3, span * 1.3)
+        for b, v in zip(bars, vals):
+            x = v + span * 0.02 if v >= 0 else v - span * 0.02
+            ha = "left" if v >= 0 else "right"
+            sign = "+" if v >= 0 else ""
+            ax.text(x, b.get_y() + b.get_height() / 2, f"{sign}${v:,.2f} млн",
+                    va="center", ha=ha, fontsize=9, color="#e6edf3")
+        ax.axvline(0, color="#8b949e", linewidth=0.8)
+        ax.set_title("Киты Hyperliquid — нереализованный PnL", color="#e6edf3", fontsize=12)
+        ax.grid(color="#2d333b", axis="x", linewidth=0.6)
+        for spine in ax.spines.values():
+            spine.set_color("#2d333b")
+        ax.tick_params(colors="#8b949e", labelsize=9)
+        from datetime import timedelta
+        msk = datetime.now(timezone(timedelta(hours=3)))
+        ax.text(0.99, -0.15, f"{msk.strftime('%d.%m %H:%M')} МСК · не копируй вслепую",
+                transform=ax.transAxes, ha="right", fontsize=8, color="#8b949e")
+        buf = io.BytesIO()
+        fig.savefig(buf, format="png", facecolor=fig.get_facecolor(), bbox_inches="tight")
+        plt.close(fig)
+        buf.seek(0)
+        return buf.getvalue()
+    except Exception as e:
+        log.error("build_whale_chart: %s: %s", e.__class__.__name__, e)
+        return None
+
+
+def _num2(x):
+    try:
+        return float(x)
+    except Exception:
+        return 0.0

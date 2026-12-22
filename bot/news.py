@@ -238,9 +238,27 @@ def _find_subj(t):
     return None
 
 
+_RU_UNITS = {"billion": "млрд", "bn": "млрд", "b": "млрд",
+             "million": "млн", "m": "млн"}
+
+
 def _find_amount(t):
-    m = _AMT_RE.search(t)
-    return m.group(1).strip() if m else None
+    """Сумма из заголовка в однозначном формате: всегда с $ и русскими единицами.
+    «900 млн» читается как прогноз цены — «$900 млн» читается как деньги."""
+    m = _AMT_RE.search(t.lower())  # маленькие буквы, чтобы ловить B/M/bn/m
+    if not m:
+        return None
+    amt = re.sub(r"\s+", " ", m.group(1).strip())
+
+    def _ru(mo):
+        unit = mo.group(0).lower()
+        return _RU_UNITS.get(unit, unit)
+    amt = re.sub(r"(?i)(млн|млрд|миллион\w*|миллиард\w*|тыс\.|трлн|billion|million|bn|b\b|m\b)",
+                 _ru, amt)
+    if not amt.startswith("$"):
+        amt = "$" + amt
+    amt = re.sub(r"(\d)(?=млн|млрд|тыс\.|трлн)", r"\1 ", amt)  # «23.40M» -> «23.40 млн»
+    return amt
 
 
 def _mkt_key(t):
