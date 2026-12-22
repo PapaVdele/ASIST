@@ -7,7 +7,7 @@ import io
 import logging
 import os
 import re
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 
 import matplotlib
 
@@ -156,4 +156,104 @@ def build_news_card(title, summary=None, source=None, symbol=None, tag=None, whe
         return buf.getvalue()
     except Exception as e:
         log.error("Карточка новости не удалась: %s", e)
+        return None
+
+_SERIF = os.path.join(_FONT_DIR, "DejaVuSerif.ttf")
+_SERIF_B = os.path.join(_FONT_DIR, "DejaVuSerif-Bold.ttf")
+
+# Газетная палитра: светлая бумага, чёрные чернила, красная плашка выпуска
+_PAPER = "#f6f2e7"
+_INK = "#14120f"
+_MUTED_P = "#4c4a45"
+_RULE_SOFT = "#c9c2b2"
+_ACCENT_P = "#8b1e1e"
+
+
+def build_newspaper(items, when=None):
+    """Картинка-газета: шапка + до 3 блоков «заголовок + короткое описание».
+    Пустых блоков нет: без заголовка новость не попадает в газету.
+    Возвращает bytes или None (тогда пост уходит полным текстом)."""
+    try:
+        items = [it for it in (items or [])
+                 if isinstance(it, dict) and (it.get("title") or "").strip()]
+        items = items[:3]
+        if not items:
+            return None
+        when = when or datetime.now(timezone(timedelta(hours=3)))
+
+        f_mast = ImageFont.truetype(_SERIF_B, 54)
+        f_kick = ImageFont.truetype(_SERIF, 26)
+        f_head = ImageFont.truetype(_SERIF_B, 40)
+        f_body = ImageFont.truetype(_SERIF, 27)
+        f_foot = ImageFont.truetype(_SERIF, 22)
+
+        probe = Image.new("RGB", (10, 10))
+        d0 = ImageDraw.Draw(probe)
+
+        def wrap(text, font, max_w):
+            words, lines, cur = (text or "").split(), [], ""
+            for w_ in words:
+                t = (cur + " " + w_).strip()
+                if d0.textlength(t, font=font) <= max_w:
+                    cur = t
+                else:
+                    lines.append(cur)
+                    cur = w_
+            if cur:
+                lines.append(cur)
+            return lines
+
+        W, M = 1080, 64
+        max_w = W - 2 * M
+
+        H = 190  # шапка
+        for it in items:
+            hl = wrap(it["title"], f_head, max_w)[:3]
+            sm = wrap(it.get("summary") or "", f_body, max_w)[:3]
+            H += 40 + len(hl) * 52 + ((10 + len(sm) * 38) if sm else 0) + 52
+        H += 84  # подвал
+
+        img = Image.new("RGB", (W, H), _PAPER)
+        d = ImageDraw.Draw(img)
+
+        mast = "КРИПТО-БРИФИНГ"
+        d.text(((W - d.textlength(mast, font=f_mast)) / 2, 40), mast,
+               font=f_mast, fill=_INK)
+        issue = (f"{when.strftime('%d.%m.%Y')} · "
+                 f"{'УТРЕННИЙ' if when.hour < 14 else 'ВЕЧЕРНИЙ'} ВЫПУСК")
+        d.text(((W - d.textlength(issue, font=f_kick)) / 2, 112), issue,
+               font=f_kick, fill=_MUTED_P)
+        d.line([M, 150, W - M, 150], fill=_INK, width=2)
+        d.line([M, 154, W - M, 154], fill=_INK, width=1)
+
+        y = 186
+        for idx, it in enumerate(items, 1):
+            d.text((M, y), f"0{idx}", font=f_kick, fill=_ACCENT_P)
+            y += 40
+            for ln in wrap(it["title"], f_head, max_w)[:3]:
+                d.text((M, y), ln, font=f_head, fill=_INK)
+                y += 52
+            sm = wrap(it.get("summary") or "", f_body, max_w)[:3]
+            if sm:
+                y += 10
+                for ln in sm:
+                    d.text((M, y), ln, font=f_body, fill=_MUTED_P)
+                    y += 38
+            y += 30
+            d.line([M, y, W - M, y], fill=_RULE_SOFT, width=1)
+            y += 22
+
+        d.line([M, H - 66, W - M, H - 66], fill=_INK, width=2)
+        foot = "КРИПТОАСИСТ · ФАКТЫ БЕЗ ГАЗА"
+        d.text((M, H - 56), foot, font=f_foot, fill=_MUTED_P)
+        right = f"{when.strftime('%H:%M')} МСК"
+        d.text((W - M - d.textlength(right, font=f_foot), H - 56), right,
+               font=f_foot, fill=_MUTED_P)
+
+        buf = io.BytesIO()
+        img.save(buf, format="PNG")
+        buf.seek(0)
+        return buf.getvalue()
+    except Exception as e:
+        log.error("Газета новостей не удалась: %s", e)
         return None

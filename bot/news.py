@@ -618,51 +618,61 @@ def build_news(st, mark_sent=True):
 
     random.shuffle(items)
     items.sort(key=lambda it: it[0], reverse=True)
-    main = items[0]
-    rest = items[1:3]
 
-    cat = main[5]
-    header = random.choice(_HEADERS)
+    # Газета: до 3 новостей «заголовок + описание». Без описания — не берём:
+    # пустых блоков и пустых квадратов в стиле нет.
+    paper = []
+    for it in items[:3]:
+        summ = None
+        if it[2]:
+            if it[6]:  # EN-источник: на картинку только перевод
+                s, fb = _translate_cached(it[2], st, budget)
+                if not fb:
+                    summ = s
+            else:
+                summ = it[2]
+        if not summ:
+            continue
+        paper.append({"title": it[1], "summary": summ, "source": it[4],
+                      "cat": it[5], "link": it[3]})
 
-    title, link, source_name = main[1], main[3], main[4]
-    summary = None
-    if main[2]:
-        if main[6]:  # EN-источник: на карточку только перевод
-            s, _fb2 = _translate_cached(main[2], st, budget)
-            if not _fb2:
-                summary = s
-        else:
-            summary = main[2]
+    if not paper:
+        return None, None
 
-    # карточка строится первой: панч главного — один на весь пост
-    main_punch = _punch(title, cat)
     png = None
     try:
         from . import newscard
-        sym, tag = _ticker_for(title)
-        png = newscard.build_news_card(main_punch, summary, source_name, sym, tag)
+        png = newscard.build_newspaper(paper)
     except Exception as e:
-        log.error("Ошибка карточки новости: %s", e)
+        log.error("Ошибка газеты новостей: %s", e)
 
-    msg = header + "\n\n"
-    if png is None or not rest:
-        # карточки нет (или кроме главной ловить нечего) — панч главного идёт в текст
-        msg += f"<b>{main_punch}</b>\n"
-    tb = {"used": set()}
-    for _score_, r_title, _sum, r_link, _src, r_cat, _en in rest:
-        msg += f"{_punch(r_title, r_cat, tb)}\n"
+    if png:
+        # газета несёт факты (заголовки + описания),
+        # текст — только комменты бомжа, без пересказа заголовков
+        tb = {"used": set()}
+        lines = ["💬 Разбор бомжа:"]
+        for k, it in enumerate(paper, 1):
+            lines.append(f"{k}. {_punch(it['title'], it['cat'], tb)}")
+        msg = "\n".join(lines) + "\n\n🤝 Ю андестенд ми."
+    else:
+        # газеты нет — полный текст: заголовок + панч под ним (старый формат)
+        header = random.choice(_HEADERS)
+        msg = header + "\n\n"
+        tb = {"used": set()}
+        for it in paper:
+            msg += f"<b>{_html.escape(it['title'])}</b>\n{_punch(it['title'], it['cat'], tb)}\n\n"
 
-    msg += "\nИсточники: " + ", ".join(sorted(set(it[4] for it in items[:3])))
-    msg += f'\n<a href="{_html.escape(link)}">ссылка →</a>'
+    msg += "\nИсточники: " + ", ".join(sorted(set(x["source"] for x in paper)))
+    msg += f'\n<a href="{_html.escape(paper[0]["link"])}">ссылка →</a>'
 
     if mark_sent:
-        published = [(main[1], main[3])] + [(it[1], it[3]) for it in rest]
+        published = [(x["title"], x["link"]) for x in paper]
         for t, l in published:
             sent_urls.add(l)
             sent_titles.add(t.lower())
         st["sent_news_urls"] = list(sent_urls)[-400:]
         st["sent_news_titles"] = list(sent_titles)[-400:]
-        st["last_published_news"] = [list(p) for p in published]
+        st["last_published_news"] = [list(x) for x in published]
 
     return msg, png
 
