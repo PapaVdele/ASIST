@@ -182,7 +182,7 @@
  "daily_sent": "2026-12-21",
  "final_sent": "2026-12-20",
  "tg_offset": 227452610,
- "last_run": "2026-12-22T02:01:58+00:00",
+ "last_run": "2026-12-22T02:31:11+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -1214,15 +1214,5 @@
    "day": 7241817.550747,
    "week": 15753903.228674
   }
- ],
- "news_trans": {
-  "Bangladesh banks begin restoring online services after cyberattack fears": "Банки Бангладеш начинают восстанавливать онлайн-услуги после опасений кибератак",
-  "Bank cyber incidents double in Europe as ECB flags AI, crypto risks": "Банковские киберинциденты в Европе удваиваются, поскольку ЕЦБ отмечает риски искусственного интеллекта и криптовалюты",
-  "Here’s what happened in crypto today": "Вот что произошло сегодня с криптовалютой",
-  "Bitmine reaches 5% of Ether supply despite $11B in paper losses": "Bitmine достигла 5% поставок эфира, несмотря на бумажные потери в размере 11 миллиардов долларов",
-  "Aptos community approves post-quantum signatures with 100% support": "Сообщество Aptos одобряет постквантовые подписи со 100% поддержкой",
-  "Strategy triples Bitcoin buying to 1,500 BTC as stock sales raise $630M": "Стратегия утроила покупку биткойнов до 1500 BTC, поскольку продажи акций привлекли 630 миллионов долларов",
-  "Hong Kong tells crypto brokers to halt withdrawals unless they meet safeguards": "Гонконг требует от криптоброкеров прекратить вывод средств, если они не соблюдают меры безопасности",
-  "Coinbase, Kakao Pay partner on Korean won stablecoin business": "Coinbase и партнер Kakao Pay по корейскому бизнесу стейблкоинов"
- }
+ ]
 }
