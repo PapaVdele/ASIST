@@ -373,7 +373,7 @@
  "daily_sent": "2026-12-23",
  "final_sent": "2026-12-22",
  "tg_offset": 227452615,
- "last_run": "2026-12-23T05:01:46+00:00",
+ "last_run": "2026-12-23T05:31:12+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -1544,21 +1544,5 @@
    "day": -65644.764537,
    "week": 4477240.637209
   }
- ],
- "news_trans": {
-  "Governments take services offline as AI hackers threaten Christmas": "Правительства отключают услуги, поскольку хакеры с искусственным интеллектом угрожают Рождеству",
-  "Crypto exchange Paribu halts withdrawals after hot wallet incident": "Криптовалютная биржа Paribu прекращает вывод средств после инцидента с горячим кошельком",
-  "Gemini expands prediction market business as crypto trading slows": "Gemini расширяет бизнес на рынке прогнозов, поскольку торговля криптовалютой замедляется",
-  "CoinDesk sale talk surfaces 3 years after Bullish takeover": "Разговоры о продаже CoinDesk появились через 3 года после бычьего поглощения",
-  "Bitcoin’s quantum dilemma could split the network in two, Shaulov says": "Квантовая дилемма Биткойна может разделить сеть на две части, говорит Шаулов",
-  "Bank cyber incidents double in Europe as ECB flags AI, crypto risks": "Банковские киберинциденты в Европе удваиваются, поскольку ЕЦБ отмечает риски искусственного интеллекта и криптовалюты",
-  "Kraken parent names Abra, Virgo as first firms to raise capital through tokenization platform": "Материнская компания Kraken называет Abra и Virgo первыми фирмами, которые привлекут капитал с помощью платформы токенизации",
-  "VanEck targets fintechs, stablecoin firms with new tokenized money market fund": "VanEck нацелен на финтех-компании и компании, работающие со стейблкоинами, с помощью нового токенизированного фонда денежного рынка"
- },
- "_last_post_header": "🗞 Слово бомжа:",
- "_used_comments": [
-  "парламент эквадора пропустил допуск стейблкоинов к платежной системе.",
-  "🌐 правительства отключают услуги. на радар.",
-  "🛰️ gemini расширяет бизнес на рынке прогнозов. не пыль."
  ]
 }
