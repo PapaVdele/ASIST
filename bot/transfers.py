@@ -99,13 +99,15 @@ def get_large_transfers(st, eth_price, btc_price, start_time=None):
 
 
 def wallet_balances_report(st, eth_price, btc_price):
+    """Кошельки в стиле «спит = молчит»: нули и пустышки в пост не выходят.
+    Показываем только живые балансы; изменения — только когда они есть."""
     balances = st.setdefault("balances", {})
     lines = []
     for address, info in config.KNOWN_ADDRESSES.items():
         name, asset = info["name"], info["asset"]
         if asset == "ETH":
             if not config.ETHERSCAN_API_KEY:
-                lines.append(f"{name} (ETH): ключ ETHERSCAN_API_KEY не задан")
+                log.info("ETHERSCAN_API_KEY не задан — ETH-кошельки пропущены")
                 continue
             params = {
                 "module": "account",
@@ -117,16 +119,19 @@ def wallet_balances_report(st, eth_price, btc_price):
             try:
                 resp = requests.get("https://api.etherscan.io/api", params=params, timeout=30)
                 data = resp.json()
-                if data.get("status") == "1":
-                    balance_eth = int(data["result"]) / 10**18
-                    last_bal = (balances.get(address) or {}).get("balance", 0)
-                    change = balance_eth - last_bal
-                    direction = "копили" if change > 0 else "тратили" if change < 0 else "без изменений"
-                    lines.append(
-                        f"{name}: Баланс {balance_eth:.2f} ETH "
-                        f"(${balance_eth * eth_price:,.0f}), {direction} {abs(change):.2f} ETH"
-                    )
-                    balances[address] = {"balance": balance_eth, "asset": "ETH"}
+                if data.get("status") != "1":
+                    log.error("Ошибка Etherscan для %s: %s", name, data.get("message"))
+                    continue
+                balance_eth = int(data["result"]) / 10**18
+                last_bal = (balances.get(address) or {}).get("balance", 0)
+                change = balance_eth - last_bal
+                if balance_eth <= 0 and abs(change) < 1e-8:
+                    continue  # пустышка — молчим
+                tail = f", {'копили' if change > 0 else 'тратили'} {abs(change):.2f} ETH" if change else " — по местам"
+                lines.append(
+                    f"🏦 {name}: {balance_eth:.2f} ETH (${balance_eth * eth_price:,.0f}){tail}"
+                )
+                balances[address] = {"balance": balance_eth, "asset": "ETH"}
             except Exception as e:
                 log.error("Ошибка баланса ETH для %s: %s", name, e)
         elif asset == "BTC":
@@ -137,14 +142,15 @@ def wallet_balances_report(st, eth_price, btc_price):
                 balance_btc = data.get("balance", 0) / 10**8
                 last_bal = (balances.get(address) or {}).get("balance", 0)
                 change = balance_btc - last_bal
-                direction = "копили" if change > 0 else "тратили" if change < 0 else "без изменений"
+                if balance_btc <= 0 and abs(change) < 1e-8:
+                    continue  # пустышка — молчим
+                tail = f", {'копили' if change > 0 else 'тратили'} {abs(change):.2f} BTC" if change else " — по местам"
                 lines.append(
-                    f"{name}: Баланс {balance_btc:.2f} BTC "
-                    f"(${balance_btc * btc_price:,.0f}), {direction} {abs(change):.2f} BTC"
+                    f"🏦 {name}: {balance_btc:.2f} BTC (${balance_btc * btc_price:,.0f}){tail}"
                 )
                 balances[address] = {"balance": balance_btc, "asset": "BTC"}
             except Exception as e:
                 log.error("Ошибка баланса BTC для %s: %s", name, e)
     if not lines:
-        return "😴 Нет данных по кошелькам — попробуй позже"
-    return "😴 Состояние кошельков:\n\n" + "\n".join(lines)
+        return "😴 Кошельки тихие: ноль движений — и хорошо."
+    return "😴 Кошельки:\n" + "\n".join(lines)
