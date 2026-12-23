@@ -97,10 +97,16 @@ def _verdict(rows):
     return f"Рынок у балансира ({market_avg * 100:.0f} / {(1 - market_avg) * 100:.0f})"
 
 
+def _global_avg(rows):
+    return sum(r["avg_long"] for r in rows) / len(rows) if rows else 0.5
+
+
 def ratio_text(rows):
     if not rows:
         return None
-    lines = ["🧭 Куда толпа: лонг/шорт по срезам бирж", ""]
+    g = _global_avg(rows)
+    lines = ["🌐 ОБЩИЙ ЛОНГ/ШОРТ ПО РЫНКУ", "",
+             f"Лонг {g * 100:.0f}% · Шорт {(1 - g) * 100:.0f}%", ""]
     for r in rows:
         src = ", ".join(f"{lbl} {l * 100:.0f}%" for lbl, l, _ in r["sources"])
         lines.append(f"{'🟢' if r['avg_long'] >= 0.5 else '🔴'} {r['name']}: "
@@ -118,26 +124,30 @@ def build_ratio_chart(rows):
     try:
         if not rows:
             return None
-        names = [r["name"] for r in rows]
-        longs = [r["avg_long"] * 100 for r in rows]
-        shorts = [r["avg_short"] * 100 for r in rows]
+        # глобал — среднее по всем монетам, крупная строка сверху
+        g = _global_avg(rows) * 100
+        names = ["ГЛОБАЛ"] + [r["name"] for r in rows]
+        longs = [g] + [r["avg_long"] * 100 for r in rows]
+        shorts = [100 - g] + [r["avg_short"] * 100 for r in rows]
+        heights = [0.95] + [0.62] * len(rows)
 
-        fig, ax = plt.subplots(figsize=(8, max(2.6, 0.6 * len(rows) + 1.0)), dpi=110)
+        fig, ax = plt.subplots(figsize=(8, max(2.8, 0.62 * len(rows) + 1.6)), dpi=110)
         fig.patch.set_facecolor("#141821")
         ax.set_facecolor("#141821")
-        y = list(range(len(rows)))
-        ax.barh(y, longs, color="#3fb950", height=0.62, label="Лонг, %")
-        ax.barh(y, shorts, left=longs, color="#f85149", height=0.62, label="Шорт, %")
+        y = list(range(len(rows), -1, -1))
+        for yi, l, s, h in zip(y, longs, shorts, heights):
+            ax.barh(yi, l, color="#3fb950", height=h)
+            ax.barh(yi, s, left=l, color="#f85149", height=h)
         ax.set_yticks(y)
-        ax.set_yticklabels(names, color="#e6edf3", fontsize=11)
+        ax.set_yticklabels(names, color="#e6edf3", fontsize=12)
         ax.set_xlim(0, 100)
         ax.set_xticks([0, 25, 50, 75, 100])
         ax.axvline(50, color="#f2cc60", linewidth=1.0, linestyle="--")
         for yi, l, s in zip(y, longs, shorts):
             ax.text(l / 2, yi, f"{l:.0f}", va="center", ha="center",
-                    fontsize=10, color="#0b0e13", fontweight="bold")
+                    fontsize=12, color="#0b0e13", fontweight="bold")
             ax.text(l + s / 2, yi, f"{s:.0f}", va="center", ha="center",
-                    fontsize=10, color="#0b0e13", fontweight="bold")
+                    fontsize=12, color="#0b0e13", fontweight="bold")
         msk_t = datetime.now(timezone(timedelta(hours=3)))
         ax.set_title(f"Куда толпа: лонг/шорт по биржам · {msk_t.strftime('%d.%m %H:%M')} МСК",
                      color="#e6edf3", fontsize=12)
@@ -145,10 +155,8 @@ def build_ratio_chart(rows):
         for spine in ax.spines.values():
             spine.set_color("#2d333b")
         ax.tick_params(colors="#8b949e", labelsize=9)
-        leg = ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.08),
-                        ncol=2, fontsize=8, facecolor="#1c2128", edgecolor="#2d333b", framealpha=0.9)
-        for t in leg.get_texts():
-            t.set_color("#c9d1d9")
+        ax.text(0.01, -0.06, "зелёный — лонг · красный — шорт", transform=ax.transAxes,
+                ha="left", va="top", fontsize=8, color="#8b949e")
         buf = io.BytesIO()
         fig.savefig(buf, format="png", facecolor=fig.get_facecolor(), bbox_inches="tight")
         plt.close(fig)
