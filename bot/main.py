@@ -55,6 +55,14 @@ def run_task(task, st):
         mo = momentum.macd_block()
         if mo:
             text += "\n\n" + mo
+        # v16.1: MACD-карточка — фото без подписи, при сбое молча без фото
+        try:
+            card_png = momentum.macd_card_png()
+        except Exception as e:
+            card_png = None
+            log.error("macd card: %s: %s", e.__class__.__name__, e)
+        if card_png:
+            tg.send_photo(config.GROUP_CHAT_ID, card_png)
         gl = momentum.gold_line(st, data)
         if gl:
             text += "\n\n" + gl
