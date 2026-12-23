@@ -3,7 +3,7 @@ import logging
 import sys
 from datetime import datetime, timedelta, timezone
 
-from . import config, market, news, alerts, transfers, signals, charts, binance, unlocks, magnets, whales, momentum, ratio, tg
+from . import config, market, news, alerts, transfers, signals, charts, binance, unlocks, magnets, whales, momentum, ratio, forecast, tg
 from .state import load_state, save_state
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
@@ -28,7 +28,7 @@ TASK_BY_HOUR = {
     17: "final",
 }
 
-AVAILABLE = ["daily", "news", "alerts", "transfers", "analysis", "final", "signals", "funding", "unlocks", "night", "ratio"]
+AVAILABLE = ["daily", "news", "alerts", "transfers", "analysis", "final", "signals", "funding", "unlocks", "night", "ratio", "forecast"]
 
 
 def run_task(task, st):
@@ -61,6 +61,14 @@ def run_task(task, st):
         mg = magnets.check_magnets(st, data)
         if mg:
             text += "\n\n" + mg
+        # v16: прогноз дня — голосование сигналов, утром публикуем, вечером аудит
+        try:
+            fc_block = forecast.daily_forecast(st, data)
+        except Exception as e:
+            fc_block = None
+            log.error("forecast daily: %s: %s", e.__class__.__name__, e)
+        if fc_block:
+            text += "\n\n" + fc_block
         extra = signals.track_signals(st, data)
         return (text + "\n\n" + extra) if extra else text
 
@@ -123,6 +131,13 @@ def run_task(task, st):
 
     if task == "unlocks":
         return unlocks.report()
+
+    if task == "forecast":
+        try:
+            return forecast.forecast_command(st, market.get_crypto_data())
+        except Exception as e:
+            log.error("forecast task: %s: %s", e.__class__.__name__, e)
+            return None
 
     if task == "ratio":
         try:
@@ -273,6 +288,19 @@ def handle_commands(st):
                 log.error("Ошибка обработки команды %s: %s", text, e)
                 tg.send_message(chat_id, f"⚠️ Ошибка при выполнении {text} ({e.__class__.__name__}) — попробуй позже.")
             continue
+        elif text.lower() in ("/forecast", "/прогноз"):
+            # v16: прогноз дня + статистика точности бота
+            chat_id = msg["chat"]["id"]
+            try:
+                reply = forecast.forecast_command(st, market.get_crypto_data())
+                if reply:
+                    tg.send_message(chat_id, reply)
+                else:
+                    tg.send_message(chat_id, "😴 Прогноз пока молчит — попробуй позже")
+            except Exception as e:
+                log.error("Ошибка обработки команды %s: %s", text, e)
+                tg.send_message(chat_id, f"⚠️ Ошибка при выполнении {text} ({e.__class__.__name__}) — попробуй позже.")
+            continue
         elif text.lower() in ("/ratio", "/лонги"):
             # v15: куда толпа — усреднённый лонг/шорт по срезам бирж
             chat_id = msg["chat"]["id"]
@@ -334,7 +362,7 @@ def _pick_task(st, now_msk):
 def main():
     args = sys.argv[1:]
     if not args or args[0] in ("-h", "--help"):
-        print("Использование: python -m bot.main <auto|night|daily|news|alerts|transfers|analysis|final|signals|funding|unlocks|ratio>")
+        print("Использование: python -m bot.main <auto|night|daily|news|alerts|transfers|analysis|final|signals|funding|unlocks|ratio|forecast>")
         sys.exit(2)
     task = args[0].strip().lower()
     if not config.BOT_TOKEN:
