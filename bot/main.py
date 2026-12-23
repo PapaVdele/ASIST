@@ -3,7 +3,7 @@ import logging
 import sys
 from datetime import datetime, timedelta, timezone
 
-from . import config, market, news, alerts, transfers, signals, charts, binance, unlocks, magnets, whales, momentum, tg
+from . import config, market, news, alerts, transfers, signals, charts, binance, unlocks, magnets, whales, momentum, ratio, tg
 from .state import load_state, save_state
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
@@ -28,7 +28,7 @@ TASK_BY_HOUR = {
     17: "final",
 }
 
-AVAILABLE = ["daily", "news", "alerts", "transfers", "analysis", "final", "signals", "funding", "unlocks", "night"]
+AVAILABLE = ["daily", "news", "alerts", "transfers", "analysis", "final", "signals", "funding", "unlocks", "night", "ratio"]
 
 
 def run_task(task, st):
@@ -101,6 +101,15 @@ def run_task(task, st):
         for block in (alerts.past_analysis(st, data), signals.track_signals(st, data)):
             if block:
                 parts.append(block)
+        # v15: куда толпа — лонг/шорт по срезам бирж, график без подписи, факты в тексте
+        try:
+            rtext, rpng = ratio.ratio_task()
+            if rpng:
+                tg.send_photo(config.GROUP_CHAT_ID, rpng)
+            if rtext:
+                parts.append(rtext)
+        except Exception as e:
+            log.error("ratio block: %s: %s", e.__class__.__name__, e)
         return "\n\n".join(parts) if parts else None
 
     if task == "signals":
@@ -114,6 +123,16 @@ def run_task(task, st):
 
     if task == "unlocks":
         return unlocks.report()
+
+    if task == "ratio":
+        try:
+            reply, png = ratio.ratio_task()
+            if png:
+                tg.send_photo(config.GROUP_CHAT_ID, png)
+            return reply
+        except Exception as e:
+            log.error("ratio task: %s: %s", e.__class__.__name__, e)
+            return None
 
     if task == "night":
         # Ночное дежурство: постов нет, но handle_commands в main() сработает и ответит на команды.
@@ -254,6 +273,21 @@ def handle_commands(st):
                 log.error("Ошибка обработки команды %s: %s", text, e)
                 tg.send_message(chat_id, f"⚠️ Ошибка при выполнении {text} ({e.__class__.__name__}) — попробуй позже.")
             continue
+        elif text.lower() in ("/ratio", "/лонги"):
+            # v15: куда толпа — усреднённый лонг/шорт по срезам бирж
+            chat_id = msg["chat"]["id"]
+            try:
+                reply, png = ratio.ratio_task()
+                if png:
+                    tg.send_photo(chat_id, png)
+                if reply:
+                    tg.send_message(chat_id, reply)
+                else:
+                    tg.send_message(chat_id, "😴 Срезы бирж молчат — попробуй позже")
+            except Exception as e:
+                log.error("Ошибка обработки команды %s: %s", text, e)
+                tg.send_message(chat_id, f"⚠️ Ошибка при выполнении {text} ({e.__class__.__name__}) — попробуй позже.")
+            continue
         else:
             handler = table.get(text.lower())
         if not handler:
@@ -300,7 +334,7 @@ def _pick_task(st, now_msk):
 def main():
     args = sys.argv[1:]
     if not args or args[0] in ("-h", "--help"):
-        print("Использование: python -m bot.main <auto|night|daily|news|alerts|transfers|analysis|final|signals|funding|unlocks>")
+        print("Использование: python -m bot.main <auto|night|daily|news|alerts|transfers|analysis|final|signals|funding|unlocks|ratio>")
         sys.exit(2)
     task = args[0].strip().lower()
     if not config.BOT_TOKEN:
