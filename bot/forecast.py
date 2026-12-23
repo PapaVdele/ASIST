@@ -279,9 +279,10 @@ def morning(st, data):
             ok = (raw_vote > 0 and move >= FLAT_PCT) or (raw_vote < 0 and move <= -FLAT_PCT)
             if ok:
                 rec["hits"] += 1
+        ok_word = "\u2705 подтвердился" if hit else "\u274C ошибся"
         parts.append(
             f"\U0001F9ED Аудит вчерашнего: {DIRECTIONS.get(direction, direction)} → "
-            f"рынок {move:+.1f}% → {'\u2705 подтвердился' if hit else '\u274C ошибся'}. "
+            f"рынок {move:+.1f}% → {ok_word}. "
             f"Счёт всего: {stats['hits']}/{stats['total']}.")
 
     try:
