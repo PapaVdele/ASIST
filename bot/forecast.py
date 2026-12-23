@@ -9,6 +9,7 @@ winrate — после 20 голосов веса автоматически п�
 Фон и упражнение в честном учёте, не инвестрекомендация.
 """
 import logging
+import os
 import time
 from datetime import datetime, timezone
 
@@ -309,7 +310,7 @@ def morning(st, data):
     st["forecast"] = {"date": today, "ts": int(time.time()), "price": price_now,
                       "direction": direction, "sum": round(total, 2),
                       "votes_list": [(n_, v_) for n_, v_, _n, _b in votes],
-                      "rows": [(n_, v_, _n, _b) for n_, v_, _n, _b in votes]}
+                      "votes_full": [[n_, v_, note_] for n_, v_, note_, _b in votes]}
     return "\n\n".join(parts)
 
 
@@ -379,143 +380,100 @@ daily_forecast = morning
 def forecast_command(st, data=None):
     return forecast_report(st)
 
-# v16.2: карточка прогноза в стиле ratio-карточки: тёмный PIL-рендер, герой-панель
-# (направление крупно + чипы уверенность/сумма/порог), строки голосов, чипы справа.
-# Контроль наложений встроен: карточка с пересечением текстов не рисуется — при
-# любом сбое возвращается None и daily просто уходит текстом.
-import io
-import os as _card_os
 
-import matplotlib as _card_mpl
-
-_FDIR = _card_os.path.join(_card_os.path.dirname(_card_mpl.__file__), "mpl-data", "fonts", "ttf")
-_FCREG = _card_os.path.join(_FDIR, "DejaVuSans.ttf")
-_FCBOLD = _card_os.path.join(_FDIR, "DejaVuSans-Bold.ttf")
-
-_CB = "#0b0e13"; _CP = "#141821"; _CBR = "#2a2f36"; _CL = "#1c2128"
-_CX = "#f5f5f7"; _CM = "#9ba1a6"; _CF = "#6e7681"
-_CY = "#e3b341"; _CG = "#3fb950"; _CR = "#f85149"
-
-_RU_DIR = {"LONG": "БЫЧИЙ", "SHORT": "МЕДВЕЖИЙ", "FLAT": "ФЛЭТ"}
-_AR_DIR = {"LONG": "▲", "SHORT": "▼", "FLAT": "—"}
+# v16.1: карточка прогноза — PIL, тёмный стиль (как MACD-карточка)
+_FC_BG, _FC_PANEL, _FC_BORDER, _FC_LINE = "#0b0e13", "#141821", "#2a2f36", "#1c2128"
+_FC_TXT, _FC_MUT, _FC_DIM, _FC_ACC = "#f5f5f7", "#9ba1a6", "#6e7681", "#e3b341"
+_FC_UP, _FC_DOWN = "#3fb950", "#f85149"
+_FC_DIR = {"LONG": "БЫЧИЙ", "SHORT": "МЕДВЕЖИЙ", "FLAT": "ФЛЭТ"}
+_FC_ARR = {"LONG": "▲", "SHORT": "▼", "FLAT": "—"}
 
 
-def build_forecast_card(total, votes, direction, conf_word, threshold, date_str):
-    """votes: [(name, raw_vote, note, base)]. PNG bytes или None."""
+def forecast_card_png(st):
+    """PNG-карточка прогноза дня или None (при сбое — молча, без фото)."""
     try:
+        f = st.get("forecast") or {}
+        if not f or f.get("date") != datetime.now(timezone.utc).date().isoformat():
+            return None
+        rows = f.get("votes_full") or [[n, v, ""] for n, v in (f.get("votes_list") or [])]
+        if not rows:
+            return None
+        import io
+        import matplotlib
         from PIL import Image, ImageDraw, ImageFont
-        rects = []
+        fdir = os.path.join(os.path.dirname(matplotlib.__file__), "mpl-data", "fonts", "ttf")
+        f_tag = ImageFont.truetype(os.path.join(fdir, "DejaVuSans-Bold.ttf"), 27)
+        f_date = ImageFont.truetype(os.path.join(fdir, "DejaVuSans.ttf"), 25)
+        f_big = ImageFont.truetype(os.path.join(fdir, "DejaVuSans-Bold.ttf"), 62)
+        f_chip = ImageFont.truetype(os.path.join(fdir, "DejaVuSans-Bold.ttf"), 23)
+        f_name = ImageFont.truetype(os.path.join(fdir, "DejaVuSans-Bold.ttf"), 28)
+        f_note = ImageFont.truetype(os.path.join(fdir, "DejaVuSans.ttf"), 23)
+        f_val = ImageFont.truetype(os.path.join(fdir, "DejaVuSans-Bold.ttf"), 26)
+        f_foot = ImageFont.truetype(os.path.join(fdir, "DejaVuSans.ttf"), 24)
 
-        def _rect(x0, y0, x1, y1, tag):
-            rects.append((x0, y0, x1, y1, tag))
-
-        def _chip(dd, xr, yc, text_, color, font, tag):
-            w = dd.textlength(text_, font=font) + 30
-            dd.rounded_rectangle([xr - w, yc - 21, xr, yc + 21], radius=14,
-                                 outline=color, width=2)
-            dd.text((xr - w + 15, yc - 15), text_, font=font, fill=color)
-            _rect(xr - w, yc - 21, xr, yc + 21, tag)
-            return xr - w
-
-        def _text(dd, x, y, s, font, fill, tag):
-            dd.text((x, y), s, font=font, fill=fill)
-            bb = dd.textbbox((x, y), s, font=font)
-            _rect(bb[0], bb[1], bb[2], bb[3], tag)
-
-        W, M = 1080, 64
+        M, W = 64, 1080
         row_h, hero_h = 76, 186
-        rows = [v for v in votes]
         H = 118 + 20 + hero_h + 18 + len(rows) * row_h + 112
         img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         bg = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-        ImageDraw.Draw(bg).rounded_rectangle([0, 0, W, H], radius=36, fill=_CB)
+        ImageDraw.Draw(bg).rounded_rectangle([0, 0, W, H], radius=36, fill=_FC_BG)
         img.alpha_composite(bg)
         d = ImageDraw.Draw(img)
-        d.rounded_rectangle([2, 2, W - 3, H - 3], radius=36, outline=_CBR, width=2)
+        d.rounded_rectangle([2, 2, W - 3, H - 3], radius=36, outline=_FC_BORDER, width=2)
 
-        f_tag = ImageFont.truetype(_FCBOLD, 27)
-        f_date = ImageFont.truetype(_FCREG, 25)
-        f_big = ImageFont.truetype(_FCBOLD, 62)
-        f_chip = ImageFont.truetype(_FCBOLD, 23)
-        f_name = ImageFont.truetype(_FCBOLD, 28)
-        f_note = ImageFont.truetype(_FCREG, 23)
-        f_val = ImageFont.truetype(_FCBOLD, 26)
-        f_foot = ImageFont.truetype(_FCREG, 24)
-
-        d.ellipse([M, 46, M + 15, 61], fill=_CY)
-        _text(d, M + 28, 40, "ПРОГНОЗ ДНЯ", f_tag, _CY, "заголовок")
-        d.text((W - M - d.textlength(date_str, font=f_date), 42), date_str, font=f_date, fill=_CF)
-        d.line([M, 104, W - M, 104], fill=_CL, width=2)
+        d.ellipse([M, 46, M + 15, 61], fill=_FC_ACC)
+        d.text((M + 28, 40), "ПРОГНОЗ ДНЯ", font=f_tag, fill=_FC_ACC)
+        date_s = f.get("date", "")
+        d.text((W - M - d.textlength(date_s, font=f_date), 42), date_s, font=f_date, fill=_FC_DIM)
+        d.line([M, 104, W - M, 104], fill=_FC_LINE, width=2)
 
         y0 = 122
-        d.rounded_rectangle([M, y0, W - M, y0 + hero_h], radius=20, fill=_CP, outline=_CBR, width=1)
-        col = _CG if direction == "LONG" else (_CR if direction == "SHORT" else _CM)
-        ru = _RU_DIR.get(direction, direction)
-        ar = _AR_DIR.get(direction, "—")
-        _text(d, M + 32, y0 + 24, f"{ar} {ru}", f_big, col, "направление")
-        chips = [f"УВЕРЕННОСТЬ: {conf_word.upper()}", f"СУММА {total:+.2f}", f"ПОРОГ {threshold:.2f}"]
-        xr = W - M - 32
+        d.rounded_rectangle([M, y0, W - M, y0 + hero_h], radius=20, fill=_FC_PANEL, outline=_FC_BORDER, width=1)
+        direction = f.get("direction", "FLAT")
+        col = _FC_UP if direction == "LONG" else (_FC_DOWN if direction == "SHORT" else _FC_MUT)
+        d.text((M + 32, y0 + 24), _FC_ARR[direction] + " " + _FC_DIR[direction], font=f_big, fill=col)
+        total = f.get("sum", 0.0)
+        word = _conf_word(total)
+        chips = ["УВЕРЕННОСТЬ: " + word.upper(), "СУММА %+.2f" % total, "ПОРОГ %.2f" % THRESHOLD]
+        x_r = W - M - 32
         for i, ctext in enumerate(chips):
-            ccol = _CY if i == 0 else col if i == 1 else _CF
-            xr = _chip(d, xr, y0 + 140, ctext, ccol, f_chip, "чип" + str(i)) - 14
+            ccol = _FC_ACC if i == 0 else (col if i == 1 else _FC_DIM)
+            cw = d.textlength(ctext, font=f_chip) + 28
+            d.rounded_rectangle([x_r - cw, y0 + 118, x_r, y0 + 162], radius=14, outline=ccol, width=2)
+            d.text((x_r - cw + 14, y0 + 124), ctext, font=f_chip, fill=ccol)
+            x_r -= cw + 14
 
         y = y0 + hero_h + 18
-        for name, rv, note, base in sorted(rows, key=lambda v: -abs(v[1] * v[3])):
-            weighted = rv * base
-            d.rounded_rectangle([M, y, W - M, y + row_h - 8], radius=16,
-                                fill=_CP, outline=_CBR, width=1)
-            vcol = _CG if weighted > 0.01 else (_CR if weighted < -0.01 else _CF)
+        for name, rv, note in rows:
+            weighted = rv * config.FORECAST_WEIGHTS.get(name, 0.5) * _bonus_for(st, name)
+            d.rounded_rectangle([M, y, W - M, y + row_h - 8], radius=16, fill=_FC_PANEL, outline=_FC_BORDER, width=1)
+            vcol = _FC_UP if weighted > 0.01 else (_FC_DOWN if weighted < -0.01 else _FC_DIM)
             mark = "▲" if weighted > 0.01 else ("▼" if weighted < -0.01 else "·")
-            chip_w = d.textlength(f"{mark} {weighted:+.2f}", font=f_val) + 30
-            _chip(d, W - M - 24, y + (row_h - 8) // 2, f"{mark} {weighted:+.2f}", vcol, f_val, "чип-" + name)
-            _text(d, M + 28, y + 11, name, f_name, _CX, "имя-" + name)
+            chip_s = mark + " %+.2f" % weighted
+            cw2 = d.textlength(chip_s, font=f_val) + 30
+            d.rounded_rectangle([W - M - 24 - cw2, y + 16, W - M - 24, y + 60], radius=14, outline=vcol, width=2)
+            d.text((W - M - 24 - cw2 + 15, y + 22), chip_s, font=f_val, fill=vcol)
+            d.text((M + 28, y + 11), name, font=f_name, fill=_FC_TXT)
             note_s = note or "воздержался"
-            max_note_w = (W - M - 24 - chip_w - 16) - (M + 28)
-            while d.textlength(note_s, font=f_note) > max_note_w and len(note_s) > 3:
+            max_w = (W - M - 24 - cw2 - 16) - (M + 28)
+            while d.textlength(note_s, font=f_note) > max_w and len(note_s) > 3:
                 note_s = note_s[:-1]
             if note_s != (note or "воздержался"):
                 note_s += "…"
-            _text(d, M + 28, y + 40, note_s, f_note, _CM, "нота-" + name)
+            d.text((M + 28, y + 40), note_s, font=f_note, fill=_FC_MUT)
             y += row_h
 
         fy = H - 74
-        d.line([M, fy - 16, W - M, fy - 16], fill=_CL, width=2)
+        d.line([M, fy - 16, W - M, fy - 16], fill=_FC_LINE, width=2)
         foot_l = "КРИПТОАСИСТ · прогноз не команда на вход"
-        _text(d, M, fy, foot_l, f_foot, _CF, "подвал-левый")
+        d.text((M, fy), foot_l, font=f_foot, fill=_FC_DIM)
         foot_r = "НЕ КОПИРУЙ ВСЛЕПУЮ"
         xr = W - M - d.textlength(foot_r, font=f_foot)
         if xr > M + d.textlength(foot_l, font=f_foot) + 40:
-            _text(d, xr, fy, foot_r, f_foot, _CF, "подвал-правый")
-
-        overlaps = []
-        for i in range(len(rects)):
-            for j in range(i + 1, len(rects)):
-                a, b = rects[i], rects[j]
-                if a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]:
-                    overlaps.append((a[4], b[4]))
-        if overlaps:
-            log.error("forecast card overlaps: %s", overlaps)
-            return None
+            d.text((xr, fy), foot_r, font=f_foot, fill=_FC_DIM)
         buf = io.BytesIO()
         img.convert("RGB").save(buf, format="PNG")
         return buf.getvalue()
     except Exception as e:
-        log.error("build_forecast_card: %s: %s", e.__class__.__name__, e)
-        return None
-
-
-def forecast_card_png(st):
-    """Карточка сегодняшнего прогноза из state. bytes или None."""
-    try:
-        f = st.get("forecast") or {}
-        rows = f.get("rows")
-        if not rows:
-            return None
-        total = float(f.get("sum") or 0)
-        return build_forecast_card(total, rows, f.get("direction") or "FLAT",
-                                   _conf_word(total),
-                                   float(THRESHOLD if not isinstance(THRESHOLD, float) else THRESHOLD),
-                                   f.get("date") or "")
-    except Exception as e:
-        log.error("forecast_card_png: %s: %s", e.__class__.__name__, e)
+        log.error("forecast card: %s: %s", e.__class__.__name__, e)
         return None
