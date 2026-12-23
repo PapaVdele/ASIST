@@ -55,14 +55,6 @@ def run_task(task, st):
         mo = momentum.macd_block()
         if mo:
             text += "\n\n" + mo
-        # v16.1: MACD-карточка — фото без подписи, при сбое молча без фото
-        try:
-            card_png = momentum.macd_card_png()
-        except Exception as e:
-            card_png = None
-            log.error("macd card: %s: %s", e.__class__.__name__, e)
-        if card_png:
-            tg.send_photo(config.GROUP_CHAT_ID, card_png)
         gl = momentum.gold_line(st, data)
         if gl:
             text += "\n\n" + gl
@@ -187,6 +179,9 @@ def run_task(task, st):
         mg = magnets.check_magnets(st, data)
         if mg:
             text += "\n\n" + mg
+        fi_ = forecast.intraday(st, data)
+        if fi_:
+            text += "\n\n" + fi_
         extra = signals.track_signals(st, data)
         return (text + "\n\n" + extra) if extra else text
 
@@ -305,6 +300,16 @@ def handle_commands(st):
                     tg.send_message(chat_id, reply)
                 else:
                     tg.send_message(chat_id, "😴 Прогноз пока молчит — попробуй позже")
+            except Exception as e:
+                log.error("Ошибка обработки команды %s: %s", text, e)
+                tg.send_message(chat_id, f"⚠️ Ошибка при выполнении {text} ({e.__class__.__name__}) — попробуй позже.")
+            continue
+        elif text.lower() in ("/статистика", "/stats"):
+            chat_id = msg["chat"]["id"]
+            try:
+                reply = forecast.stats_report(st)
+                if reply:
+                    tg.send_message(chat_id, reply)
             except Exception as e:
                 log.error("Ошибка обработки команды %s: %s", text, e)
                 tg.send_message(chat_id, f"⚠️ Ошибка при выполнении {text} ({e.__class__.__name__}) — попробуй позже.")
