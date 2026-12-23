@@ -37,9 +37,10 @@ def _fng():
 
 
 def _macd_votes():
-    total, count, detail = 0.0, 0, []
+    """Отдельный голос на каждую монету и таймфрейм — у каждого свой вес в config."""
+    out = []
     for sym, name in momentum.SYMS:
-        for interval, label, w in (("1d", "1D", 1.0), ("1h", "1H", 0.5)):
+        for interval, label in (("1d", "1D"), ("1h", "1H")):
             try:
                 hist = momentum._macd_hist([k[4] for k in binance.klines(sym, interval, 60)])
             except Exception as e:
@@ -48,12 +49,18 @@ def _macd_votes():
             if not hist:
                 continue
             v = hist[-1]
-            total += (1 if v > 0 else -1) * w
-            count += 1
-            detail.append(f"{name} {label} {v:+.1f}")
-    if not count:
-        return 0.0, ""
-    return max(-1.0, min(1.0, total / max(1, count))), ", ".join(detail)
+            vote = 1.0 if v > 0 else -1.0
+            tail = ""
+            try:
+                prev = hist[-2]
+                if v > 0 >= prev:
+                    tail = " — разворот вверх"
+                elif v < 0 <= prev:
+                    tail = " — разворот вниз"
+            except Exception:
+                pass
+            out.append((f"MACD {label} {name}", vote, f"{v:+.1f}{tail}"))
+    return out
 
 
 def _funding_votes():
@@ -140,6 +147,31 @@ def _top_votes():
     return vote, f"топ-трейдеры в лонгах {lp:.0f}%"
 
 
+def _whales_votes(st):
+    """Голос китов Hyperliquid по уже найденным китам (st["whale_discovered"])."""
+    found = st.get("whale_discovered") or []
+    long_sum = short_sum = 0.0
+    seen = 0
+    for d in found:
+        pos = (d or {}).get("pos") or {}
+        side = pos.get("side")
+        val = abs(float(pos.get("value") or 0))
+        if side in ("long", "short") and val > 0:
+            seen += 1
+            if side == "long":
+                long_sum += val
+            else:
+                short_sum += val
+    if not seen:
+        return 0.0, "киты спят или нет данных"
+    net = long_sum - short_sum
+    if net > 1e6:
+        return 1.0, f"киты в лонгах на {long_sum/1e6:.1f} млн против шортов {short_sum/1e6:.1f} млн"
+    if net < -1e6:
+        return -1.0, f"киты в шортах на {short_sum/1e6:.1f} млн против лонгов {long_sum/1e6:.1f} млн"
+    return 0.0, "киты сбалансированы"
+
+
 def _price(data):
     price = (data or {}).get("btc_price", 0)
     if not price:
@@ -152,18 +184,19 @@ def _price(data):
     return price
 
 
-def collect_votes(data):
-    out = []
-    for name, fn in (
-        ("MACD 1D/1H", lambda: _macd_votes()),
+def collect_votes(st, data):
+    out = list(_macd_votes())
+    singles = (
         ("Fear&Greed", lambda: _fng_votes()),
         ("Толпа лонг/шорт", lambda: _ratio_votes()),
-        ("Funding", lambda: _funding_votes()),
+        ("Funding BTC/ETH/SOL", lambda: _funding_votes()),
         ("Магнит BTC", lambda: _magnet_votes(data)),
         ("Тренд 7д BTC", lambda: _trend7(data)),
-        ("Taker-агрессия", lambda: _taker_votes()),
-        ("Топы позиций", lambda: _top_votes()),
-    ):
+        ("Taker-агрессия BTC", lambda: _taker_votes()),
+        ("Топы позиций BTC", lambda: _top_votes()),
+        ("Киты Hyperliquid", lambda: _whales_votes(st)),
+    )
+    for name, fn in singles:
         try:
             vote, note = fn()
             out.append((name, vote, note))
@@ -198,11 +231,11 @@ def _bonus_for(st, name):
 
 def _conf_word(total):
     a = abs(total)
-    if a >= 4.5:
+    if a >= 5.0:
         return "максимальная"
-    if a >= 3.0:
+    if a >= 3.5:
         return "высокая"
-    if a >= 2.0:
+    if a >= THRESHOLD:
         return "средняя"
     return "низкая (порог не пройден)"
 
@@ -251,7 +284,7 @@ def morning(st, data):
             f"Счёт всего: {stats['hits']}/{stats['total']}.")
 
     try:
-        total, votes = collect_votes(data)
+        total, votes = collect_votes(st, data)
     except Exception as e:
         log.error("forecast collect: %s", e)
         return "\n\n".join(parts) if parts else None
