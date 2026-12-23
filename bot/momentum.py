@@ -170,3 +170,135 @@ def gold_alert(st, data):
         return None
     st["gold_alerted"] = key
     return "🟡 ЗОЛОТАЯ ЗОНА (все три условия совпали):\n" + "\n".join(hits) + "\n  Редкое сочетание: неделя разворачивается, цена у магнита, рынок в панике. Не инвестрекомендация."
+
+# v16.1: MACD-карточка в стиле news_card_v3: тёмный PIL-рендер, панели по монетам,
+# две гистограммы (1D/1H) с чипами значений под графиком. Текст не заходит в зону
+# графика; при любом сбое карточка просто не рисуется — молча, текст остаётся.
+import io
+import os as _os
+
+import matplotlib as _mpl
+
+_FDIR = _os.path.join(_os.path.dirname(_mpl.__file__), "mpl-data", "fonts", "ttf")
+_FC_REG = _os.path.join(_FDIR, "DejaVuSans.ttf")
+_FC_BOLD = _os.path.join(_FDIR, "DejaVuSans-Bold.ttf")
+
+_CB = "#0b0e13"; _CP = "#141821"; _CBR = "#2a2f36"; _CL = "#1c2128"
+_CX = "#f5f5f7"; _CM = "#9ba1a6"; _CF = "#6e7681"
+_CY = "#e3b341"; _CG = "#3fb950"; _CR = "#f85149"
+
+
+def _hist30(sym, interval):
+    try:
+        kl = binance.klines(sym, interval, 60)
+        hist = _macd_hist([k[4] for k in kl])
+    except Exception as e:
+        log.warning("macd card hist %s %s: %s", sym, interval, e.__class__.__name__)
+        return None
+    return hist[-30:] if hist else None
+
+
+def build_macd_card(rows):
+    """rows: [{'name':..,'1D':[hist],'1H':[hist]}...] -> PNG bytes или None."""
+    try:
+        from PIL import Image, ImageDraw, ImageFont
+        from datetime import datetime, timezone, timedelta
+        if not rows:
+            return None
+        W, M, panel_h = 1080, 72, 250
+        H = 120 + panel_h * len(rows) + 130
+        img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        bg = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        d0 = ImageDraw.Draw(bg)
+        d0.rounded_rectangle([0, 0, W, H], radius=36, fill=_CB)
+        img.alpha_composite(bg)
+        d = ImageDraw.Draw(img)
+        d.rounded_rectangle([2, 2, W - 3, H - 3], radius=36, outline=_CBR, width=2)
+
+        f_tag = ImageFont.truetype(_FC_BOLD, 27)
+        f_time = ImageFont.truetype(_FC_REG, 25)
+        f_coin = ImageFont.truetype(_FC_BOLD, 36)
+        f_lbl = ImageFont.truetype(_FC_BOLD, 22)
+        f_val = ImageFont.truetype(_FC_BOLD, 26)
+        f_foot = ImageFont.truetype(_FC_REG, 24)
+
+        d.ellipse([M, 48, M + 16, 64], fill=_CY)
+        d.text((M + 32, 42), "MACD РАДАР", font=f_tag, fill=_CY)
+        d.text((M + 32 + d.textlength("MACD РАДАР", font=f_tag) + 20, 44),
+               "· импульс, не команда", font=f_time, fill=_CF)
+        now_s = datetime.now(timezone(timedelta(hours=3))).strftime("%d.%m %H:%M МСК")
+        d.text((W - M - d.textlength(now_s, font=f_time), 44), now_s, font=f_time, fill=_CF)
+        d.line([M, 106, W - M, 106], fill=_CL, width=2)
+
+        def _bars(dd, x0, x1, y0, y1, hist, pad=6):
+            n = len(hist)
+            zero = (y0 + y1) / 2
+            span = max(max(abs(x) for x in hist) or 1, 1e-9)
+            bw = (x1 - x0) / n
+            for i, v in enumerate(hist):
+                h = abs(v) / span * ((y1 - y0) / 2 - pad)
+                h = max(h, 1)
+                col = _CG if v >= 0 else _CR
+                if v >= 0:
+                    dd.rectangle([x0 + i * bw, zero - h, x0 + (i + 1) * bw - 1, zero], fill=col)
+                else:
+                    dd.rectangle([x0 + i * bw, zero, x0 + (i + 1) * bw - 1, zero + h], fill=col)
+            dd.line([x0, zero, x1, zero], fill="#3a4149", width=1)
+
+        def _chip(dd, x, yc, text, color, font):
+            w = dd.textlength(text, font=font) + 32
+            dd.rounded_rectangle([x, yc - 21, x + w, yc + 21], radius=14, outline=color, width=2)
+            dd.text((x + 16, yc - 15), text, font=font, fill=color)
+
+        y = 134
+        for row in rows:
+            d.rounded_rectangle([M, y, W - M, y + panel_h - 24], radius=20,
+                                fill=_CP, outline=_CBR, width=1)
+            d.text((M + 36, y + 16), row["name"], font=f_coin, fill=_CX)
+            spans = ((M + 36, (W - M) // 2 - 14, "1D"), ((W - M) // 2 + 14, W - M - 36, "1H"))
+            for a, b, label in spans:
+                hist = row.get(label) or []
+                cy = y + 210
+                if not hist:
+                    d.text((a, y + 120), f"{label} — нет данных", font=f_lbl, fill=_CF)
+                    continue
+                v, prev = hist[-1], hist[-2]
+                d.text((a, y + 62), label, font=f_lbl, fill=_CF)
+                _bars(d, a, b, y + 74, y + 184, hist)
+                col = _CG if v >= 0 else _CR
+                arrow = "↑" if v > prev else "↓"
+                motion = "укрепляется" if v > prev else "слабеет"
+                turn = " ⚡разворот" if (v >= 0) != (prev >= 0) else ""
+                sig = f"{label} {v:+.0f}{turn} {arrow} {motion}"
+                if d.textlength(sig, font=f_val) > (b - a):
+                    sig = f"{label} {v:+.0f} {arrow}"
+                _chip(d, a, cy, sig, col, f_val)
+            y += panel_h
+
+        fy = H - 96
+        d.line([M, fy - 18, W - M, fy - 18], fill=_CL, width=2)
+        d.text((M, fy), "КРИПТОАСИСТ · MACD(12,26,9): гистограмма выше нуля — импульс вверх", font=f_foot, fill=_CF)
+        d.text((M, fy + 34), "в боковике шумит · не инвестрекомендация", font=f_foot, fill=_CF)
+        foot2 = "НЕ КОПИРУЙ ВСЛЕПУЮ"
+        d.text((W - M - d.textlength(foot2, font=f_foot), fy + 34), foot2, font=f_foot, fill=_CF)
+
+        buf = io.BytesIO()
+        img.convert("RGB").save(buf, format="PNG")
+        return buf.getvalue()
+    except Exception as e:
+        log.error("build_macd_card: %s: %s", e.__class__.__name__, e)
+        return None
+
+
+def macd_card_png():
+    """Собирает данные и рисует карточку. bytes или None (при сбое — молча)."""
+    try:
+        rows = []
+        for sym, name in SYMS:
+            rows.append({"name": name, "1D": _hist30(sym, "1d"), "1H": _hist30(sym, "1h")})
+        if not any(r["1D"] or r["1H"] for r in rows):
+            return None
+        return build_macd_card(rows)
+    except Exception as e:
+        log.error("macd_card_png: %s: %s", e.__class__.__name__, e)
+        return None
