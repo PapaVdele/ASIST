@@ -75,16 +75,16 @@ def run_task(task, st):
         except Exception as e:
             fc_block = None
             log.error("forecast daily: %s: %s", e.__class__.__name__, e)
+        # v16.1: карточка прогноза — фото без подписи, при сбое молча без фото
+        try:
+            fc_png = forecast.forecast_card_png(st)
+        except Exception as e:
+            fc_png = None
+            log.error("forecast card: %s: %s", e.__class__.__name__, e)
+        if fc_png:
+            tg.send_photo(config.GROUP_CHAT_ID, fc_png)
         if fc_block:
             text += "\n\n" + fc_block
-            # v16.2: карточка прогноза — фото без подписи, при сбое молча
-            try:
-                fc_png = forecast.forecast_card_png(st)
-            except Exception as e:
-                fc_png = None
-                log.error("forecast card: %s: %s", e.__class__.__name__, e)
-            if fc_png:
-                tg.send_photo(config.GROUP_CHAT_ID, fc_png)
         extra = signals.track_signals(st, data)
         return (text + "\n\n" + extra) if extra else text
 
@@ -150,15 +150,19 @@ def run_task(task, st):
 
     if task == "forecast":
         try:
-            reply = forecast.forecast_command(st, market.get_crypto_data())
+            data_f = market.get_crypto_data()
+            made = forecast.daily_forecast(st, data_f)
+            reply = forecast.forecast_command(st, data_f)
             try:
-                fc_png = forecast.forecast_card_png(st)
+                fpng = forecast.forecast_card_png(st)
             except Exception as e:
-                fc_png = None
+                fpng = None
                 log.error("forecast card: %s: %s", e.__class__.__name__, e)
-            if fc_png:
-                tg.send_photo(config.GROUP_CHAT_ID, fc_png)
-            return reply
+            if fpng:
+                tg.send_photo(config.GROUP_CHAT_ID, fpng)
+            if made and reply:
+                return made + "\n\n" + reply
+            return made or reply
         except Exception as e:
             log.error("forecast task: %s: %s", e.__class__.__name__, e)
             return None
@@ -324,6 +328,13 @@ def handle_commands(st):
                     tg.send_message(chat_id, reply)
                 else:
                     tg.send_message(chat_id, "😴 Прогноз пока молчит — попробуй позже")
+                try:
+                    fpng = forecast.forecast_card_png(st)
+                except Exception as e:
+                    fpng = None
+                    log.error("forecast card: %s: %s", e.__class__.__name__, e)
+                if fpng:
+                    tg.send_photo(chat_id, fpng)
             except Exception as e:
                 log.error("Ошибка обработки команды %s: %s", text, e)
                 tg.send_message(chat_id, f"⚠️ Ошибка при выполнении {text} ({e.__class__.__name__}) — попробуй позже.")
