@@ -1,342 +1,346 @@
-"""v16: прогноз дня «Куда идём сегодня».
+"""Прогноз дня (v16): голосование сигналов + сам-аудит + статистика.
 
-Голосование сигналов: каждый инструмент голосует вверх/вниз/воздержался со своим
-весом. Веса — крутилка пользователя: config.FORECAST_WEIGHTS, имя сигнала -> вес.
-Утром бот публикует прогноз (с открытой таблицей голосов), на следующий день сам
-проверяет себя: подтвердился или ошибся, и ведёт личную статистику каждого сигнала.
-Прогноз — мнение машины, не команда на вход.
+Каждый сигнал голосует ВВЕРХ (+) / ВНИЗ (-) / ВОЗДЕРЖАЛСЯ (0) с весом из
+config.FORECAST_WEIGHTS (правятся прямо на GitHub). Сумма голосов выше порога
+= бычий день, ниже = медвежий, между = флэт. На следующий день daily
+аудитирует вчерашний прогноз и пишет счёт. По каждому сигналу копится личный
+winrate — после 20 голосов веса автоматически подкручиваются (x1.2 / x0.8).
+
+Фон и упражнение в честном учёте, не инвестрекомендация.
 """
 import logging
-from datetime import datetime, timedelta, timezone
+import time
+from datetime import datetime, timezone
 
-from . import binance, config, magnets, momentum, ratio, signals
+from . import binance, config, magnets, momentum
 
 log = logging.getLogger(__name__)
 
-MSK = timezone(timedelta(hours=3))
-COINS = momentum.SYMS  # (BTCUSDT, BTC), (ETHUSDT, ETH), (SOLUSDT, SOL), (HYPEUSDT, HYPE)
+THRESHOLD = getattr(config, "FORECAST_THRESHOLD", 2.0)
+FLAT_PCT = getattr(config, 'FORECAST_FLAT_BAND', 0.5)
 
-LONG_MIN = 1.5   # сумма голосов выше — бычий день
-SHORT_MIN = -1.5  # ниже — медвежий
-HIST_MAX = 120   # сколько прогнозов хранить в истории
+DIRECTIONS = {"LONG": "\U0001F7E2 БЫЧИЙ ДЕНЬ", "SHORT": "\U0001F534 МЕДВЕЖИЙ ДЕНЬ", "FLAT": "\u26AA ФЛЭТ — наблюдаем"}
 
 
-def _now():
-    return datetime.now(MSK)
-
-
-def _hist(sym, interval):
-    kl = binance.klines(sym, interval, 60)
-    return momentum._macd_hist([k[4] for k in kl])
-
-
-def _macd_vote(sym, interval, name):
-    hist = _hist(sym, interval)
-    if not hist:
-        return None, "нет данных"
-    v = hist[-1]
-    prev = hist[-2]
-    motion = "укрепляется" if v > prev else "слабеет"
-    turn = " ⚡разворот" if (v >= 0) != (prev >= 0) else ""
-    return (1.0 if v >= 0 else -1.0), f"{v:+.1f} {motion}{turn}"
-
-
-def _fng_vote(st):
+def _fng():
     try:
-        fng = signals.fear_greed()
-        if fng:
-            value, _label, prev = fng
-            st["fng_last"] = value
-        else:
-            value = st.get("fng_last")
-            prev = None
+        import json
+        import urllib.request
+        req = urllib.request.Request("https://api.alternative.me/fng/?limit=2",
+                                     headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=15) as r:
+            d = json.loads(r.read().decode("utf-8"))
+        return int(d["data"][0]["value"]), int(d["data"][1]["value"])
     except Exception as e:
-        log.warning("fng: %s", e.__class__.__name__)
-        value = st.get("fng_last")
-    if value is None:
-        return None, "нет данных"
-    if value < 25:
-        return 1.0, f"{value} — экстремальный страх, топливо отскока"
-    if value < 45:
-        return 0.5, f"{value} — страх умеренный"
-    if value > 55:
-        return -1.0, f"{value} — жадность, топливо коррекции"
-    return -0.25, f"{value} — нейтрально"
+        log.warning("forecast fng: %s", e.__class__.__name__)
+        return None, None
 
 
-def _crowd_vote():
-    rows = ratio.collect()
-    if not rows:
-        return None, "срезы бирж молчат"
-    g = sum(r["avg_long"] for r in rows) / len(rows) * 100
-    if g > 60:
-        return -1.0, f"лонгов {g:.0f}% — толпа загружена в лонг, топливо вниз"
-    if g > 55:
-        return -0.5, f"лонгов {g:.0f}% — перекос в лонг"
-    if g < 40:
-        return 1.0, f"лонгов {g:.0f}% — толпа в шортах, топливо вверх"
-    return 0.0, f"лонгов {g:.0f}% — сбалансированно"
+def _macd_votes():
+    total, count, detail = 0.0, 0, []
+    for sym, name in momentum.SYMS:
+        for interval, label, w in (("1d", "1D", 1.0), ("1h", "1H", 0.5)):
+            try:
+                hist = momentum._macd_hist([k[4] for k in binance.klines(sym, interval, 60)])
+            except Exception as e:
+                log.warning("forecast macd %s %s: %s", name, interval, e.__class__.__name__)
+                continue
+            if not hist:
+                continue
+            v = hist[-1]
+            total += (1 if v > 0 else -1) * w
+            count += 1
+            detail.append(f"{name} {label} {v:+.1f}")
+    if not count:
+        return 0.0, ""
+    return max(-1.0, min(1.0, total / max(1, count))), ", ".join(detail)
 
 
-def _funding_vote():
+def _funding_votes():
     total, detail = 0.0, []
-    for sym, name in (("BTCUSDT", "BTC"), ("ETHUSDT", "ETH"), ("SOLUSDT", "SOL")):
-        d = binance._get("https://fapi.binance.com/fapi/v1/premiumIndex", {"symbol": sym})
-        fr = float(d["lastFundingRate"]) * 100
-        total += fr
-        detail.append(f"{name} {fr:+.3f}%")
-    avg = total / 3
-    if avg > 0.10:
-        return -1.0, f"перегрев лонгов (средний {avg:+.3f}%): {', '.join(detail)}"
-    if avg > 0.05:
-        return -0.5, f"лонги платят (средний {avg:+.3f}%): {', '.join(detail)}"
-    if avg < -0.05:
-        return 1.0, f"шорты платят (средний {avg:+.3f}%): {', '.join(detail)}"
-    return 0.0, f"нейтрально (средний {avg:+.3f}%): {', '.join(detail)}"
+    for sym in ("BTCUSDT", "ETHUSDT", "SOLUSDT"):
+        try:
+            d = binance._get("https://fapi.binance.com/fapi/v1/premiumIndex",
+                             params={"symbol": sym})
+            fr = float(d["lastFundingRate"]) * 100
+        except Exception as e:
+            log.warning("forecast funding %s: %s", sym, e.__class__.__name__)
+            continue
+        total += -1.0 if fr > 0.10 else (-0.5 if fr > 0.05 else (1.0 if fr < -0.05 else 0.0))
+        detail.append(f"{sym.replace('USDT', '')} {fr:+.3f}%")
+    if not detail:
+        return 0.0, ""
+    return max(-1.0, min(1.0, total / 3.0)), ", ".join(detail)
 
 
-def _magnet_vote(data):
+def _ratio_votes():
+    try:
+        from . import ratio as _ratio
+        rows = _ratio.collect()
+    except Exception as e:
+        log.warning("forecast ratio: %s", e.__class__.__name__)
+        return 0.0, ""
+    if not rows:
+        return 0.0, ""
+    g = sum(r["avg_long"] for r in rows) / len(rows) * 100
+    vote = -1.0 if g > 60 else (-0.5 if g > 55 else (1.0 if g < 40 else 0.0))
+    return vote, f"глобал лонгов {g:.0f}% по {len(rows)} монетам"
+
+
+def _magnet_votes(data):
     price = (data or {}).get("btc_price", 0)
     if not price:
-        return None, "нет цены BTC"
+        return 0.0, ""
     levels = magnets.MAGNETS.get("BTC", {}).get("long") or []
-    if not levels:
-        return None, "нет магнитов"
-    nearest, dist, why = None, None, ""
-    for lvl, w in levels:
+    nearest, dist = None, None
+    for lvl, why in levels:
         d = (price / lvl - 1) * 100
         if nearest is None or abs(d) < abs(dist):
-            nearest, dist, why = lvl, d, w
+            nearest, dist = lvl, d
+    if nearest is None:
+        return 0.0, ""
     if abs(dist) <= 3.0:
-        return 1.0, f"цена у магнита {nearest:,.0f}$ ({why}), {dist:+.1f}% — отскок вероятен"
-    if abs(dist) <= 6.0:
-        return 0.5, f"до магнита {nearest:,.0f}$ ({why}) {dist:+.1f}%"
-    return 0.0, f"до магнита {nearest:,.0f}$ ({why}) {dist:+.1f}% — далеко"
+        vote = -1.0 if dist > 0 else 1.0
+        return vote, f"цена у магнита {nearest:,.0f}$ ({dist:+.1f}%)"
+    return 0.0, f"до магнита {nearest:,.0f}$ ({dist:+.1f}%)"
 
 
-def _trend_vote():
-    kl = binance.klines("BTCUSDT", "1d", 8)
-    chg = (kl[-1][4] / kl[0][4] - 1) * 100
-    if chg > 2:
-        return 1.0, f"за 7 дней {chg:+.1f}% — тренд вверх"
-    if chg < -2:
-        return -1.0, f"за 7 дней {chg:+.1f}% — тренд вниз"
-    return 0.0, f"за 7 дней {chg:+.1f}% — боковик"
-
-
-def _taker_vote():
-    d = binance._get("https://fapi.binance.com/futures/data/takerlongshortRatio",
-                     {"symbol": "BTCUSDT", "period": "1h", "limit": 1})
-    v = float((d or [{}])[-1].get("buySellRatio", 0))
-    if not v:
-        return None, "нет данных"
-    if v > 1.1:
-        return 1.0, f"тейкеры 1.1+: покупают агрессивно ({v:.2f})"
-    if v < 0.9:
-        return -1.0, f"тейкеры 0.9-: продают агрессивно ({v:.2f})"
-    return 0.0, f"тейкеры сбалансированы ({v:.2f})"
-
-
-def _whales_vote(st):
-    found = st.get("whale_discovered") or []
-    long_sum = short_sum = 0.0
-    seen = 0
-    for d in found:
-        pos = (d or {}).get("pos") or {}
-        side = pos.get("side")
-        val = abs(float(pos.get("value") or 0))
-        if side in ("long", "short") and val > 0:
-            seen += 1
-            if side == "long":
-                long_sum += val
-            else:
-                short_sum += val
-    if not seen:
-        return None, "киты спят или нет данных"
-    net = long_sum - short_sum
-    if net > 1e6:
-        return 1.0, f"киты в лонгах на {long_sum/1e6:.1f} млн против шортов {short_sum/1e6:.1f} млн"
-    if net < -1e6:
-        return -1.0, f"киты в шортах на {short_sum/1e6:.1f} млн против лонгов {long_sum/1e6:.1f} млн"
-    return 0.0, "киты сбалансированы"
-
-
-def _voters(st, data):
-    vs = []
-    for sym, name in COINS:
-        vs.append((f"MACD 1D {name}", 1.0, lambda s=sym, n=name: _macd_vote(s, "1d", n)))
-        vs.append((f"MACD 1H {name}", 0.5, lambda s=sym, n=name: _macd_vote(s, "1h", n)))
-    vs.append(("Fear&Greed", 1.0, lambda: _fng_vote(st)))
-    vs.append(("Толпа лонг/шорт", 1.0, _crowd_vote))
-    vs.append(("Funding", 1.0, _funding_vote))
-    vs.append(("Магнит BTC", 1.0, lambda: _magnet_vote(data)))
-    vs.append(("Тренд 7д BTC", 1.0, _trend_vote))
-    vs.append(("Тейкеры BTC", 0.5, _taker_vote))
-    vs.append(("Киты Hyperliquid", 0.5, lambda: _whales_vote(st)))
-    return vs
-
-
-def _direction(total):
-    if total > LONG_MIN:
-        return "БЫЧИЙ"
-    if total < SHORT_MIN:
-        return "МЕДВЕЖИЙ"
-    return "ФЛЭТ"
-
-
-def _confidence(total):
-    return min(95, int(50 + abs(total) * 6))
-
-
-def make_forecast(st, data):
-    """Собирает прогноз и сохраняет в state. Возвращает (прогноз, текст)."""
-    total = 0.0
-    vote_rows = []
-    for name, w_default, fn in _voters(st, data):
-        w = float((config.FORECAST_WEIGHTS or {}).get(name, w_default))
-        try:
-            vote, detail = fn()
-        except Exception as e:
-            log.warning("voter %s: %s", name, e.__class__.__name__)
-            vote, detail = None, "сбой источника"
-        if vote is None:
-            vote_rows.append({"name": name, "weight": w, "vote": 0.0, "weighted": 0.0,
-                              "detail": detail or "нет данных", "abstained": True})
-            continue
-        v = max(-1.0, min(1.0, vote))
-        vote_rows.append({"name": name, "weight": w, "vote": v, "weighted": v * w, "detail": detail})
-        total += v * w
-    fc = {
-        "date": _now().date().isoformat(),
-        "ts": _now().isoformat(timespec="seconds"),
-        "price": float((data or {}).get("btc_price") or 0),
-        "direction": _direction(total),
-        "sum": round(total, 2),
-        "confidence": _confidence(total),
-        "votes": vote_rows,
-        "audited": False,
-    }
-    st["forecast_today"] = fc
-    return fc, forecast_text(fc)
-
-
-def forecast_text(fc, prev_line=None):
-    icon = {"БЫЧИЙ": "🟢", "МЕДВЕЖИЙ": "🔴", "ФЛЭТ": "⚪"}[fc["direction"]]
-    lines = [f"🔮 ПРОГНОЗ ДНЯ: {icon} {fc['direction']} · уверенность {fc['confidence']}%", ""]
-    for v in fc["votes"]:
-        if v.get("abstained"):
-            lines.append(f"  ⚪ {v['name']} — {v['detail']} (вес {v['weight']:.1f})")
-        else:
-            mark = "🟢" if v["weighted"] > 0 else "🔴"
-            lines.append(f"  {mark} {v['name']}: {v['detail']} · вес {v['weight']:.1f} · голос {v['weighted']:+.2f}")
-    lines.append("")
-    lines.append(f"  ⚖️ Сумма голосов: {fc['sum']:+.1f}")
-    if prev_line:
-        lines.append("")
-        lines.append(f"  {prev_line}")
-    lines.append("  _Прогноз — мнение машины, не команда на вход._")
-    return "\n".join(lines)
-
-
-def audit(st, data):
-    """Проверяет вчерашний прогноз. Возвращает строку отчёта или None."""
-    fc = st.get("forecast_today")
-    if not fc or fc.get("audited"):
-        return None
-    today = _now().date().isoformat()
-    if fc.get("date") == today:
-        return None  # вчерашнего прогноза нет — проверять нечего
-    price_now = float((data or {}).get("btc_price") or 0)
-    price_then = float(fc.get("price") or 0)
-    if not price_now or not price_then:
-        fc["audited"] = True  # цены нет — помечаем проверенным, чтобы не зависло навсегда
-        return None
-    move = (price_now / price_then - 1) * 100
-    band = float(getattr(config, "FORECAST_FLAT_BAND", 0.5))
-    d = fc["direction"]
-    if d == "БЫЧИЙ":
-        hit = move > band
-    elif d == "МЕДВЕЖИЙ":
-        hit = move < -band
-    else:
-        hit = abs(move) <= band
-    fc["audited"] = True
-    fc["result_move"] = round(move, 2)
-    fc["result_hit"] = bool(hit)
-    history = st.get("forecast_history") or []
-    history.append({"date": fc["date"], "direction": d, "move": round(move, 2), "hit": bool(hit),
-                    "sum": fc.get("sum"), "confidence": fc.get("confidence")})
-    st["forecast_history"] = history[-HIST_MAX:]
-    # личная статистика каждого сигнала
-    stats = st.get("forecast_signal_stats") or {}
-    for v in fc.get("votes") or []:
-        if v.get("abstained"):
-            continue
-        raw = v.get("vote") or 0
-        if abs(raw) < 0.3:
-            continue
-        rec = stats.setdefault(v["name"], {"wins": 0, "total": 0})
-        rec["total"] += 1
-        if (raw > 0 and move > band) or (raw < 0 and move < -band):
-            rec["wins"] += 1
-    st["forecast_signal_stats"] = stats
-    word = "подтвердился" if hit else "ОШИБСЯ"
-    emoji = "✅" if hit else "❌"
-    return (f"{emoji} Прогноз вчера: {d} → рынок {move:+.2f}% — {word}. "
-            f"Счёт бота: {len([h for h in history if h['hit']])}/{len(history)}")
-
-
-def daily_forecast(st, data):
-    """Блок для daily: аудит вчерашнего + свежий прогноз. Строка или None."""
-    audit_line = None
+def _trend7(data):
     try:
-        audit_line = audit(st, data)
+        kl = binance.klines("BTCUSDT", "1d", 8)
+        chg = (kl[-1][4] / kl[0][4] - 1) * 100
     except Exception as e:
-        log.error("forecast audit: %s: %s", e.__class__.__name__, e)
-    fc, text = make_forecast(st, data)
-    return forecast_text(fc, prev_line=audit_line)
+        log.warning("forecast trend7: %s", e.__class__.__name__)
+        return 0.0, ""
+    vote = 1.0 if chg > 2.0 else (-1.0 if chg < -2.0 else 0.0)
+    return vote, f"BTC за 7 дней {chg:+.1f}%"
 
 
-def _stats_text(st):
-    history = st.get("forecast_history") or []
-    if not history:
+def _taker_votes():
+    try:
+        d = binance._get("https://fapi.binance.com/futures/data/takerlongshortRatio",
+                         params={"symbol": "BTCUSDT", "period": "1h", "limit": 1})
+        r = float(d[-1]["buySellRatio"])
+    except Exception as e:
+        log.warning("forecast taker: %s", e.__class__.__name__)
+        return 0.0, ""
+    vote = 0.5 if r > 1.05 else (-0.5 if r < 0.95 else 0.0)
+    return vote, f"агрессия покупателей {r:.2f}"
+
+
+def _top_votes():
+    try:
+        d = binance._get("https://fapi.binance.com/futures/data/topLongShortPositionRatio",
+                         params={"symbol": "BTCUSDT", "period": "1h", "limit": 1})
+        lp = float(d[-1]["longAccount"]) * 100
+    except Exception as e:
+        log.warning("forecast top: %s", e.__class__.__name__)
+        return 0.0, ""
+    vote = -0.5 if lp > 60 else (0.5 if lp < 45 else 0.0)
+    return vote, f"топ-трейдеры в лонгах {lp:.0f}%"
+
+
+def _price(data):
+    price = (data or {}).get("btc_price", 0)
+    if not price:
+        try:
+            d = binance._get("https://fapi.binance.com/fapi/v1/premiumIndex",
+                             params={"symbol": "BTCUSDT"})
+            price = float(d.get("markPrice") or 0)
+        except Exception as e:
+            log.warning("forecast price: %s", e.__class__.__name__)
+    return price
+
+
+def collect_votes(data):
+    out = []
+    for name, fn in (
+        ("MACD 1D/1H", lambda: _macd_votes()),
+        ("Fear&Greed", lambda: _fng_votes()),
+        ("Толпа лонг/шорт", lambda: _ratio_votes()),
+        ("Funding", lambda: _funding_votes()),
+        ("Магнит BTC", lambda: _magnet_votes(data)),
+        ("Тренд 7д BTC", lambda: _trend7(data)),
+        ("Taker-агрессия", lambda: _taker_votes()),
+        ("Топы позиций", lambda: _top_votes()),
+    ):
+        try:
+            vote, note = fn()
+            out.append((name, vote, note))
+        except Exception as e:
+            log.warning("forecast vote %s: %s", name, e.__class__.__name__)
+    total = 0.0
+    weighted = []
+    for name, raw_vote, note in out:
+        base = config.FORECAST_WEIGHTS.get(name, 0.5)
+        weighted.append((name, raw_vote, note, base))
+        total += raw_vote * base
+    return total, weighted
+
+
+def _fng_votes():
+    val, prev = _fng()
+    if val is None:
+        return 0.0, ""
+    vote = 1.0 if val < 25 else (0.5 if val < 45 else (-1.0 if val > 55 else -0.25))
+    return vote, f"сейчас {val}, вчера {prev}"
+
+
+def _bonus_for(st, name):
+    vs = st.get("vote_stats") or {}
+    rec = vs.get(name) or {}
+    total, hits = rec.get("total", 0), rec.get("hits", 0)
+    if total >= 20:
+        wr = hits / total
+        return 1.2 if wr > 0.55 else (0.8 if wr < 0.45 else 1.0)
+    return 1.0
+
+
+def _conf_word(total):
+    a = abs(total)
+    if a >= 4.5:
+        return "максимальная"
+    if a >= 3.0:
+        return "высокая"
+    if a >= 2.0:
+        return "средняя"
+    return "низкая (порог не пройден)"
+
+
+def morning(st, data):
+    """Аудит вчерашнего прогноза + новый прогноз. Блок текста или None."""
+    today = datetime.now(timezone.utc).date().isoformat()
+    if (st.get("forecast") or {}).get("date") == today:
         return None
-    wins = sum(1 for h in history if h["hit"])
-    acc = wins / len(history) * 100
-    last5 = history[-5:]
-    streak = sum(1 for h in last5 if h["hit"])
-    lines = ["📊 СТАТИСТИКА ПРОГНОЗОВ", "",
-             f"Всего: {len(history)} · верных {wins} ({acc:.0f}%) · последние 5: {streak}/5", ""]
-    stats = st.get("forecast_signal_stats") or {}
-    rows = []
-    for name, rec in stats.items():
-        if rec["total"] >= 3:
-            rows.append((rec["wins"] / rec["total"], name, rec))
-    if rows:
-        rows.sort(reverse=True)
-        lines.append("Личные счёты сигналов (минимум 3 прогноза):")
-        for acc_s, name, rec in rows[:8]:
-            lines.append(f"  {'🟢' if acc_s >= 0.55 else '🔴' if acc_s <= 0.45 else '⚪'} "
-                         f"{name}: {rec['wins']}/{rec['total']} ({acc_s * 100:.0f}%)")
-    lines.append("")
-    lines.append("_Меньше 30 прогнозов — цифры сырые. Не инвестрекомендация._")
+    price_now = _price(data)
+    parts = []
+
+    prev = st.get("forecast")
+    if prev and prev.get("price") and price_now:
+        move = (price_now / prev["price"] - 1) * 100
+        direction = prev.get("direction", "FLAT")
+        if direction == "LONG":
+            hit = move >= FLAT_PCT
+        elif direction == "SHORT":
+            hit = move <= -FLAT_PCT
+        else:
+            hit = abs(move) < FLAT_PCT
+        stats = st.setdefault("forecast_stats", {"total": 0, "hits": 0})
+        stats["total"] += 1
+        if hit:
+            stats["hits"] += 1
+        stats["last"] = {"date": prev.get("date"), "direction": direction,
+                         "move": round(move, 2), "hit": hit}
+        recent = st.setdefault("forecast_recent", [])
+        recent.append({"date": prev.get("date"), "direction": direction,
+                       "move": round(move, 2), "hit": hit})
+        if len(recent) > 90:
+            st["forecast_recent"] = recent[-90:]
+        vstats = st.setdefault("vote_stats", {})
+        for name, raw_vote in (prev.get("votes_list") or []):
+            if raw_vote == 0:
+                continue
+            rec = vstats.setdefault(name, {"hits": 0, "total": 0})
+            rec["total"] += 1
+            ok = (raw_vote > 0 and move >= FLAT_PCT) or (raw_vote < 0 and move <= -FLAT_PCT)
+            if ok:
+                rec["hits"] += 1
+        parts.append(
+            f"\U0001F9ED Аудит вчерашнего: {DIRECTIONS.get(direction, direction)} → "
+            f"рынок {move:+.1f}% → {'\u2705 подтвердился' if hit else '\u274C ошибся'}. "
+            f"Счёт всего: {stats['hits']}/{stats['total']}.")
+
+    try:
+        total, votes = collect_votes(data)
+    except Exception as e:
+        log.error("forecast collect: %s", e)
+        return "\n\n".join(parts) if parts else None
+    if not price_now:
+        return "\n\n".join(parts) if parts else None
+    direction = "LONG" if total >= THRESHOLD else ("SHORT" if total <= -THRESHOLD else "FLAT")
+    lines = [f"\U0001F9ED ПРОГНОЗ НА СУТКИ: {DIRECTIONS[direction]}",
+             f"Уверенность: {_conf_word(total)} · сумма голосов {total:+.1f} (порог \u00B1{THRESHOLD:.1f})",
+             "Голоса:"]
+    for name, raw_vote, note, base in votes:
+        b = _bonus_for(st, name)
+        w = base * b
+        sign = "\U0001F7E2" if raw_vote > 0.2 else ("\U0001F534" if raw_vote < -0.2 else "\u26AA")
+        lines.append(f" {sign} {name} \u00D7{w:.2f}: голос {raw_vote:+.1f} — {note or 'источник недоступен'}")
+    stats = st.get("forecast_stats") or {}
+    if stats.get("total"):
+        wr = stats["hits"] / stats["total"] * 100
+        lines.append(f"Счёт прогнозов: {stats['hits']}/{stats['total']} ({wr:.0f}%)")
+    lines.append("Фон, не команда на вход. Счёт ведётся честно — провалы публикуются как победы.")
+    parts.append("\n".join(lines))
+
+    st["forecast"] = {"date": today, "ts": int(time.time()), "price": price_now,
+                      "direction": direction, "sum": round(total, 2),
+                      "votes_list": [(n_, v_) for n_, v_, _n, _b in votes]}
+    return "\n\n".join(parts)
+
+
+def intraday(st, data):
+    """Промежуточная проверка прогноза для final."""
+    f = st.get("forecast")
+    if not f or f.get("date") != datetime.now(timezone.utc).date().isoformat():
+        return None
+    price = _price(data)
+    if not f.get("price") or not price:
+        return None
+    move = (price / f["price"] - 1) * 100
+    if f["direction"] == "LONG":
+        state = "в его сторону" if move >= 0 else "против него"
+    elif f["direction"] == "SHORT":
+        state = "в его сторону" if move <= 0 else "против него"
+    else:
+        state = "держится" if abs(move) < 1.0 else "выходит из флэта"
+    return (f"\U0001F9ED Прогноз дня: {DIRECTIONS.get(f['direction'], f['direction'])} \u00B7 "
+            f"BTC {move:+.1f}% с момента прогноза — {state}.")
+
+
+def _stats_block(st, limit=30):
+    stats = st.get("forecast_stats") or {}
+    if not stats.get("total"):
+        return "Прогнозов ещё не было — счётчик стартует с ближайшего утреннего отчёта."
+    total, hits = stats["total"], stats["hits"]
+    lines = [f"\U0001F4C8 Точность прогнозов: {hits}/{total} ({hits / total * 100:.0f}%)"]
+    recent = (st.get("forecast_recent") or [])[-limit:]
+    if recent:
+        rh = sum(1 for x in recent if x.get("hit"))
+        lines.append(f"Последние {len(recent)}: {rh}/{len(recent)} верных ({rh / len(recent) * 100:.0f}%)")
+    lines.append("Личные счёты сигналов (после 20 голосов веса подкручиваются сами):")
+    vstats = st.get("vote_stats") or {}
+    if not vstats:
+        lines.append("  пока пусто — копим данные")
+    for name in sorted(vstats, key=lambda n_: -(vstats[n_].get("total", 0))):
+        rec = vstats[name]
+        t, h = rec.get("total", 0), rec.get("hits", 0)
+        if not t:
+            continue
+        pct = h / t * 100
+        mark = "\U0001F525" if pct >= 60 and t >= 10 else ("\U0001F480" if pct < 40 and t >= 10 else "")
+        lines.append(f"  {mark} {name}: {h}/{t} ({pct:.0f}%)")
+    lines.append("Веса правятся в config.py: FORECAST_WEIGHTS.")
     return "\n".join(lines)
 
 
-def forecast_command(st, data):
-    """Для /forecast и задачи forecast: свежий прогноз + статистика."""
-    fc = st.get("forecast_today")
-    parts = []
-    if not fc or fc.get("date") != _now().date().isoformat():
-        try:
-            fc, text = make_forecast(st, data)
-            parts.append(text)
-        except Exception as e:
-            log.error("forecast command: %s", e)
-            fc = st.get("forecast_today")
+def forecast_report(st):
+    f = st.get("forecast")
+    if f:
+        head = (f"\U0001F9ED Прогноз на {f['date']}: {DIRECTIONS.get(f['direction'], f['direction'])} "
+                f"(сумма голосов {f.get('sum', 0):+.1f})")
     else:
-        parts.append(forecast_text(fc))
-    st_text = _stats_text(st)
-    if st_text:
-        parts.append(st_text)
-    return "\n\n".join(parts) if parts else None
+        head = "\U0001F9ED Прогноз ещё не сделан — выйдет в ближайшем утреннем отчёте (7:00 МСК)."
+    return head + "\n\n" + _stats_block(st)
+
+
+def stats_report(st):
+    return "\U0001F4CA Сам-статистика прогнозов:\n\n" + _stats_block(st)
+
+# Алиасы для main.py (v16): daily_forecast — то же, что morning;
+# forecast_command(st, data) — то же, что forecast_report(st).
+daily_forecast = morning
+
+
+def forecast_command(st, data=None):
+    return forecast_report(st)
