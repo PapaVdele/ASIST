@@ -86,7 +86,7 @@ def _funding_votes():
                 continue
             fr = okx_rates[base]
         total += -1.0 if fr > 0.10 else (-0.5 if fr > 0.05 else (1.0 if fr < -0.05 else 0.0))
-        detail.append(base + " " + ("%+.3f%" % fr))
+        detail.append(base + " " + ("%+.3f%%" % fr))
     if not detail:
         return 0.0, ""
     return max(-1.0, min(1.0, total / 3.0)), ", ".join(detail)
