@@ -277,10 +277,12 @@ def build_macd_card(rows):
 
         fy = H - 96
         d.line([M, fy - 18, W - M, fy - 18], fill=_CL, width=2)
-        d.text((M, fy), "КРИПТОАСИСТ · MACD(12,26,9): гистограмма выше нуля — импульс вверх", font=f_foot, fill=_CF)
-        d.text((M, fy + 34), "в боковике шумит · не инвестрекомендация", font=f_foot, fill=_CF)
-        foot2 = "НЕ КОПИРУЙ ВСЛЕПУЮ"
-        d.text((W - M - d.textlength(foot2, font=f_foot), fy + 34), foot2, font=f_foot, fill=_CF)
+        foot_l = "КРИПТОАСИСТ · MACD 12/26/9 — импульс, не команда"
+        d.text((M, fy), foot_l, font=f_foot, fill=_CF)
+        foot_r = "НЕ КОПИРУЙ ВСЛЕПУЮ"
+        xr = W - M - d.textlength(foot_r, font=f_foot)
+        if xr > M + d.textlength(foot_l, font=f_foot) + 40:
+            d.text((xr, fy), foot_r, font=f_foot, fill=_CF)
 
         buf = io.BytesIO()
         img.convert("RGB").save(buf, format="PNG")
