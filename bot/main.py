@@ -77,6 +77,14 @@ def run_task(task, st):
             log.error("forecast daily: %s: %s", e.__class__.__name__, e)
         if fc_block:
             text += "\n\n" + fc_block
+            # v16.2: карточка прогноза — фото без подписи, при сбое молча
+            try:
+                fc_png = forecast.forecast_card_png(st)
+            except Exception as e:
+                fc_png = None
+                log.error("forecast card: %s: %s", e.__class__.__name__, e)
+            if fc_png:
+                tg.send_photo(config.GROUP_CHAT_ID, fc_png)
         extra = signals.track_signals(st, data)
         return (text + "\n\n" + extra) if extra else text
 
@@ -142,7 +150,15 @@ def run_task(task, st):
 
     if task == "forecast":
         try:
-            return forecast.forecast_command(st, market.get_crypto_data())
+            reply = forecast.forecast_command(st, market.get_crypto_data())
+            try:
+                fc_png = forecast.forecast_card_png(st)
+            except Exception as e:
+                fc_png = None
+                log.error("forecast card: %s: %s", e.__class__.__name__, e)
+            if fc_png:
+                tg.send_photo(config.GROUP_CHAT_ID, fc_png)
+            return reply
         except Exception as e:
             log.error("forecast task: %s: %s", e.__class__.__name__, e)
             return None
