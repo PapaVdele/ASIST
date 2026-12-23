@@ -66,16 +66,27 @@ def _macd_votes():
 
 def _funding_votes():
     total, detail = 0.0, []
+    okx_rates = None
     for sym in ("BTCUSDT", "ETHUSDT", "SOLUSDT"):
+        base = sym.replace("USDT", "")
         try:
             d = binance._get("https://fapi.binance.com/fapi/v1/premiumIndex",
                              params={"symbol": sym})
             fr = float(d["lastFundingRate"]) * 100
-        except Exception as e:
-            log.warning("forecast funding %s: %s", sym, e.__class__.__name__)
-            continue
+        except Exception:
+            # Binance часто даёт 451 с раннеров GitHub — фолбэк OKX
+            if okx_rates is None:
+                try:
+                    okx_rates = {r[0]: r[1] for r in binance._funding_okx()}
+                except Exception as e2:
+                    log.warning("forecast funding okx: %s", e2.__class__.__name__)
+                    okx_rates = {}
+            if base not in okx_rates:
+                log.warning("forecast funding %s: недоступен", sym)
+                continue
+            fr = okx_rates[base]
         total += -1.0 if fr > 0.10 else (-0.5 if fr > 0.05 else (1.0 if fr < -0.05 else 0.0))
-        detail.append(f"{sym.replace('USDT', '')} {fr:+.3f}%")
+        detail.append(base + " " + ("%+.3f%" % fr))
     if not detail:
         return 0.0, ""
     return max(-1.0, min(1.0, total / 3.0)), ", ".join(detail)
