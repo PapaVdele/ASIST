@@ -401,7 +401,7 @@
  "daily_sent": "2026-12-23",
  "final_sent": "2026-12-22",
  "tg_offset": 227452617,
- "last_run": "2026-12-23T11:02:01+00:00",
+ "last_run": "2026-12-23T11:19:19+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -1610,21 +1610,5 @@
    "day": 0.0,
    "week": 7339907.33522
   }
- ],
- "news_trans": {
-  "French working group wants Paris to become a tokenized stock hub by 2030": "Французская рабочая группа хочет, чтобы Париж стал токенизированным фондовым центром к 2030 году",
-  "Bitcoin pares gains after rallying to $49K on Anthropic quantum review": "Биткойн сокращает прибыль после роста до 49 тысяч долларов по результатам квантового обзора Anthropic",
-  "China takes another swing at Bitcoin mining, this time targets rig production": "Китай предпринимает еще один шаг в майнинге биткойнов, на этот раз нацелен на производство буровых установок",
-  "Crypto exchange Paribu to cover losses after hot wallet theft": "Криптобиржа Paribu покроет убытки после горячей кражи кошелька",
-  "CoinDesk sale talk surfaces 3 years after Bullish takeover": "Разговоры о продаже CoinDesk появились через 3 года после бычьего поглощения",
-  "Bitcoin’s quantum dilemma could split the network in two, Shaulov says": "Квантовая дилемма Биткойна может разделить сеть на две части, говорит Шаулов",
-  "Bank cyber incidents double in Europe as ECB flags AI, crypto risks": "Банковские киберинциденты в Европе удваиваются, поскольку ЕЦБ отмечает риски искусственного интеллекта и криптовалюты",
-  "Inside Claude's review of bitcoin's quantum defenses and the gaps it found": "Обзор Клода о квантовой защите Биткойна и обнаруженных ею пробелах"
- },
- "_last_post_header": "🚽 Бомжатское чтиво — по краю, но красиво:",
- "_used_comments": [
-  "🏦 зелёный свет: биткоин в списке.",
-  "🩸 криптобиржа paribu пообещала… деньги не вернёшь.",
-  "📰 биткоин на радаре."
  ]
 }
