@@ -550,7 +550,7 @@
  "daily_sent": "2026-12-24",
  "final_sent": "2026-12-24",
  "tg_offset": 227452617,
- "last_run": "2026-12-24T22:31:10+00:00",
+ "last_run": "2026-12-24T23:01:53+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -1970,7 +1970,7 @@
  },
  "signals_log": [],
  "fng_last": 13,
- "auto_done": "2026-12-25-1",
+ "auto_done": "2026-12-25-2",
  "magnets_alerted": [],
  "whale_snap": {
   "0x5078C2fBeA2b2aD61bc840Bc023E35Fce56BeDb6": {
@@ -2301,7 +2301,15 @@
   "Five of the Best-Performing Crypto Stocks of 2026": "Пять самых эффективных криптоакций 2026 года",
   "Swedish Prosecutors Target 'VPN-Friendly' Crypto Casino Rainbet": "Шведская прокуратура нацелилась на криптоказино, дружественное к VPN Rainbet",
   "'Leverage Has Not Left the Market' as Bitcoin Holds Near $45K": "«Кредитное плечо не покинуло рынок», поскольку биткойн держится около $45 тыс.",
-  "Morning Minute: Tom Lee’s Bitmine Hits 5% of Ethereum—Now What": "Утренняя минута: Битмайн Тома Ли достиг 5% Эфириума — что теперь"
+  "Morning Minute: Tom Lee’s Bitmine Hits 5% of Ethereum—Now What": "Утренняя минута: Битмайн Тома Ли достиг 5% Эфириума — что теперь",
+  "Galaxy Digital Must Pay BitGo $100M for Scrapping $1.2B Crypto Merger, Judge Rules": "Galaxy Digital должна выплатить BitGo 100 миллионов долларов за отказ от слияния криптовалют на сумму 1,2 миллиарда долларов, правила судьи",
+  "DOJ Seizes 48 Domains Behind 'PO Wealth Sharing' Crypto Ponzi Scheme": "Министерство юстиции конфискует 48 доменов, стоящих за схемой Крипто Понци «распределение богатства PO»",
+  "Top 10 Best-Performing Crypto Assets of 2026": "Топ-10 самых эффективных криптоактивов 2026 года",
+  "Tom Lee's Bitmine Hits 5% of Ethereum Supply With Latest ETH Purchase": "Bitmine Тома Ли достиг 5% предложения Ethereum благодаря последней покупке ETH",
+  "Morning Minute: Are Satoshi’s Bitcoin Preparing to Move": "Утренняя минута: Биткойн Сатоши готовится к движению",
+  "'An Orange Dot for Christmas': Strategy Triples Weekly Bitcoin Buy With $68.3M Purchase": "«Оранжевая точка на Рождество»: стратегия утроила еженедельную покупку биткойнов с покупкой на 68,3 миллиона долларов",
+  "Coinbase CEO Brian Armstrong Says Most Crypto Tokens Were 'Noise and Speculation'": "Генеральный директор Coinbase Брайан Армстронг говорит, что большинство криптовалютных токенов были «шумом и спекуляциями»",
+  "Base and Arbitrum Race to Quantum-Proof Your Crypto Wallet by 2027": "Base и Arbitrum стремятся обеспечить квантовую защиту вашего криптокошелька к 2027 году"
  },
  "_last_post_header": "💬 Разбор бомжа:",
  "_used_comments": [
