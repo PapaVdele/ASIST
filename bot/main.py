@@ -211,6 +211,14 @@ def run_task(task, st):
         if fi_:
             text += "\n\n" + fi_
         extra = signals.track_signals(st, data)
+        # v16.2: карточка сигнальной сводки — фото без подписи, при сбое молча
+        try:
+            sp = signals.signals_card_png(st)
+        except Exception as e:
+            sp = None
+            log.error("signals card: %s: %s", e.__class__.__name__, e)
+        if sp:
+            tg.send_photo(config.GROUP_CHAT_ID, sp)
         return (text + "\n\n" + extra) if extra else text
 
     return None
