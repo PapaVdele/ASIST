@@ -125,9 +125,9 @@ def wallet_balances_report(st, eth_price, btc_price):
                 balance_eth = int(data["result"]) / 10**18
                 last_bal = (balances.get(address) or {}).get("balance", 0)
                 change = balance_eth - last_bal
-                if balance_eth <= 0 and abs(change) < 1e-8:
-                    continue  # пустышка — молчим
-                tail = f", {'копили' if change > 0 else 'тратили'} {abs(change):.2f} ETH" if change else " — по местам"
+                if balance_eth * eth_price < 1_000_000 or abs(change) < 1e-6:
+                    continue  # пустышки и «без изменений» — молчим
+                tail = f", {'копили' if change > 0 else 'тратили'} {abs(change):.2f} ETH"
                 lines.append(
                     f"🏦 {name}: {balance_eth:.2f} ETH (${balance_eth * eth_price:,.0f}){tail}"
                 )
@@ -142,9 +142,9 @@ def wallet_balances_report(st, eth_price, btc_price):
                 balance_btc = data.get("balance", 0) / 10**8
                 last_bal = (balances.get(address) or {}).get("balance", 0)
                 change = balance_btc - last_bal
-                if balance_btc <= 0 and abs(change) < 1e-8:
-                    continue  # пустышка — молчим
-                tail = f", {'копили' if change > 0 else 'тратили'} {abs(change):.2f} BTC" if change else " — по местам"
+                if balance_btc * btc_price < 1_000_000 or abs(change) < 1e-8:
+                    continue  # пустышки и «без изменений» — молчим
+                tail = f", {'копили' if change > 0 else 'тратили'} {abs(change):.2f} BTC"
                 lines.append(
                     f"🏦 {name}: {balance_btc:.2f} BTC (${balance_btc * btc_price:,.0f}){tail}"
                 )
@@ -152,5 +152,5 @@ def wallet_balances_report(st, eth_price, btc_price):
             except Exception as e:
                 log.error("Ошибка баланса BTC для %s: %s", name, e)
     if not lines:
-        return "😴 Кошельки тихие: ноль движений — и хорошо."
+        return None  # спит — молчит
     return "😴 Кошельки:\n" + "\n".join(lines)
