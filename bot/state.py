@@ -1,10 +1,17 @@
 
+import base64
+import copy
 import json
-import os
 import logging
+import os
+import requests
 from datetime import datetime, timezone
 
 from . import config
+
+_REPO = "PapaVdele/ASIST"
+STATE_FILE = "bot/state.json"
+_ALWAYS_LOCAL = ("tg_offset", "last_run")
 
 log = logging.getLogger(__name__)
 
@@ -38,9 +45,13 @@ def load_state(path=None):
         try:
             with open(path, "r", encoding="utf-8") as f:
                 data = json.load(f)
-            st.update({k: v for k, v in data.items() if k in DEFAULT_STATE})
+            # НЕ фильтруем незнакомые ключи: задачи кладут в state живые данные
+            # (прогноз, перевод и т.д.) — выкидывать их значило бы терять работу.
+            st.update(data)
         except Exception as e:
             log.error("Не удалось прочитать state.json: %s", e)
+    global _ST0
+    _ST0 = copy.deepcopy(st)
     return st
 
 
@@ -74,3 +85,92 @@ def save_state(st, path=None):
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(st, f, ensure_ascii=False, indent=1)
     os.replace(tmp, path)
+    merged = _push_state_api(st)
+    if merged is not None:
+        # Локальный файл приводим к слитой версии, чтобы git-шаг не унёс
+        # поверх свежего слитого состояния свои устаревшие значения.
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(merged, f, ensure_ascii=False, indent=1)
+        os.replace(tmp, path)
+
+
+def _merge_node(remote, local, base):
+    """Слияние для мержа состояний: незатронутые локально ветки остаются
+    от удалённого (свежее), затронутые локально — локальные. Рекурсивно."""
+    if isinstance(remote, dict) and isinstance(local, dict):
+        base_d = base if isinstance(base, dict) else {}
+        out = dict(remote)
+        for k, lv in local.items():
+            if k in base_d and lv == base_d[k]:
+                continue  # локально не менялось — берём свежую удалённую версию
+            out[k] = lv
+        return out
+    return local
+
+
+def _merge_state(remote, local, base):
+    out = {}
+    for k, rv in remote.items():
+        if k not in local:
+            out[k] = rv
+            continue
+        lv = local[k]
+        bv = base.get(k)
+        if k in _ALWAYS_LOCAL:
+            out[k] = lv
+            continue
+        if bv is not None and lv == bv:
+            out[k] = rv  # локально не менялось — берём удалённое
+        elif isinstance(rv, dict) and isinstance(lv, dict) and isinstance(bv, dict):
+            out[k] = _merge_node(rv, lv, bv)
+        else:
+            out[k] = lv
+    for k, lv in local.items():
+        if k not in remote:
+            out[k] = lv  # новый ключ — локальный
+    return out
+
+
+def _push_state_api(st):
+    """Сохраняет state.json через Contents API со слиянием версий.
+    Возвращает слитое состояние или None, если API-путь недоступен."""
+    token = os.environ.get("GITHUB_TOKEN") or ""
+    if not token or not _ST0:
+        return None
+    api = "https://api.github.com/repos/%s/contents/%s" % (_REPO, STATE_FILE)
+    headers = {
+        "Authorization": "Bearer " + token,
+        "Accept": "application/vnd.github+json",
+        "User-Agent": "crypto-assist-bot",
+    }
+    for attempt in range(3):
+        try:
+            r = requests.get(api, params={"ref": "main"}, headers=headers, timeout=25)
+            if r.status_code != 200:
+                log.warning("state push: GET %s", r.status_code)
+                return None
+            js = r.json()
+            remote = json.loads(base64.b64decode(js.get("content") or "{}"))
+            merged = _merge_state(remote, st, _ST0)
+            if merged == remote:
+                log.info("state push: свежее удалённое состояние уже включает наши изменения")
+                return merged
+            payload = {
+                "message": "state merge [skip ci]",
+                "branch": "main",
+                "content": base64.b64encode(json.dumps(merged, ensure_ascii=False, indent=1).encode("utf-8")).decode("ascii"),
+                "sha": js["sha"],
+            }
+            r2 = requests.put(api, headers=headers, data=json.dumps(payload), timeout=30)
+            if r2.status_code in (200, 201):
+                log.info("state push: сохранено через API со слиянием (попытка %d)", attempt + 1)
+                return merged
+            if r2.status_code == 409:
+                continue
+            log.warning("state push: PUT %s %s", r2.status_code, r2.json().get("message"))
+            return None
+        except Exception as e:
+            log.warning("state push: %s", e)
+            return None
+    log.warning("state push: слияние не удалось за 3 попытки, сохранение идёт через git")
+    return None
