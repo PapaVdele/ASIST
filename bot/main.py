@@ -71,7 +71,7 @@ def run_task(task, st):
             text += "\n\n" + mg
         # v16: прогноз дня — голосование сигналов, утром публикуем, вечером аудит
         try:
-            fc_block = forecast.daily_forecast(st, data)
+            fc_block = forecast.morning(st, data)
         except Exception as e:
             fc_block = None
             log.error("forecast daily: %s: %s", e.__class__.__name__, e)
@@ -151,7 +151,7 @@ def run_task(task, st):
     if task == "forecast":
         try:
             data_f = market.get_crypto_data()
-            made = forecast.daily_forecast(st, data_f)
+            made = forecast.morning(st, data_f)
             reply = forecast.forecast_command(st, data_f)
             try:
                 fpng = forecast.forecast_card_png(st)
