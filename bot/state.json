@@ -518,9 +518,9 @@
   }
  },
  "daily_sent": "2026-12-24",
- "final_sent": "2026-12-23",
+ "final_sent": "2026-12-24",
  "tg_offset": 227452617,
- "last_run": "2026-12-24T13:31:15+00:00",
+ "last_run": "2026-12-24T14:01:34+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -1285,7 +1285,7 @@
    "vol_ratio": 0.06243815266750043,
    "observe_days": 3,
    "notified": [],
-   "max_change": 5.71428571428572,
+   "max_change": 6.428571428571435,
    "dd_notified": false
   },
   "starknet": {
@@ -1299,7 +1299,7 @@
    "notified": [
     10
    ],
-   "max_change": 21.506658240583597,
+   "max_change": 21.936339834361803,
    "dd_notified": false
   },
   "bittorrent": {
@@ -1335,7 +1335,7 @@
    "vol_ratio": 0.04419173155429806,
    "observe_days": 3,
    "notified": [],
-   "max_change": 2.6193474966914625,
+   "max_change": 4.2739414243061615,
    "dd_notified": false
   },
   "celestia": {
@@ -1359,7 +1359,7 @@
    "vol_ratio": 0.10990506058475212,
    "observe_days": 3,
    "notified": [],
-   "max_change": 4.933863570664033,
+   "max_change": 6.908971584383535,
    "dd_notified": false
   },
   "sei-network": {
@@ -1371,7 +1371,7 @@
    "vol_ratio": 0.07526050444538275,
    "observe_days": 3,
    "notified": [],
-   "max_change": 6.081890561568526,
+   "max_change": 6.193478603164169,
    "dd_notified": false
   },
   "pudgy-penguins": {
@@ -1382,8 +1382,10 @@
    "ath_change": -95.49155,
    "vol_ratio": 0.09211223515154958,
    "observe_days": 3,
-   "notified": [],
-   "max_change": 9.328913214664162,
+   "notified": [
+    10
+   ],
+   "max_change": 10.718787772733318,
    "dd_notified": false
   },
   "virtual-protocol": {
@@ -1397,7 +1399,7 @@
    "notified": [
     10
    ],
-   "max_change": 14.736010083207843,
+   "max_change": 16.652602870438614,
    "dd_notified": false
   },
   "fetch-ai": {
@@ -1433,7 +1435,7 @@
    "vol_ratio": 0.4799747422648551,
    "observe_days": 3,
    "notified": [],
-   "max_change": 7.164871317439822,
+   "max_change": 7.526530425743359,
    "dd_notified": false
   },
   "optimism": {
@@ -1447,7 +1449,7 @@
    "notified": [
     10
    ],
-   "max_change": 12.820993439550147,
+   "max_change": 12.846553633807623,
    "dd_notified": false
   },
   "arweave": {
@@ -1521,7 +1523,7 @@
    "vol_ratio": 0.16760680451054422,
    "observe_days": 3,
    "notified": [],
-   "max_change": 8.046504359533262,
+   "max_change": 8.270892101551471,
    "dd_notified": false
   },
   "ecash": {
@@ -1533,7 +1535,7 @@
    "vol_ratio": 0.0332649183739876,
    "observe_days": 3,
    "notified": [],
-   "max_change": 5.287356321839089,
+   "max_change": 5.747126436781612,
    "dd_notified": false
   },
   "skyai": {
@@ -1728,7 +1730,7 @@
    "vol_ratio": 0.19036036713191376,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.15058706753563164,
+   "max_change": 0.18010370002742945,
    "dd_notified": false
   },
   "beam-2": {
@@ -1764,7 +1766,7 @@
    "vol_ratio": 0.3260109350652224,
    "observe_days": 2,
    "notified": [],
-   "max_change": 1.370959537018745,
+   "max_change": 3.917775343974243,
    "dd_notified": false
   },
   "bonk": {
@@ -1788,7 +1790,7 @@
    "vol_ratio": 0.08624347173680788,
    "observe_days": 2,
    "notified": [],
-   "max_change": 1.1693613761364423,
+   "max_change": 1.7643765507655607,
    "dd_notified": false
   },
   "floki": {
@@ -1800,7 +1802,7 @@
    "vol_ratio": 0.052872963163879766,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.45045045045045706,
+   "max_change": 0.7722007722007648,
    "dd_notified": false
   },
   "jasmycoin": {
@@ -1836,7 +1838,7 @@
    "vol_ratio": 0.033457713826045635,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.0,
+   "max_change": 0.2751618714132148,
    "dd_notified": false
   },
   "dogwifcoin": {
@@ -1848,7 +1850,7 @@
    "vol_ratio": 0.26047637009002317,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.6680987242996789,
+   "max_change": 0.961816667397309,
    "dd_notified": false
   },
   "compound-governance-token": {
@@ -1860,7 +1862,7 @@
    "vol_ratio": 0.09488989880382331,
    "observe_days": 2,
    "notified": [],
-   "max_change": 1.0989010989010932,
+   "max_change": 1.2987012987013067,
    "dd_notified": false
   },
   "trust-wallet-token": {
@@ -1872,7 +1874,7 @@
    "vol_ratio": 0.0929654780429474,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.34168803965932326,
+   "max_change": 0.4516662538985571,
    "dd_notified": false
   },
   "basic-attention-token": {
@@ -1932,13 +1934,13 @@
    "vol_ratio": 0.16050140183452663,
    "observe_days": 4,
    "notified": [],
-   "max_change": 0.0,
+   "max_change": 0.9661012671008157,
    "dd_notified": false
   }
  },
  "signals_log": [],
  "fng_last": 13,
- "auto_done": "2026-12-24-16",
+ "auto_done": "2026-12-24-17",
  "magnets_alerted": [],
  "whale_snap": {
   "0x5078C2fBeA2b2aD61bc840Bc023E35Fce56BeDb6": {
@@ -2232,5 +2234,6 @@
   "казначейство сша завершает разработку правил государственного надзора за стейблкоинами. гайки крутятся.",
   "sol strategies сливает 35% своих токенов solana с сентября, чтобы обеспечить выплату кредиторам."
  ],
- "gold_alerted": "gold-2026-12-24"
+ "gold_alerted": "gold-2026-12-24",
+ "gold_active_day": "2026-12-24"
 }
