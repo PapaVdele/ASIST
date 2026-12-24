@@ -411,3 +411,143 @@ def signals_task(st, data):
     if not parts:
         parts.append(signals_report(st, data))
     return "\n\n".join(parts), chart_targets
+
+# v16.2: карточка сигнальной сводки — PIL, тёмный стиль (как прогноз-карточка)
+_SC_BG, _SC_PANEL, _SC_BORDER, _SC_LINE = "#0b0e13", "#141821", "#2a2f36", "#1c2128"
+_SC_TXT, _SC_MUT, _SC_DIM, _SC_ACC = "#f5f5f7", "#9ba1a6", "#6e7681", "#e3b341"
+_SC_UP, _SC_DOWN = "#3fb950", "#f85149"
+
+
+def signals_card_png(st):
+    """PNG сводки сигналов или None (при сбое — молча, без фото)."""
+    try:
+        cands = st.get("signals_candidates") or {}
+        opens = st.get("open_signals") or {}
+        if not cands and not opens:
+            return None
+        import io
+        import os
+        import matplotlib
+        from PIL import Image, ImageDraw, ImageFont
+        fdir = os.path.join(os.path.dirname(matplotlib.__file__), "mpl-data", "fonts", "ttf")
+        f_tag = ImageFont.truetype(os.path.join(fdir, "DejaVuSans-Bold.ttf"), 27)
+        f_date = ImageFont.truetype(os.path.join(fdir, "DejaVuSans.ttf"), 25)
+        f_big = ImageFont.truetype(os.path.join(fdir, "DejaVuSans-Bold.ttf"), 62)
+        f_sub = ImageFont.truetype(os.path.join(fdir, "DejaVuSans.ttf"), 24)
+        f_chip = ImageFont.truetype(os.path.join(fdir, "DejaVuSans-Bold.ttf"), 23)
+        f_name = ImageFont.truetype(os.path.join(fdir, "DejaVuSans-Bold.ttf"), 28)
+        f_note = ImageFont.truetype(os.path.join(fdir, "DejaVuSans.ttf"), 23)
+        f_val = ImageFont.truetype(os.path.join(fdir, "DejaVuSans-Bold.ttf"), 26)
+        f_foot = ImageFont.truetype(os.path.join(fdir, "DejaVuSans.ttf"), 24)
+        now = datetime.now(timezone.utc)
+        def _dt(s):
+            try:
+                return datetime.fromisoformat(s)
+            except Exception:
+                return None
+        rows = []
+        for c in sorted(cands.values(), key=lambda e: -float(e.get("vol_ratio_max") or 0)):
+            if len(rows) >= 5:
+                break
+            try:
+                r = float(c.get("vol_ratio_max") or 0)
+            except Exception:
+                r = 0.0
+            fd, ld = _dt(c.get("first_seen") or ""), _dt(c.get("last_seen") or "")
+            days = max((ld - fd).days, 0) if fd and ld else 0
+            try:
+                fp = float(c.get("first_price") or 0)
+                chg = (float(c.get("last_price") or 0) / fp - 1) * 100 if fp > 0 else 0.0
+            except Exception:
+                chg = 0.0
+            rows.append({"title": (c.get("symbol") or "?") + " · " + (c.get("name") or "?"),
+                         "note": "объём {0:.1f}% капы · {1} дн. наблюдения · цена {2:+.1f}% с точки".format(r * 100, days, chg),
+                         "chip": "▲ " + "{0:.1f}% КАПЫ".format(r * 100),
+                         "col": _SC_UP if r * 100 >= 15 else _SC_DIM})
+        if len(rows) < 3:
+            for c in opens.values():
+                if len(rows) >= 5:
+                    break
+                fd = _dt(c.get("opened") or "")
+                days = max((now - fd).days, 0) if fd else 0
+                try:
+                    mc = float(c.get("max_change") or 0)
+                except Exception:
+                    mc = 0.0
+                try:
+                    ep = float(c.get("entry_price") or 0)
+                    entry = ("{0:.4g}".format(ep) + "$") if ep > 0 else "?"
+                except Exception:
+                    entry = "?"
+                rows.append({"title": (c.get("symbol") or "?") + " · " + (c.get("name") or "?"),
+                             "note": "вход " + entry + " · максимум " + "{0:+.1f}%".format(mc) + " · " + str(days) + " дн. в позиции",
+                             "chip": ("▲" if mc > 0 else ("▼" if mc < 0 else "·")) + " " + "{0:+.1f}%".format(mc),
+                             "col": _SC_UP if mc > 0.01 else (_SC_DOWN if mc < -0.01 else _SC_DIM)})
+        if not rows:
+            return None
+        M, W = 64, 1080
+        row_h, hero_h = 76, 186
+        H = 118 + 20 + hero_h + 18 + len(rows) * row_h + 112
+        img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        bg = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        ImageDraw.Draw(bg).rounded_rectangle([0, 0, W, H], radius=36, fill=_SC_BG)
+        img.alpha_composite(bg)
+        d = ImageDraw.Draw(img)
+        d.rounded_rectangle([2, 2, W - 3, H - 3], radius=36, outline=_SC_BORDER, width=2)
+        d.ellipse([M, 46, M + 15, 61], fill=_SC_ACC)
+        d.text((M + 28, 40), "СИГНАЛЬНАЯ СВОДКА", font=f_tag, fill=_SC_ACC)
+        date_s = now.date().isoformat()
+        d.text((W - M - d.textlength(date_s, font=f_date), 42), date_s, font=f_date, fill=_SC_DIM)
+        d.line([M, 104, W - M, 104], fill=_SC_LINE, width=2)
+        y0 = 122
+        d.rounded_rectangle([M, y0, W - M, y0 + hero_h], radius=20, fill=_SC_PANEL, outline=_SC_BORDER, width=1)
+        big = str(len(opens)) + " В РАБОТЕ" if opens else "СКАНЕР ОБЪЁМА"
+        bcol = _SC_UP if opens else _SC_ACC
+        d.text((M + 32, y0 + 24), big, font=f_big, fill=bcol)
+        d.text((M + 32, y0 + 118), "сигналов на контроле" if opens else "жаркие кандидаты за неделю", font=f_sub, fill=_SC_MUT)
+        chips = ["КАНДИДАТОВ: " + str(len(cands))]
+        if opens:
+            chips.append("ОТКРЫТО: " + str(len(opens)))
+        top_r = max([float(e.get("vol_ratio_max") or 0) for e in cands.values()] or [0])
+        chips.append("ТОП ОБЪЁМ: ×{0:.1f}".format(top_r * 100))
+        x_r = W - M - 32
+        for i, ctext in enumerate(chips):
+            cw = d.textlength(ctext, font=f_chip) + 28
+            d.rounded_rectangle([x_r - cw, y0 + 118, x_r, y0 + 162], radius=14, outline=_SC_ACC, width=2)
+            d.text((x_r - cw + 14, y0 + 124), ctext, font=f_chip, fill=_SC_ACC)
+            x_r -= cw + 14
+        y = y0 + hero_h + 18
+        for row in rows:
+            d.rounded_rectangle([M, y, W - M, y + row_h - 8], radius=16, fill=_SC_PANEL, outline=_SC_BORDER, width=1)
+            chip_s = row["chip"]
+            cw2 = d.textlength(chip_s, font=f_val) + 30
+            d.rounded_rectangle([W - M - 24 - cw2, y + 16, W - M - 24, y + 60], radius=14, outline=row["col"], width=2)
+            d.text((W - M - 24 - cw2 + 15, y + 22), chip_s, font=f_val, fill=row["col"])
+            title_s = row["title"]
+            max_w = (W - M - 24 - cw2 - 16) - (M + 28)
+            while d.textlength(title_s, font=f_name) > max_w and len(title_s) > 3:
+                title_s = title_s[:-1]
+            if title_s != row["title"]:
+                title_s += "…"
+            d.text((M + 28, y + 11), title_s, font=f_name, fill=_SC_TXT)
+            note_s = row["note"]
+            while d.textlength(note_s, font=f_note) > max_w and len(note_s) > 3:
+                note_s = note_s[:-1]
+            if note_s != row["note"]:
+                note_s += "…"
+            d.text((M + 28, y + 40), note_s, font=f_note, fill=_SC_MUT)
+            y += row_h
+        fy = H - 74
+        d.line([M, fy - 16, W - M, fy - 16], fill=_SC_LINE, width=2)
+        foot_l = "КРИПТОАСИСТ · сигналы не команда на вход"
+        d.text((M, fy), foot_l, font=f_foot, fill=_SC_DIM)
+        foot_r = "НЕ КОПИРУЙ ВСЛЕПУЮ"
+        xr = W - M - d.textlength(foot_r, font=f_foot)
+        if xr > M + d.textlength(foot_l, font=f_foot) + 40:
+            d.text((xr, fy), foot_r, font=f_foot, fill=_SC_DIM)
+        buf = io.BytesIO()
+        img.convert("RGB").save(buf, format="PNG")
+        return buf.getvalue()
+    except Exception as e:
+        log.error("signals card: %s: %s", e.__class__.__name__, e)
+        return None
