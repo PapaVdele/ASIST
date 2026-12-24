@@ -502,7 +502,7 @@
  "daily_sent": "2026-12-24",
  "final_sent": "2026-12-23",
  "tg_offset": 227452617,
- "last_run": "2026-12-24T09:31:12+00:00",
+ "last_run": "2026-12-24T10:01:25+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -1155,7 +1155,7 @@
    "vol_ratio": 0.07725858337171876,
    "observe_days": 3,
    "notified": [],
-   "max_change": 5.408093683798998,
+   "max_change": 5.569385472828626,
    "dd_notified": false
   },
   "aave": {
@@ -1167,7 +1167,7 @@
    "vol_ratio": 0.08161862392882166,
    "observe_days": 3,
    "notified": [],
-   "max_change": 3.12157721796277,
+   "max_change": 3.2968236582694472,
    "dd_notified": false
   },
   "algorand": {
@@ -1181,7 +1181,7 @@
    "notified": [
     10
    ],
-   "max_change": 16.11376397124417,
+   "max_change": 16.43490580888913,
    "dd_notified": false
   },
   "internet-computer": {
@@ -1219,7 +1219,7 @@
    "vol_ratio": 0.04472430746968772,
    "observe_days": 3,
    "notified": [],
-   "max_change": 7.7457731225552,
+   "max_change": 8.962919859050196,
    "dd_notified": false
   },
   "polygon-ecosystem-token": {
@@ -1231,7 +1231,7 @@
    "vol_ratio": 0.049972007130616496,
    "observe_days": 3,
    "notified": [],
-   "max_change": 3.404985549132944,
+   "max_change": 3.6127167630057833,
    "dd_notified": false
   },
   "injective-protocol": {
@@ -1243,7 +1243,7 @@
    "vol_ratio": 0.11302669731829193,
    "observe_days": 3,
    "notified": [],
-   "max_change": 7.551020408163249,
+   "max_change": 8.163265306122437,
    "dd_notified": false
   },
   "cosmos": {
@@ -1281,7 +1281,7 @@
    "notified": [
     10
    ],
-   "max_change": 16.861232707849354,
+   "max_change": 18.298233887041583,
    "dd_notified": false
   },
   "bittorrent": {
@@ -1317,7 +1317,7 @@
    "vol_ratio": 0.04419173155429806,
    "observe_days": 3,
    "notified": [],
-   "max_change": 0.0,
+   "max_change": 2.1027663940976864,
    "dd_notified": false
   },
   "celestia": {
@@ -1329,7 +1329,7 @@
    "vol_ratio": 0.06512163770838113,
    "observe_days": 3,
    "notified": [],
-   "max_change": 7.075636110142905,
+   "max_change": 7.879515201786012,
    "dd_notified": false
   },
   "curve-dao-token": {
@@ -1341,7 +1341,7 @@
    "vol_ratio": 0.10990506058475212,
    "observe_days": 3,
    "notified": [],
-   "max_change": 4.432273639964695,
+   "max_change": 4.455712421773077,
    "dd_notified": false
   },
   "sei-network": {
@@ -1365,7 +1365,7 @@
    "vol_ratio": 0.09211223515154958,
    "observe_days": 3,
    "notified": [],
-   "max_change": 8.027829896723468,
+   "max_change": 8.656821856903516,
    "dd_notified": false
   },
   "virtual-protocol": {
@@ -1379,7 +1379,7 @@
    "notified": [
     10
    ],
-   "max_change": 12.728269654600297,
+   "max_change": 13.37876473583208,
    "dd_notified": false
   },
   "fetch-ai": {
@@ -1403,7 +1403,7 @@
    "vol_ratio": 0.15774446639227047,
    "observe_days": 3,
    "notified": [],
-   "max_change": 3.7632921203498233,
+   "max_change": 4.804375558527056,
    "dd_notified": false
   },
   "thorchain": {
@@ -1429,7 +1429,7 @@
    "notified": [
     10
    ],
-   "max_change": 11.778137513845108,
+   "max_change": 11.940018744142455,
    "dd_notified": false
   },
   "arweave": {
@@ -1467,7 +1467,7 @@
    "notified": [
     10
    ],
-   "max_change": 12.216498323477364,
+   "max_change": 12.437270974835176,
    "dd_notified": false
   },
   "sonic-3": {
@@ -1503,7 +1503,7 @@
    "vol_ratio": 0.16760680451054422,
    "observe_days": 3,
    "notified": [],
-   "max_change": 7.848361969483253,
+   "max_change": 8.046504359533262,
    "dd_notified": false
   },
   "ecash": {
@@ -1578,7 +1578,7 @@
    "vol_ratio": 0.048197460023777255,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.0,
+   "max_change": 0.3372681281618965,
    "dd_notified": false
   },
   "ethena": {
@@ -1602,7 +1602,7 @@
    "vol_ratio": 0.10302019259285211,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.0,
+   "max_change": 0.25510204081632415,
    "dd_notified": false
   },
   "worldcoin-wld": {
@@ -1614,7 +1614,7 @@
    "vol_ratio": 0.14909967302216695,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.0,
+   "max_change": 1.579604451820156,
    "dd_notified": false
   },
   "polkadot": {
@@ -1638,7 +1638,7 @@
    "vol_ratio": 0.03159240778861513,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.0,
+   "max_change": 0.18921475875118277,
    "dd_notified": false
   },
   "layerzero": {
@@ -1662,7 +1662,7 @@
    "vol_ratio": 0.0779587378608909,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.0,
+   "max_change": 0.24325574018768145,
    "dd_notified": false
   },
   "dash": {
@@ -1674,7 +1674,7 @@
    "vol_ratio": 0.07542686162429045,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.0,
+   "max_change": 0.5108991825613152,
    "dd_notified": false
   },
   "ether-fi": {
@@ -1686,7 +1686,7 @@
    "vol_ratio": 0.0509934244613236,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.0,
+   "max_change": 0.3024704570289232,
    "dd_notified": false
   },
   "aptos": {
@@ -1698,7 +1698,7 @@
    "vol_ratio": 0.04961716530757397,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.0,
+   "max_change": 0.15063427183561653,
    "dd_notified": false
   },
   "official-trump": {
@@ -1710,7 +1710,7 @@
    "vol_ratio": 0.19036036713191376,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.0,
+   "max_change": 0.15058706753563164,
    "dd_notified": false
   },
   "beam-2": {
@@ -1734,7 +1734,7 @@
    "vol_ratio": 0.09926252373548668,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.0,
+   "max_change": 0.7238635026120604,
    "dd_notified": false
   },
   "world-liberty-financial": {
@@ -1746,7 +1746,7 @@
    "vol_ratio": 0.3260109350652224,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.0,
+   "max_change": 0.833976695333672,
    "dd_notified": false
   },
   "bonk": {
@@ -1770,7 +1770,7 @@
    "vol_ratio": 0.08624347173680788,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.3596448729095247,
+   "max_change": 1.1693613761364423,
    "dd_notified": false
   },
   "floki": {
@@ -1782,7 +1782,7 @@
    "vol_ratio": 0.052872963163879766,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.12870012870012745,
+   "max_change": 0.45045045045045706,
    "dd_notified": false
   },
   "jasmycoin": {
@@ -1806,7 +1806,7 @@
    "vol_ratio": 0.0361648387517869,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.0,
+   "max_change": 0.6779661016949159,
    "dd_notified": false
   },
   "iota": {
@@ -1830,7 +1830,7 @@
    "vol_ratio": 0.26047637009002317,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.19025908552890708,
+   "max_change": 0.40594450046029645,
    "dd_notified": false
   },
   "compound-governance-token": {
@@ -1842,7 +1842,7 @@
    "vol_ratio": 0.09488989880382331,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.0,
+   "max_change": 0.3996003996004088,
    "dd_notified": false
   },
   "trust-wallet-token": {
@@ -1854,7 +1854,7 @@
    "vol_ratio": 0.0929654780429474,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.0852121278265907,
+   "max_change": 0.34168803965932326,
    "dd_notified": false
   },
   "basic-attention-token": {
@@ -1866,7 +1866,7 @@
    "vol_ratio": 0.05634370518479599,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.0,
+   "max_change": 0.4533191115572807,
    "dd_notified": false
   },
   "pons": {
@@ -1878,7 +1878,7 @@
    "vol_ratio": 0.13990335108800495,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.7660177092422907,
+   "max_change": 1.6393208119358693,
    "dd_notified": false
   },
   "decentraland": {
@@ -1890,7 +1890,7 @@
    "vol_ratio": 0.04794458736538155,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.2795859184274761,
+   "max_change": 0.6364659827887708,
    "dd_notified": false
   },
   "raydium": {
@@ -1902,13 +1902,13 @@
    "vol_ratio": 0.03246754543366164,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.0,
+   "max_change": 0.7751937984496131,
    "dd_notified": false
   }
  },
  "signals_log": [],
  "fng_last": 13,
- "auto_done": "2026-12-24-11",
+ "auto_done": "2026-12-24-13",
  "magnets_alerted": [],
  "whale_snap": {
   "0x5078C2fBeA2b2aD61bc840Bc023E35Fce56BeDb6": {
