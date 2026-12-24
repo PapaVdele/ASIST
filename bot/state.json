@@ -550,7 +550,7 @@
  "daily_sent": "2026-12-24",
  "final_sent": "2026-12-24",
  "tg_offset": 227452617,
- "last_run": "2026-12-24T19:31:10+00:00",
+ "last_run": "2026-12-24T20:01:46+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -1970,7 +1970,7 @@
  },
  "signals_log": [],
  "fng_last": 13,
- "auto_done": "2026-12-24-22",
+ "auto_done": "2026-12-24-23",
  "magnets_alerted": [],
  "whale_snap": {
   "0x5078C2fBeA2b2aD61bc840Bc023E35Fce56BeDb6": {
@@ -2277,7 +2277,15 @@
   "XRP’s Quantum Security Gets a Major Boost as Ripple Accelerates Plans": "Квантовая безопасность XRP получает значительный импульс, поскольку Ripple ускоряет планы",
   "Ripple Price Analysis: XRP Consolidation Drags On as Buyers Fail to Take Control": "Анализ цен Ripple: консолидация XRP затягивается, поскольку покупатели не могут взять под контроль",
   "UAE-Backed Entity Gives Up 49% Stake in Trump’s Crypto Firm, Hands It to Democrat-Led Trust": "Организация, поддерживаемая ОАЭ, отказывается от 49% акций криптофирмы Трампа и передает ее трасту, возглавляемому демократами",
-  "Crash and Comeback: This Altcoin Goes Wild Following Binance Announcement": "Крах и возвращение: этот альткойн сошел с ума после объявления Binance"
+  "Crash and Comeback: This Altcoin Goes Wild Following Binance Announcement": "Крах и возвращение: этот альткойн сошел с ума после объявления Binance",
+  "ETH/BTC Forecast: Why Ethereum Could Outperform Bitcoin After Another Dip": "Прогноз ETH/BTC: почему Ethereum может превзойти биткойн после очередного падения",
+  "How This DeFi Founder Lost Almost Everything to Leverage and Bad Decisions": "Как основатель DeFi потерял почти все из-за кредитного плеча и плохих решений",
+  "ZEC Skyrockets by 18% After Anthropic Research, BTC Taps 2-Week Peak: Market Update": "ZEC взлетел на 18% после антропного исследования, BTC достиг двухнедельного пика: обновление рынка",
+  "Trump Media’s Sixth Exchange Deposit in Two Weeks Lands on Bybit as Hut 8 Moves 1,623 BTC": "Шестой биржевой депозит Trump Media за две недели попал на Bybit, поскольку Hut 8 переместил 1623 BTC",
+  "Anthropic Just Shifted Bitcoin’s Quantum Debate: Here’s How BTC’s Price Reacted": "Anthropic только что изменил квантовые дебаты о биткойнах: вот как отреагировала цена BTC",
+  "Bitcoin’s On-Chain Signals Are Flashing a Major Bottom, But There’s a Catch": "Сигналы Биткойна в цепочке указывают на важное дно, но есть подвох",
+  "OKX and GCSA Clash Over Exchange Security After 10 More Vulnerabilities Surface": "OKX и GCSA спорят по поводу безопасности Exchange после обнаружения еще 10 уязвимостей",
+  "South Korean Bitcoin Holder Bitmax Prepares Full BTC Exit": "Южнокорейский держатель биткойнов Bitmax готовит полный выход BTC"
  },
  "_last_post_header": "💬 Разбор бомжа:",
  "_used_comments": [
