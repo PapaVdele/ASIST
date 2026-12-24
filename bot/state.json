@@ -350,9 +350,13 @@
     {
      "t": "2026-12-24T06:01:24+00:00",
      "price": 4.44
+    },
+    {
+     "t": "2026-12-24T12:01:21+00:00",
+     "price": 4.47
     }
    ],
-   "last_volume": 164421692
+   "last_volume": 191716699
   },
   "ethena": {
    "history": [
@@ -419,9 +423,13 @@
     {
      "t": "2026-12-24T06:01:24+00:00",
      "price": 2.22
+    },
+    {
+     "t": "2026-12-24T12:01:21+00:00",
+     "price": 2.27
     }
    ],
-   "last_volume": 238780366
+   "last_volume": 273511830
   },
   "sui": {
    "history": [
@@ -445,9 +453,13 @@
     {
      "t": "2026-12-24T06:01:24+00:00",
      "price": 59.6
+    },
+    {
+     "t": "2026-12-24T12:01:21+00:00",
+     "price": 60.43
     }
    ],
-   "last_volume": 2761733209
+   "last_volume": 2497256709
   }
  },
  "checked_txs": {},
@@ -508,7 +520,7 @@
  "daily_sent": "2026-12-24",
  "final_sent": "2026-12-23",
  "tg_offset": 227452617,
- "last_run": "2026-12-24T11:31:12+00:00",
+ "last_run": "2026-12-24T12:01:24+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -1053,22 +1065,22 @@
    "name": "Ondo",
    "symbol": "ONDO",
    "first_seen": "2026-12-22T12:01:22+00:00",
-   "last_seen": "2026-12-24T09:31:11+00:00",
+   "last_seen": "2026-12-24T12:01:19+00:00",
    "first_price": 0.154837,
-   "last_price": 0.165807,
+   "last_price": 0.165549,
    "first_vol": 260588672,
-   "last_vol": 102220959,
+   "last_vol": 100619790,
    "vol_ratio_max": 0.34535063405653904
   },
   "apenft": {
    "name": "AINFT",
    "symbol": "NFT",
    "first_seen": "2026-12-22T12:01:22+00:00",
-   "last_seen": "2026-12-23T12:01:24+00:00",
+   "last_seen": "2026-12-24T12:01:19+00:00",
    "first_price": 1.58461e-07,
-   "last_price": 1.57895e-07,
+   "last_price": 1.57289e-07,
    "first_vol": 5236563,
-   "last_vol": 7425977,
+   "last_vol": 5623304,
    "vol_ratio_max": 0.04750098805047729
   },
   "origintrail": {
@@ -1097,22 +1109,22 @@
    "name": "The Graph",
    "symbol": "GRT",
    "first_seen": "2026-12-24T06:01:21+00:00",
-   "last_seen": "2026-12-24T09:31:11+00:00",
+   "last_seen": "2026-12-24T12:01:19+00:00",
    "first_price": 0.01417383,
-   "last_price": 0.01421555,
+   "last_price": 0.01424385,
    "first_vol": 4937096,
-   "last_vol": 4877819,
+   "last_vol": 4925912,
    "vol_ratio_max": 0.03215642423437761
   },
   "quack-ai": {
    "name": "Quack AI",
    "symbol": "Q",
    "first_seen": "2026-12-24T06:01:21+00:00",
-   "last_seen": "2026-12-24T09:31:11+00:00",
+   "last_seen": "2026-12-24T12:01:19+00:00",
    "first_price": 0.02544691,
-   "last_price": 0.02531499,
+   "last_price": 0.02574226,
    "first_vol": 24005045,
-   "last_vol": 24920179,
+   "last_vol": 25241917,
    "vol_ratio_max": 0.19216010893518426
   },
   "kamino": {
@@ -1161,7 +1173,7 @@
    "vol_ratio": 0.07725858337171876,
    "observe_days": 3,
    "notified": [],
-   "max_change": 5.569385472828626,
+   "max_change": 5.578841135770599,
    "dd_notified": false
   },
   "aave": {
@@ -1173,7 +1185,7 @@
    "vol_ratio": 0.08161862392882166,
    "observe_days": 3,
    "notified": [],
-   "max_change": 3.2968236582694472,
+   "max_change": 3.811610076670322,
    "dd_notified": false
   },
   "algorand": {
@@ -1225,7 +1237,7 @@
    "vol_ratio": 0.04472430746968772,
    "observe_days": 3,
    "notified": [],
-   "max_change": 8.962919859050196,
+   "max_change": 9.170357439196533,
    "dd_notified": false
   },
   "polygon-ecosystem-token": {
@@ -1237,7 +1249,7 @@
    "vol_ratio": 0.049972007130616496,
    "observe_days": 3,
    "notified": [],
-   "max_change": 3.6127167630057833,
+   "max_change": 3.634393063583815,
    "dd_notified": false
   },
   "injective-protocol": {
@@ -1249,7 +1261,7 @@
    "vol_ratio": 0.11302669731829193,
    "observe_days": 3,
    "notified": [],
-   "max_change": 8.163265306122437,
+   "max_change": 9.18367346938774,
    "dd_notified": false
   },
   "cosmos": {
@@ -1287,7 +1299,7 @@
    "notified": [
     10
    ],
-   "max_change": 18.298233887041583,
+   "max_change": 21.506658240583597,
    "dd_notified": false
   },
   "bittorrent": {
@@ -1311,7 +1323,7 @@
    "vol_ratio": 0.04838018578960639,
    "observe_days": 3,
    "notified": [],
-   "max_change": 1.558824257732219,
+   "max_change": 1.6129157071044806,
    "dd_notified": false
   },
   "grass": {
@@ -1323,7 +1335,7 @@
    "vol_ratio": 0.04419173155429806,
    "observe_days": 3,
    "notified": [],
-   "max_change": 2.1027663940976864,
+   "max_change": 2.6193474966914625,
    "dd_notified": false
   },
   "celestia": {
@@ -1335,7 +1347,7 @@
    "vol_ratio": 0.06512163770838113,
    "observe_days": 3,
    "notified": [],
-   "max_change": 7.879515201786012,
+   "max_change": 8.786195516454821,
    "dd_notified": false
   },
   "curve-dao-token": {
@@ -1347,7 +1359,7 @@
    "vol_ratio": 0.10990506058475212,
    "observe_days": 3,
    "notified": [],
-   "max_change": 4.455712421773077,
+   "max_change": 4.933863570664033,
    "dd_notified": false
   },
   "sei-network": {
@@ -1359,7 +1371,7 @@
    "vol_ratio": 0.07526050444538275,
    "observe_days": 3,
    "notified": [],
-   "max_change": 5.955378475145986,
+   "max_change": 6.081890561568526,
    "dd_notified": false
   },
   "pudgy-penguins": {
@@ -1371,7 +1383,7 @@
    "vol_ratio": 0.09211223515154958,
    "observe_days": 3,
    "notified": [],
-   "max_change": 8.656821856903516,
+   "max_change": 9.328913214664162,
    "dd_notified": false
   },
   "virtual-protocol": {
@@ -1385,7 +1397,7 @@
    "notified": [
     10
    ],
-   "max_change": 13.37876473583208,
+   "max_change": 14.736010083207843,
    "dd_notified": false
   },
   "fetch-ai": {
@@ -1397,7 +1409,7 @@
    "vol_ratio": 0.27176075531955396,
    "observe_days": 3,
    "notified": [],
-   "max_change": 1.7332064318990086,
+   "max_change": 2.0287531934077996,
    "dd_notified": false
   },
   "pendle": {
@@ -1409,7 +1421,7 @@
    "vol_ratio": 0.15774446639227047,
    "observe_days": 3,
    "notified": [],
-   "max_change": 4.804375558527056,
+   "max_change": 4.808766925976916,
    "dd_notified": false
   },
   "thorchain": {
@@ -1435,7 +1447,7 @@
    "notified": [
     10
    ],
-   "max_change": 11.940018744142455,
+   "max_change": 12.820993439550147,
    "dd_notified": false
   },
   "arweave": {
@@ -1485,7 +1497,7 @@
    "vol_ratio": 0.1402929284120886,
    "observe_days": 3,
    "notified": [],
-   "max_change": 7.082550146876142,
+   "max_change": 7.880086331967612,
    "dd_notified": false
   },
   "vaulta": {
@@ -1572,7 +1584,7 @@
    "vol_ratio": 0.08526812365966753,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.0,
+   "max_change": 0.4424778761062049,
    "dd_notified": false
   },
   "avalanche-2": {
@@ -1584,7 +1596,7 @@
    "vol_ratio": 0.048197460023777255,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.3372681281618965,
+   "max_change": 0.5059021922428373,
    "dd_notified": false
   },
   "ethena": {
@@ -1596,7 +1608,7 @@
    "vol_ratio": 0.1780752886998401,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.0,
+   "max_change": 2.112912071171774,
    "dd_notified": false
   },
   "pepe": {
@@ -1632,7 +1644,7 @@
    "vol_ratio": 0.04797825811052039,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.0,
+   "max_change": 0.01389641366985837,
    "dd_notified": false
   },
   "render-token": {
@@ -1656,7 +1668,7 @@
    "vol_ratio": 0.09072328552608067,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.0,
+   "max_change": 0.4498534532309317,
    "dd_notified": false
   },
   "filecoin": {
@@ -1668,7 +1680,7 @@
    "vol_ratio": 0.0779587378608909,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.24325574018768145,
+   "max_change": 0.424413137150225,
    "dd_notified": false
   },
   "dash": {
@@ -1692,7 +1704,7 @@
    "vol_ratio": 0.0509934244613236,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.3024704570289232,
+   "max_change": 1.3616803163266393,
    "dd_notified": false
   },
   "aptos": {
@@ -1704,7 +1716,7 @@
    "vol_ratio": 0.04961716530757397,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.15063427183561653,
+   "max_change": 1.5819419409254138,
    "dd_notified": false
   },
   "official-trump": {
@@ -1740,7 +1752,7 @@
    "vol_ratio": 0.09926252373548668,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.7238635026120604,
+   "max_change": 1.22545247127633,
    "dd_notified": false
   },
   "world-liberty-financial": {
@@ -1752,7 +1764,7 @@
    "vol_ratio": 0.3260109350652224,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.833976695333672,
+   "max_change": 1.370959537018745,
    "dd_notified": false
   },
   "bonk": {
@@ -1836,7 +1848,7 @@
    "vol_ratio": 0.26047637009002317,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.40594450046029645,
+   "max_change": 0.6680987242996789,
    "dd_notified": false
   },
   "compound-governance-token": {
@@ -1848,7 +1860,7 @@
    "vol_ratio": 0.09488989880382331,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.3996003996004088,
+   "max_change": 1.0989010989010932,
    "dd_notified": false
   },
   "trust-wallet-token": {
@@ -1908,24 +1920,36 @@
    "vol_ratio": 0.03246754543366164,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.7751937984496131,
+   "max_change": 1.5503875968992262,
+   "dd_notified": false
+  },
+  "jito-governance-token": {
+   "name": "Jito",
+   "symbol": "JTO",
+   "opened": "2026-12-24T12:01:19+00:00",
+   "entry_price": 0.158472,
+   "ath_change": -97.36475,
+   "vol_ratio": 0.16050140183452663,
+   "observe_days": 4,
+   "notified": [],
+   "max_change": 0.0,
    "dd_notified": false
   }
  },
  "signals_log": [],
  "fng_last": 13,
- "auto_done": "2026-12-24-14",
+ "auto_done": "2026-12-24-15",
  "magnets_alerted": [],
  "whale_snap": {
   "0x5078C2fBeA2b2aD61bc840Bc023E35Fce56BeDb6": {
-   "__eq": 188.930148,
+   "__eq": 617.931908,
    "__ts": "2026-12-24",
-   "ZEC-long": {
-    "coin": "ZEC",
+   "kPEPE-long": {
+    "coin": "kPEPE",
     "side": "long",
-    "value": 1055.4194,
-    "entry": 647.8486,
-    "liq": "624.5431946647"
+    "value": 6195.736528,
+    "entry": 0.003926,
+    "liq": "0.0037032324"
    }
   },
   "0x7ab8c59db7b959bb8c3481d5b9836dfbc939af21": {
@@ -2207,5 +2231,6 @@
   "сша и ес переключились с криптобирж на сети обхода санкций. гайки крутятся.",
   "казначейство сша завершает разработку правил государственного надзора за стейблкоинами. гайки крутятся.",
   "sol strategies сливает 35% своих токенов solana с сентября, чтобы обеспечить выплату кредиторам."
- ]
+ ],
+ "gold_alerted": "gold-2026-12-24"
 }
