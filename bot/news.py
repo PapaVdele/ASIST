@@ -397,7 +397,7 @@ def _punch(title, cat, tail_budget=None):
     # запятая внутри числа (96,3%) — не разделитель предложений
     parts = t.split(",")
     core = parts[0].strip(" .,;-–—")
-    if len(parts) > 1 and re.match(r"\s*\d+[.,]\d+", parts[1]):
+    if len(parts) > 1 and re.match(r"\s*\d", parts[1]):  # «96,3%» — запятая внутри числа
         core = (parts[0].strip() + "," + parts[1]).strip(" .,;-–—")
     if len(core) > 90:
         cut = core[:88]
