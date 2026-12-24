@@ -550,7 +550,7 @@
  "daily_sent": "2026-12-24",
  "final_sent": "2026-12-24",
  "tg_offset": 227452617,
- "last_run": "2026-12-24T21:31:08+00:00",
+ "last_run": "2026-12-24T22:01:53+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -1970,7 +1970,7 @@
  },
  "signals_log": [],
  "fng_last": 13,
- "auto_done": "2026-12-25-0",
+ "auto_done": "2026-12-25-1",
  "magnets_alerted": [],
  "whale_snap": {
   "0x5078C2fBeA2b2aD61bc840Bc023E35Fce56BeDb6": {
@@ -2293,7 +2293,15 @@
   "Decrypt's Top 10 WTF Moments in Crypto and Tech 2026": "10 лучших моментов Decrypt в сфере криптовалют и технологий в 2026 году",
   "The Year in Solana 2026: Faster Than Ever, Despite a Brutal Market": "2026 год в Солане: быстрее, чем когда-либо, несмотря на жестокий рынок",
   "The Year in Ethereum 2026: A Smaller 'Ship of Theseus' Races Quantum and AI Threats": "2026 год в Эфириуме: меньший «корабль Тесея» борется с квантовыми угрозами и угрозами искусственного интеллекта",
-  "The Year in Bitcoin 2026: War and Cryptography Threats Scare Investors": "2026 год в биткойне: война и угрозы криптографии пугают инвесторов"
+  "The Year in Bitcoin 2026: War and Cryptography Threats Scare Investors": "2026 год в биткойне: война и угрозы криптографии пугают инвесторов",
+  "From Screen Price to Wallet: How a Tokenized Stock Swap Actually Works": "От цены экрана к кошельку: как на самом деле работает токенизированный обмен акциями",
+  "Morning Minute: Claude Calls Zcash 'Most Sophisticated Cryptography Ever'": "Утренняя минута: Клод называет Zcash «самой сложной криптографией на свете»",
+  "Welcome to The Trenches: Decrypt and Phantom's New Meme Coin Situation Room": "Добро пожаловать в The Trenches: Decrypt и новую ситуационную комнату мем-монет от Phantom",
+  "Zcash, Bitcoin Surge As Anthropic Highlights Post-Quantum Cryptography Efforts": "Zcash и рост биткойнов как антропный акцент в усилиях по постквантовой криптографии",
+  "Five of the Best-Performing Crypto Stocks of 2026": "Пять самых эффективных криптоакций 2026 года",
+  "Swedish Prosecutors Target 'VPN-Friendly' Crypto Casino Rainbet": "Шведская прокуратура нацелилась на криптоказино, дружественное к VPN Rainbet",
+  "'Leverage Has Not Left the Market' as Bitcoin Holds Near $45K": "«Кредитное плечо не покинуло рынок», поскольку биткойн держится около $45 тыс.",
+  "Morning Minute: Tom Lee’s Bitmine Hits 5% of Ethereum—Now What": "Утренняя минута: Битмайн Тома Ли достиг 5% Эфириума — что теперь"
  },
  "_last_post_header": "💬 Разбор бомжа:",
  "_used_comments": [
