@@ -502,7 +502,7 @@
  "daily_sent": "2026-12-24",
  "final_sent": "2026-12-23",
  "tg_offset": 227452617,
- "last_run": "2026-12-24T09:01:25+00:00",
+ "last_run": "2026-12-24T09:31:12+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -1047,11 +1047,11 @@
    "name": "Ondo",
    "symbol": "ONDO",
    "first_seen": "2026-12-22T12:01:22+00:00",
-   "last_seen": "2026-12-24T09:01:23+00:00",
+   "last_seen": "2026-12-24T09:31:11+00:00",
    "first_price": 0.154837,
-   "last_price": 0.165976,
+   "last_price": 0.165807,
    "first_vol": 260588672,
-   "last_vol": 103301546,
+   "last_vol": 102220959,
    "vol_ratio_max": 0.34535063405653904
   },
   "apenft": {
@@ -1080,34 +1080,34 @@
    "name": "NEO",
    "symbol": "NEO",
    "first_seen": "2026-12-23T12:01:24+00:00",
-   "last_seen": "2026-12-24T09:01:23+00:00",
+   "last_seen": "2026-12-24T09:31:11+00:00",
    "first_price": 1.41,
-   "last_price": 1.43,
+   "last_price": 1.45,
    "first_vol": 3623039,
-   "last_vol": 3450878,
+   "last_vol": 3465045,
    "vol_ratio_max": 0.03640627343980324
   },
   "the-graph": {
    "name": "The Graph",
    "symbol": "GRT",
    "first_seen": "2026-12-24T06:01:21+00:00",
-   "last_seen": "2026-12-24T09:01:23+00:00",
+   "last_seen": "2026-12-24T09:31:11+00:00",
    "first_price": 0.01417383,
-   "last_price": 0.01423239,
+   "last_price": 0.01421555,
    "first_vol": 4937096,
-   "last_vol": 5081061,
+   "last_vol": 4877819,
    "vol_ratio_max": 0.03215642423437761
   },
   "quack-ai": {
    "name": "Quack AI",
    "symbol": "Q",
    "first_seen": "2026-12-24T06:01:21+00:00",
-   "last_seen": "2026-12-24T09:01:23+00:00",
+   "last_seen": "2026-12-24T09:31:11+00:00",
    "first_price": 0.02544691,
-   "last_price": 0.02539999,
+   "last_price": 0.02531499,
    "first_vol": 24005045,
-   "last_vol": 24900142,
-   "vol_ratio_max": 0.1913630655788648
+   "last_vol": 24920179,
+   "vol_ratio_max": 0.19216010893518426
   },
   "kamino": {
    "name": "Kamino",
@@ -1131,7 +1131,7 @@
    "vol_ratio": 0.04029978066028615,
    "observe_days": 3,
    "notified": [],
-   "max_change": 5.738142196643911,
+   "max_change": 5.818972485369716,
    "dd_notified": false
   },
   "uniswap": {
@@ -1155,7 +1155,7 @@
    "vol_ratio": 0.07725858337171876,
    "observe_days": 3,
    "notified": [],
-   "max_change": 5.360269850073192,
+   "max_change": 5.408093683798998,
    "dd_notified": false
   },
   "aave": {
@@ -1181,7 +1181,7 @@
    "notified": [
     10
    ],
-   "max_change": 15.77373143726715,
+   "max_change": 16.11376397124417,
    "dd_notified": false
   },
   "internet-computer": {
@@ -1219,7 +1219,7 @@
    "vol_ratio": 0.04472430746968772,
    "observe_days": 3,
    "notified": [],
-   "max_change": 7.056110518432308,
+   "max_change": 7.7457731225552,
    "dd_notified": false
   },
   "polygon-ecosystem-token": {
@@ -1231,7 +1231,7 @@
    "vol_ratio": 0.049972007130616496,
    "observe_days": 3,
    "notified": [],
-   "max_change": 3.390534682080931,
+   "max_change": 3.404985549132944,
    "dd_notified": false
   },
   "injective-protocol": {
@@ -1305,7 +1305,7 @@
    "vol_ratio": 0.04838018578960639,
    "observe_days": 3,
    "notified": [],
-   "max_change": 1.4698326028279192,
+   "max_change": 1.558824257732219,
    "dd_notified": false
   },
   "grass": {
@@ -1379,7 +1379,7 @@
    "notified": [
     10
    ],
-   "max_change": 12.17604312422783,
+   "max_change": 12.728269654600297,
    "dd_notified": false
   },
   "fetch-ai": {
@@ -1403,7 +1403,7 @@
    "vol_ratio": 0.15774446639227047,
    "observe_days": 3,
    "notified": [],
-   "max_change": 3.7044477965216065,
+   "max_change": 3.7632921203498233,
    "dd_notified": false
   },
   "thorchain": {
@@ -1429,7 +1429,7 @@
    "notified": [
     10
    ],
-   "max_change": 11.687824827468695,
+   "max_change": 11.778137513845108,
    "dd_notified": false
   },
   "arweave": {
@@ -1542,7 +1542,7 @@
    "vol_ratio": 0.05099387571130831,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.0,
+   "max_change": 0.12687084943998722,
    "dd_notified": false
   },
   "litecoin": {
@@ -1770,7 +1770,7 @@
    "vol_ratio": 0.08624347173680788,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.0,
+   "max_change": 0.3596448729095247,
    "dd_notified": false
   },
   "floki": {
@@ -1782,7 +1782,7 @@
    "vol_ratio": 0.052872963163879766,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.0,
+   "max_change": 0.12870012870012745,
    "dd_notified": false
   },
   "jasmycoin": {
@@ -1830,7 +1830,7 @@
    "vol_ratio": 0.26047637009002317,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.0,
+   "max_change": 0.19025908552890708,
    "dd_notified": false
   },
   "compound-governance-token": {
@@ -1854,7 +1854,7 @@
    "vol_ratio": 0.0929654780429474,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.0,
+   "max_change": 0.0852121278265907,
    "dd_notified": false
   },
   "basic-attention-token": {
@@ -1878,7 +1878,7 @@
    "vol_ratio": 0.13990335108800495,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.0,
+   "max_change": 0.7660177092422907,
    "dd_notified": false
   },
   "decentraland": {
@@ -1888,6 +1888,18 @@
    "entry_price": 0.04687289,
    "ath_change": -99.19887,
    "vol_ratio": 0.04794458736538155,
+   "observe_days": 2,
+   "notified": [],
+   "max_change": 0.2795859184274761,
+   "dd_notified": false
+  },
+  "raydium": {
+   "name": "Raydium",
+   "symbol": "RAY",
+   "opened": "2026-12-24T09:31:11+00:00",
+   "entry_price": 1.29,
+   "ath_change": -92.33332,
+   "vol_ratio": 0.03246754543366164,
    "observe_days": 2,
    "notified": [],
    "max_change": 0.0,
