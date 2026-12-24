@@ -95,6 +95,27 @@ _FILLER_RE = [
     re.compile(r"(?i)^(breaking|report|just in|update)[:\s]+"),
 ]
 
+_CRYPTO_RE = re.compile(r"(?i)\b(btc|bitcoin|биткоин|биткойн|crypto|крипто|криптовалют|крипт|eth\b|ethereum|эфир(иум)?|solana|sol\b|xrp|ripple|altcoin|альткоин|токен|token|блокчейн|blockchain|defi|nft|стейблкоин|stablecoin|листинг|делистинг|майнинг|мининг|бирж|exchang|кошел|wallet|etf|халвинг|halving|web3|tether|usdt|usdc|аирдроп|airdrop|банкрот|liquidat|ликвид|фьючерс|опцион|протокол|смарт-контракт)")
+_SMALL_BTC_RE = re.compile(r"(?i)(\d+(?:[.,]\d+)?(?: ?\d{3})*)\s*(btc|биткоин|биткойн)")
+
+
+def _small_wallet_btc(title):
+    """True — заголовок про перемещение менее 100 BTC: шум, не рынок."""
+    m = _SMALL_BTC_RE.search(title)
+    if not m:
+        return False
+    s = m.group(1).strip()
+    try:
+        if re.match(r"^\d+,\d+$", s):
+            v = float(s.replace(",", "."))
+        else:
+            v = float(s.replace(" ", "").replace(",", ""))
+    except ValueError:
+        return False
+    return v < 100
+
+
+
 _PUNCH_MAX = 80
 
 # ---- известные имена (ищем в заголовке как есть) ----
@@ -631,6 +652,18 @@ def build_news(st, mark_sent=True):
         unique_items.append(it)
     items = unique_items
 
+    # v16.3: фильтр качества. Без крипто-контекста не публикуем вовсе
+    # (макро/ИИ/корпоративный шум — не для группы). Кошельки меньше 100 BTC —
+    # не рынок. Слабые без конкретики (сумма/процент) тоже выбрасываем:
+    # тишина лучше дна, «спит = молчит».
+    items = [it for it in items
+             if (_CRYPTO_RE.search(it[1]) or _ticker_for(it[1])[0])
+             and not _small_wallet_btc(it[1])]
+    items = [it for it in items
+             if it[0] >= getattr(config, "NEWS_MIN_SCORE", 2)
+             or (it[2] and (_find_amount(it[1]) or _find_pct(it[1])))]
+    if not items:
+        return None, None
     random.shuffle(items)
     items.sort(key=lambda it: it[0], reverse=True)
 
