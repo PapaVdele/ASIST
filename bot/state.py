@@ -119,7 +119,7 @@ def _merge_state(remote, local, base):
         if k in _ALWAYS_LOCAL:
             out[k] = lv
             continue
-        if bv is not None and lv == bv:
+        if k in base and lv == base.get(k):
             out[k] = rv  # локально не менялось — берём удалённое
         elif isinstance(rv, dict) and isinstance(lv, dict) and isinstance(bv, dict):
             out[k] = _merge_node(rv, lv, bv)
