@@ -550,7 +550,7 @@
  "daily_sent": "2026-12-24",
  "final_sent": "2026-12-24",
  "tg_offset": 227452617,
- "last_run": "2026-12-24T20:59:33+00:00",
+ "last_run": "2026-12-24T21:01:54+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -1970,7 +1970,7 @@
  },
  "signals_log": [],
  "fng_last": 13,
- "auto_done": "2026-12-24-23",
+ "auto_done": "2026-12-25-0",
  "magnets_alerted": [],
  "whale_snap": {
   "0x5078C2fBeA2b2aD61bc840Bc023E35Fce56BeDb6": {
@@ -2285,7 +2285,15 @@
   "Anthropic Just Shifted Bitcoin’s Quantum Debate: Here’s How BTC’s Price Reacted": "Anthropic только что изменил квантовые дебаты о биткойнах: вот как отреагировала цена BTC",
   "Bitcoin’s On-Chain Signals Are Flashing a Major Bottom, But There’s a Catch": "Сигналы Биткойна в цепочке указывают на важное дно, но есть подвох",
   "OKX and GCSA Clash Over Exchange Security After 10 More Vulnerabilities Surface": "OKX и GCSA спорят по поводу безопасности Exchange после обнаружения еще 10 уязвимостей",
-  "South Korean Bitcoin Holder Bitmax Prepares Full BTC Exit": "Южнокорейский держатель биткойнов Bitmax готовит полный выход BTC"
+  "South Korean Bitcoin Holder Bitmax Prepares Full BTC Exit": "Южнокорейский держатель биткойнов Bitmax готовит полный выход BTC",
+  "Bloomberg Flags Zombie Crypto ETF Risk as Two-Thirds Earn Under $300K in Fees": "Bloomberg отмечает риск Zombie Crypto ETF, поскольку две трети зарабатывают менее 300 тысяч долларов на комиссионных",
+  "Binance’s €2.8 Billion Profit Revealed in Ireland Filing, But That’s Not the Full Picture": "Прибыль Binance в размере 2,8 миллиарда евро раскрыта в отчетах Ирландии, но это не полная картина",
+  "Santa Rally for Ethereum (ETH) Hinges on a Critical Development: Analyst": "Ралли Санта-Клауса для Ethereum (ETH) зависит от критического развития: аналитик",
+  "Bitcoin Christmas Trading: What 5 Years of Data Tell Investors": "Рождественская торговля биткойнами: что говорят инвесторам данные за 5 лет",
+  "Decrypt's Top 10 WTF Moments in Crypto and Tech 2026": "10 лучших моментов Decrypt в сфере криптовалют и технологий в 2026 году",
+  "The Year in Solana 2026: Faster Than Ever, Despite a Brutal Market": "2026 год в Солане: быстрее, чем когда-либо, несмотря на жестокий рынок",
+  "The Year in Ethereum 2026: A Smaller 'Ship of Theseus' Races Quantum and AI Threats": "2026 год в Эфириуме: меньший «корабль Тесея» борется с квантовыми угрозами и угрозами искусственного интеллекта",
+  "The Year in Bitcoin 2026: War and Cryptography Threats Scare Investors": "2026 год в биткойне: война и угрозы криптографии пугают инвесторов"
  },
  "_last_post_header": "💬 Разбор бомжа:",
  "_used_comments": [
