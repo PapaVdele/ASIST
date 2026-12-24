@@ -95,7 +95,7 @@ _FILLER_RE = [
     re.compile(r"(?i)^(breaking|report|just in|update)[:\s]+"),
 ]
 
-_CRYPTO_RE = re.compile(r"(?i)\b(btc|bitcoin|биткоин|биткойн|crypto|крипто|криптовалют|крипт|eth\b|ethereum|эфир(иум)?|solana|sol\b|xrp|ripple|altcoin|альткоин|токен|token|блокчейн|blockchain|defi|nft|стейблкоин|stablecoin|листинг|делистинг|майнинг|мининг|бирж|exchang|кошел|wallet|etf|халвинг|halving|web3|tether|usdt|usdc|аирдроп|airdrop|банкрот|liquidat|ликвид|фьючерс|опцион|протокол|смарт-контракт)")
+_CRYPTO_RE = re.compile(r"(?i)\b(btc|bitcoin|биткоин|биткойн|crypto|крипто|криптовалют|крипт|eth\b|ethereum|эфир(иум)?|solana|sol\b|xrp|ripple|altcoin|альткоин|токен|token|блокчейн|blockchain|defi|nft|стейблкоин|stablecoin|листинг|делистинг|майнинг|мининг|бирж|exchang|кошел|wallet|etf|халвинг|halving|web3|tether|usdt|usdc|аирдроп|airdrop|банкрот|liquidat|ликвид|фьючерс|опцион|протокол|смарт-контракт|uniswap|aave|chainlink|dogecoin|doge|shiba|toncoin|tron|binance|coinbase|bybit|okx|kraken|hyperliquid|lido|ondo|monero)")
 _SMALL_BTC_RE = re.compile(r"(?i)(\d+(?:[.,]\d+)?(?: ?\d{3})*)\s*(btc|биткоин|биткойн)")
 
 
