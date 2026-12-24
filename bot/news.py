@@ -274,6 +274,8 @@ def _find_amount(t):
     if not m:
         return None
     amt = re.sub(r"\s+", " ", m.group(1).strip())
+    if not re.search(r"(?i)млн|млрд|тыс|трлн|billion|million|bn|\bb\b|\bm\b", amt):
+        return None  # голая цифра без единицы — из заголовка непонятно, что это
 
     def _ru(mo):
         unit = mo.group(0).lower()
@@ -392,15 +394,23 @@ def _punch(title, cat, tail_budget=None):
         return full
 
     # фоллбек: ядро заголовка + хвост-мнение — несёт хоть какой-то факт
-    core = t.split(",")[0].strip(" .,;-–—")
-    if len(core) > 42:
-        cut = core[:40]
+    # запятая внутри числа (96,3%) — не разделитель предложений
+    parts = t.split(",")
+    core = parts[0].strip(" .,;-–—")
+    if len(parts) > 1 and re.match(r"\s*\d+[.,]\d+", parts[1]):
+        core = (parts[0].strip() + "," + parts[1]).strip(" .,;-–—")
+    if len(core) > 90:
+        cut = core[:88]
         if " " in cut:
             cut = cut.rsplit(" ", 1)[0]
+        ws = cut.split()
+        while len(ws) > 1 and ws[-1].lower().strip(".,;:") in _STOP_WORDS:
+            ws.pop()
+        cut = " ".join(ws)
         core = cut.rstrip(" ,.;:-–—") + "…"
     core = _trim_hanging(core) if "…" not in core else core
     if not core:
-        core = t[:42]
+        core = t[:90]
     if len(core.strip(" .,…")) >= 12:
         tail = None
         if tail_budget is not None:
@@ -590,6 +600,15 @@ def _translate_cached(text, st, budget):
     return text, True
 
 
+# EN-новость без крипто-ключа в заголовке — макро/AI-шум (Tesla, Cohere, Microsoft):
+# в пост не выходит, перевод не тратим. Крипто-сюжеты со словом «China» проходят.
+_CRYPTO_EN = ["btc", "bitcoin", "ethereum", "crypto", "token", "coin", "blockchain",
+              "solana", "xrp", "etf", "stablecoin", "defi", "nft", "exchange",
+              "mining", "miner", "altcoin", "usdt", "usdc", "binance", "coinbase",
+              "tether", "whale", "wallet", "satoshi", "airdrop", "listing", "rug",
+              "memecoin", "hyperliquid", "stable"]
+
+
 def build_news(st, mark_sent=True):
     """Собирает новости. Возвращает (html-текст, png-карточка или None).
     Правила: русский — первичен; EN-заголовки всегда через перевод, сырой
@@ -613,7 +632,8 @@ def build_news(st, mark_sent=True):
             if not link or not title:
                 continue
             if "?" in title:
-                title = title.split("?")[0].strip()
+                title = re.sub(r"\?", " ", title)
+                title = re.sub(r"\s+", " ", title).strip()
             if link in sent_urls:
                 continue
             if any(SequenceMatcher(None, title.lower(), t).ratio() > 0.8 for t in sent_titles):
@@ -630,6 +650,8 @@ def build_news(st, mark_sent=True):
     for title_raw, summary_raw, link, source_name, _en in ru_items:
         items.append([_score(title_raw), title_raw, summary_raw, link, source_name, _category(title_raw), False])
     for title_raw, summary_raw, link, source_name, _en in en_items:
+        if not any(k in title_raw.lower() for k in _CRYPTO_EN):
+            continue  # без крипто-ключа — макро/AI-шум, не наш язык
         title, fb = _translate_cached(title_raw, st, budget)
         if fb:
             continue  # сырой английский не выходит в пост никогда
@@ -714,10 +736,12 @@ def build_news(st, mark_sent=True):
         lines = [_post_header(st)]
         chosen = []
         for k, it in enumerate(text_items, 1):
-            c, _sc = _best_comment(it["title"], it["cat"],
-                                   _find_subj(it["title"]) or _guess_subj(it["title"]),
+            sub = _find_subj(it["title"]) or _guess_subj(it["title"])
+            c, _sc = _best_comment(it["title"], it["cat"], sub,
                                    _find_amount(it["title"]), _find_pct(it["title"]),
                                    used, tb)
+            if sub and c and len(c) <= 70 and sub.lower() not in c.lower():
+                c = sub + ": " + c
             chosen.append(c)
             lines.append(f"{k}. {c}")
         if mark_sent:
@@ -929,12 +953,12 @@ def _guess_subj(title):
 # Шапки «разбора» — вайбовые, ротация без повторов подряд
 _POST_HEADERS = [
     "🚽 Бомжатское чтиво:",
-    "🧻 Новости для сартира (у кого есть квартира):",
+    "🧻 Новости для сортира (у кого есть квартира):",
     "💬 Разбор бомжа:",
     "🗞 Слово бомжа:",
     "☕ Каша с рынка:",
     "🚬 Дым под забором:",
-    "🧻 Новости для сартира — у кого есть квартира:",
+    "🧻 Новости для сортира — у кого есть квартира:",
     "🚽 Бомжатское чтиво — по краю, но красиво:",
 ]
 
