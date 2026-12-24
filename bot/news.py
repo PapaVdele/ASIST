@@ -903,6 +903,14 @@ def _best_comment(title, cat, sub, amt, pct, used, tb):
     """Генерирует варианты комментария и судит каждый.
     Побеждает тот, что не эхо, несёт факты и звучит в голос."""
     core = _clean_headline(title)
+    # v16.4b: если в заголовке компания, субъект — название целиком,
+    # а не голый тикер («SOL Strategies», не «SOL»)
+    if core and _COMPANY_RE.search(core):
+        m2 = re.search(r"(?i)\b([A-Za-z][\w&.-]{1,15})\s+"
+                       r"(?:strategies|strategy|holdings|group|corp\.|inc\.|ltd\.|capital|labs|ventures)\b",
+                       core)
+        if m2:
+            sub = m2.group(0).rstrip(".,")
     cands = []
 
     swapped, changed = _verb_swap(core)
@@ -920,20 +928,6 @@ def _best_comment(title, cat, sub, amt, pct, used, tb):
                 detail = detail.replace(" — ", ", ")
                 # v16.4: у строки с цифрой наводки не придумываем — факт не врёт
                 if len(detail) > 12 and not (_find_pct(detail) or _find_amount(detail)):
-                    tail = random.choice([
-                        f" — теперь с подачи {sub}",
-                        f" (по наводке {sub})",
-                        f" — тут {sub} рулит",
-                    ])
-                    cands.append((_tidy(f"{detail}{tail}"), True))
-        if sub and sub.lower() in swapped.lower():
-            idx = swapped.lower().find(sub.lower())
-            if idx != -1 and idx <= max(12, len(swapped) * 0.4):
-                detail = swapped[idx + len(sub):].lstrip(" ,—-")
-                detail = re.sub(r"^(?:и|а|но|что|который|которая|которое)\s+", "",
-                                detail, flags=re.IGNORECASE)
-                detail = detail.replace(" — ", ", ")
-                if len(detail) > 12:
                     tail = random.choice([
                         f" — теперь с подачи {sub}",
                         f" (по наводке {sub})",
