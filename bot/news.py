@@ -116,6 +116,10 @@ def _small_wallet_btc(title):
 
 
 
+# v16.4: корпоративные названия («SOL Strategies», «MicroStrategy Inc»)
+# — компании, а не монеты: не скармливаем их рыночным шаблонам.
+_COMPANY_RE = re.compile(r"(?i)\b(strategies|strategy|holdings|group|corp\.|inc\.|ltd\.|capital|labs|ventures)\b")
+
 _PUNCH_MAX = 80
 
 # ---- известные имена (ищем в заголовке как есть) ----
@@ -353,8 +357,9 @@ def _punch(title, cat, tail_budget=None):
                 pass
     elif cat == "misc":
         low = t.lower()
-        if pct or any(k in low for k in _UP_KEYS) or any(k in low for k in _DOWN_KEYS):
-            key = _mkt_key(t)
+        if (pct or any(k in low for k in _UP_KEYS) or any(k in low for k in _DOWN_KEYS)) \
+                and not _COMPANY_RE.search(t):
+            key = _mkt_key(t)  # «SOL Strategies» — компания, а не монета SOL
     if cat == "regulator" and "суд" in t.lower():
         key = "regulator_court"
 
@@ -370,6 +375,8 @@ def _punch(title, cat, tail_budget=None):
             s += 2
         if "{суб}" in tpl and sub:
             s += 1  # шаблон с субъектом ценнее безликой заготовки
+        if sub and "{суб}" not in tpl:
+            s -= 10  # v16.4: субъект известен — безликая строка непонятна
         return s
     random.shuffle(pool)
     pool.sort(key=_tpl_score, reverse=True)
@@ -866,11 +873,23 @@ def _judge(cand, title, sub, amt, pct, used, rewrite=False):
         score += 1
     else:
         score -= 2
+    # v16.4: фактическая полнота — строка должна сама объяснять, о чём речь
+    facts = 0
+    if sub and sub.lower() in low:
+        facts += 1
+    if amt and amt.lower() in low:
+        facts += 1
+    if pct and pct.lower() in low:
+        facts += 1
+    if facts >= 2:
+        score += 4  # субъект + цифра: понятно без оглядки на карточку
+    elif facts == 1:
+        score += 1
     run = _copy_run(cand, title)
     if run >= 7:
-        score -= 6  # перепёв предложения целиком — брак
+        score -= 2 if facts >= 1 else 6  # перепёв — брак, но факт важнее формы
     elif run == 6:
-        score -= 3
+        score -= 1 if facts >= 1 else 3
     else:
         score += 1  # факты на месте, форма своя
     if rewrite and run <= 6:
@@ -887,8 +906,26 @@ def _best_comment(title, cat, sub, amt, pct, used, tb):
     cands = []
 
     swapped, changed = _verb_swap(core)
-    if changed:
+    # v16.4: фактическое ядро — всегда в конкурсе, даже без замен глаголов.
+    # Понятность решает: строка обязана нести факт, рифма — приправа.
+    if swapped and swapped.strip():
         cands.append((_tidy(swapped), True))
+        no_inv = _COMPANY_RE.search(swapped)  # компания — не «наводчик»
+        if sub and not no_inv and sub.lower() in swapped.lower():
+            idx = swapped.lower().find(sub.lower())
+            if idx != -1 and idx <= max(12, len(swapped) * 0.4):
+                detail = swapped[idx + len(sub):].lstrip(" ,—-")
+                detail = re.sub(r"^(?:и|а|но|что|который|которая|которое)\s+", "",
+                                detail, flags=re.IGNORECASE)
+                detail = detail.replace(" — ", ", ")
+                # v16.4: у строки с цифрой наводки не придумываем — факт не врёт
+                if len(detail) > 12 and not (_find_pct(detail) or _find_amount(detail)):
+                    tail = random.choice([
+                        f" — теперь с подачи {sub}",
+                        f" (по наводке {sub})",
+                        f" — тут {sub} рулит",
+                    ])
+                    cands.append((_tidy(f"{detail}{tail}"), True))
         if sub and sub.lower() in swapped.lower():
             idx = swapped.lower().find(sub.lower())
             if idx != -1 and idx <= max(12, len(swapped) * 0.4):
