@@ -55,6 +55,19 @@ jobs:
             echo "Состояние не изменилось"
           else
             git commit -m "state update [skip ci]"
-            git pull --rebase origin main
-            git push
+            for i in 1 2 3; do
+              if git pull --rebase origin main; then
+                if git push; then
+                  echo "Состояние сохранено (попытка $i)"
+                  break
+                fi
+              fi
+              # Конфликт: чужой запуск уже сохранил свежее состояние — уступаем,
+              # свой коммит откатываем, чтобы не перетирать новое.
+              git rebase --abort 2>/dev/null || true
+              git fetch origin
+              git reset --hard origin/main
+              echo "Конфликт state.json: уступаю свежую версию (попытка $i)"
+              sleep 20
+            done
           fi
