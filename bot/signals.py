@@ -412,6 +412,7 @@ def signals_task(st, data):
         parts.append(signals_report(st, data))
     return "\n\n".join(parts), chart_targets
 
+
 # v16.2: карточка сигнальной сводки — PIL, тёмный стиль (как прогноз-карточка)
 _SC_BG, _SC_PANEL, _SC_BORDER, _SC_LINE = "#0b0e13", "#141821", "#2a2f36", "#1c2128"
 _SC_TXT, _SC_MUT, _SC_DIM, _SC_ACC = "#f5f5f7", "#9ba1a6", "#6e7681", "#e3b341"
@@ -434,7 +435,6 @@ def signals_card_png(st):
         f_date = ImageFont.truetype(os.path.join(fdir, "DejaVuSans.ttf"), 25)
         f_big = ImageFont.truetype(os.path.join(fdir, "DejaVuSans-Bold.ttf"), 62)
         f_sub = ImageFont.truetype(os.path.join(fdir, "DejaVuSans.ttf"), 24)
-        f_chip = ImageFont.truetype(os.path.join(fdir, "DejaVuSans-Bold.ttf"), 23)
         f_name = ImageFont.truetype(os.path.join(fdir, "DejaVuSans-Bold.ttf"), 28)
         f_note = ImageFont.truetype(os.path.join(fdir, "DejaVuSans.ttf"), 23)
         f_val = ImageFont.truetype(os.path.join(fdir, "DejaVuSans-Bold.ttf"), 26)
@@ -445,6 +445,10 @@ def signals_card_png(st):
                 return datetime.fromisoformat(s)
             except Exception:
                 return None
+        top_r = max([float(e.get("vol_ratio_max") or 0) for e in cands.values()] or [0])
+        sub = "кандидатов {0} · открытых {1} · топ объём ×{2:.1f}% капы".format(len(cands), len(opens), top_r * 100)
+        if not opens:
+            sub = "кандидатов {0} · топ объём ×{1:.1f}% капы".format(len(cands), top_r * 100)
         rows = []
         for c in sorted(cands.values(), key=lambda e: -float(e.get("vol_ratio_max") or 0)):
             if len(rows) >= 5:
@@ -454,14 +458,18 @@ def signals_card_png(st):
             except Exception:
                 r = 0.0
             fd, ld = _dt(c.get("first_seen") or ""), _dt(c.get("last_seen") or "")
-            days = max((ld - fd).days, 0) if fd and ld else 0
+            days = max(int(((ld - fd).total_seconds() + 86399) // 86400), 0) if fd and ld else 0
+            days_s = (str(days) + " дн.") if days else "<1 дн."
             try:
                 fp = float(c.get("first_price") or 0)
                 chg = (float(c.get("last_price") or 0) / fp - 1) * 100 if fp > 0 else 0.0
             except Exception:
                 chg = 0.0
-            rows.append({"title": (c.get("symbol") or "?") + " · " + (c.get("name") or "?"),
-                         "note": "объём {0:.1f}% капы · {1} дн. наблюдения · цена {2:+.1f}% с точки".format(r * 100, days, chg),
+            name_s = c.get("name") or "?"
+            if len(name_s) > 20:
+                name_s = name_s[:20].rstrip() + "…"
+            rows.append({"title": (c.get("symbol") or "?") + " · " + name_s,
+                         "note": "объём {0:.1f}% капы · {1} · цена {2:+.1f}%".format(r * 100, days_s, chg),
                          "chip": "▲ " + "{0:.1f}% КАПЫ".format(r * 100),
                          "col": _SC_UP if r * 100 >= 15 else _SC_DIM})
         if len(rows) < 3:
@@ -469,7 +477,8 @@ def signals_card_png(st):
                 if len(rows) >= 5:
                     break
                 fd = _dt(c.get("opened") or "")
-                days = max((now - fd).days, 0) if fd else 0
+                days = max(int(((now - fd).total_seconds() + 86399) // 86400), 0) if fd else 0
+                days_s = (str(days) + " дн.") if days else "<1 дн."
                 try:
                     mc = float(c.get("max_change") or 0)
                 except Exception:
@@ -479,8 +488,11 @@ def signals_card_png(st):
                     entry = ("{0:.4g}".format(ep) + "$") if ep > 0 else "?"
                 except Exception:
                     entry = "?"
-                rows.append({"title": (c.get("symbol") or "?") + " · " + (c.get("name") or "?"),
-                             "note": "вход " + entry + " · максимум " + "{0:+.1f}%".format(mc) + " · " + str(days) + " дн. в позиции",
+                name_s = c.get("name") or "?"
+                if len(name_s) > 20:
+                    name_s = name_s[:20].rstrip() + "…"
+                rows.append({"title": (c.get("symbol") or "?") + " · " + name_s,
+                             "note": "вход " + entry + " · максимум " + "{0:+.1f}%".format(mc) + " · " + days_s,
                              "chip": ("▲" if mc > 0 else ("▼" if mc < 0 else "·")) + " " + "{0:+.1f}%".format(mc),
                              "col": _SC_UP if mc > 0.01 else (_SC_DOWN if mc < -0.01 else _SC_DIM)})
         if not rows:
@@ -504,18 +516,7 @@ def signals_card_png(st):
         big = str(len(opens)) + " В РАБОТЕ" if opens else "СКАНЕР ОБЪЁМА"
         bcol = _SC_UP if opens else _SC_ACC
         d.text((M + 32, y0 + 24), big, font=f_big, fill=bcol)
-        d.text((M + 32, y0 + 118), "сигналов на контроле" if opens else "жаркие кандидаты за неделю", font=f_sub, fill=_SC_MUT)
-        chips = ["КАНДИДАТОВ: " + str(len(cands))]
-        if opens:
-            chips.append("ОТКРЫТО: " + str(len(opens)))
-        top_r = max([float(e.get("vol_ratio_max") or 0) for e in cands.values()] or [0])
-        chips.append("ТОП ОБЪЁМ: ×{0:.1f}".format(top_r * 100))
-        x_r = W - M - 32
-        for i, ctext in enumerate(chips):
-            cw = d.textlength(ctext, font=f_chip) + 28
-            d.rounded_rectangle([x_r - cw, y0 + 118, x_r, y0 + 162], radius=14, outline=_SC_ACC, width=2)
-            d.text((x_r - cw + 14, y0 + 124), ctext, font=f_chip, fill=_SC_ACC)
-            x_r -= cw + 14
+        d.text((M + 32, y0 + 118), sub, font=f_sub, fill=_SC_MUT)
         y = y0 + hero_h + 18
         for row in rows:
             d.rounded_rectangle([M, y, W - M, y + row_h - 8], radius=16, fill=_SC_PANEL, outline=_SC_BORDER, width=1)
