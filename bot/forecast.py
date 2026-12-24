@@ -136,15 +136,34 @@ def _trend7(data):
 
 
 def _taker_votes():
+    note_src = ""
     try:
         d = binance._get("https://fapi.binance.com/futures/data/takerlongshortRatio",
                          params={"symbol": "BTCUSDT", "period": "1h", "limit": 1})
         r = float(d[-1]["buySellRatio"])
     except Exception as e:
-        log.warning("forecast taker: %s", e.__class__.__name__)
-        return 0.0, ""
+        log.warning("forecast taker binance: %s", e.__class__.__name__)
+        try:
+            # OKX: агрегат по всем BTC-контрактам, строки [ts, sellVol, buyVol], шаг 5 минут.
+            # buy = колонка 2 (проверено сверкой с эталоном Binance по часовым окнам).
+            o = binance._get("https://www.okx.com/api/v5/rubik/stat/taker-volume",
+                             params={"ccy": "BTC", "instType": "CONTRACTS"})
+            rows = (o or {}).get("data") or []
+            now_ms = time.time() * 1000
+            win = [x for x in rows if int(x[0]) and now_ms - int(x[0]) <= 3600_000]
+            if len(win) < 6:
+                return 0.0, ""
+            sell_sum = sum(float(x[1]) for x in win)
+            buy_sum = sum(float(x[2]) for x in win)
+            if sell_sum <= 0:
+                return 0.0, ""
+            r = buy_sum / sell_sum
+            note_src = " (OKX)"
+        except Exception as e2:
+            log.warning("forecast taker okx: %s", e2.__class__.__name__)
+            return 0.0, ""
     vote = 0.5 if r > 1.05 else (-0.5 if r < 0.95 else 0.0)
-    return vote, f"агрессия покупателей {r:.2f}"
+    return vote, f"агрессия покупателей {r:.2f}{note_src}"
 
 
 def _top_votes():
