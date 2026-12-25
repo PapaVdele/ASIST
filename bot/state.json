@@ -586,7 +586,7 @@
  "daily_sent": "2026-12-25",
  "final_sent": "2026-12-25",
  "tg_offset": 227452617,
- "last_run": "2026-12-25T18:31:16+00:00",
+ "last_run": "2026-12-25T19:02:01+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -2063,7 +2063,7 @@
  },
  "signals_log": [],
  "fng_last": 15,
- "auto_done": "2026-12-25-21",
+ "auto_done": "2026-12-25-22",
  "magnets_alerted": [],
  "whale_snap": {
   "0x5078C2fBeA2b2aD61bc840Bc023E35Fce56BeDb6": {
@@ -2495,7 +2495,15 @@
   "Scaramucci Challenges Popular Bitcoin Underperformance Narrative": "Скарамуччи бросает вызов популярной версии о низкой производительности биткойнов",
   "South Korea's Largest Bitcoin Treasury Firm Soars 30% on Plans to Sell All BTC": "Крупнейшая биткойн-казначейская фирма Южной Кореи взлетела на 30% из-за планов продать все BTC",
   "Bitcoin (BTC), Shiba Inu (SHIB) and Hyperliquid (HYPE) Price Analysis for December 22: Volatility Surge Is Around the Corner": "Анализ цен на биткойн (BTC), сиба-ину (SHIB) и гиперликвид (HYPE) на 22 декабря: всплеск волатильности не за горами",
-  "DOJ Shuts Down 48 Websites Linked to Crypto Ponzi Scheme": "Министерство юстиции закрыло 48 веб-сайтов, связанных со схемой Крипто Понци"
+  "DOJ Shuts Down 48 Websites Linked to Crypto Ponzi Scheme": "Министерство юстиции закрыло 48 веб-сайтов, связанных со схемой Крипто Понци",
+  "Bitcoin went mainstream, but can it stay revolutionary": "Биткоин стал мейнстримом, но сможет ли он остаться революционным?",
+  "Ethereum Price Prediction: Will Another $1.6K Rejection Send ETH Crashing to $1.3K": "Прогноз цены на Ethereum: приведет ли очередной отскок от уровня $1600 к падению ETH до $1300?",
+  "The 10 Most-Hyped Crypto Projects of 2026": "10 самых разрекламированных криптопроектов 2026 года",
+  "XRP Options Traders Price In 90% Bigger Move than Usual": "Трейдеры опционами на XRP ожидают ценовое движение на 90% больше, чем обычно",
+  "Ripple's RLUSD Gains Edge Over Tether With New Dubai Rules": "RLUSD от Ripple получает преимущество перед Tether благодаря новым правилам в Дубае",
+  "Coinbase ‘Big Guns’ Confirm Jan. 19 Target to Shield $250 Billion in Bitcoin From Quantum Risk": "«Тяжеловесы» Coinbase подтверждают цель защитить 250 миллиардов долларов в биткоинах от квантового риска к 19 января",
+  "'Rich Dad Poor Dad' Author Kiyosaki Claims He Sold Bitcoin at the Top (of Course)": "Автор книги «Богатый папа, бедный папа» Кийосаки утверждает, что продал биткоин на пике (конечно же)",
+  "Bitcoin and XRP Longs Bleed as Hyperliquid Whales Hold $2.38 Billion Short: Morning Crypto Report": "Длинные позиции по биткоину и XRP теряют в цене, поскольку киты Hyperliquid удерживают короткие позиции на сумму 2,38 млрд долларов: утренний криптоотчёт"
  },
  "_last_post_header": "💬 Разбор бомжа:",
  "_used_comments": [
