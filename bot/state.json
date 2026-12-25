@@ -568,7 +568,7 @@
  "daily_sent": "2026-12-25",
  "final_sent": "2026-12-24",
  "tg_offset": 227452617,
- "last_run": "2026-12-25T09:31:12+00:00",
+ "last_run": "2026-12-25T10:01:26+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -1197,7 +1197,7 @@
    "vol_ratio": 0.04029978066028615,
    "observe_days": 3,
    "notified": [],
-   "max_change": 7.563290116072287,
+   "max_change": 7.664327976979537,
    "dd_notified": false
   },
   "uniswap": {
@@ -1221,7 +1221,7 @@
    "vol_ratio": 0.07725858337171876,
    "observe_days": 3,
    "notified": [],
-   "max_change": 8.395173975106166,
+   "max_change": 8.708120050551441,
    "dd_notified": false
   },
   "aave": {
@@ -1259,7 +1259,7 @@
    "vol_ratio": 0.031584046800753995,
    "observe_days": 3,
    "notified": [],
-   "max_change": 3.521126760563384,
+   "max_change": 4.2253521126760605,
    "dd_notified": false
   },
   "arbitrum": {
@@ -1396,7 +1396,7 @@
    "vol_ratio": 0.06512163770838113,
    "observe_days": 3,
    "notified": [],
-   "max_change": 8.786195516454821,
+   "max_change": 9.05665538647525,
    "dd_notified": false
   },
   "curve-dao-token": {
@@ -1408,7 +1408,7 @@
    "vol_ratio": 0.10990506058475212,
    "observe_days": 3,
    "notified": [],
-   "max_change": 7.004289297070934,
+   "max_change": 7.164454306094874,
    "dd_notified": false
   },
   "sei-network": {
@@ -1420,7 +1420,7 @@
    "vol_ratio": 0.07526050444538275,
    "observe_days": 3,
    "notified": [],
-   "max_change": 7.522266264128214,
+   "max_change": 7.94612967488858,
    "dd_notified": false
   },
   "pudgy-penguins": {
@@ -1434,7 +1434,7 @@
    "notified": [
     10
    ],
-   "max_change": 10.718787772733318,
+   "max_change": 10.893777808022977,
    "dd_notified": false
   },
   "virtual-protocol": {
@@ -1460,7 +1460,7 @@
    "vol_ratio": 0.27176075531955396,
    "observe_days": 3,
    "notified": [],
-   "max_change": 2.869057756850157,
+   "max_change": 3.004307969744024,
    "dd_notified": false
   },
   "pendle": {
@@ -1486,7 +1486,7 @@
    "notified": [
     10
    ],
-   "max_change": 12.175552027050177,
+   "max_change": 13.271038713288624,
    "dd_notified": false
   },
   "optimism": {
@@ -1512,7 +1512,7 @@
    "vol_ratio": 0.03369056692146289,
    "observe_days": 3,
    "notified": [],
-   "max_change": 6.56565656565656,
+   "max_change": 7.070707070707077,
    "dd_notified": false
   },
   "soon-2": {
@@ -1538,7 +1538,7 @@
    "notified": [
     10
    ],
-   "max_change": 15.743348044159822,
+   "max_change": 15.823568869733116,
    "dd_notified": false
   },
   "sonic-3": {
@@ -1550,7 +1550,7 @@
    "vol_ratio": 0.1402929284120886,
    "observe_days": 3,
    "notified": [],
-   "max_change": 9.241266480287067,
+   "max_change": 9.499645011091843,
    "dd_notified": false
   },
   "vaulta": {
@@ -1562,7 +1562,7 @@
    "vol_ratio": 0.04805738500250993,
    "observe_days": 3,
    "notified": [],
-   "max_change": 9.260568088479681,
+   "max_change": 9.58529923019618,
    "dd_notified": false
   },
   "axie-infinity": {
@@ -1588,7 +1588,7 @@
    "vol_ratio": 0.0332649183739876,
    "observe_days": 3,
    "notified": [],
-   "max_change": 7.126436781609205,
+   "max_change": 7.816091954022991,
    "dd_notified": false
   },
   "skyai": {
@@ -1615,7 +1615,7 @@
    "vol_ratio": 0.05099387571130831,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.5173951828724438,
+   "max_change": 0.7037367429874143,
    "dd_notified": false
   },
   "litecoin": {
@@ -1651,7 +1651,7 @@
    "vol_ratio": 0.048197460023777255,
    "observe_days": 2,
    "notified": [],
-   "max_change": 1.5177065767284967,
+   "max_change": 1.8549747048903935,
    "dd_notified": false
   },
   "ethena": {
@@ -1675,7 +1675,7 @@
    "vol_ratio": 0.10302019259285211,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.5102040816326698,
+   "max_change": 1.020408163265318,
    "dd_notified": false
   },
   "worldcoin-wld": {
@@ -1699,7 +1699,7 @@
    "vol_ratio": 0.04797825811052039,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.39208995025436355,
+   "max_change": 0.9433729938152176,
    "dd_notified": false
   },
   "render-token": {
@@ -1711,7 +1711,7 @@
    "vol_ratio": 0.03159240778861513,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.18921475875118277,
+   "max_change": 0.7568590350047311,
    "dd_notified": false
   },
   "layerzero": {
@@ -1735,7 +1735,7 @@
    "vol_ratio": 0.0779587378608909,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.6167393008798785,
+   "max_change": 0.6611909926129816,
    "dd_notified": false
   },
   "dash": {
@@ -1747,7 +1747,7 @@
    "vol_ratio": 0.07542686162429045,
    "observe_days": 2,
    "notified": [],
-   "max_change": 5.517711171662129,
+   "max_change": 6.267029972752043,
    "dd_notified": false
   },
   "ether-fi": {
@@ -1831,7 +1831,7 @@
    "vol_ratio": 0.08782492768211683,
    "observe_days": 2,
    "notified": [],
-   "max_change": 2.5510204081632626,
+   "max_change": 3.0612244897959324,
    "dd_notified": false
   },
   "falcon-finance-ff": {
@@ -1855,7 +1855,7 @@
    "vol_ratio": 0.052872963163879766,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.7722007722007648,
+   "max_change": 1.0939510939510944,
    "dd_notified": false
   },
   "jasmycoin": {
@@ -1867,7 +1867,7 @@
    "vol_ratio": 0.031035067348045297,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.5407449284513216,
+   "max_change": 0.8454416634239043,
    "dd_notified": false
   },
   "ethereum-name-service": {
@@ -1879,7 +1879,7 @@
    "vol_ratio": 0.0361648387517869,
    "observe_days": 2,
    "notified": [],
-   "max_change": 1.3559322033898318,
+   "max_change": 1.6949152542372818,
    "dd_notified": false
   },
   "iota": {
@@ -1891,7 +1891,7 @@
    "vol_ratio": 0.033457713826045635,
    "observe_days": 2,
    "notified": [],
-   "max_change": 3.1257928070581533,
+   "max_change": 3.2610711329621385,
    "dd_notified": false
   },
   "dogwifcoin": {
@@ -1903,7 +1903,7 @@
    "vol_ratio": 0.26047637009002317,
    "observe_days": 2,
    "notified": [],
-   "max_change": 4.091885493840683,
+   "max_change": 4.610933321643067,
    "dd_notified": false
   },
   "compound-governance-token": {
@@ -1927,7 +1927,7 @@
    "vol_ratio": 0.0929654780429474,
    "observe_days": 2,
    "notified": [],
-   "max_change": 3.6015766342468822,
+   "max_change": 5.204236260069091,
    "dd_notified": false
   },
   "basic-attention-token": {
@@ -1939,7 +1939,7 @@
    "vol_ratio": 0.05634370518479599,
    "observe_days": 2,
    "notified": [],
-   "max_change": 6.86723553770861,
+   "max_change": 7.110365165014423,
    "dd_notified": false
   },
   "pons": {
@@ -1963,7 +1963,7 @@
    "vol_ratio": 0.04794458736538155,
    "observe_days": 2,
    "notified": [],
-   "max_change": 2.080178969122656,
+   "max_change": 2.5409570436130586,
    "dd_notified": false
   },
   "raydium": {
@@ -1989,7 +1989,7 @@
    "notified": [
     10
    ],
-   "max_change": 12.976424857388055,
+   "max_change": 13.615654500479572,
    "dd_notified": false
   },
   "apenft": {
@@ -2001,7 +2001,7 @@
    "vol_ratio": 0.0367020103478729,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.0,
+   "max_change": 0.037246299043599614,
    "dd_notified": false
   },
   "origintrail": {
@@ -2013,7 +2013,7 @@
    "vol_ratio": 0.10529047123330579,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.0,
+   "max_change": 0.49583564227050775,
    "dd_notified": false
   },
   "kucoin-shares": {
@@ -2037,13 +2037,13 @@
    "vol_ratio": 0.24508904056213449,
    "observe_days": 5,
    "notified": [],
-   "max_change": 0.0,
+   "max_change": 0.21216577372619297,
    "dd_notified": false
   }
  },
  "signals_log": [],
  "fng_last": 15,
- "auto_done": "2026-12-25-11",
+ "auto_done": "2026-12-25-13",
  "magnets_alerted": [],
  "whale_snap": {
   "0x5078C2fBeA2b2aD61bc840Bc023E35Fce56BeDb6": {
@@ -2626,5 +2626,12 @@
   "hits": 0
  },
  "forecast_recent": [],
- "vote_stats": {}
+ "vote_stats": {},
+ "report_log": [
+  {
+   "ts": "2026-12-25 13:01",
+   "task": "analysis",
+   "line": "13:01 analysis: 📈 Анализ прошлых сигналов за неделю (только значимые >5%):"
+  }
+ ]
 }
