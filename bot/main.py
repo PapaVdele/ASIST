@@ -1,10 +1,13 @@
 
+import base64
+import json
 import logging
+import os
 import sys
 from datetime import datetime, timedelta, timezone
 
 from . import config, market, news, alerts, transfers, signals, charts, binance, unlocks, magnets, whales, momentum, ratio, forecast, tg
-from .state import load_state, save_state
+from .state import load_state, save_state, _REPO
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
 log = logging.getLogger(__name__)
@@ -29,6 +32,79 @@ TASK_BY_HOUR = {
 }
 
 AVAILABLE = ["daily", "news", "alerts", "transfers", "analysis", "final", "signals", "funding", "unlocks", "night", "ratio", "forecast"]
+
+
+# --- v16.5: Журнал отчётов (Dream Team архив) -------------------------------
+# Каждый успешный пост оставляет одну строку в st["report_log"] (state.py
+# сливает параллельные версии — строки не теряются). Вечером в 17:00 бот
+# дописывает накопленное за день в bot/reports/<месяц>.md в репо: отчёты
+# больше не исчезают из ленты группы.
+ARCHIVE_LOG_TAGS = ("daily", "news", "alerts", "transfers", "analysis", "final", "signals")
+
+
+def _clean_line(s):
+    import re as _re
+    s = _re.sub(r"<[^>]+>", " ", s or "")
+    s = _re.sub(r"\s+", " ", s).strip()
+    return s[:160]
+
+
+def _log_report_line(st, task, text):
+    if not text:
+        return
+    now_msk = datetime.now(MSK)
+    first = next((l for l in (_clean_line(x) for x in text.splitlines()) if l), None)
+    if not first:
+        return
+    summary = f"{now_msk.strftime('%H:%M')} {task}: {first}"
+    st.setdefault("report_log", []).append({
+        "ts": now_msk.strftime("%Y-%m-%d %H:%M"), "task": task, "line": summary})
+    st["report_log"] = st["report_log"][-200:]
+
+
+def _flush_report_log(st):
+    """Дописывает report_log в bot/reports/YYYY-MM.md. Сбои сети не фатальны:
+    строки остаются в state и уйдут завтра."""
+    pending = st.get("report_log") or []
+    if not pending:
+        return
+    import requests as _rq
+    now_msk = datetime.now(MSK)
+    month_file = "bot/reports/" + now_msk.strftime("%Y-%m") + ".md"
+    api = "https://api.github.com/repos/%s/contents/%s" % (_REPO, month_file)
+    headers = {"Authorization": "Bearer " + os.environ.get("GITHUB_TOKEN", ""),
+               "Accept": "application/vnd.github+json"}
+    try:
+        r = _rq.get(api, headers=headers, params={"ref": "main"}, timeout=30)
+        if r.status_code == 200:
+            cur = base64.b64decode(r.json()["content"]).decode("utf-8", "ignore")
+            sha = r.json()["sha"]
+        elif r.status_code == 404:
+            cur = "# Журнал отчётов КриптоАСИСТ\n\n"
+            sha = None
+        else:
+            log.error("Журнал отчётов: чтение %s -> %s", month_file, r.status_code)
+            return
+    except Exception as e:
+        log.error("Журнал отчётов: чтение не удалось: %s", e)
+        return
+    chunk = "\n## " + now_msk.strftime("%d.%m.%Y") + "\n" + "\n".join(
+        "- " + p.get("line", "") for p in pending) + "\n"
+    content = cur + chunk
+    try:
+        body = {"message": "журнал отчётов за " + now_msk.strftime("%Y-%m"),
+                "branch": "main",
+                "content": base64.b64encode(content.encode()).decode()}
+        if sha:
+            body["sha"] = sha
+        rr = _rq.put(api, headers=headers, data=json.dumps(body), timeout=30)
+        if rr.status_code in (200, 201):
+            st["report_log"] = []
+            log.info("Журнал отчётов: %s обновлён (%d строк)", month_file, len(pending))
+        else:
+            log.error("Журнал отчётов: запись %s -> %s", month_file, rr.status_code)
+    except Exception as e:
+        log.error("Журнал отчётов: запись не удалась: %s", e)
 
 
 def run_task(task, st):
@@ -465,6 +541,9 @@ def main():
             # следующим полчасовым запуском того же часа — отчёт не теряется.
             now_msk = datetime.now(MSK)
             st["auto_done"] = f"{now_msk.date().isoformat()}-{now_msk.hour}"
+            _log_report_line(st, task, text)
+            if task == "final":
+                _flush_report_log(st)
     except SystemExit:
         raise
     except Exception as e:
