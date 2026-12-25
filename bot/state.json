@@ -568,7 +568,7 @@
  "daily_sent": "2026-12-25",
  "final_sent": "2026-12-24",
  "tg_offset": 227452617,
- "last_run": "2026-12-25T10:31:16+00:00",
+ "last_run": "2026-12-25T11:02:01+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -2043,7 +2043,7 @@
  },
  "signals_log": [],
  "fng_last": 15,
- "auto_done": "2026-12-25-13",
+ "auto_done": "2026-12-25-14",
  "magnets_alerted": [],
  "whale_snap": {
   "0x5078C2fBeA2b2aD61bc840Bc023E35Fce56BeDb6": {
@@ -2435,7 +2435,15 @@
   "Fidelity's Timmer Admits He Got Bitcoin's Bear Market Wrong": "Тиммер из Fidelity признает, что неправильно понял медвежий рынок Биткойна",
   "Schiff Urges Saylor to Admit Bitcoin Failure to Avoid Bankruptcy": "Шифф призывает Сэйлора признать неспособность Биткойна избежать банкротства",
   "Solana to Bring Blockchain Services to Mobile Plans in South Korea": "Solana внедрит услуги блокчейна в мобильные планы в Южной Корее",
-  "Bitmine Unites BNY and Top Crypto Exchanges to Quantum-Proof Ethereum Before ‘Q-Day’": "Bitmine объединяет BNY и ведущие криптовалютные биржи для создания квантово-устойчивого Ethereum перед «Q-Day»"
+  "Bitmine Unites BNY and Top Crypto Exchanges to Quantum-Proof Ethereum Before ‘Q-Day’": "Bitmine объединяет BNY и ведущие криптовалютные биржи для создания квантово-устойчивого Ethereum перед «Q-Day»",
+  "Bitcoin taps $50K for first time in 2 weeks as Santa rally holds": "Биткойн набрал 50 тысяч долларов впервые за 2 недели во время митинга Санты",
+  "Bitcoin ETFs draw $282M on Christmas Eve, reversing weekly outflows": "Биткойн-ETF привлекли 282 миллиона долларов в канун Рождества, обратив вспять еженедельные оттоки",
+  "Bitcoin jumps above $50,000 as oil slides and tech stocks bounce": "Биткойн подскочил выше 50 000 долларов на фоне падения нефти и роста акций технологических компаний",
+  "XRP Legend Bearableguy123 Hides Garlinghouse's Childhood PC in Art": "Легенда XRP Bearableguy123 скрывает компьютер детства Гарлингхауса в искусстве",
+  "Bitcoin (BTC) Christmas Sell-Off: How Much to Be Sold on the Market": "Рождественская распродажа биткойнов (BTC): сколько будет продано на рынке",
+  "Zcash (ZEC) Whale Loses $15 Million as 'Private Bitcoin' Drops Below $600": "Zcash (ZEC) Whale теряет 15 миллионов долларов, поскольку «частный биткойн» упал ниже 600 долларов",
+  "Largest Crypto Market Maker Cautious on Bitcoin Below $48,000 as Ethereum Takes the Lead": "Крупнейший производитель криптовалютного рынка с осторожностью относится к биткойнам ниже 48 000 долларов, поскольку Ethereum берет на себя инициативу",
+  "'We Got GPT to Run on Ada': Cardano (ADA) Founder’s ‘GPT-Ada’ Joke Backfires With Crypto Holders": "«У нас есть GPT для работы на Ada»: шутка основателя Cardano (ADA) «GPT-Ada» имеет неприятные последствия для держателей криптовалюты"
  },
  "_last_post_header": "🚽 Бомжатское чтиво — по краю, но красиво:",
  "_used_comments": [
