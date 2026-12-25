@@ -586,7 +586,7 @@
  "daily_sent": "2026-12-25",
  "final_sent": "2026-12-25",
  "tg_offset": 227452617,
- "last_run": "2026-12-25T20:31:13+00:00",
+ "last_run": "2026-12-25T21:02:03+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -2063,7 +2063,7 @@
  },
  "signals_log": [],
  "fng_last": 15,
- "auto_done": "2026-12-25-23",
+ "auto_done": "2026-12-26-0",
  "magnets_alerted": [],
  "whale_snap": {
   "0x5078C2fBeA2b2aD61bc840Bc023E35Fce56BeDb6": {
@@ -2511,7 +2511,15 @@
   "Satoshi Nakamoto to Move His Bitcoin, Adam Back Predicts": "Сатоши Накамото переведет свои биткойны, предсказывает Адам Бэк",
   "Top Weekly Crypto News: XRP Heads to Italy’s Main Stock Exchange, Trezor Data Leak Exposes 114,133 Customers, Zcash Activates Post-Quantum Upgrade": "Главные еженедельные новости о криптовалютах: XRP направляется на главную фондовую биржу Италии, утечка данных Trezor раскрывает информацию о 114 133 клиентах, Zcash активирует постквантовое обновление",
   "XRP to $1 December Prediction Odds Drop to 7%": "Коэффициенты прогнозирования XRP на 1 доллар в декабре упали до 7%",
-  "Crypto Fear & Greed Index rises to 15, but is Bitcoin’s sentiment actually recovering": "Крипто-индекс страха и жадности вырос до 15, но действительно ли настроения Биткойна восстанавливаются"
+  "Crypto Fear & Greed Index rises to 15, but is Bitcoin’s sentiment actually recovering": "Крипто-индекс страха и жадности вырос до 15, но действительно ли настроения Биткойна восстанавливаются",
+  "SOL’s price fell nearly 50% this year – While Solana’s transaction count grew 43%": "Цена SOL в этом году упала почти на 50%, а количество транзакций Solana выросло на 43%.",
+  "ETH whales are buying, and Ethereum’s validators are leaving: Which side wins at $1.5K": "Киты ETH покупают, а валидаторы Ethereum уходят: какая сторона выиграет при цене в $1,5 тыс.",
+  "21Shares and ProShares are closing 17 crypto ETFs – Because most don’t make money": "21Shares и ProShares закрывают 17 крипто-ETF – потому что большинство из них не зарабатывают деньги",
+  "Not a normal Christmas for Bitcoin – $12B Options expiry, 56% dominance, and a falling USD": "Необычное Рождество для Биткойна – срок действия опционов на 12 миллиардов долларов, доминирование 56% и падение доллара США",
+  "Hyperliquid’s ecosystem is building through a rough market – HYPE is up 24% from its low": "Экосистема Hyperliquid строится на рынке алмазного сырья: HYPE вырос на 24% по сравнению с минимумом",
+  "XRP Ledger clears quantum-safe upgrade tests – What’s ahead": "XRP Ledger завершает тесты квантовобезопасного обновления – что впереди",
+  "Bittensor beats Bitcoin on AI hype, but bears still guard the $180-$190.5 ceiling": "Bittensor побеждает Биткойн в шумихе вокруг искусственного интеллекта, но медведи все еще охраняют потолок в 180–190,5 долларов",
+  "Bitcoin gets some breathing room as crypto liquidations hit $204M, but is it enough": "Биткойн получает некоторую передышку, поскольку ликвидация криптовалют достигла 204 миллионов долларов, но достаточно ли этого"
  },
  "_last_post_header": "💬 Разбор бомжа:",
  "_used_comments": [
