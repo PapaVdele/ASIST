@@ -550,7 +550,7 @@
  "daily_sent": "2026-12-24",
  "final_sent": "2026-12-24",
  "tg_offset": 227452617,
- "last_run": "2026-12-25T00:31:12+00:00",
+ "last_run": "2026-12-25T01:01:59+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -1970,7 +1970,7 @@
  },
  "signals_log": [],
  "fng_last": 13,
- "auto_done": "2026-12-25-3",
+ "auto_done": "2026-12-25-4",
  "magnets_alerted": [],
  "whale_snap": {
   "0x5078C2fBeA2b2aD61bc840Bc023E35Fce56BeDb6": {
@@ -2317,7 +2317,15 @@
   "Bitcoin Developers Drop 'Tripwire' in Revised Quantum-Era Upgrade Plan Dubbed 'Waystone'": "Разработчики биткойнов отказались от «Tripwire» в пересмотренном плане обновления квантовой эпохи, получившем название «Waystone»",
   "Ledger Customer Data Exposed Again, This Time Through Bitcoin Wallet Maker’s Reviews Vendor": "Данные клиентов Ledger снова раскрыты, на этот раз через обзоры производителей биткойн-кошельков",
   "China Escalates Bitcoin Mining Crackdown": "Китай усиливает меры по борьбе с майнингом биткойнов",
-  "XRP Eyes Biggest Q4 Loss Ever": "XRP ожидает самую большую потерю в четвертом квартале за всю историю"
+  "XRP Eyes Biggest Q4 Loss Ever": "XRP ожидает самую большую потерю в четвертом квартале за всю историю",
+  "Tether Steps In as Singapore Police Recover Nearly $3.84M From Crypto Theft": "Tether вмешался: полиция Сингапура вернула почти 3,84 миллиона долларов от кражи криптовалют",
+  "Stellar (XLM), XRP and Monero (XMR) Price Analysis for December 25: What Ignites the Comeback": "Анализ цен Stellar (XLM), XRP и Monero (XMR) на 25 декабря: что стимулирует возвращение",
+  "'You Could Buy a Whole Bitcoin ': Michael Saylor's Prediction for 2140": "«Вы могли бы купить целый биткойн»: прогноз Майкла Сэйлора на 2140 год",
+  "'Shibarium’s Fine': SHIB Developer Reveals Why Some Wallet Transfers Are Stuck": "«С шибариумом все в порядке»: разработчик SHIB объясняет, почему некоторые переводы на кошелек застревают",
+  "JPMorgan Increases Bet on World's Largest Bitcoin Treasury Firm by 50%": "JPMorgan увеличивает ставку на крупнейшую в мире биткойн-казначейскую фирму на 50%",
+  "Forget $100,000: Top 2027 Bitcoin Bull Bet Sits at $70,000": "Забудьте о 100 000 долларов: лучшая ставка на биткойн-бык 2027 года составляет 70 000 долларов",
+  "Christmas Eve Boost for Dogecoin DOGE Returns to $0.05, OI Hits $636 Million": "Рождественский буст для Dogecoin DOGE возвращается к $0,05, OI достигает $636 миллионов",
+  "Vitalik Buterin Puts Failed 2018 'Ethereum Killer' EOS Back on Crypto's Radar": "Виталик Бутерин возвращает провалившуюся в 2018 году EOS «Ethereum Killer» на радар Crypto"
  },
  "_last_post_header": "💬 Разбор бомжа:",
  "_used_comments": [
