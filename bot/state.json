@@ -568,7 +568,7 @@
  "daily_sent": "2026-12-25",
  "final_sent": "2026-12-24",
  "tg_offset": 227452617,
- "last_run": "2026-12-25T07:01:49+00:00",
+ "last_run": "2026-12-25T07:31:14+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -2586,5 +2586,11 @@
     "киты в лонгах на 237.5 млн против шортов 134.5 млн"
    ]
   ]
- }
+ },
+ "forecast_stats": {
+  "total": 0,
+  "hits": 0
+ },
+ "forecast_recent": [],
+ "vote_stats": {}
 }
