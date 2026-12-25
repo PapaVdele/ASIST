@@ -586,7 +586,7 @@
  "daily_sent": "2026-12-25",
  "final_sent": "2026-12-25",
  "tg_offset": 227452617,
- "last_run": "2026-12-25T17:54:54+00:00",
+ "last_run": "2026-12-25T18:01:58+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -2063,7 +2063,7 @@
  },
  "signals_log": [],
  "fng_last": 15,
- "auto_done": "2026-12-25-20",
+ "auto_done": "2026-12-25-21",
  "magnets_alerted": [],
  "whale_snap": {
   "0x5078C2fBeA2b2aD61bc840Bc023E35Fce56BeDb6": {
@@ -2487,7 +2487,15 @@
   "XRP Sees Biggest OI Surge on Binance Since November 3": "XRP наблюдает самый большой рост OI на Binance с 3 ноября",
   "Ripple’s New Christmas Patent Throws Spotlight on XRP in Holiday Surprise": "Новый рождественский патент Ripple привлекает внимание к XRP в праздничном сюрпризе",
   "60% Spike: XRP Ledger Records Bullish Recovery": "Пик 60%: XRP Ledger фиксирует бычье восстановление",
-  "XRP Holder Count Adds Over 1 Million Despite Difficult Year": "Число держателей XRP выросло более чем на 1 миллион, несмотря на трудный год"
+  "XRP Holder Count Adds Over 1 Million Despite Difficult Year": "Число держателей XRP выросло более чем на 1 миллион, несмотря на трудный год",
+  "Hyperliquid (HYPE) Users May Soon Trade Kraken, Kalshi and Stripe Without an IPO": "Пользователи Hyperliquid (HYPE) вскоре смогут торговать Kraken, Kalshi и Stripe без IPO",
+  "XRP History: Jed McCaleb’s Ledger Reset Happened on This Day 14 Years Ago": "История XRP: сброс реестра Джеда Маккалеба произошел в этот день 14 лет назад",
+  "Fidelity’s Jurrien Timmer’s 2027 Market Warning: What It Could Mean for Bitcoin (BTC) and Crypto": "Предупреждение рынка от Fidelity на 2027 год от Юрриена Тиммера: что это может означать для биткойнов (BTC) и криптовалют",
+  "$589 XRP Conspiracy Theory Returns as Ripple’s David Schwartz Shares His XRPL Node Data": "Теория заговора XRP за 589 долларов возвращается: Дэвид Шварц из Ripple делится данными своего узла XRPL",
+  "Scaramucci Challenges Popular Bitcoin Underperformance Narrative": "Скарамуччи бросает вызов популярной версии о низкой производительности биткойнов",
+  "South Korea's Largest Bitcoin Treasury Firm Soars 30% on Plans to Sell All BTC": "Крупнейшая биткойн-казначейская фирма Южной Кореи взлетела на 30% из-за планов продать все BTC",
+  "Bitcoin (BTC), Shiba Inu (SHIB) and Hyperliquid (HYPE) Price Analysis for December 22: Volatility Surge Is Around the Corner": "Анализ цен на биткойн (BTC), сиба-ину (SHIB) и гиперликвид (HYPE) на 22 декабря: всплеск волатильности не за горами",
+  "DOJ Shuts Down 48 Websites Linked to Crypto Ponzi Scheme": "Министерство юстиции закрыло 48 веб-сайтов, связанных со схемой Крипто Понци"
  },
  "_last_post_header": "💬 Разбор бомжа:",
  "_used_comments": [
