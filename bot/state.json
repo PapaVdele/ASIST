@@ -586,7 +586,7 @@
  "daily_sent": "2026-12-25",
  "final_sent": "2026-12-25",
  "tg_offset": 227452617,
- "last_run": "2026-12-25T16:31:13+00:00",
+ "last_run": "2026-12-25T17:02:00+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -2063,7 +2063,7 @@
  },
  "signals_log": [],
  "fng_last": 15,
- "auto_done": "2026-12-25-19",
+ "auto_done": "2026-12-25-20",
  "magnets_alerted": [],
  "whale_snap": {
   "0x5078C2fBeA2b2aD61bc840Bc023E35Fce56BeDb6": {
@@ -2479,7 +2479,15 @@
   "XRP Hits Near-Perfect Balance on the World's Biggest Crypto Exchange as 2026 Ends": "XRP достигнет почти идеального баланса на крупнейшей в мире криптовалютной бирже к концу 2026 года",
   "$80 Million Leaves Coinbase on Christmas Day: Crypto Exchange Confirms a Theft via Bug": "$80 миллионов покидают Coinbase в Рождество: криптовалютная биржа подтверждает кражу из-за ошибки",
   "Shiba Inu (SHIB) Holders on Alert Amid WalletConnect Data Leak: What Happened": "Владельцы шиба-ину (SHIB) предупреждены об утечке данных WalletConnect: что произошло",
-  "Ripple Partner SBI Taps Ethereum Over XRP Ledger for Jan. 6 Rollout of ¥32.5 Billion Stablecoin": "Партнер Ripple SBI использует Ethereum вместо реестра XRP 6 января, выпустив стейблкоин стоимостью 32,5 миллиарда йен"
+  "Ripple Partner SBI Taps Ethereum Over XRP Ledger for Jan. 6 Rollout of ¥32.5 Billion Stablecoin": "Партнер Ripple SBI использует Ethereum вместо реестра XRP 6 января, выпустив стейблкоин стоимостью 32,5 миллиарда йен",
+  "Bitcoin taps $50K, but Glassnode warns the market bottom may not be in": "Биткойн достигает 50 тысяч долларов, но Glassnode предупреждает, что дно рынка, возможно, еще не достигнуто",
+  "Inside Venice, bitcoin pioneer Erik Voorhees’ $1 billion private AI company": "В Венеции частная ИИ-компания пионера биткойнов Эрика Вурхиза с оборотом в 1 миллиард долларов",
+  "Bitcoin’s Christmas Comeback, Coinbase Security Breach, XRP’s Quantum Push: Weekly Recap": "Рождественское возвращение Биткойна, нарушение безопасности Coinbase, квантовый толчок XRP: еженедельный обзор",
+  "Peter Schiff Sends Christmas Greetings to Bitcoiners With $50K Warning": "Питер Шифф отправил рождественские поздравления биткойнерам с предупреждением о 50 тысячах долларов",
+  "XRP Sees Biggest OI Surge on Binance Since November 3": "XRP наблюдает самый большой рост OI на Binance с 3 ноября",
+  "Ripple’s New Christmas Patent Throws Spotlight on XRP in Holiday Surprise": "Новый рождественский патент Ripple привлекает внимание к XRP в праздничном сюрпризе",
+  "60% Spike: XRP Ledger Records Bullish Recovery": "Пик 60%: XRP Ledger фиксирует бычье восстановление",
+  "XRP Holder Count Adds Over 1 Million Despite Difficult Year": "Число держателей XRP выросло более чем на 1 миллион, несмотря на трудный год"
  },
  "_last_post_header": "💬 Разбор бомжа:",
  "_used_comments": [
