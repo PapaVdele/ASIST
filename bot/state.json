@@ -553,10 +553,10 @@
    "asset": "BTC"
   }
  },
- "daily_sent": "2026-12-24",
+ "daily_sent": "2026-12-25",
  "final_sent": "2026-12-24",
  "tg_offset": 227452617,
- "last_run": "2026-12-25T03:31:14+00:00",
+ "last_run": "2026-12-25T04:01:54+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -1185,7 +1185,7 @@
    "vol_ratio": 0.04029978066028615,
    "observe_days": 3,
    "notified": [],
-   "max_change": 5.818972485369716,
+   "max_change": 6.0889456497138585,
    "dd_notified": false
   },
   "uniswap": {
@@ -1209,7 +1209,7 @@
    "vol_ratio": 0.07725858337171876,
    "observe_days": 3,
    "notified": [],
-   "max_change": 5.578841135770599,
+   "max_change": 6.13217925754863,
    "dd_notified": false
   },
   "aave": {
@@ -1235,7 +1235,7 @@
    "notified": [
     10
    ],
-   "max_change": 16.43490580888913,
+   "max_change": 16.476885134071477,
    "dd_notified": false
   },
   "internet-computer": {
@@ -1321,7 +1321,7 @@
    "vol_ratio": 0.06243815266750043,
    "observe_days": 3,
    "notified": [],
-   "max_change": 6.428571428571435,
+   "max_change": 7.1428571428571495,
    "dd_notified": false
   },
   "starknet": {
@@ -1333,9 +1333,10 @@
    "vol_ratio": 0.3322523278562262,
    "observe_days": 3,
    "notified": [
-    10
+    10,
+    25
    ],
-   "max_change": 21.936339834361803,
+   "max_change": 31.91630288985195,
    "dd_notified": false
   },
   "bittorrent": {
@@ -1435,7 +1436,7 @@
    "notified": [
     10
    ],
-   "max_change": 16.652602870438614,
+   "max_change": 17.3960258204178,
    "dd_notified": false
   },
   "fetch-ai": {
@@ -1471,7 +1472,7 @@
    "vol_ratio": 0.4799747422648551,
    "observe_days": 3,
    "notified": [],
-   "max_change": 7.526530425743359,
+   "max_change": 9.712706046309721,
    "dd_notified": false
   },
   "optimism": {
@@ -1497,7 +1498,7 @@
    "vol_ratio": 0.03369056692146289,
    "observe_days": 3,
    "notified": [],
-   "max_change": 4.545454545454539,
+   "max_change": 5.0505050505050555,
    "dd_notified": false
   },
   "soon-2": {
@@ -1523,7 +1524,7 @@
    "notified": [
     10
    ],
-   "max_change": 12.437270974835176,
+   "max_change": 14.793884518174494,
    "dd_notified": false
   },
   "sonic-3": {
@@ -1547,7 +1548,7 @@
    "vol_ratio": 0.04805738500250993,
    "observe_days": 3,
    "notified": [],
-   "max_change": 8.250081182785422,
+   "max_change": 8.37042272353918,
    "dd_notified": false
   },
   "axie-infinity": {
@@ -1559,7 +1560,7 @@
    "vol_ratio": 0.16760680451054422,
    "observe_days": 3,
    "notified": [],
-   "max_change": 8.270892101551471,
+   "max_change": 8.872531734837787,
    "dd_notified": false
   },
   "ecash": {
@@ -1706,7 +1707,7 @@
    "vol_ratio": 0.09072328552608067,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.4498534532309317,
+   "max_change": 4.76138449090239,
    "dd_notified": false
   },
   "filecoin": {
@@ -1730,7 +1731,7 @@
    "vol_ratio": 0.07542686162429045,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.5108991825613152,
+   "max_change": 3.7806539509536767,
    "dd_notified": false
   },
   "ether-fi": {
@@ -1742,7 +1743,7 @@
    "vol_ratio": 0.0509934244613236,
    "observe_days": 2,
    "notified": [],
-   "max_change": 1.3616803163266393,
+   "max_change": 4.886841126969995,
    "dd_notified": false
   },
   "aptos": {
@@ -1766,7 +1767,7 @@
    "vol_ratio": 0.19036036713191376,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.18010370002742945,
+   "max_change": 0.8747894001332288,
    "dd_notified": false
   },
   "beam-2": {
@@ -1802,7 +1803,7 @@
    "vol_ratio": 0.3260109350652224,
    "observe_days": 2,
    "notified": [],
-   "max_change": 3.917775343974243,
+   "max_change": 5.792352670101911,
    "dd_notified": false
   },
   "bonk": {
@@ -1814,7 +1815,7 @@
    "vol_ratio": 0.08782492768211683,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.0,
+   "max_change": 0.5102040816326698,
    "dd_notified": false
   },
   "falcon-finance-ff": {
@@ -1874,7 +1875,7 @@
    "vol_ratio": 0.033457713826045635,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.2751618714132148,
+   "max_change": 1.458662191928273,
    "dd_notified": false
   },
   "dogwifcoin": {
@@ -1886,7 +1887,7 @@
    "vol_ratio": 0.26047637009002317,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.961816667397309,
+   "max_change": 1.5922142825829626,
    "dd_notified": false
   },
   "compound-governance-token": {
@@ -1910,7 +1911,7 @@
    "vol_ratio": 0.0929654780429474,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.4516662538985571,
+   "max_change": 1.816319591653408,
    "dd_notified": false
   },
   "basic-attention-token": {
@@ -1922,7 +1923,7 @@
    "vol_ratio": 0.05634370518479599,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.4533191115572807,
+   "max_change": 5.1590538336052205,
    "dd_notified": false
   },
   "pons": {
@@ -1946,7 +1947,7 @@
    "vol_ratio": 0.04794458736538155,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.6364659827887708,
+   "max_change": 1.2303700497238406,
    "dd_notified": false
   },
   "raydium": {
@@ -1970,13 +1971,13 @@
    "vol_ratio": 0.16050140183452663,
    "observe_days": 4,
    "notified": [],
-   "max_change": 0.9661012671008157,
+   "max_change": 8.059467918622852,
    "dd_notified": false
   }
  },
  "signals_log": [],
- "fng_last": 13,
- "auto_done": "2026-12-25-6",
+ "fng_last": 15,
+ "auto_done": "2026-12-25-7",
  "magnets_alerted": [],
  "whale_snap": {
   "0x5078C2fBeA2b2aD61bc840Bc023E35Fce56BeDb6": {
@@ -2377,5 +2378,160 @@
   "сообщество xrp отреагировало на отключение взлома evernode, шварц из ripple назвал это «ударом под дых»."
  ],
  "gold_alerted": "gold-2026-12-24",
- "gold_active_day": "2026-12-24"
+ "gold_active_day": "2026-12-25",
+ "forecast": {
+  "date": "2026-12-25",
+  "ts": 1798171312,
+  "price": 49346,
+  "direction": "LONG",
+  "sum": 5.5,
+  "votes_list": [
+   [
+    "MACD 1D BTC",
+    1.0
+   ],
+   [
+    "MACD 1H BTC",
+    -1.0
+   ],
+   [
+    "MACD 1D ETH",
+    1.0
+   ],
+   [
+    "MACD 1H ETH",
+    -1.0
+   ],
+   [
+    "MACD 1D SOL",
+    1.0
+   ],
+   [
+    "MACD 1H SOL",
+    1.0
+   ],
+   [
+    "MACD 1D HYPE",
+    1.0
+   ],
+   [
+    "MACD 1H HYPE",
+    1.0
+   ],
+   [
+    "Fear&Greed",
+    1.0
+   ],
+   [
+    "Толпа лонг/шорт",
+    -1.0
+   ],
+   [
+    "Funding BTC/ETH/SOL",
+    0.0
+   ],
+   [
+    "Магнит BTC",
+    0.0
+   ],
+   [
+    "Тренд 7д BTC",
+    1.0
+   ],
+   [
+    "Taker-агрессия BTC",
+    0.0
+   ],
+   [
+    "Топы позиций BTC",
+    0.0
+   ],
+   [
+    "Киты Hyperliquid",
+    1.0
+   ]
+  ],
+  "votes_full": [
+   [
+    "MACD 1D BTC",
+    1.0,
+    "+1111.3"
+   ],
+   [
+    "MACD 1H BTC",
+    -1.0,
+    "-13.6"
+   ],
+   [
+    "MACD 1D ETH",
+    1.0,
+    "+29.7"
+   ],
+   [
+    "MACD 1H ETH",
+    -1.0,
+    "-1.0"
+   ],
+   [
+    "MACD 1D SOL",
+    1.0,
+    "+1.2"
+   ],
+   [
+    "MACD 1H SOL",
+    1.0,
+    "+0.0"
+   ],
+   [
+    "MACD 1D HYPE",
+    1.0,
+    "+1.1"
+   ],
+   [
+    "MACD 1H HYPE",
+    1.0,
+    "+0.0"
+   ],
+   [
+    "Fear&Greed",
+    1.0,
+    "сейчас 15, вчера 13"
+   ],
+   [
+    "Толпа лонг/шорт",
+    -1.0,
+    "глобал лонгов 69% по 5 монетам"
+   ],
+   [
+    "Funding BTC/ETH/SOL",
+    0.0,
+    "BTC +0.001%, ETH +0.002%, SOL +0.006%"
+   ],
+   [
+    "Магнит BTC",
+    0.0,
+    "до магнита 42,459$ (+16.2%)"
+   ],
+   [
+    "Тренд 7д BTC",
+    1.0,
+    "BTC за 7 дней +8.8%"
+   ],
+   [
+    "Taker-агрессия BTC",
+    0.0,
+    "агрессия покупателей 0.97 (OKX)"
+   ],
+   [
+    "Топы позиций BTC",
+    0.0,
+    ""
+   ],
+   [
+    "Киты Hyperliquid",
+    1.0,
+    "киты в лонгах на 237.5 млн против шортов 134.5 млн"
+   ]
+  ]
+ }
 }
