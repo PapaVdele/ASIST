@@ -568,7 +568,7 @@
  "daily_sent": "2026-12-25",
  "final_sent": "2026-12-24",
  "tg_offset": 227452617,
- "last_run": "2026-12-25T08:31:12+00:00",
+ "last_run": "2026-12-25T09:01:40+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -1091,12 +1091,12 @@
    "name": "Onyxcoin",
    "symbol": "XCN",
    "first_seen": "2026-12-24T09:01:23+00:00",
-   "last_seen": "2026-12-25T06:01:26+00:00",
+   "last_seen": "2026-12-25T09:01:37+00:00",
    "first_price": 0.00252776,
-   "last_price": 0.00270021,
+   "last_price": 0.00270991,
    "first_vol": 3404209,
-   "last_vol": 8600708,
-   "vol_ratio_max": 0.08047421459585336
+   "last_vol": 8889536,
+   "vol_ratio_max": 0.08286434003334416
   },
   "trust-wallet-token": {
    "name": "Trust Wallet",
@@ -1113,11 +1113,11 @@
    "name": "Ondo",
    "symbol": "ONDO",
    "first_seen": "2026-12-25T06:01:26+00:00",
-   "last_seen": "2026-12-25T06:01:26+00:00",
+   "last_seen": "2026-12-25T09:01:37+00:00",
    "first_price": 0.164356,
-   "last_price": 0.164356,
+   "last_price": 0.164466,
    "first_vol": 90039982,
-   "last_vol": 90039982,
+   "last_vol": 85667428,
    "vol_ratio_max": 0.11251749819896989
   },
   "apenft": {
@@ -1168,22 +1168,22 @@
    "name": "Quack AI",
    "symbol": "Q",
    "first_seen": "2026-12-24T06:01:21+00:00",
-   "last_seen": "2026-12-25T06:01:26+00:00",
+   "last_seen": "2026-12-25T09:01:37+00:00",
    "first_price": 0.02544691,
-   "last_price": 0.02483771,
+   "last_price": 0.02492959,
    "first_vol": 24005045,
-   "last_vol": 5432272,
+   "last_vol": 4950578,
    "vol_ratio_max": 0.19216010893518426
   },
   "kamino": {
    "name": "Kamino",
    "symbol": "KMNO",
    "first_seen": "2026-12-24T06:01:21+00:00",
-   "last_seen": "2026-12-24T06:01:21+00:00",
+   "last_seen": "2026-12-25T09:01:37+00:00",
    "first_price": 0.01694529,
-   "last_price": 0.01694529,
+   "last_price": 0.01682784,
    "first_vol": 3717796,
-   "last_vol": 3717796,
+   "last_vol": 3307100,
    "vol_ratio_max": 0.03490311722405441
   }
  },
@@ -1197,7 +1197,7 @@
    "vol_ratio": 0.04029978066028615,
    "observe_days": 3,
    "notified": [],
-   "max_change": 7.043551359565445,
+   "max_change": 7.563290116072287,
    "dd_notified": false
   },
   "uniswap": {
@@ -1209,7 +1209,7 @@
    "vol_ratio": 0.06855389832506807,
    "observe_days": 3,
    "notified": [],
-   "max_change": 7.8571428571428585,
+   "max_change": 8.333333333333325,
    "dd_notified": false
   },
   "sui": {
@@ -1221,7 +1221,7 @@
    "vol_ratio": 0.07725858337171876,
    "observe_days": 3,
    "notified": [],
-   "max_change": 7.074290597979771,
+   "max_change": 8.200060007091746,
    "dd_notified": false
   },
   "aave": {
@@ -1233,7 +1233,7 @@
    "vol_ratio": 0.08161862392882166,
    "observe_days": 3,
    "notified": [],
-   "max_change": 3.9211391018619914,
+   "max_change": 6.155531215772185,
    "dd_notified": false
   },
   "algorand": {
@@ -1297,7 +1297,7 @@
    "vol_ratio": 0.049972007130616496,
    "observe_days": 3,
    "notified": [],
-   "max_change": 3.6669075144508616,
+   "max_change": 4.344291907514446,
    "dd_notified": false
   },
   "injective-protocol": {
@@ -1321,7 +1321,7 @@
    "vol_ratio": 0.04080701795126022,
    "observe_days": 3,
    "notified": [],
-   "max_change": 9.196953575628598,
+   "max_change": 9.23312986503892,
    "dd_notified": false
   },
   "pancakeswap-token": {
@@ -1408,7 +1408,7 @@
    "vol_ratio": 0.10990506058475212,
    "observe_days": 3,
    "notified": [],
-   "max_change": 6.908971584383535,
+   "max_change": 7.004289297070934,
    "dd_notified": false
   },
   "sei-network": {
@@ -1420,7 +1420,7 @@
    "vol_ratio": 0.07526050444538275,
    "observe_days": 3,
    "notified": [],
-   "max_change": 6.193478603164169,
+   "max_change": 7.443367357417173,
    "dd_notified": false
   },
   "pudgy-penguins": {
@@ -1448,7 +1448,7 @@
    "notified": [
     10
    ],
-   "max_change": 17.3960258204178,
+   "max_change": 17.769161477303896,
    "dd_notified": false
   },
   "fetch-ai": {
@@ -1460,7 +1460,7 @@
    "vol_ratio": 0.27176075531955396,
    "observe_days": 3,
    "notified": [],
-   "max_change": 2.3994389620798313,
+   "max_change": 2.6499023192906788,
    "dd_notified": false
   },
   "pendle": {
@@ -1472,7 +1472,7 @@
    "vol_ratio": 0.15774446639227047,
    "observe_days": 3,
    "notified": [],
-   "max_change": 4.808766925976916,
+   "max_change": 6.025395277962586,
    "dd_notified": false
   },
   "thorchain": {
@@ -1486,7 +1486,7 @@
    "notified": [
     10
    ],
-   "max_change": 10.08099062153733,
+   "max_change": 12.132600724232077,
    "dd_notified": false
   },
   "optimism": {
@@ -1500,7 +1500,7 @@
    "notified": [
     10
    ],
-   "max_change": 12.846553633807623,
+   "max_change": 13.207804379313274,
    "dd_notified": false
   },
   "arweave": {
@@ -1512,7 +1512,7 @@
    "vol_ratio": 0.03369056692146289,
    "observe_days": 3,
    "notified": [],
-   "max_change": 5.0505050505050555,
+   "max_change": 6.060606060606066,
    "dd_notified": false
   },
   "soon-2": {
@@ -1538,7 +1538,7 @@
    "notified": [
     10
    ],
-   "max_change": 15.570690247502645,
+   "max_change": 15.743348044159822,
    "dd_notified": false
   },
   "sonic-3": {
@@ -1550,7 +1550,7 @@
    "vol_ratio": 0.1402929284120886,
    "observe_days": 3,
    "notified": [],
-   "max_change": 7.880086331967612,
+   "max_change": 9.241266480287067,
    "dd_notified": false
   },
   "vaulta": {
@@ -1562,7 +1562,7 @@
    "vol_ratio": 0.04805738500250993,
    "observe_days": 3,
    "notified": [],
-   "max_change": 8.81358522282287,
+   "max_change": 9.260568088479681,
    "dd_notified": false
   },
   "axie-infinity": {
@@ -1576,7 +1576,7 @@
    "notified": [
     10
    ],
-   "max_change": 10.340067636876514,
+   "max_change": 10.735751378381849,
    "dd_notified": false
   },
   "ecash": {
@@ -1588,7 +1588,7 @@
    "vol_ratio": 0.0332649183739876,
    "observe_days": 3,
    "notified": [],
-   "max_change": 5.747126436781612,
+   "max_change": 7.126436781609205,
    "dd_notified": false
   },
   "skyai": {
@@ -1615,7 +1615,7 @@
    "vol_ratio": 0.05099387571130831,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.12687084943998722,
+   "max_change": 0.5173951828724438,
    "dd_notified": false
   },
   "litecoin": {
@@ -1627,7 +1627,7 @@
    "vol_ratio": 0.045136097069594455,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.023518344308555997,
+   "max_change": 0.2587017873941661,
    "dd_notified": false
   },
   "near": {
@@ -1639,7 +1639,7 @@
    "vol_ratio": 0.08526812365966753,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.4424778761062049,
+   "max_change": 1.3274336283185952,
    "dd_notified": false
   },
   "avalanche-2": {
@@ -1651,7 +1651,7 @@
    "vol_ratio": 0.048197460023777255,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.674536256323778,
+   "max_change": 1.5177065767284967,
    "dd_notified": false
   },
   "ethena": {
@@ -1675,7 +1675,7 @@
    "vol_ratio": 0.10302019259285211,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.25510204081632415,
+   "max_change": 0.5102040816326698,
    "dd_notified": false
   },
   "worldcoin-wld": {
@@ -1699,7 +1699,7 @@
    "vol_ratio": 0.04797825811052039,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.01389641366985837,
+   "max_change": 0.39208995025436355,
    "dd_notified": false
   },
   "render-token": {
@@ -1735,7 +1735,7 @@
    "vol_ratio": 0.0779587378608909,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.424413137150225,
+   "max_change": 0.6167393008798785,
    "dd_notified": false
   },
   "dash": {
@@ -1747,7 +1747,7 @@
    "vol_ratio": 0.07542686162429045,
    "observe_days": 2,
    "notified": [],
-   "max_change": 3.7806539509536767,
+   "max_change": 4.870572207084468,
    "dd_notified": false
   },
   "ether-fi": {
@@ -1783,7 +1783,7 @@
    "vol_ratio": 0.19036036713191376,
    "observe_days": 2,
    "notified": [],
-   "max_change": 1.3658625778729843,
+   "max_change": 3.412044353311487,
    "dd_notified": false
   },
   "beam-2": {
@@ -1807,7 +1807,7 @@
    "vol_ratio": 0.09926252373548668,
    "observe_days": 2,
    "notified": [],
-   "max_change": 1.22545247127633,
+   "max_change": 1.399741056958408,
    "dd_notified": false
   },
   "world-liberty-financial": {
@@ -1831,7 +1831,7 @@
    "vol_ratio": 0.08782492768211683,
    "observe_days": 2,
    "notified": [],
-   "max_change": 1.020408163265318,
+   "max_change": 2.5510204081632626,
    "dd_notified": false
   },
   "falcon-finance-ff": {
@@ -1867,7 +1867,7 @@
    "vol_ratio": 0.031035067348045297,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.0,
+   "max_change": 0.11013134999008688,
    "dd_notified": false
   },
   "ethereum-name-service": {
@@ -1891,7 +1891,7 @@
    "vol_ratio": 0.033457713826045635,
    "observe_days": 2,
    "notified": [],
-   "max_change": 2.317905710595651,
+   "max_change": 3.1257928070581533,
    "dd_notified": false
   },
   "dogwifcoin": {
@@ -1903,7 +1903,7 @@
    "vol_ratio": 0.26047637009002317,
    "observe_days": 2,
    "notified": [],
-   "max_change": 2.0726842312919125,
+   "max_change": 4.091885493840683,
    "dd_notified": false
   },
   "compound-governance-token": {
@@ -1915,7 +1915,7 @@
    "vol_ratio": 0.09488989880382331,
    "observe_days": 2,
    "notified": [],
-   "max_change": 1.5984015984015998,
+   "max_change": 2.3976023976024,
    "dd_notified": false
   },
   "trust-wallet-token": {
@@ -1927,7 +1927,7 @@
    "vol_ratio": 0.0929654780429474,
    "observe_days": 2,
    "notified": [],
-   "max_change": 3.2099366575857746,
+   "max_change": 3.6015766342468822,
    "dd_notified": false
   },
   "basic-attention-token": {
@@ -1939,7 +1939,7 @@
    "vol_ratio": 0.05634370518479599,
    "observe_days": 2,
    "notified": [],
-   "max_change": 5.896285606726061,
+   "max_change": 6.86723553770861,
    "dd_notified": false
   },
   "pons": {
@@ -1963,7 +1963,7 @@
    "vol_ratio": 0.04794458736538155,
    "observe_days": 2,
    "notified": [],
-   "max_change": 1.5509818148614196,
+   "max_change": 2.058716669699686,
    "dd_notified": false
   },
   "raydium": {
@@ -1975,7 +1975,7 @@
    "vol_ratio": 0.03246754543366164,
    "observe_days": 2,
    "notified": [],
-   "max_change": 5.426356589147292,
+   "max_change": 6.9767441860465,
    "dd_notified": false
   },
   "jito-governance-token": {
@@ -1986,8 +1986,10 @@
    "ath_change": -97.36475,
    "vol_ratio": 0.16050140183452663,
    "observe_days": 4,
-   "notified": [],
-   "max_change": 8.059467918622852,
+   "notified": [
+    10
+   ],
+   "max_change": 12.205310717350699,
    "dd_notified": false
   },
   "apenft": {
@@ -2010,6 +2012,30 @@
    "ath_change": -93.10076,
    "vol_ratio": 0.10529047123330579,
    "observe_days": 2,
+   "notified": [],
+   "max_change": 0.0,
+   "dd_notified": false
+  },
+  "kucoin-shares": {
+   "name": "KuCoin",
+   "symbol": "KCS",
+   "opened": "2026-12-25T09:01:37+00:00",
+   "entry_price": 2.74,
+   "ath_change": -90.49995,
+   "vol_ratio": 0.04779669985498202,
+   "observe_days": 3,
+   "notified": [],
+   "max_change": 0.0,
+   "dd_notified": false
+  },
+  "the-sandbox": {
+   "name": "The Sandbox",
+   "symbol": "SAND",
+   "opened": "2026-12-25T09:01:37+00:00",
+   "entry_price": 0.02953351,
+   "ath_change": -99.64828,
+   "vol_ratio": 0.24508904056213449,
+   "observe_days": 5,
    "notified": [],
    "max_change": 0.0,
    "dd_notified": false
