@@ -580,7 +580,7 @@
  "daily_sent": "2026-12-25",
  "final_sent": "2026-12-25",
  "tg_offset": 227452617,
- "last_run": "2026-12-25T14:31:13+00:00",
+ "last_run": "2026-12-25T15:02:00+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -2057,7 +2057,7 @@
  },
  "signals_log": [],
  "fng_last": 15,
- "auto_done": "2026-12-25-17",
+ "auto_done": "2026-12-25-18",
  "magnets_alerted": [],
  "whale_snap": {
   "0x5078C2fBeA2b2aD61bc840Bc023E35Fce56BeDb6": {
@@ -2457,7 +2457,15 @@
   "Bitcoin (BTC) Christmas Sell-Off: How Much to Be Sold on the Market": "Рождественская распродажа биткойнов (BTC): сколько будет продано на рынке",
   "Zcash (ZEC) Whale Loses $15 Million as 'Private Bitcoin' Drops Below $600": "Zcash (ZEC) Whale теряет 15 миллионов долларов, поскольку «частный биткойн» упал ниже 600 долларов",
   "Largest Crypto Market Maker Cautious on Bitcoin Below $48,000 as Ethereum Takes the Lead": "Крупнейший производитель криптовалютного рынка с осторожностью относится к биткойнам ниже 48 000 долларов, поскольку Ethereum берет на себя инициативу",
-  "'We Got GPT to Run on Ada': Cardano (ADA) Founder’s ‘GPT-Ada’ Joke Backfires With Crypto Holders": "«У нас есть GPT для работы на Ada»: шутка основателя Cardano (ADA) «GPT-Ada» имеет неприятные последствия для держателей криптовалюты"
+  "'We Got GPT to Run on Ada': Cardano (ADA) Founder’s ‘GPT-Ada’ Joke Backfires With Crypto Holders": "«У нас есть GPT для работы на Ada»: шутка основателя Cardano (ADA) «GPT-Ada» имеет неприятные последствия для держателей криптовалюты",
+  "Coinbase confirms exploit on Christmas, says user funds safe": "Coinbase подтверждает эксплойт на Рождество и заявляет, что средства пользователей в безопасности",
+  "It’s time to update the store-of-value definition in the age of AI and hacking": "Пришло время обновить определение средства сбережения в эпоху искусственного интеллекта и хакерства.",
+  "Coinbase exploited for more than $80 million through deposit-processing bug": "Coinbase взломали более 80 миллионов долларов из-за ошибки обработки депозитов",
+  "The SEC is breaking down the barriers between Wall Street and crypto": "SEC разрушает барьеры между Уолл-стрит и криптовалютой",
+  "Sanctioned Russian banking giant Sberbank rolls out bitcoin trading to all clients": "Попавший под санкции российский банковский гигант Сбербанк предлагает всем клиентам торговлю биткойнами",
+  "Ripple brings forward XRP’s quantum security upgrade with March 2027 vote target": "Ripple предлагает обновление квантовой безопасности XRP с целью голосования в марте 2027 года",
+  "Bitcoin jumps above $50,000 in Christmas trading as risk aversion eases": "Биткойн подскочил выше 50 000 долларов на рождественских торгах, поскольку неприятие риска ослабевает",
+  "Coinbase Says ‘a Small Amount’ of Corporate Cash Was Stolen, but Data Points to $85.6M": "Coinbase сообщает, что «небольшая сумма» корпоративных денег была украдена, но данные указывают на 85,6 миллиона долларов"
  },
  "_last_post_header": "🚽 Бомжатское чтиво — по краю, но красиво:",
  "_used_comments": [
