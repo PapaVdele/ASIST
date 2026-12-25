@@ -568,7 +568,7 @@
  "daily_sent": "2026-12-25",
  "final_sent": "2026-12-24",
  "tg_offset": 227452617,
- "last_run": "2026-12-25T07:31:14+00:00",
+ "last_run": "2026-12-25T08:01:59+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -2017,7 +2017,7 @@
  },
  "signals_log": [],
  "fng_last": 15,
- "auto_done": "2026-12-25-10",
+ "auto_done": "2026-12-25-11",
  "magnets_alerted": [],
  "whale_snap": {
   "0x5078C2fBeA2b2aD61bc840Bc023E35Fce56BeDb6": {
@@ -2401,7 +2401,15 @@
   "Bitcoin and Zcash Attract Attention of AI Powerhouse Anthropic": "Биткойн и Zcash привлекают внимание ИИ-гиганта Anthropic",
   "Stellar (XLM), Cardano (ADA) and Litecoin (LTC) Price Analysis for December 23: Unexpected Outliers on Crypto Market": "Анализ цен Stellar (XLM), Cardano (ADA) и Litecoin (LTC) на 23 декабря: неожиданные выбросы на рынке криптовалют",
   "Coinbase Accelerates Quantum Defense Plans for Bitcoin, Ethereum and Solana": "Coinbase ускоряет реализацию планов квантовой защиты биткойнов, Ethereum и Solana",
-  "'Noise and Speculation': Mark Dow Turns Coinbase CEO's Words Against Bitcoin": "«Шум и спекуляции»: Марк Доу поворачивает слова генерального директора Coinbase против биткойнов"
+  "'Noise and Speculation': Mark Dow Turns Coinbase CEO's Words Against Bitcoin": "«Шум и спекуляции»: Марк Доу поворачивает слова генерального директора Coinbase против биткойнов",
+  "China moves to ban building, selling and even storing bitcoin mining machines": "Китай движется к запрету строительства, продажи и даже хранения машин для майнинга биткойнов",
+  "Bitcoin climbs toward $50,000 as oil slides and tech stocks bounce": "Биткойн поднимается до $50 000 на фоне падения цен на нефть и роста акций технологических компаний",
+  "Did Ripple Just Patent XRP as a Bridge The Christmas Eve Filing Tells a Different Story": "Ripple только что запатентовала XRP в качестве моста. Заявка в канун Рождества рассказывает другую историю",
+  "Bitcoin Price Analysis: Can BTC Extend Its Rally and Conquer $50K Next": "Анализ цен на биткойны: может ли BTC продлить свое ралли и завоевать $50 000 дальше",
+  "Fidelity's Timmer Admits He Got Bitcoin's Bear Market Wrong": "Тиммер из Fidelity признает, что неправильно понял медвежий рынок Биткойна",
+  "Schiff Urges Saylor to Admit Bitcoin Failure to Avoid Bankruptcy": "Шифф призывает Сэйлора признать неспособность Биткойна избежать банкротства",
+  "Solana to Bring Blockchain Services to Mobile Plans in South Korea": "Solana внедрит услуги блокчейна в мобильные планы в Южной Корее",
+  "Bitmine Unites BNY and Top Crypto Exchanges to Quantum-Proof Ethereum Before ‘Q-Day’": "Bitmine объединяет BNY и ведущие криптовалютные биржи для создания квантово-устойчивого Ethereum перед «Q-Day»"
  },
  "_last_post_header": "🚽 Бомжатское чтиво — по краю, но красиво:",
  "_used_comments": [
