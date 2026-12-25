@@ -179,13 +179,23 @@ def run_task(task, st):
         scan_msg, chart_targets = signals.scan_candidates(st, data)
         gold = momentum.gold_alert(st, data)
         for block in (alerts.anomaly_alerts(st, data), magnets.check_magnets(st, data),
-                      gold, whales.whale_changes(st), signals.track_signals(st, data), scan_msg):
+                      whales.whale_changes(st), signals.track_signals(st, data), scan_msg):
             if block:
                 parts.append(block)
         disc = whales.whale_discovery(st)
         if disc:
             parts.append(disc)
         send_results(parts, chart_targets)
+        if gold:
+            gpng = None
+            try:
+                gpng = charts.build_gold_chart()
+            except Exception as e:
+                log.error("gold chart: %s: %s", e.__class__.__name__, e)
+            if gpng:
+                tg.send_photo(config.GROUP_CHAT_ID, gpng, caption=gold)
+            else:
+                parts.append(gold)
         return "\n\n".join(parts) if parts else None
 
     if task == "transfers":
