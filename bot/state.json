@@ -550,7 +550,7 @@
  "daily_sent": "2026-12-24",
  "final_sent": "2026-12-24",
  "tg_offset": 227452617,
- "last_run": "2026-12-25T01:31:13+00:00",
+ "last_run": "2026-12-25T02:01:55+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -1970,7 +1970,7 @@
  },
  "signals_log": [],
  "fng_last": 13,
- "auto_done": "2026-12-25-4",
+ "auto_done": "2026-12-25-5",
  "magnets_alerted": [],
  "whale_snap": {
   "0x5078C2fBeA2b2aD61bc840Bc023E35Fce56BeDb6": {
@@ -2325,7 +2325,15 @@
   "JPMorgan Increases Bet on World's Largest Bitcoin Treasury Firm by 50%": "JPMorgan увеличивает ставку на крупнейшую в мире биткойн-казначейскую фирму на 50%",
   "Forget $100,000: Top 2027 Bitcoin Bull Bet Sits at $70,000": "Забудьте о 100 000 долларов: лучшая ставка на биткойн-бык 2027 года составляет 70 000 долларов",
   "Christmas Eve Boost for Dogecoin DOGE Returns to $0.05, OI Hits $636 Million": "Рождественский буст для Dogecoin DOGE возвращается к $0,05, OI достигает $636 миллионов",
-  "Vitalik Buterin Puts Failed 2018 'Ethereum Killer' EOS Back on Crypto's Radar": "Виталик Бутерин возвращает провалившуюся в 2018 году EOS «Ethereum Killer» на радар Crypto"
+  "Vitalik Buterin Puts Failed 2018 'Ethereum Killer' EOS Back on Crypto's Radar": "Виталик Бутерин возвращает провалившуюся в 2018 году EOS «Ethereum Killer» на радар Crypto",
+  "6 of the biggest crypto security questions this year": "6 самых больших вопросов о криптобезопасности в этом году",
+  "‘Engagement Bait,’ Anthony Scaramucci Debunks Two Bitcoin Sell-Off Rumors in 48 Hours": "«Приманка для помолвки», Энтони Скарамуччи опровергает два слуха о распродаже биткойнов за 48 часов",
+  "XRP Community Reacts to Evernode Hack Shutdown, Ripple’s Schwartz Calls It ‘a Punch in the Gut’": "Сообщество XRP отреагировало на отключение взлома Evernode, Шварц из Ripple назвал это «ударом под дых»",
+  "Binance Adds Eight Crypto Assets to Delisting Watch in Fresh Move": "Binance добавляет восемь криптоактивов в список делистинга Watch в новом движении",
+  "Hyperliquid (HYPE) Just Pushed Quantum-Safe HyperEVM Code With No Announcement": "Hyperliquid (HYPE) только что выпустил квантовобезопасный код HyperEVM без объявления",
+  "XRP's Reversal to $1 Is Now More Plausible": "Разворот XRP до $1 теперь более правдоподобен",
+  "XRP Takes Center Stage at The Wall Street Journal Amid Brutal Crypto Winter": "XRP занимает центральное место в The Wall Street Journal на фоне жестокой криптозимы",
+  "Did Four-Year Bitcoin (BTC) Cycle Finally Die in 2026 Not Really": "Умер ли четырехлетний цикл биткойнов (BTC) в 2026 году?"
  },
  "_last_post_header": "💬 Разбор бомжа:",
  "_used_comments": [
