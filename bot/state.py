@@ -12,6 +12,9 @@ from . import config
 _REPO = "PapaVdele/ASIST"
 STATE_FILE = "bot/state.json"
 _ALWAYS_LOCAL = ("tg_offset", "last_run")
+# Отдельный файл под счёт прогнозов: state.json мержится и уже однажды
+# терял эти ключи (история коммитов 24.12) — статистика важнее всего.
+STATS_FILE = os.path.join(os.path.dirname(__file__), "forecast_stats.json")
 
 log = logging.getLogger(__name__)
 
@@ -35,6 +38,11 @@ DEFAULT_STATE = {
     "whale_snap": {},
     "whale_scan_date": "",
     "whale_discovered": [],
+    # Прогнозная статистика в дефолтах — страховка от любых будущих фильтров.
+    "forecast": None,
+    "forecast_stats": {"total": 0, "hits": 0},
+    "forecast_recent": [],
+    "vote_stats": {},
 }
 
 
@@ -50,6 +58,20 @@ def load_state(path=None):
             st.update(data)
         except Exception as e:
             log.error("Не удалось прочитать state.json: %s", e)
+    # Статистика прогнозов копится месяцами — если state.json откатился или
+    # потерял ключи (мерж/конфликт git), восстанавливаем счёт из sidecar.
+    try:
+        if os.path.exists(STATS_FILE):
+            with open(STATS_FILE, "r", encoding="utf-8") as f:
+                saved = json.load(f)
+            for key in ("forecast_stats", "vote_stats", "forecast_recent"):
+                fresh = saved.get(key)
+                cur = st.get(key)
+                empty = (not cur) or (key == "forecast_stats" and not cur.get("total"))
+                if fresh and empty:
+                    st[key] = fresh
+    except Exception as e:
+        log.error("forecast stats sidecar load: %s", e)
     global _ST0
     _ST0 = copy.deepcopy(st)
     return st
@@ -85,6 +107,18 @@ def save_state(st, path=None):
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(st, f, ensure_ascii=False, indent=1)
     os.replace(tmp, path)
+    # Дубль счёта прогнозов в sidecar-файл: живёт независимо от мержа state.
+    try:
+        sidecar = {
+            "forecast_stats": st.get("forecast_stats") or {"total": 0, "hits": 0},
+            "forecast_recent": (st.get("forecast_recent") or [])[-90:],
+            "vote_stats": st.get("vote_stats") or {},
+        }
+        with open(STATS_FILE + ".tmp", "w", encoding="utf-8") as f:
+            json.dump(sidecar, f, ensure_ascii=False, indent=1)
+        os.replace(STATS_FILE + ".tmp", STATS_FILE)
+    except Exception as e:
+        log.error("forecast stats sidecar save: %s", e)
     merged = _push_state_api(st)
     if merged is not None:
         # Локальный файл приводим к слитой версии, чтобы git-шаг не унёс
