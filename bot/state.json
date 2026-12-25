@@ -556,7 +556,7 @@
  "daily_sent": "2026-12-25",
  "final_sent": "2026-12-24",
  "tg_offset": 227452617,
- "last_run": "2026-12-25T04:31:13+00:00",
+ "last_run": "2026-12-25T05:02:05+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -1977,7 +1977,7 @@
  },
  "signals_log": [],
  "fng_last": 15,
- "auto_done": "2026-12-25-7",
+ "auto_done": "2026-12-25-8",
  "magnets_alerted": [],
  "whale_snap": {
   "0x5078C2fBeA2b2aD61bc840Bc023E35Fce56BeDb6": {
@@ -2348,7 +2348,15 @@
   "XRP Ledger Becomes Fifth-Largest Blockchain by Total RWAs": "XRP Ledger становится пятым по величине блокчейном по общему количеству RWA",
   "SHIB Burners Go Quiet: 0 Shiba Inu Tokens Burned in 24 Hours": "Горелки SHIB затихли: 0 жетонов сиба-ину сожжены за 24 часа",
   "False Alarm for XRP Binance Wallet Dominance Hits 48% as Whale Deposits Sink to Six-Year Low": "Ложная тревога по поводу доминирования кошелька XRP на Binance достигла 48%, поскольку депозиты китов упали до шестилетнего минимума",
-  "Jed McCaleb's Stellar (XLM) Dethrones Solana for Top-3 Spot in Global RWA Market": "Stellar (XLM) Джеда Маккалеба свергает Солану с места в тройке лидеров на мировом рынке RWA"
+  "Jed McCaleb's Stellar (XLM) Dethrones Solana for Top-3 Spot in Global RWA Market": "Stellar (XLM) Джеда Маккалеба свергает Солану с места в тройке лидеров на мировом рынке RWA",
+  "XRP Ledger Set for Key Fixes on Final Day of 2026: What’s Coming": "В XRP Ledger внесены ключевые исправления в последний день 2026 года: что будет дальше",
+  "Dogecoin Issues Security Warning Following DOGE.GAY Bridge Hack": "Dogecoin выпустил предупреждение о безопасности после взлома DOGE.GAY Bridge",
+  "One of XRP Ledger's Burn Metrics Surges 1,953%": "Один из показателей сжигания XRP Ledger вырос на 1953%",
+  "Self-Proclaimed Satoshi Wright Reveals What He Believes Bitcoin Was Really Meant For": "Самопровозглашенный Сатоши Райт раскрывает, для чего, по его мнению, на самом деле предназначен Биткойн",
+  "Bitcoin and Zcash Attract Attention of AI Powerhouse Anthropic": "Биткойн и Zcash привлекают внимание ИИ-гиганта Anthropic",
+  "Stellar (XLM), Cardano (ADA) and Litecoin (LTC) Price Analysis for December 23: Unexpected Outliers on Crypto Market": "Анализ цен Stellar (XLM), Cardano (ADA) и Litecoin (LTC) на 23 декабря: неожиданные выбросы на рынке криптовалют",
+  "Coinbase Accelerates Quantum Defense Plans for Bitcoin, Ethereum and Solana": "Coinbase ускоряет реализацию планов квантовой защиты биткойнов, Ethereum и Solana",
+  "'Noise and Speculation': Mark Dow Turns Coinbase CEO's Words Against Bitcoin": "«Шум и спекуляции»: Марк Доу поворачивает слова генерального директора Coinbase против биткойнов"
  },
  "_last_post_header": "🚽 Бомжатское чтиво — по краю, но красиво:",
  "_used_comments": [
