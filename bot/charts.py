@@ -7,6 +7,11 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import requests
 
+try:
+    from . import magnets
+except Exception:
+    magnets = None
+
 log = logging.getLogger(__name__)
 
 CG_URL = "https://api.coingecko.com/api/v3/coins/{cid}/market_chart"
@@ -111,3 +116,47 @@ def _num2(x):
         return float(x)
     except Exception:
         return 0.0
+
+
+def build_gold_chart(days=90):
+    """PNG: цена BTC за 90 дней + магниты ликвидаций (лонг/шорт) + текущая цена.
+    Для алерта «Золотая зона». Возвращает bytes или None."""
+    try:
+        xs, ys = _history("bitcoin", days)
+    except Exception as e:
+        log.error("Ошибка золотого графика: %s", e)
+        return None
+    levels = []
+    for coin, kind, level, note in (magnets._rows() if magnets else []):
+        if coin != "BTC":
+            continue
+        levels.append((kind, float(level), note))
+    # ближайшие к цене 4 уровня, чтобы не засорять график
+    last = ys[-1] if ys else 0
+    levels = sorted(levels, key=lambda lv: abs(lv[1] - last))[:4]
+
+    fig, ax = plt.subplots(figsize=(8, 4.4), dpi=110)
+    fig.patch.set_facecolor("#141821")
+    ax.set_facecolor("#141821")
+    ax.plot(xs, ys, color="#58a6ff", linewidth=1.6, label="Цена BTC (90 дней)")
+    for kind, level, note in levels:
+        col = "#f85149" if kind == "шорт" else "#3fb950"
+        ax.axhline(level, color=col, linewidth=1.0, linestyle="--",
+                   label="Магнит %s %s$ (%s)" % (kind, f"{level:,.0f}".replace(",", " "), note))
+    ax.scatter([xs[-1]], [ys[-1]], color="#e3b341", zorder=5, s=45,
+               label="Сейчас %s$" % f"{ys[-1]:,.0f}".replace(",", " "))
+    ax.set_title("BTC — золотая зона: цена у магнита ликвидаций", color="#e6edf3", fontsize=12)
+    ax.grid(color="#2d333b", linewidth=0.6)
+    for spine in ax.spines.values():
+        spine.set_color("#2d333b")
+    ax.tick_params(colors="#8b949e", labelsize=8)
+    for lbl in ax.get_xticklabels():
+        lbl.set_rotation(20)
+    leg = ax.legend(loc="upper left", fontsize=8, facecolor="#1c2128", edgecolor="#2d333b")
+    for text in leg.get_texts():
+        text.set_color("#c9d1d9")
+    buf = io.BytesIO()
+    fig.savefig(buf, format="png", facecolor=fig.get_facecolor(), bbox_inches="tight")
+    plt.close(fig)
+    buf.seek(0)
+    return buf.getvalue()
