@@ -586,7 +586,7 @@
  "daily_sent": "2026-12-25",
  "final_sent": "2026-12-25",
  "tg_offset": 227452617,
- "last_run": "2026-12-25T19:31:18+00:00",
+ "last_run": "2026-12-25T20:02:03+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -2063,7 +2063,7 @@
  },
  "signals_log": [],
  "fng_last": 15,
- "auto_done": "2026-12-25-22",
+ "auto_done": "2026-12-25-23",
  "magnets_alerted": [],
  "whale_snap": {
   "0x5078C2fBeA2b2aD61bc840Bc023E35Fce56BeDb6": {
@@ -2503,7 +2503,15 @@
   "Ripple's RLUSD Gains Edge Over Tether With New Dubai Rules": "RLUSD от Ripple получает преимущество перед Tether благодаря новым правилам в Дубае",
   "Coinbase ‘Big Guns’ Confirm Jan. 19 Target to Shield $250 Billion in Bitcoin From Quantum Risk": "«Тяжеловесы» Coinbase подтверждают цель защитить 250 миллиардов долларов в биткоинах от квантового риска к 19 января",
   "'Rich Dad Poor Dad' Author Kiyosaki Claims He Sold Bitcoin at the Top (of Course)": "Автор книги «Богатый папа, бедный папа» Кийосаки утверждает, что продал биткоин на пике (конечно же)",
-  "Bitcoin and XRP Longs Bleed as Hyperliquid Whales Hold $2.38 Billion Short: Morning Crypto Report": "Длинные позиции по биткоину и XRP теряют в цене, поскольку киты Hyperliquid удерживают короткие позиции на сумму 2,38 млрд долларов: утренний криптоотчёт"
+  "Bitcoin and XRP Longs Bleed as Hyperliquid Whales Hold $2.38 Billion Short: Morning Crypto Report": "Длинные позиции по биткоину и XRP теряют в цене, поскольку киты Hyperliquid удерживают короткие позиции на сумму 2,38 млрд долларов: утренний криптоотчёт",
+  "Ripple Partner SBI Sets Date for Landmark Yen Stablecoin Launch": "Партнер Ripple SBI назначил дату запуска знаменательного стейблкоина в иенах",
+  "XRP Comeback to Top-5 Is Possible, But It Needs $10 Billion": "Возвращение XRP в топ-5 возможно, но для этого нужно $10 миллиардов",
+  "XRP Spot Traders Go Quiet on Binance: Last Time, Price Moved Sideways for a Year": "Спот-трейдеры XRP замолчали на Binance: в последний раз цена колебалась в боковом направлении в течение года",
+  "Coinbase CEO Admits Most Crypto Tokens Were 'Noise and Speculation'": "Генеральный директор Coinbase признает, что большинство криптотокенов были «шумом и спекуляциями»",
+  "Satoshi Nakamoto to Move His Bitcoin, Adam Back Predicts": "Сатоши Накамото переведет свои биткойны, предсказывает Адам Бэк",
+  "Top Weekly Crypto News: XRP Heads to Italy’s Main Stock Exchange, Trezor Data Leak Exposes 114,133 Customers, Zcash Activates Post-Quantum Upgrade": "Главные еженедельные новости о криптовалютах: XRP направляется на главную фондовую биржу Италии, утечка данных Trezor раскрывает информацию о 114 133 клиентах, Zcash активирует постквантовое обновление",
+  "XRP to $1 December Prediction Odds Drop to 7%": "Коэффициенты прогнозирования XRP на 1 доллар в декабре упали до 7%",
+  "Crypto Fear & Greed Index rises to 15, but is Bitcoin’s sentiment actually recovering": "Крипто-индекс страха и жадности вырос до 15, но действительно ли настроения Биткойна восстанавливаются"
  },
  "_last_post_header": "💬 Разбор бомжа:",
  "_used_comments": [
