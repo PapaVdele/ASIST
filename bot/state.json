@@ -586,7 +586,7 @@
  "daily_sent": "2026-12-25",
  "final_sent": "2026-12-25",
  "tg_offset": 227452617,
- "last_run": "2026-12-25T21:31:18+00:00",
+ "last_run": "2026-12-25T22:02:11+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -2063,7 +2063,7 @@
  },
  "signals_log": [],
  "fng_last": 15,
- "auto_done": "2026-12-26-0",
+ "auto_done": "2026-12-26-1",
  "magnets_alerted": [],
  "whale_snap": {
   "0x5078C2fBeA2b2aD61bc840Bc023E35Fce56BeDb6": {
@@ -2519,7 +2519,15 @@
   "Hyperliquid’s ecosystem is building through a rough market – HYPE is up 24% from its low": "Экосистема Hyperliquid строится на рынке алмазного сырья: HYPE вырос на 24% по сравнению с минимумом",
   "XRP Ledger clears quantum-safe upgrade tests – What’s ahead": "XRP Ledger завершает тесты квантовобезопасного обновления – что впереди",
   "Bittensor beats Bitcoin on AI hype, but bears still guard the $180-$190.5 ceiling": "Bittensor побеждает Биткойн в шумихе вокруг искусственного интеллекта, но медведи все еще охраняют потолок в 180–190,5 долларов",
-  "Bitcoin gets some breathing room as crypto liquidations hit $204M, but is it enough": "Биткойн получает некоторую передышку, поскольку ликвидация криптовалют достигла 204 миллионов долларов, но достаточно ли этого"
+  "Bitcoin gets some breathing room as crypto liquidations hit $204M, but is it enough": "Биткойн получает некоторую передышку, поскольку ликвидация криптовалют достигла 204 миллионов долларов, но достаточно ли этого",
+  "Lido operator Launchnodes to exit Ethereum validators following security breach": "Оператор Lido Launchnodes выйдет из валидаторов Ethereum из-за нарушения безопасности",
+  "WalletConnect Suffers Security Breach: What Happened and Should Users Be Worried": "WalletConnect пострадал от нарушения безопасности: что произошло и стоит ли беспокоиться пользователям",
+  "XRP price targets $0.815 – Can tokenized stock debut fuel the next rally": "Цена XRP составляет $0,815 – может ли дебют токенизированных акций способствовать следующему ралли",
+  "Why is crypto up today Whales add 80K BTC, 7.9x equity growth, and more": "Почему сегодня криптовалюта растет? Киты добавляют 80 тыс. BTC, рост капитала в 7,9 раза и многое другое",
+  "Venice Token surges 57.6% on the back on Arthur Hayes’ 24.8K buy – VVV eyes $40": "Токен Venice вырос на 57,6% на фоне покупки Артуром Хейсом 24,8 тыс. долларов – VVV рассчитывает на 40 долларов",
+  "Why Crypto Payment Rails Are Now a Compliance Question for High-Risk Industries": "Почему криптовалютные платежные рельсы теперь являются вопросом соответствия для отраслей с высоким уровнем риска",
+  "Bitcoin Price Breaks $50,000. Did Whales Really Spend $4 Billion": "Цена биткойна превышает 50 000 долларов. Действительно ли киты потратили 4 миллиарда долларов?",
+  "Gate Holds $1 Billion in USDT With Just $2.5 Million to Spare": "У Gate есть 1 миллиард долларов США в USDT, и осталось всего 2,5 миллиона долларов"
  },
  "_last_post_header": "💬 Разбор бомжа:",
  "_used_comments": [
