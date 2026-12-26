@@ -146,7 +146,11 @@ def run_task(task, st):
         if mg:
             text += "\n\n" + mg
         # v17: автомагниты из реальных ликвидаций OKX за 24ч (обновление раз в сутки)
-        am = magnets.auto_magnets(st)
+        try:
+            am = magnets.auto_magnets(st)
+        except Exception as e:
+            am = None
+            log.error("auto magnets: %s: %s", e.__class__.__name__, e)
         if am:
             text += "\n\n" + am
         # v16: прогноз дня — голосование сигналов, утром публикуем, вечером аудит
