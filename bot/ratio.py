@@ -19,6 +19,7 @@ COINS = [
     ("SOLUSDT", "SOL"),
     ("XRPUSDT", "XRP"),
     ("DOGEUSDT", "DOGE"),
+    ("HYPEUSDT", "HYPE"),
 ]
 
 TIMEOUT = 15
