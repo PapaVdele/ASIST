@@ -36,19 +36,19 @@ STABLE_KEYWORDS = [
 # первую запись). Здесь один адрес с меткой Robinhood.
 KNOWN_ADDRESSES = {
     "34xp4vRoCGJym3xR7yCVPFHoCNxv4Twseo": {"name": "Binance Cold Wallet 1", "asset": "BTC"},
-    "bc1qazcm763858nkj2dj986etajv6wquslv8uxwcz4rrt2k4m86ff0gd6f6jd": {"name": "Binance Cold Wallet 2", "asset": "BTC"},
+    "bc1qnpzv8j5q0m05s8axksa8z56mgr8h4crgpqz5mc": {"name": "Binance Cold Wallet 2", "asset": "BTC"},
+    "bc1qthemhrvrfjprg8jgnph2pxvxl2phkznf3t77ph": {"name": "Binance Cold Wallet 3", "asset": "BTC"},
+    "bc1qjvwl8s36vpd22m7sxjfg7pencmfatspst4tpe5": {"name": "Binance Cold Wallet 4", "asset": "BTC"},
+    "bc1qhauqjz4wae4tr4f52pjze5fwsfvq44lm4ajr8y": {"name": "Binance Cold Wallet 5", "asset": "BTC"},
     "bc1qgdjqv0av3q56jvd82tkdjpy7gdp9ut8tlqmgrpmv24sq90ecnvqqjwvw97": {"name": "Bitfinex Cold Wallet", "asset": "BTC"},
+    "bc1qd4ysezhmypwty5dnw7c8nqy5h5nxg0xqsvaefd0qn5kq32vwnwqqgv4rzr": {"name": "Bitfinex Cold 2", "asset": "BTC"},
     "bc1ql49ydapnjafl5t2cp9zqpjwe6pdgmxy98859v2": {"name": "Robinhood Cold Wallet", "asset": "BTC"},
-    "bc1qm34lsc65zpw79lxes69zkq26np2re8dtcn7wga94emk6a2d9mx5wgyrgvg": {"name": "BlackRock iShares Bitcoin Trust", "asset": "BTC"},
-    "1FzWLkAahHooV3kzTgyx6qssEa69cWPbud": {"name": "MicroStrategy Corporate Wallet", "asset": "BTC"},
-    "3QxTDbxp4fh64qcoR7nY1WYZW4kR7U9p4W": {"name": "Coinbase Cold Wallet", "asset": "BTC"},
-    "3JzDRUoYkD7A2Gym3aAkcn9egcUqHHyFs9": {"name": "Kraken Cold Wallet", "asset": "BTC"},
-    "0x220866b1a2219f40e72f5c628b65d54268ca3a9d": {"name": "Vitalik Buterin Wallet", "asset": "ETH"},
-    "1FeexV6bAHb8ybZjqQMJircCrHGW9sb6uF": {"name": "Dormant Whale 1 (Satoshi-era)", "asset": "BTC"},
-    "1LdRcdxfbSnmCYYNdeYpUnztiYzvfBEQeC": {"name": "Anonymous Whale 2", "asset": "BTC"},
+    "bc1qjasf9z3h7w3jspkhtgatgpyvvzgpa2wwd2lr0eh5tx44reyn2k7sfc27a4": {"name": "Tether Cold Wallet", "asset": "BTC"},
+    "bc1qazcm763858nkj2dj986etajv6wquslv8uxwczt": {"name": "FBI Cold Wallet (Bitfinex)", "asset": "BTC"},
+    "1FeexV6bAHb8ybZjqQMjJrcCrHGW9sb6uF": {"name": "Mt Gox Hacker (спит)", "asset": "BTC"},
     "1AC4fMwgY8j9onSbXEWeH6Zan8QGMSdmtA": {"name": "Anonymous Whale 3", "asset": "BTC"},
-    "1LruNZjwamxwtaDX5K2DBpe8f83fNTMQWL": {"name": "Anonymous Whale 4", "asset": "BTC"},
-    "bc1q3w5e8u2lhulg5pdpv7vn0gcjfh9k6vlp0tm4se": {"name": "Anonymous Whale 5", "asset": "BTC"},
+    "bc1qghl4u8vggk33k2ms78cwqnkgy3d75293v8jkuw": {"name": "Upbit Cold Wallet", "asset": "BTC"},
+    "0x220866b1a2219f40e72f5c628b65d54268ca3a9d": {"name": "Vitalik Buterin Wallet", "asset": "ETH"},
 }
 
 daily_report_titles = [
