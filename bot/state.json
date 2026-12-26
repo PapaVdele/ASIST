@@ -640,7 +640,7 @@
  "daily_sent": "2026-12-26",
  "final_sent": "2026-12-25",
  "tg_offset": 227452617,
- "last_run": "2026-12-26T09:01:26+00:00",
+ "last_run": "2026-12-26T09:31:16+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -1185,11 +1185,11 @@
    "name": "Ondo",
    "symbol": "ONDO",
    "first_seen": "2026-12-25T06:01:26+00:00",
-   "last_seen": "2026-12-26T09:01:25+00:00",
+   "last_seen": "2026-12-26T09:31:15+00:00",
    "first_price": 0.164356,
-   "last_price": 0.154978,
+   "last_price": 0.153965,
    "first_vol": 90039982,
-   "last_vol": 56083390,
+   "last_vol": 55978501,
    "vol_ratio_max": 0.11251749819896989
   },
   "apenft": {
@@ -1480,7 +1480,7 @@
    "vol_ratio": 0.10990506058475212,
    "observe_days": 3,
    "notified": [],
-   "max_change": 8.778605079965308,
+   "max_change": 8.820013594493444,
    "dd_notified": false
   },
   "sei-network": {
@@ -1999,7 +1999,7 @@
    "vol_ratio": 0.0929654780429474,
    "observe_days": 2,
    "notified": [],
-   "max_change": 5.807857145855453,
+   "max_change": 5.872500829034261,
    "dd_notified": false
   },
   "basic-attention-token": {
@@ -2123,7 +2123,7 @@
    "vol_ratio": 0.04264357067331995,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.0,
+   "max_change": 0.0930119085738614,
    "dd_notified": false
   }
  },
