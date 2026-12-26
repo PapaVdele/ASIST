@@ -335,6 +335,18 @@ def morning(st, data):
     if stats.get("total"):
         wr = stats["hits"] / stats["total"] * 100
         lines.append(f"Счёт прогнозов: {stats['hits']}/{stats['total']} ({wr:.0f}%)")
+    # зона входа от свежих автомагнитов OKX — честная оценка, не команда
+    auto = st.get("magnets_auto") or {}
+    if auto.get("date") == today and (auto.get("levels") or {}).get("BTC"):
+        longs = sorted((float(l) for l in (auto["levels"]["BTC"].get("лонг") or []) if float(l) <= price_now), reverse=True)
+        shorts = sorted(float(s) for s in (auto["levels"]["BTC"].get("шорт") or []) if float(s) > price_now)
+        z = []
+        if longs:
+            z.append("лонг-магнит %s$" % f"{longs[0]:,.0f}".replace(",", " "))
+        if shorts:
+            z.append("шорт-магнит %s$" % f"{shorts[0]:,.0f}".replace(",", " "))
+        if z:
+            lines.append("🎯 Зона входа (оценка): " + " · ".join(z))
     lines.append("Фон, не команда на вход. Счёт ведётся честно — провалы публикуются как победы.")
     parts.append("\n".join(lines))
 
