@@ -452,9 +452,13 @@
     {
      "t": "2026-12-26T06:01:28+00:00",
      "price": 4.39
+    },
+    {
+     "t": "2026-12-26T12:01:42+00:00",
+     "price": 4.41
     }
    ],
-   "last_volume": 181848191
+   "last_volume": 159375245
   },
   "ethena": {
    "history": [
@@ -541,9 +545,13 @@
     {
      "t": "2026-12-26T06:01:28+00:00",
      "price": 2.28
+    },
+    {
+     "t": "2026-12-26T12:01:42+00:00",
+     "price": 2.23
     }
    ],
-   "last_volume": 200369506
+   "last_volume": 177299677
   },
   "sui": {
    "history": [
@@ -583,9 +591,13 @@
     {
      "t": "2026-12-26T06:01:28+00:00",
      "price": 59.87
+    },
+    {
+     "t": "2026-12-26T12:01:42+00:00",
+     "price": 59.98
     }
    ],
-   "last_volume": 1911046688
+   "last_volume": 1667384969
   }
  },
  "checked_txs": {},
@@ -646,7 +658,7 @@
  "daily_sent": "2026-12-26",
  "final_sent": "2026-12-25",
  "tg_offset": 227452617,
- "last_run": "2026-12-26T11:31:22+00:00",
+ "last_run": "2026-12-26T12:01:44+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -1191,11 +1203,11 @@
    "name": "Ondo",
    "symbol": "ONDO",
    "first_seen": "2026-12-25T06:01:26+00:00",
-   "last_seen": "2026-12-26T09:31:15+00:00",
+   "last_seen": "2026-12-26T12:01:42+00:00",
    "first_price": 0.164356,
-   "last_price": 0.153965,
+   "last_price": 0.154364,
    "first_vol": 90039982,
-   "last_vol": 55978501,
+   "last_vol": 55023873,
    "vol_ratio_max": 0.11251749819896989
   },
   "apenft": {
@@ -1410,8 +1422,10 @@
    "ath_change": -96.82291,
    "vol_ratio": 0.06243815266750043,
    "observe_days": 3,
-   "notified": [],
-   "max_change": 8.57142857142858,
+   "notified": [
+    10
+   ],
+   "max_change": 10.000000000000009,
    "dd_notified": false
   },
   "starknet": {
@@ -2005,7 +2019,7 @@
    "vol_ratio": 0.0929654780429474,
    "observe_days": 2,
    "notified": [],
-   "max_change": 5.872500829034261,
+   "max_change": 6.353970339463283,
    "dd_notified": false
   },
   "basic-attention-token": {
@@ -2135,7 +2149,7 @@
  },
  "signals_log": [],
  "fng_last": 15,
- "auto_done": "2026-12-26-14",
+ "auto_done": "2026-12-26-15",
  "magnets_alerted": [],
  "whale_snap": {
   "0x5078C2fBeA2b2aD61bc840Bc023E35Fce56BeDb6": {
@@ -2980,6 +2994,11 @@
    "ts": "2026-12-26 14:01",
    "task": "news",
    "line": "14:01 news: 🚽 Бомжатское чтиво:"
+  },
+  {
+   "ts": "2026-12-26 15:01",
+   "task": "alerts",
+   "line": "15:01 alerts: 🚨 Свежие аккумуляторы с аномальным объёмом — киты в деле! 🚨"
   }
  ]
 }
