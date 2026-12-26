@@ -97,8 +97,10 @@ def check_magnets(st, data):
 
 
 AUTO_COINS = {
-    "BTC": {"uly": "BTC-USDT", "ct_val": 0.01, "bin": 100},
-    "ETH": {"uly": "ETH-USDT", "ct_val": 0.1, "bin": 5},
+    "BTC": {"uly": "BTC-USDT", "ct_val": 0.01, "bin": 100, "pages": 55},
+    "ETH": {"uly": "ETH-USDT", "ct_val": 0.1, "bin": 5, "pages": 55},
+    "SOL": {"uly": "SOL-USDT", "ct_val": 1, "bin": 1, "pages": 30},
+    "HYPE": {"uly": "HYPE-USDT", "ct_val": 0.1, "bin": 0.5, "pages": 30},
 }
 
 
@@ -119,6 +121,7 @@ def auto_magnets(st, hours=24, max_pages=55, min_cluster=200000.0):
     import requests as _rq
     import time as _time
     blocks = []
+    auto_levels = {}
     for coin, meta in AUTO_COINS.items():
         try:
             base = ("https://www.okx.com/api/v5/public/liquidation-orders"
@@ -131,7 +134,7 @@ def auto_magnets(st, hours=24, max_pages=55, min_cluster=200000.0):
             recs = list(d)
             cut = int(d[-1]["ts"])
             stop = int(d[0]["ts"]) - hours * 3600 * 1000
-            for _p in range(max_pages):
+            for _p in range(meta.get("pages", max_pages)):
                 _time.sleep(0.12)
                 rr = _rq.get(base + "&after=" + str(cut), timeout=30)
                 rr.raise_for_status()
@@ -165,6 +168,7 @@ def auto_magnets(st, hours=24, max_pages=55, min_cluster=200000.0):
                     parts = ["%s–%s$ (%.1fM)" % (_num_usd(b), _num_usd(b + meta["bin"]), u / 1e6)
                              for b, u in sel[:3]]
                     lines.append("  %s %s: %s" % (coin, side, ", ".join(parts)))
+                    auto_levels.setdefault(coin, {})[side] = [b for b, _u in sel[:3]]
             if lines:
                 blocks.append("\n".join(lines))
         except Exception as e:
@@ -172,5 +176,6 @@ def auto_magnets(st, hours=24, max_pages=55, min_cluster=200000.0):
     if not blocks:
         return None
     text = "🧲 Автомагниты — реальные ликвидации OKX за 24ч:\n" + "\n".join(blocks)
-    st["magnets_auto"] = {"date": today, "text": text, "ts": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    st["magnets_auto"] = {"date": today, "text": text, "ts": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                          "levels": auto_levels}
     return text
