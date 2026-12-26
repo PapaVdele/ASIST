@@ -319,25 +319,26 @@ def morning(st, data):
         total, votes = collect_votes(st, data)
     except Exception as e:
         log.error("forecast collect: %s", e)
-        return "\n\n".join(parts) if parts else None
-    if not price_now:
-        return "\n\n".join(parts) if parts else None
+        total, votes = 0.0, []
     direction = "LONG" if total >= THRESHOLD else ("SHORT" if total <= -THRESHOLD else "FLAT")
     lines = [f"\U0001F9ED ПРОГНОЗ НА СУТКИ: {DIRECTIONS[direction]}",
-             f"Уверенность: {_conf_word(total)} · сумма голосов {total:+.1f} (порог \u00B1{THRESHOLD:.1f})",
-             "Голоса:"]
-    for name, raw_vote, note, base in votes:
-        b = _bonus_for(st, name)
-        w = base * b
-        sign = "\U0001F7E2" if raw_vote > 0.2 else ("\U0001F534" if raw_vote < -0.2 else "\u26AA")
-        lines.append(f" {sign} {name} \u00D7{w:.2f}: голос {raw_vote:+.1f} — {note or 'источник недоступен'}")
+             f"Уверенность: {_conf_word(total)} · сумма голосов {total:+.1f} (порог \u00B1{THRESHOLD:.1f})"]
+    if votes:
+        lines.append("Голоса:")
+        for name, raw_vote, note, base in votes:
+            b = _bonus_for(st, name)
+            w = base * b
+            sign = "\U0001F7E2" if raw_vote > 0.2 else ("\U0001F534" if raw_vote < -0.2 else "\u26AA")
+            lines.append(f" {sign} {name} \u00D7{w:.2f}: голос {raw_vote:+.1f} — {note or 'источник недоступен'}")
+    else:
+        lines.append("Источники сегодня недоступны — уверенность нулевая, держим FLAT. Честный ноль вместо пропуска: прогноз публикуется каждый день, счёт ведётся без дыр.")
     stats = st.get("forecast_stats") or {}
     if stats.get("total"):
         wr = stats["hits"] / stats["total"] * 100
         lines.append(f"Счёт прогнозов: {stats['hits']}/{stats['total']} ({wr:.0f}%)")
     # зона входа от свежих автомагнитов OKX — честная оценка, не команда
     auto = st.get("magnets_auto") or {}
-    if auto.get("date") == today and (auto.get("levels") or {}).get("BTC"):
+    if price_now and auto.get("date") == today and (auto.get("levels") or {}).get("BTC"):
         longs = sorted((float(l) for l in (auto["levels"]["BTC"].get("лонг") or []) if float(l) <= price_now), reverse=True)
         shorts = sorted(float(s) for s in (auto["levels"]["BTC"].get("шорт") or []) if float(s) > price_now)
         z = []
