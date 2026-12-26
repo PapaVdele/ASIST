@@ -177,9 +177,7 @@ def whale_changes(st, whales=None):
             ok += 1
         snap_all[addr] = snaps
     if not blocks:
-        if ok == 0:
-            return "🛰 Hyperliquid не отвечает — киты не проверены. Покажу движения при следующем запуске."
-        return None  # спят — и не будем будить ленту
+        return None  # спят или Hyperliquid не отвечает — молчим
     return "🐋 Киты проснулись:\n" + "\n\n".join(blocks)
 
 
