@@ -118,7 +118,7 @@ def _num2(x):
         return 0.0
 
 
-def build_gold_chart(days=90):
+def build_gold_chart(days=90, st=None):
     """PNG: цена BTC за 90 дней + магниты ликвидаций (лонг/шорт) + текущая цена.
     Для алерта «Золотая зона». Возвращает bytes или None."""
     try:
@@ -131,6 +131,15 @@ def build_gold_chart(days=90):
         if coin != "BTC":
             continue
         levels.append((kind, float(level), note))
+    # свежие автомагниты OKX за 24ч приоритетнее годовой карты Coinglass
+    auto = (st or {}).get("magnets_auto") or {}
+    if auto.get("date") == datetime.now(timezone.utc).date().isoformat() and (auto.get("levels") or {}).get("BTC"):
+        auto_btc = []
+        for kind, ls in (auto.get("levels") or {}).get("BTC", {}).items():
+            for lv in ls:
+                auto_btc.append((kind, float(lv), "OKX 24ч"))
+        if auto_btc:
+            levels = auto_btc
     # ближайшие к цене 4 уровня, чтобы не засорять график
     last = ys[-1] if ys else 0
     levels = sorted(levels, key=lambda lv: abs(lv[1] - last))[:4]
