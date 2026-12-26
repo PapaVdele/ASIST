@@ -579,7 +579,7 @@
  "checked_txs": {},
  "balances": {
   "34xp4vRoCGJym3xR7yCVPFHoCNxv4Twseo": {
-   "balance": 0.03972387,
+   "balance": 0.03974393,
    "asset": "BTC"
   },
   "bc1qazcm763858nkj2dj986etajv6wquslv8uxwcz4rrt2k4m86ff0gd6f6jd": {
@@ -619,7 +619,7 @@
    "asset": "BTC"
   },
   "1AC4fMwgY8j9onSbXEWeH6Zan8QGMSdmtA": {
-   "balance": 51830.40196844,
+   "balance": 0.0,
    "asset": "BTC"
   },
   "1LruNZjwamxwtaDX5K2DBpe8f83fNTMQWL": {
@@ -634,7 +634,7 @@
  "daily_sent": "2026-12-26",
  "final_sent": "2026-12-25",
  "tg_offset": 227452617,
- "last_run": "2026-12-26T06:31:08+00:00",
+ "last_run": "2026-12-26T07:01:27+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -2111,7 +2111,7 @@
  },
  "signals_log": [],
  "fng_last": 15,
- "auto_done": "2026-12-26-9",
+ "auto_done": "2026-12-26-10",
  "magnets_alerted": [],
  "whale_snap": {
   "0x5078C2fBeA2b2aD61bc840Bc023E35Fce56BeDb6": {
