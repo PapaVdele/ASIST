@@ -3,7 +3,7 @@
 Уровни вшиты вручную и обновляются при каждом релизе (пользователь присылает
 скриншот карты -> уровни переносятся в этот список). Помечены EST — оценка.
 """
-from datetime import date
+from datetime import date, datetime, timezone
 
 MAGNETS = {
     "BTC": {
