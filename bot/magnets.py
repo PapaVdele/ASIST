@@ -46,7 +46,8 @@ def _rows():
                 yield coin, kind, level, note
 
 
-def magnets_report(data=None):
+def magnets_report(st=None, data=None):
+    """Карта магнитов (ручные модели Coinglass) + свежие автомагниты, если есть."""
     lines = ["🧲 Магниты ликвидаций (оценка по картам Coinglass):"]
     today_iso = date.today().isoformat()
     for coin, kind, level, note in _rows():
@@ -56,6 +57,13 @@ def magnets_report(data=None):
             lines.append(f"  {coin} {kind}: {_fmt_level(level)} ({_fmt_dist(dist)}) — {note}".replace(",", " "))
         else:
             lines.append(f"  {coin} {kind}: {_fmt_level(level)} — {note}".replace(",", " "))
+    try:
+        auto = auto_magnets(st) if st else None
+    except Exception as e:
+        log.warning("auto magnets in report: %s", e)
+        auto = None
+    if auto:
+        return "\n".join(lines) + "\n\n" + auto
     return "\n".join(lines)
 
 
@@ -83,3 +91,83 @@ def check_magnets(st, data):
                 + f"\n  В зоне: {side}."
             )
     return "\n\n".join(fired) if fired else None
+
+
+AUTO_COINS = {
+    "BTC": {"uly": "BTC-USDT", "ct_val": 0.01, "bin": 100},
+    "ETH": {"uly": "ETH-USDT", "ct_val": 0.1, "bin": 5},
+}
+
+
+def _num_usd(x):
+    return ("%s" % round(x)).replace(",", " ")
+
+
+def auto_magnets(st, hours=24, max_pages=55, min_cluster=200000.0):
+    """Магниты из РЕАЛЬНЫХ ликвидаций OKX за N часов (без ключей, Coinglass не нужен).
+
+    Раз в сутки тянет и агрегирует кластеры в st["magnets_auto"], возвращает текстовый
+    блок. Сбой сети — None: спит = молчит. Кластеры ниже min_cluster отбрасываем.
+    """
+    today = datetime.now(timezone.utc).date().isoformat()
+    saved = st.get("magnets_auto") or {}
+    if saved.get("date") == today and saved.get("text"):
+        return saved["text"]
+    import requests as _rq
+    import time as _time
+    blocks = []
+    for coin, meta in AUTO_COINS.items():
+        try:
+            base = ("https://www.okx.com/api/v5/public/liquidation-orders"
+                    "?instType=SWAP&uly=%s&state=filled&limit=100" % meta["uly"])
+            r = _rq.get(base, timeout=30)
+            r.raise_for_status()
+            d = r.json()["data"][0]["details"]
+            if not d:
+                continue
+            recs = list(d)
+            cut = int(d[-1]["ts"])
+            stop = int(d[0]["ts"]) - hours * 3600 * 1000
+            for _p in range(max_pages):
+                _time.sleep(0.12)
+                rr = _rq.get(base + "&after=" + str(cut), timeout=30)
+                rr.raise_for_status()
+                dd = rr.json()["data"][0]["details"]
+                if not dd:
+                    break
+                recs.extend(dd)
+                cut = int(dd[-1]["ts"])
+                if cut < stop or len(dd) < 100:
+                    break
+            tick = _rq.get("https://www.okx.com/api/v5/market/ticker?instId=%s" % meta["uly"],
+                           timeout=30).json()["data"][0]["last"]
+            price = float(tick)
+            per_side = {"шорт": {}, "лонг": {}}
+            for rec in recs:
+                try:
+                    px = float(rec["bkPx"])
+                    if px <= 0:
+                        continue
+                    usd = float(rec["sz"]) * meta["ct_val"] * px
+                except Exception:
+                    continue
+                side = "шорт" if rec.get("posSide") == "short" else "лонг"
+                b = int(px // meta["bin"]) * meta["bin"]
+                per_side[side][b] = per_side[side].get(b, 0.0) + usd
+            lines = []
+            for side in ("шорт", "лонг"):
+                sel = [(b, u) for b, u in per_side[side].items() if u >= min_cluster]
+                sel.sort(key=lambda x: abs(x[0] - price))
+                if sel:
+                    parts = ["%s–%s$ (%.1fM)" % (_num_usd(b), _num_usd(b + meta["bin"]), u / 1e6)
+                             for b, u in sel[:3]]
+                    lines.append("  %s %s: %s" % (coin, side, ", ".join(parts)))
+            if lines:
+                blocks.append("\n".join(lines))
+        except Exception as e:
+            log.warning("auto magnets %s: %s: %s", coin, e.__class__.__name__, e)
+    if not blocks:
+        return None
+    text = "🧲 Автомагниты — реальные ликвидации OKX за 24ч:\n" + "\n".join(blocks)
+    st["magnets_auto"] = {"date": today, "text": text, "ts": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    return text
