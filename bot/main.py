@@ -200,7 +200,7 @@ def run_task(task, st):
         if gold:
             gpng = None
             try:
-                gpng = charts.build_gold_chart()
+                gpng = charts.build_gold_chart(st=st)
             except Exception as e:
                 log.error("gold chart: %s: %s", e.__class__.__name__, e)
             if gpng:
@@ -377,8 +377,10 @@ def handle_commands(st):
         "/свипы": lambda: binance.sweep_report(),
         "/sweeps": lambda: binance.sweep_report(),
         "/живой": lambda: alive_report(st),
-        "/помощь": lambda: config.HELP_TEXT,
-        "/help": lambda: config.HELP_TEXT,
+        "/помощь": lambda: config.HELP_MAIN,
+        "/help": lambda: config.HELP_MAIN,
+        "/команды": lambda: config.HELP_TEXT_FULL,
+        "/commands": lambda: config.HELP_TEXT_FULL,
     }
     offset = st.get("tg_offset") or 0
     updates = tg.get_updates(offset)
