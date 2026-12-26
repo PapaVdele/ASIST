@@ -640,7 +640,7 @@
  "daily_sent": "2026-12-26",
  "final_sent": "2026-12-25",
  "tg_offset": 227452617,
- "last_run": "2026-12-26T08:31:12+00:00",
+ "last_run": "2026-12-26T09:01:26+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -1185,11 +1185,11 @@
    "name": "Ondo",
    "symbol": "ONDO",
    "first_seen": "2026-12-25T06:01:26+00:00",
-   "last_seen": "2026-12-26T06:01:24+00:00",
+   "last_seen": "2026-12-26T09:01:25+00:00",
    "first_price": 0.164356,
-   "last_price": 0.154742,
+   "last_price": 0.154978,
    "first_vol": 90039982,
-   "last_vol": 56922194,
+   "last_vol": 56083390,
    "vol_ratio_max": 0.11251749819896989
   },
   "apenft": {
@@ -1999,7 +1999,7 @@
    "vol_ratio": 0.0929654780429474,
    "observe_days": 2,
    "notified": [],
-   "max_change": 5.204236260069091,
+   "max_change": 5.807857145855453,
    "dd_notified": false
   },
   "basic-attention-token": {
@@ -2112,6 +2112,18 @@
    "observe_days": 5,
    "notified": [],
    "max_change": 0.21216577372619297,
+   "dd_notified": false
+  },
+  "chain-2": {
+   "name": "Onyxcoin",
+   "symbol": "XCN",
+   "opened": "2026-12-26T09:01:25+00:00",
+   "entry_price": 0.00262332,
+   "ath_change": -98.57536,
+   "vol_ratio": 0.04264357067331995,
+   "observe_days": 2,
+   "notified": [],
+   "max_change": 0.0,
    "dd_notified": false
   }
  },
