@@ -20,7 +20,7 @@ CG_URL = "https://api.coingecko.com/api/v3/coins/{cid}/market_chart"
 def _history(cid, days=90):
     r = requests.get(
         CG_URL.format(cid=cid),
-        params={"vs_currency": "usd", "days": days, "interval": "daily"},
+        params={"vs_currency": "usd", "days": days},
         timeout=30,
     )
     r.raise_for_status()
