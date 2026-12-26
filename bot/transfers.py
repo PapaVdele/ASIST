@@ -153,7 +153,12 @@ def get_large_transfers(st, eth_price, btc_price, start_time=None):
                 change = balance - last_bal
                 balances[address] = {"balance": balance, "asset": "BTC"}
                 if first_seen:
-                    continue  # новый кошелёк — фиксируем базу, тревоги не шумим
+                    # новый кошелёк — фиксируем базу и молча помечаем свежие хэши,
+                    # чтобы следующий скан не выстрелил всей историей
+                    for tx_hash, _tt, _v, _o in _btc_txs(address):
+                        if tx_hash:
+                            checked[tx_hash] = now_utc.isoformat(timespec="seconds")
+                    continue
                 for tx_hash, tx_time, value_btc, is_out in _btc_txs(address):
                     if not tx_hash or tx_hash in checked:
                         continue
