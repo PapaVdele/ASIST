@@ -145,6 +145,10 @@ def run_task(task, st):
         mg = magnets.check_magnets(st, data)
         if mg:
             text += "\n\n" + mg
+        # v17: автомагниты из реальных ликвидаций OKX за 24ч (обновление раз в сутки)
+        am = magnets.auto_magnets(st)
+        if am:
+            text += "\n\n" + am
         # v16: прогноз дня — голосование сигналов, утром публикуем, вечером аудит
         try:
             fc_block = forecast.morning(st, data)
@@ -162,6 +166,9 @@ def run_task(task, st):
         if fc_block:
             text += "\n\n" + fc_block
         extra = signals.track_signals(st, data)
+        sstat = signals.stats_block(st)
+        if sstat:
+            extra = sstat + ("\n\n" + extra if extra else "")
         return (text + "\n\n" + extra) if extra else text
 
     if task == "news":
@@ -362,7 +369,7 @@ def handle_commands(st):
         "/unlocks": lambda: unlocks.report(),
         "/киты": lambda: whales.whales_report(st),
         "/whales": lambda: whales.whales_report(st),
-        "/магниты": lambda: magnets.magnets_report(),
+        "/магниты": lambda: magnets.magnets_report(st, ),
         "/свипы": lambda: binance.sweep_report(),
         "/sweeps": lambda: binance.sweep_report(),
         "/живой": lambda: alive_report(st),
