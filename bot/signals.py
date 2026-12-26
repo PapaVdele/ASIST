@@ -1,5 +1,5 @@
 import logging
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 import requests
 
@@ -552,3 +552,29 @@ def signals_card_png(st):
     except Exception as e:
         log.error("signals card: %s: %s", e.__class__.__name__, e)
         return None
+
+
+def stats_block(st):
+    """Честная сводка сигналов за 30 дней (методология: проценты только с 20 закрытий)."""
+    opens = len(st.get("open_signals") or {})
+    log_ = st.get("signals_log") or []
+    cutoff = (_now() - timedelta(days=30)).isoformat(timespec="seconds")
+    closed = [r for r in log_ if (r.get("closed") or "") >= cutoff]
+    n = len(closed)
+    if opens == 0 and n == 0:
+        return None
+    if n < 20:
+        return ("📊 Сигналы 30 дней: открыто %d, закрыто %d — копим честную статистику, "
+                "проценты покажу с 20 закрытий." % (opens, n))
+    wins = [r.get("final_change", 0) for r in closed if r.get("final_change", 0) > 0]
+    losses = [r.get("final_change", 0) for r in closed if r.get("final_change", 0) < 0]
+    flat = n - len(wins) - len(losses)
+    wr = len(wins) / n * 100.0
+    tail = ""
+    if wins:
+        tail += ", средний плюс +%.0f%%" % (sum(wins) / len(wins))
+    if losses:
+        tail += ", средний минус −%.0f%%" % (abs(sum(losses) / len(losses)))
+    if flat:
+        tail += ", в ноль %d" % flat
+    return "📊 Сигналы 30 дней: открыто %d, закрыто %d. Winrate %.0f%% (n=%d)%s." % (opens, n, wr, n, tail)
