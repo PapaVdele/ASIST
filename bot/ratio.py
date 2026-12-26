@@ -115,7 +115,7 @@ def ratio_text(rows):
     if v:
         lines.append("")
         lines.append("⚖️ Средняя по рынку: " + v)
-    lines.append("_HYPE в срезах бирж нет — он живёт только на Hyperliquid. Не копируй вслепую._")
+    lines.append("_Не копируй вслепую._")
     return "\n".join(lines)
 
 
