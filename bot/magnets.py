@@ -128,7 +128,8 @@ def auto_magnets(st, hours=24, max_pages=55, min_cluster=200000.0):
                     "?instType=SWAP&uly=%s&state=filled&limit=100" % meta["uly"])
             r = _rq.get(base, timeout=30)
             r.raise_for_status()
-            d = r.json()["data"][0]["details"]
+            payload = r.json().get("data") or []
+            d = (payload[0].get("details") if payload else []) or []
             if not d:
                 continue
             recs = list(d)
@@ -138,7 +139,8 @@ def auto_magnets(st, hours=24, max_pages=55, min_cluster=200000.0):
                 _time.sleep(0.12)
                 rr = _rq.get(base + "&after=" + str(cut), timeout=30)
                 rr.raise_for_status()
-                dd = rr.json()["data"][0]["details"]
+                pp = rr.json().get("data") or []
+                dd = (pp[0].get("details") if pp else []) or []
                 if not dd:
                     break
                 recs.extend(dd)
