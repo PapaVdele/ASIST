@@ -152,13 +152,6 @@ def scan_candidates(st, data):
             new_signals.append(sig)
             log.info("Сигнал открыт: %s (дно %.0f%%, копилось %s дн.)", cid, ath_change, days)
 
-    # pure zombie-candidates: coin left the filters and never refreshed
-    stale = [cid for cid, e in cands.items()
-             if e.get("last_seen") and (_now() - (_parse(e["last_seen"]) or _now())).total_seconds() > 3 * 86400]
-    for cid in stale:
-        cands.pop(cid, None)
-        log.info("stale candidate removed: %s", cid)
-
     if not new_signals:
         return None, None
     btc_change = None
@@ -241,6 +234,15 @@ def track_signals(st, data=None):
         if days >= config.SIGNAL_MAX_AGE_DAYS:
             _close(st, cid, change, "авто-закрытие по сроку")
             lines.append(f"🗃 {s.get('name', cid)}: сигнал закрыт по сроку ({config.SIGNAL_MAX_AGE_DAYS} дн.), итог {change:+.1f}%.")
+            continue
+        # Таймстоп: за N дней сигнал не дал первого подтверждения (+10%) —
+        # закрываем автоматически и фиксируем исход в signals_log (0 = выключено).
+        if config.SIGNAL_TIMESTOP_DAYS and days >= config.SIGNAL_TIMESTOP_DAYS and s.get("max_change", 0.0) < 10.0:
+            _close(st, cid, change, f"таймстоп: {config.SIGNAL_TIMESTOP_DAYS} дн. без +10%")
+            lines.append(
+                f"⌛ {s.get('name', cid)}: закрыт по таймстопу — {config.SIGNAL_TIMESTOP_DAYS} дн. "
+                f"без подтверждения (+10%), итог {change:+.1f}%."
+            )
             continue
 
         s["max_change"] = max(s.get("max_change", 0.0), change)
