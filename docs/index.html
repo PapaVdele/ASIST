@@ -12,7 +12,7 @@ body{background:#0b0e13;color:#e6edf3;font-family:-apple-system,'Segoe UI',Robot
 h1{font-size:20px;letter-spacing:.5px}
 .sub{color:#8b949e;font-size:11.5px;margin-top:3px}
 .card{background:#141821;border:1px solid #2d333b;border-radius:12px;padding:13px;margin-top:12px}
-.card h2{font-size:13px;color:#e3b341;text-transform:uppercase;letter-spacing:.6px;margin-bottom:9px}
+.card h2{font-size:13px;color:#e3b341;text-transform:uppercase;letter-spacing:.6px}
 .row{display:flex;justify-content:space-between;gap:8px;padding:4px 0;font-size:13.5px;align-items:baseline}
 .row .k{color:#8b949e;font-size:12px;flex-shrink:0}
 .row .v{text-align:right;word-break:break-word}
@@ -25,18 +25,25 @@ h1{font-size:20px;letter-spacing:.5px}
 .mono{font-family:ui-monospace,'SF Mono',Consolas,monospace}
 .muted{color:#8b949e}
 .pill{display:inline-block;padding:3px 8px;margin:2px 3px 2px 0;border-radius:8px;font-size:11.5px;background:#1c2128;border:1px solid #2d333b}
-.pill .d{color:#8b949e}
+details{margin-top:12px;background:#141821;border:1px solid #2d333b;border-radius:12px;overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:13px;font-size:13px;color:#e3b341;text-transform:uppercase;letter-spacing:.6px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+summary::-webkit-details-marker{display:none}
+summary .hint{color:#8b949e;text-transform:none;letter-spacing:0;font-size:11.5px;text-align:right;max-width:55%}
+summary .chev{color:#8b949e;transition:transform .2s;flex-shrink:0}
+details[open] summary .chev{transform:rotate(90deg)}
+details .body{padding:0 13px 13px}
 table{width:100%;border-collapse:collapse;font-size:13px}
 th{color:#8b949e;font-size:11px;text-align:left;padding:3px 4px;font-weight:600;text-transform:uppercase;letter-spacing:.4px}
 td{padding:5px 4px;border-top:1px solid #21262d;vertical-align:top}
 td.num{text-align:right;font-family:ui-monospace,Consolas,monospace;white-space:nowrap}
 .chips{display:flex;flex-wrap:wrap;gap:4px}
 .btn{background:#1f6feb;color:#fff;border:0;border-radius:9px;padding:8px 18px;font-size:13.5px;font-weight:600}
-.btn:active{opacity:.75}
 .spin{display:inline-block;width:12px;height:12px;border:2px solid #8b949e;border-top-color:#e3b341;border-radius:50%;animation:sp 1s linear infinite;vertical-align:-2px;margin-right:6px}
 @keyframes sp{to{transform:rotate(360deg)}}
 .err{color:#f85149;font-size:12px}
 .notice{color:#8b949e;font-size:11px;margin-top:10px;text-align:center}
+.chart{width:100%;height:110px;display:block;margin-top:6px}
+.chart-cap{display:flex;justify-content:space-between;font-size:11px;color:#8b949e;margin-top:2px}
 </style>
 </head>
 <body>
@@ -45,7 +52,7 @@ td.num{text-align:right;font-family:ui-monospace,Consolas,monospace;white-space:
   <button class="btn" id="refresh">↻</button>
 </div>
 <div id="app"></div>
-<div class="notice">Фон и статистика, не команда на вход · данные из state.json · обновление авто каждые 5 мин</div>
+<div class="notice">Фон и статистика, не команда на вход · state.json + CoinGecko · автообновление 5 мин</div>
 <script>
 var NAMES = {
  "34xp4vRoCGJym3xR7yCVPFHoCNxv4Twseo": "Binance Cold 1 (пуст после миграции)",
@@ -63,113 +70,143 @@ var NAMES = {
  "bc1qghl4u8vggk33k2ms78cwqnkgy3d75293v8jkuw": "Upbit Cold",
  "0x220866b1a2219f40e72f5c628b65d54268ca3a9d": "Vitalik Buterin"
 };
-var DIR = {LONG: ["🟢 ЛОНГ", "b-long"], SHORT: ["🔴 ШОРТ", "b-short"], FLAT: ["⚪ ФЛЭТ", "b-flat"]};
 var LEGACY = {"bc1qazcm763858nkj2dj986etajv6wquslv8uxwcz4rrt2k4m86ff0gd6f6jd":1,"bc1qm34lsc65zpw79lxes69zkq26np2re8dtcn7wga94emk6a2d9mx5wgyrgvg":1,"1FzWLkAahHooV3kzTgyx6qssEa69cWPbud":1,"3QxTDbxp4fh64qcoR7nY1WYZW4kR7U9p4W":1,"3JzDRUoYkD7A2Gym3aAkcn9egcUqHHyFs9":1,"1FeexV6bAHb8ybZjqQMJircCrHGW9sb6uF":1,"1LdRcdxfbSnmCYYNdeYpUnztiYzvfBEQeC":1,"1LruNZjwamxwtaDX5K2DBpe8f83fNTMQWL":1,"bc1q3w5e8u2lhulg5pdpv7vn0gcjfh9k6vlp0tm4se":1};
-function esc(s){return String(s==null?"":s).replace(/[&<>"']/g, function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];})}
-function usd(n){return (n>=1000? Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g," ") : (Math.round(n*100)/100).toString()) + "$";}
+var DIR = {LONG: ["🟢 ЛОНГ", "b-long"], SHORT: ["🔴 ШОРТ", "b-short"], FLAT: ["⚪ ФЛЭТ", "b-flat"]};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g, function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];});}
+function usd(n){n = Math.round(n*100)/100; return (Math.abs(n)>=1000? Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g," ") : String(n)) + "$";}
 function btc(n){return n.toLocaleString("ru-RU", {maximumFractionDigits: n<1?4:0});}
+function pct(n){return (n>=0?"+":"") + (Math.round(n*10)/10).toFixed(1) + "%";}
 function el(html){return html;}
 var app = document.getElementById("app");
-function card(title, inner){return '<div class="card"><h2>'+esc(title)+'</h2>'+inner+'</div>';}
+function card(title, open, hint, inner){return '<details'+(open?' open':'')+'><summary><span>'+esc(title)+'</span>'+(hint?'<span class="hint">'+hint+'</span>':'')+'<span class="chev">›</span></summary><div class="body">'+inner+'</div></details>';}
 function row(k, v, cls){return '<div class="row"><span class="k">'+esc(k)+'</span><span class="v '+(cls||"")+'">'+v+'</span></div>';}
-
+function sparkline(prices, entry){
+  if (!prices || prices.length < 2) return "";
+  var step = Math.max(1, Math.floor(prices.length/80));
+  var pts = [], i;
+  for (i = 0; i < prices.length; i += step) pts.push(prices[i][1]);
+  if ((prices.length-1) % step) pts.push(prices[prices.length-1][1]);
+  var mn = Math.min.apply(null, pts), mx = Math.max.apply(null, pts), sp = (mx-mn)||1;
+  var W = 660, H = 110, path = [];
+  for (i = 0; i < pts.length; i++){
+    var x = (i/(pts.length-1))*W, y = H - ((pts[i]-mn)/sp)*(H-14) - 7;
+    path.push((i? "L":"M") + x.toFixed(1) + " " + y.toFixed(1));
+  }
+  var up = pts[pts.length-1] >= pts[0];
+  var col = up ? "#3fb950" : "#f85149";
+  var svgs = '<svg class="chart" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none">'
+    + '<defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+col+'" stop-opacity=".22"/><stop offset="1" stop-color="'+col+'" stop-opacity="0"/></linearGradient></defs>'
+    + '<path d="'+path.join(" ")+' L '+W+' '+H+' L 0 '+H+' Z" fill="url(#g1)"/>'
+    + '<path d="'+path.join(" ")+'" fill="none" stroke="'+col+'" stroke-width="2.2" stroke-linejoin="round"/>';
+  if (entry && entry >= mn && entry <= mx){
+    var ey = H - ((entry-mn)/sp)*(H-14) - 7;
+    svgs += '<line x1="0" y1="'+ey.toFixed(1)+'" x2="'+W+'" y2="'+ey.toFixed(1)+'" stroke="#e3b341" stroke-width="1.4" stroke-dasharray="5 5"/>';
+  }
+  svgs += '</svg>';
+  return svgs + '<div class="chart-cap"><span>мин '+usd(mn)+'</span><span class="'+(up?"pos":"neg")+'">30д '+pct((pts[pts.length-1]/pts[0]-1)*100)+'</span><span>макс '+usd(mx)+'</span></div>';
+}
 function load(){
-  var spin = '<span class="spin"></span>тяну данные…';
-  document.getElementById("upd").innerHTML = spin;
+  document.getElementById("upd").innerHTML = '<span class="spin"></span>тяну данные…';
   fetch("https://raw.githubusercontent.com/PapaVdele/ASIST/main/bot/state.json?t="+Date.now())
     .then(function(r){return r.json();})
     .then(function(st){
       var h = "";
-      try {
-        var lr = st.last_run ? st.last_run.replace("T"," ").slice(0,16).replace("+00:00"," UTC") : "?";
-        var today = (new Date()).toISOString().slice(0,10);
-        h += '<div class="card">'+row("прошлый цикл", esc(lr));
-        if (st.auto_done) h += row("циклов сегодня", esc(String(st.auto_done).split("-").pop()));
-        if (st.fng_last != null) h += row("Fear & Greed", esc(st.fng_last)+" / 100", st.fng_last<=25?"neg":(st.fng_last>=75?"pos":"neu"));
-        if (st.gold_active_day === today) h += row("золотая зона", "🟡 активна сегодня", "neu");
-        h += '</div>';
-      } catch(e){}
+      var today = (new Date()).toISOString().slice(0,10);
       try {
         var f = st.forecast || {};
-        if (f.date){
-          var d = DIR[f.direction] || [f.direction, "b-flat"];
-          h += card("Прогноз дня", 
-            '<div style="margin-bottom:8px"><span class="badge '+d[1]+' big">'+d[0]+'</span> <span class="muted">'+esc(f.date)+'</span></div>'
-            + row("цена входа", usd(f.price), "mono")
-            + row("сумма голосов", (f.sum>=0?"+":"")+f.sum, f.sum>=0?"pos":(f.sum<0?"neg":"neu"))
-            + row("время поста", esc(new Date(f.ts*1000).toLocaleTimeString("ru-RU",{timeZone:"Europe/Moscow"})+" МСК"))
-            + (f.votes_full ? '<div class="chips" style="margin-top:8px">'+f.votes_full.map(function(v){var c=v[1]>0.2?"pos":(v[1]<-0.2?"neg":"muted");return '<span class="pill '+c+'">'+esc(v[0])+' '+(v[1]>0?"+":"")+v[1]+'</span>';}).join("")+'</div>' : ""));
-        }
+        var d = DIR[f.direction] || [f.direction, "b-flat"];
+        h += '<div class="card">'
+          + '<h2 style="margin-bottom:9px">ПРОГНОЗ ДНЯ · <span class="muted" style="text-transform:none">'+esc(f.date)+'</span></h2>'
+          + '<div style="margin-bottom:8px"><span class="badge '+d[1]+' big">'+d[0]+'</span> <span class="muted">цена '+usd(f.price)+' · сумма голосов <span class="'+(f.sum>=0?"pos":"neg")+'">'+(f.sum>=0?"+":"")+f.sum+'</span> · '+esc(new Date(f.ts*1000).toLocaleTimeString("ru-RU",{timeZone:"Europe/Moscow"}))+' МСК</span></div>'
+          + (f.votes_full ? '<div class="chips">'+f.votes_full.map(function(v){var c=v[1]>0.2?"pos":(v[1]<-0.2?"neg":"muted");return '<span class="pill '+c+'">'+esc(v[0])+' '+(v[1]>0?"+":"")+v[1]+'</span>';}).join("")+'</div>' : "");
         var s = st.forecast_stats || {};
         if (s.total){
-          h += card("Счёт прогнозов",
-            '<span class="big '+(s.hits/s.total>=0.5?"pos":"neg")+'">'+(s.hits/s.total*100).toFixed(0)+'%</span>'
-            + ' <span class="muted">(' + s.hits + "/" + s.total + ' дней)</span>'
-            + (s.last ? row("вчерашний", esc(s.last.direction)+" → "+(s.last.move>=0?"+":"")+s.last.move+"%", s.last.hit?"pos":"neg") : "")
-            + '<div class="chips" style="margin-top:8px">' + (st.forecast_recent||[]).slice(-8).map(function(r2){
-                return '<span class="pill '+(r2.hit?"pos":"neg")+'">'+esc(r2.date.slice(5))+' '+esc(r2.direction)+' '+(r2.move>=0?"+":"")+r2.move+'%</span>';}).join("") + '</div>');
+          h += '<div style="margin-top:10px;border-top:1px solid #21262d;padding-top:8px">'
+            + '<span class="big '+(s.hits/s.total>=0.5?"pos":"neg")+'">'+(s.hits/s.total*100).toFixed(0)+'%</span>'
+            + ' <span class="muted">('+s.hits+"/"+s.total+' дней)</span>'
+            + (s.last ? ' · <span class="muted">вчера</span> '+(s.last.hit?'<span class="pos">✓':'<span class="neg">✗</span><span class="muted" style="margin-left:0"> ') : "")
+            + (s.last ? (s.last.hit? esc(s.last.direction)+" "+pct(s.last.move)+"</span>" : esc(s.last.direction)+" "+pct(s.last.move)) : "")
+            + '<div class="chips" style="margin-top:6px">' + (st.forecast_recent||[]).slice(-8).map(function(r2){
+                return '<span class="pill '+(r2.hit?"pos":"neg")+'">'+esc(r2.date.slice(5))+' '+(r2.hit?"✓":"✗")+' '+pct(r2.move)+'</span>';}).join("") + '</div></div>';
         }
+        h += '<div id="btcchart" style="margin-top:10px;border-top:1px solid #21262d;padding-top:8px"><span class="muted" style="font-size:11.5px">BTC · 30 дней · пунктир — цена входа прогноза</span></div></div>';
       } catch(e){}
       try {
         var m = st.magnets_auto || {};
-        if (m.date){
-          h += card("Автомагниты OKX (24ч) · "+esc(m.date),
-            '<div class="mono" style="font-size:12.5px;line-height:1.75;white-space:pre-wrap">'+esc(m.text)+'</div>');
-        }
+        if (m.date) h += card("Автомагниты OKX · 24ч", true, esc(m.date), '<div class="mono" style="font-size:12.5px;line-height:1.75;white-space:pre-wrap">'+esc(m.text)+'</div>');
       } catch(e){}
+      var live = {};
+      var finish = function(st2, h2){
+        try {
+          var lr = st2.last_run ? st2.last_run.replace("T"," ").slice(0,16) : "?";
+          var stat = '<div class="card">'+row("прошлый цикл", esc(lr.replace("+00:00",""))+' <span class="muted">UTC</span>');
+          if (st2.auto_done) stat += row("циклов сегодня", esc(String(st2.auto_done).split("-").pop()));
+          if (st2.fng_last != null) stat += row("Fear & Greed", esc(st2.fng_last)+" / 100", st2.fng_last<=25?"neg":(st2.fng_last>=75?"pos":"neu"));
+          if (st2.gold_active_day === today) stat += row("золотая зона", "🟡 активна сегодня", "neu");
+          stat += '</div>';
+          app.innerHTML = stat + h + h2;
+        } catch(e){ app.innerHTML = h + h2; }
+        document.getElementById("upd").textContent = "обновлено " + new Date().toLocaleTimeString("ru-RU");
+      };
+      var h2 = "";
       try {
-        var b = st.balances || {}, keys = Object.keys(b);
-        var rows = keys.filter(function(a){return !LEGACY[a];}).map(function(a){
+        var b = st.balances || {};
+        var keys = Object.keys(b).filter(function(a){return !LEGACY[a];});
+        var rows = keys.map(function(a){
           var v = b[a] || {};
           var nm = NAMES[a] || a.slice(0,12)+"…";
           var val = v.asset==="BTC" ? btc(v.balance)+" BTC" : (Math.round(v.balance*100)/100+" "+(v.asset||""));
           return "<tr><td>"+esc(nm)+"</td><td class='num'>"+esc(val)+"</td></tr>";
         }).join("");
-        h += card("Китовые холодники", '<table><tr><th>Кошелёк</th><th style="text-align:right">Баланс</th></tr>' + rows + '</table>');
+        h2 += card("Китовые холодники", false, keys.length+" шт.", '<table><tr><th>Кошелёк</th><th style="text-align:right">Баланс</th></tr>' + rows + '</table>');
       } catch(e){}
       try {
         var osig = st.open_signals || {}, ks = Object.keys(osig);
         if (ks.length){
-          var ids = ks.join(",");
-          fetch("https://api.coingecko.com/api/v3/simple/price?ids="+ids+"&vs_currencies=usd&include_24hr_change=true").then(function(r){return r.json();}).catch(function(){return {};}).then(function(pr){
-            var srows = ks.map(function(kk){
-              var s2 = osig[kk] || {};
-              var p = pr && pr[kk] && pr[kk].usd;
-              var chg = (p && s2.entry_price) ? (p/s2.entry_price-1)*100 : null;
-              return "<tr><td>"+esc(s2.symbol||kk)+"<br><span class='muted' style='font-size:11px'>с "+esc((s2.opened||"").slice(5,10))+" · вход "+esc(usd(s2.entry_price||0))+"</span></td>"
-                + "<td class='num'>"+(p?esc(usd(p)):"—")+(chg!=null?"<br><span class='"+(chg>=0?"pos":"neg")+"' style='font-size:11.5px'>"+(chg>=0?"+":"")+chg.toFixed(1)+"%</span>":"")+"</td></tr>";
-            }).join("");
-            var sig = card("Открытые сигналы ("+ks.length+")", '<table><tr><th>Монета</th><th style="text-align:right">Сейчас</th></tr>'+srows+'</table>');
-            app.innerHTML = h + sig + tail(st);
-            done();
-          });
-        } else {
-          app.innerHTML = h + tail(st); done();
-        }
-      } catch(e){ app.innerHTML = h + tail(st); done(); }
-      function tail(st2){
-        var h2 = "";
-        try {
-          var vs = st2.vote_stats || {}, vn = Object.keys(vs);
-          if (vn.length){
-            var vrows = vn.map(function(n){
-              var r3 = vs[n]||{hits:0,total:0};
-              return "<tr><td>"+esc(n)+"</td><td class='num'>"+r3.hits+"/"+r3.total+"</td></tr>";
-            }).join("");
-            h2 += card("Голоса прогноза (кто что угадывает)", '<table><tr><th>Сигнал</th><th style="text-align:right">Счёт</th></tr>'+vrows+'</table>');
-          }
-        } catch(e){}
-        try {
-          var rl = st2.report_log || [];
-          if (rl.length) h2 += card("Журнал сегодня", '<div class="mono muted" style="font-size:11.5px;line-height:1.7;white-space:pre-wrap">'+esc(rl.map(function(x){return x.line;}).join("\n"))+'</div>');
-        } catch(e){}
-        return h2;
-      }
-      function done(){ document.getElementById("upd").textContent = "обновлено " + new Date().toLocaleTimeString("ru-RU"); }
+          fetch("https://api.coingecko.com/api/v3/simple/price?ids="+ks.join(",")+"&vs_currencies=usd&include_24hr_change=true")
+            .then(function(r){return r.json();}).catch(function(){return {};})
+            .then(function(pr){
+              var enriched = ks.map(function(kk){var s3 = osig[kk]||{}; s3.__id = kk; s3.__p = pr && pr[kk] && pr[kk].usd; s3.__c = pr && pr[kk] && pr[kk].usd_24h_change; return s3;});
+              enriched.sort(function(a2,b2){return (b2.__c||-999)-(a2.__c||-999);});
+              var movers = enriched.slice(0,4);
+              var hint = movers.map(function(s3){return esc(s3.symbol)+" "+(s3.__c!=null? pct(s3.__c):"");}).join(" · ");
+              var srows = enriched.map(function(s3){
+                var chg = (s3.__p && s3.entry_price) ? (s3.__p/s3.entry_price-1)*100 : null;
+                return "<tr><td>"+esc(s3.symbol||s3.__id)+"<br><span class='muted' style='font-size:11px'>с "+esc((s3.opened||"").slice(5,10))+" · вход "+esc(usd(s3.entry_price||0))+(s3.__c!=null?" · 24ч "+pct(s3.__c):"")+"</span></td>"
+                  + "<td class='num'>"+(s3.__p?esc(usd(s3.__p)):"—")+(chg!=null?"<br><span class='"+(chg>=0?"pos":"neg")+"' style='font-size:11.5px'>"+pct(chg)+" от входа</span>":"")+"</td></tr>";
+              }).join("");
+              return card("Открытые сигналы", false, ks.length+" шт. · "+hint, '<table><tr><th>Монета</th><th style="text-align:right">Сейчас</th></tr>'+srows+'</table>');
+            })
+            .then(function(sigHtml){
+              try {
+                var vs = st.vote_stats || {}, vn = Object.keys(vs);
+                if (vn.length){
+                  var vrows = vn.map(function(n){var r4 = vs[n]||{hits:0,total:0};
+                    var wr = r4.total? Math.round(r4.hits/r4.total*100) : 0;
+                    return "<tr><td>"+esc(n)+"</td><td class='num "+(wr>=50?"pos":"muted")+"'>"+r4.hits+"/"+r4.total+" · "+wr+"%</td></tr>";}).join("");
+                  h2 += card("Голоса прогноза", false, vn.length+" шт.", '<table><tr><th>Сигнал</th><th style="text-align:right">Счёт</th></tr>'+vrows+'</table>');
+                }
+              } catch(e){}
+              try {
+                var rl = st.report_log || [];
+                if (rl.length) h2 += card("Журнал сегодня", false, rl.length+" постов", '<div class="mono muted" style="font-size:11.5px;line-height:1.7;white-space:pre-wrap">'+esc(rl.map(function(x){return x.line;}).join("\n"))+'</div>');
+              } catch(e){}
+              finish(st, h2 + sigHtml);
+              fetch("https://api.coingecko.com/api/v3/coins/bitcoin/market_chart?vs_currency=usd&days=30")
+                .then(function(r){return r.json();}).catch(function(){return null;})
+                .then(function(mc){
+                  if (mc && mc.prices){
+                    var holder = document.getElementById("btcchart");
+                    if (holder) holder.innerHTML += sparkline(mc.prices, (st.forecast||{}).price);
+                  }
+                });
+            });
+        } else { finish(st, h2); }
+      } catch(e){ finish(st, h2); }
     })
     .catch(function(e){
       document.getElementById("upd").innerHTML = '<span class="err">state недоступен</span>';
-      app.innerHTML = card("Сбой", '<div class="err">Не смог прочитать state.json. Попробуй ещё раз — если повторится, репо/Actions проверяем отдельно.</div>');
+      app.innerHTML = '<div class="card"><div class="err">Не смог прочитать state.json. Жми ↻ — если повторится, разберёмся.</div></div>';
     });
 }
 document.getElementById("refresh").onclick = load;
