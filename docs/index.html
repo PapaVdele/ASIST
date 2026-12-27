@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>КРИПТОБОМЖАТНИК</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0e13;color:#e6edf3;font-family:-apple-system,'Segoe UI',Roboto,sans-serif;padding:14px;max-width:720px;margin:0 auto;-webkit-font-smoothing:antialiased}
+h1{font-size:20px;letter-spacing:.5px}
+.sub{color:#8b949e;font-size:11.5px;margin-top:3px}
+.card{background:#141821;border:1px solid #2d333b;border-radius:12px;padding:13px;margin-top:12px}
+.card h2{font-size:13px;color:#e3b341;text-transform:uppercase;letter-spacing:.6px;margin-bottom:9px}
+.row{display:flex;justify-content:space-between;gap:8px;padding:4px 0;font-size:13.5px;align-items:baseline}
+.row .k{color:#8b949e;font-size:12px;flex-shrink:0}
+.row .v{text-align:right;word-break:break-word}
+.pos{color:#3fb950}.neg{color:#f85149}.neu{color:#e3b341}
+.big{font-size:19px;font-weight:700}
+.badge{display:inline-block;padding:2px 9px;border-radius:8px;font-size:12px;font-weight:700}
+.b-long{background:rgba(63,185,80,.18);color:#3fb950}
+.b-short{background:rgba(248,81,73,.18);color:#f85149}
+.b-flat{background:rgba(139,148,158,.18);color:#8b949e}
+.mono{font-family:ui-monospace,'SF Mono',Consolas,monospace}
+.muted{color:#8b949e}
+.pill{display:inline-block;padding:3px 8px;margin:2px 3px 2px 0;border-radius:8px;font-size:11.5px;background:#1c2128;border:1px solid #2d333b}
+.pill .d{color:#8b949e}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{color:#8b949e;font-size:11px;text-align:left;padding:3px 4px;font-weight:600;text-transform:uppercase;letter-spacing:.4px}
+td{padding:5px 4px;border-top:1px solid #21262d;vertical-align:top}
+td.num{text-align:right;font-family:ui-monospace,Consolas,monospace;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.btn{background:#1f6feb;color:#fff;border:0;border-radius:9px;padding:8px 18px;font-size:13.5px;font-weight:600}
+.btn:active{opacity:.75}
+.spin{display:inline-block;width:12px;height:12px;border:2px solid #8b949e;border-top-color:#e3b341;border-radius:50%;animation:sp 1s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.err{color:#f85149;font-size:12px}
+.notice{color:#8b949e;font-size:11px;margin-top:10px;text-align:center}
+</style>
+</head>
+<body>
+<div style="display:flex;justify-content:space-between;align-items:center">
+  <div><h1>🎲 КРИПТОБОМЖАТНИК</h1><div class="sub">Асист · PapaVdele/ASIST · <span id="upd">—</span></div></div>
+  <button class="btn" id="refresh">↻</button>
+</div>
+<div id="app"></div>
+<div class="notice">Фон и статистика, не команда на вход · данные из state.json · обновление авто каждые 5 мин</div>
+<script>
+var NAMES = {
+ "34xp4vRoCGJym3xR7yCVPFHoCNxv4Twseo": "Binance Cold 1 (пуст после миграции)",
+ "bc1qnpzv8j5q0m05s8axksa8z56mgr8h4crgpqz5mc": "Binance Cold 2",
+ "bc1qthemhrvrfjprg8jgnph2pxvxl2phkznf3t77ph": "Binance Cold 3",
+ "bc1qjvwl8s36vpd22m7sxjfg7pencmfatspst4tpe5": "Binance Cold 4",
+ "bc1qhauqjz4wae4tr4f52pjze5fwsfvq44lm4ajr8y": "Binance Cold 5",
+ "bc1qgdjqv0av3q56jvd82tkdjpy7gdp9ut8tlqmgrpmv24sq90ecnvqqjwvw97": "Bitfinex Cold",
+ "bc1qd4ysezhmypwty5dnw7c8nqy5h5nxg0xqsvaefd0qn5kq32vwnwqqgv4rzr": "Bitfinex Cold 2",
+ "bc1ql49ydapnjafl5t2cp9zqpjwe6pdgmxy98859v2": "Robinhood Cold",
+ "bc1qjasf9z3h7w3jspkhtgatgpyvvzgpa2wwd2lr0eh5tx44reyn2k7sfc27a4": "Tether Cold",
+ "bc1qazcm763858nkj2dj986etajv6wquslv8uxwczt": "FBI Cold (Bitfinex)",
+ "1FeexV6bAHb8ybZjqQMjJrcCrHGW9sb6uF": "Mt Gox Hacker (спит)",
+ "1AC4fMwgY8j9onSbXEWeH6Zan8QGMSdmtA": "Anonymous Whale 3",
+ "bc1qghl4u8vggk33k2ms78cwqnkgy3d75293v8jkuw": "Upbit Cold",
+ "0x220866b1a2219f40e72f5c628b65d54268ca3a9d": "Vitalik Buterin"
+};
+var DIR = {LONG: ["🟢 ЛОНГ", "b-long"], SHORT: ["🔴 ШОРТ", "b-short"], FLAT: ["⚪ ФЛЭТ", "b-flat"]};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g, function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];})}
+function usd(n){return (n>=1000? Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g," ") : (Math.round(n*100)/100).toString()) + "$";}
+function btc(n){return n.toLocaleString("ru-RU", {maximumFractionDigits: n<1?4:0});}
+function el(html){return html;}
+var app = document.getElementById("app");
+function card(title, inner){return '<div class="card"><h2>'+esc(title)+'</h2>'+inner+'</div>';}
+function row(k, v, cls){return '<div class="row"><span class="k">'+esc(k)+'</span><span class="v '+(cls||"")+'">'+v+'</span></div>';}
+
+function load(){
+  var spin = '<span class="spin"></span>тяну данные…';
+  document.getElementById("upd").innerHTML = spin;
+  fetch("https://raw.githubusercontent.com/PapaVdele/ASIST/main/bot/state.json?t="+Date.now())
+    .then(function(r){return r.json();})
+    .then(function(st){
+      var h = "";
+      try {
+        var lr = st.last_run ? st.last_run.replace("T"," ").slice(0,16).replace("+00:00"," UTC") : "?";
+        var today = (new Date()).toISOString().slice(0,10);
+        h += '<div class="card">'+row("прошлый цикл", esc(lr));
+        if (st.auto_done) h += row("циклов сегодня", esc(String(st.auto_done).split("-").pop()));
+        if (st.fng_last != null) h += row("Fear & Greed", esc(st.fng_last)+" / 100", st.fng_last<=25?"neg":(st.fng_last>=75?"pos":"neu"));
+        if (st.gold_active_day === today) h += row("золотая зона", "🟡 активна сегодня", "neu");
+        h += '</div>';
+      } catch(e){}
+      try {
+        var f = st.forecast || {};
+        if (f.date){
+          var d = DIR[f.direction] || [f.direction, "b-flat"];
+          h += card("Прогноз дня", 
+            '<div style="margin-bottom:8px"><span class="badge '+d[1]+' big">'+d[0]+'</span> <span class="muted">'+esc(f.date)+'</span></div>'
+            + row("цена входа", usd(f.price), "mono")
+            + row("сумма голосов", (f.sum>=0?"+":"")+f.sum, f.sum>=0?"pos":(f.sum<0?"neg":"neu"))
+            + row("время поста", esc(new Date(f.ts*1000).toLocaleTimeString("ru-RU",{timeZone:"Europe/Moscow"})+" МСК"))
+            + (f.votes_full ? '<div class="chips" style="margin-top:8px">'+f.votes_full.map(function(v){var c=v[1]>0.2?"pos":(v[1]<-0.2?"neg":"muted");return '<span class="pill '+c+'">'+esc(v[0])+' '+(v[1]>0?"+":"")+v[1]+'</span>';}).join("")+'</div>' : ""));
+        }
+        var s = st.forecast_stats || {};
+        if (s.total){
+          h += card("Счёт прогнозов",
+            '<span class="big '+(s.hits/s.total>=0.5?"pos":"neg")+'">'+(s.hits/s.total*100).toFixed(0)+'%</span>'
+            + ' <span class="muted">(' + s.hits + "/" + s.total + ' дней)</span>'
+            + (s.last ? row("вчерашний", esc(s.last.direction)+" → "+(s.last.move>=0?"+":"")+s.last.move+"%", s.last.hit?"pos":"neg") : "")
+            + '<div class="chips" style="margin-top:8px">' + (st.forecast_recent||[]).slice(-8).map(function(r2){
+                return '<span class="pill '+(r2.hit?"pos":"neg")+'">'+esc(r2.date.slice(5))+' '+esc(r2.direction)+' '+(r2.move>=0?"+":"")+r2.move+'%</span>';}).join("") + '</div>');
+        }
+      } catch(e){}
+      try {
+        var m = st.magnets_auto || {};
+        if (m.date){
+          h += card("Автомагниты OKX (24ч) · "+esc(m.date),
+            '<div class="mono" style="font-size:12.5px;line-height:1.75;white-space:pre-wrap">'+esc(m.text)+'</div>');
+        }
+      } catch(e){}
+      try {
+        var b = st.balances || {}, keys = Object.keys(b);
+        var rows = keys.map(function(a){
+          var v = b[a] || {};
+          var nm = NAMES[a] || a.slice(0,12)+"…";
+          var val = v.asset==="BTC" ? btc(v.balance)+" BTC" : (Math.round(v.balance*100)/100+" "+(v.asset||""));
+          return "<tr><td>"+esc(nm)+"</td><td class='num'>"+esc(val)+"</td></tr>";
+        }).join("");
+        h += card("Китовые холодники", '<table><tr><th>Кошелёк</th><th style="text-align:right">Баланс</th></tr>' + rows + '</table>');
+      } catch(e){}
+      try {
+        var osig = st.open_signals || {}, ks = Object.keys(osig);
+        if (ks.length){
+          var ids = ks.join(",");
+          fetch("https://api.coingecko.com/api/v3/simple/price?ids="+ids+"&vs_currencies=usd&include_24hr_change=true").then(function(r){return r.json();}).catch(function(){return {};}).then(function(pr){
+            var srows = ks.map(function(kk){
+              var s2 = osig[kk] || {};
+              var p = pr && pr[kk] && pr[kk].usd;
+              var chg = (p && s2.entry_price) ? (p/s2.entry_price-1)*100 : null;
+              return "<tr><td>"+esc(s2.symbol||kk)+"<br><span class='muted' style='font-size:11px'>с "+esc((s2.opened||"").slice(5,10))+" · вход "+esc(usd(s2.entry_price||0))+"</span></td>"
+                + "<td class='num'>"+(p?esc(usd(p)):"—")+(chg!=null?"<br><span class='"+(chg>=0?"pos":"neg")+"' style='font-size:11.5px'>"+(chg>=0?"+":"")+chg.toFixed(1)+"%</span>":"")+"</td></tr>";
+            }).join("");
+            var sig = card("Открытые сигналы ("+ks.length+")", '<table><tr><th>Монета</th><th style="text-align:right">Сейчас</th></tr>'+srows+'</table>');
+            app.innerHTML = h + sig + tail(st);
+            done();
+          });
+        } else {
+          app.innerHTML = h + tail(st); done();
+        }
+      } catch(e){ app.innerHTML = h + tail(st); done(); }
+      function tail(st2){
+        var h2 = "";
+        try {
+          var vs = st2.vote_stats || {}, vn = Object.keys(vs);
+          if (vn.length){
+            var vrows = vn.map(function(n){
+              var r3 = vs[n]||{hits:0,total:0};
+              return "<tr><td>"+esc(n)+"</td><td class='num'>"+r3.hits+"/"+r3.total+"</td></tr>";
+            }).join("");
+            h2 += card("Голоса прогноза (кто что угадывает)", '<table><tr><th>Сигнал</th><th style="text-align:right">Счёт</th></tr>'+vrows+'</table>');
+          }
+        } catch(e){}
+        try {
+          var rl = st2.report_log || [];
+          if (rl.length) h2 += card("Журнал сегодня", '<div class="mono muted" style="font-size:11.5px;line-height:1.7;white-space:pre-wrap">'+esc(rl.map(function(x){return x.line;}).join("\n"))+'</div>');
+        } catch(e){}
+        return h2;
+      }
+      function done(){ document.getElementById("upd").textContent = "обновлено " + new Date().toLocaleTimeString("ru-RU"); }
+    })
+    .catch(function(e){
+      document.getElementById("upd").innerHTML = '<span class="err">state недоступен</span>';
+      app.innerHTML = card("Сбой", '<div class="err">Не смог прочитать state.json. Попробуй ещё раз — если повторится, репо/Actions проверяем отдельно.</div>');
+    });
+}
+document.getElementById("refresh").onclick = load;
+if (window.Telegram && Telegram.WebApp){ Telegram.WebApp.ready(); Telegram.WebApp.expand(); }
+load();
+setInterval(load, 5*60*1000);
+</script>
+</body>
+</html>
