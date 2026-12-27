@@ -472,9 +472,13 @@
     {
      "t": "2026-12-27T06:01:26+00:00",
      "price": 4.54
+    },
+    {
+     "t": "2026-12-27T12:01:27+00:00",
+     "price": 4.66
     }
    ],
-   "last_volume": 136933705
+   "last_volume": 185620333
   },
   "ethena": {
    "history": [
@@ -586,9 +590,13 @@
     {
      "t": "2026-12-25T12:01:22+00:00",
      "price": 0.598127
+    },
+    {
+     "t": "2026-12-27T12:01:27+00:00",
+     "price": 0.576997
     }
    ],
-   "last_volume": 235014686
+   "last_volume": 118230361
   },
   "solana": {
    "history": [
@@ -619,9 +627,13 @@
     {
      "t": "2026-12-27T06:01:26+00:00",
      "price": 59.9
+    },
+    {
+     "t": "2026-12-27T12:01:27+00:00",
+     "price": 60.54
     }
    ],
-   "last_volume": 974744153
+   "last_volume": 831828644
   }
  },
  "checked_txs": {
@@ -797,7 +809,7 @@
  "daily_sent": "2026-12-27",
  "final_sent": "2026-12-26",
  "tg_offset": 227452619,
- "last_run": "2026-12-27T11:31:09+00:00",
+ "last_run": "2026-12-27T12:01:30+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -1342,11 +1354,11 @@
    "name": "Ondo",
    "symbol": "ONDO",
    "first_seen": "2026-12-27T09:01:27+00:00",
-   "last_seen": "2026-12-27T09:31:17+00:00",
+   "last_seen": "2026-12-27T12:01:27+00:00",
    "first_price": 0.15436,
-   "last_price": 0.154201,
+   "last_price": 0.153915,
    "first_vol": 44757267,
-   "last_vol": 45669001,
+   "last_vol": 44260955,
    "vol_ratio_max": 0.06089549040135137
   },
   "apenft": {
@@ -1419,12 +1431,12 @@
    "name": "Bitway",
    "symbol": "BTW",
    "first_seen": "2026-12-27T06:01:24+00:00",
-   "last_seen": "2026-12-27T06:01:24+00:00",
+   "last_seen": "2026-12-27T12:01:27+00:00",
    "first_price": 0.70218,
-   "last_price": 0.70218,
+   "last_price": 0.702502,
    "first_vol": 21103091,
-   "last_vol": 21103091,
-   "vol_ratio_max": 0.04183904737172453
+   "last_vol": 22325786,
+   "vol_ratio_max": 0.04422359348633508
   }
  },
  "open_signals": {
@@ -2315,11 +2327,23 @@
    "notified": [],
    "max_change": 0.5566730929993653,
    "dd_notified": false
+  },
+  "terra-luna": {
+   "name": "Terra Luna Classic",
+   "symbol": "LUNC",
+   "opened": "2026-12-27T12:01:27+00:00",
+   "entry_price": 3.621e-05,
+   "ath_change": -99.99997,
+   "vol_ratio": 0.031180481034307282,
+   "observe_days": 5,
+   "notified": [],
+   "max_change": 0.0,
+   "dd_notified": false
   }
  },
  "signals_log": [],
  "fng_last": 16,
- "auto_done": "2026-12-27-14",
+ "auto_done": "2026-12-27-15",
  "magnets_alerted": [],
  "whale_snap": {
   "0x5078C2fBeA2b2aD61bc840Bc023E35Fce56BeDb6": {
@@ -3169,6 +3193,11 @@
    "ts": "2026-12-27 13:01",
    "task": "analysis",
    "line": "13:01 analysis: 📈 Анализ прошлых сигналов за неделю (только значимые >5%):"
+  },
+  {
+   "ts": "2026-12-27 15:01",
+   "task": "alerts",
+   "line": "15:01 alerts: 🚨 Свежие аккумуляторы с аномальным объёмом — киты в деле! 🚨"
   }
  ],
  "magnets_auto": {
