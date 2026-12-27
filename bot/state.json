@@ -797,7 +797,7 @@
  "daily_sent": "2026-12-27",
  "final_sent": "2026-12-26",
  "tg_offset": 227452619,
- "last_run": "2026-12-27T10:31:12+00:00",
+ "last_run": "2026-12-27T11:01:57+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -2319,7 +2319,7 @@
  },
  "signals_log": [],
  "fng_last": 16,
- "auto_done": "2026-12-27-13",
+ "auto_done": "2026-12-27-14",
  "magnets_alerted": [],
  "whale_snap": {
   "0x5078C2fBeA2b2aD61bc840Bc023E35Fce56BeDb6": {
@@ -2839,7 +2839,15 @@
   "Bitcoin’s Quantum-Exposed Supply Hits Record Low: But There’s a Catch": "Предложение биткойнов, подверженное квантовому воздействию, достигло рекордно низкого уровня: но есть загвоздка",
   "CC Defies Altcoin Correction While Bitcoin Slides to $49K: Weekend Watch": "CC игнорирует коррекцию альткойнов, в то время как биткойн падает до 49 тысяч долларов: часы выходного дня",
   "The Year in XRP 2026: Ripple Becomes a Bank as XRP Breaks Below $1": "2026 год в XRP: Ripple становится банком, поскольку XRP опускается ниже 1 доллара",
-  "$25 Billion XRP Burn Proposal Draws Skepticism": "Предложение о сжигании XRP на сумму 25 миллиардов долларов вызывает скептицизм"
+  "$25 Billion XRP Burn Proposal Draws Skepticism": "Предложение о сжигании XRP на сумму 25 миллиардов долларов вызывает скептицизм",
+  "Viral Altcoin Explodes by 13% as Bitcoin (BTC) Eyes $50K Again: Weekend Watch": "Вирусный альткоин взлетает на 13%, поскольку Биткойн (BTC) снова ожидает 50 тысяч долларов: обзор выходных",
+  "Solana Co-Founder Shares 2027 Predictions: No Fed Rate Cuts and $1 Trillion for Stablecoins": "Соучредитель Solana делится прогнозами на 2027 год: никакого снижения ставок ФРС и 1 триллион долларов для стейблкоинов",
+  "Almost $300 Million in BTC in 24 Hours: Mysterious Bitcoin Whale Goes All-In on Ethereum (ETH)": "Почти 300 миллионов долларов в BTC за 24 часа: загадочный биткойн-кит идет олл-ин на Ethereum (ETH)",
+  "Largest Shiba Inu (SHIB) Whales Cash Out": "Выплата крупнейших китов сиба-ину (SHIB)",
+  "Coinbase Director Discovers Hidden Clues in Satoshi’s Whitepaper PDFs": "Директор Coinbase обнаружил скрытые подсказки в PDF-файлах Сатоши",
+  "'Exactly What Satoshi Designed': Scaramucci Explains Bitcoin's Built-In Shock Absorber": "«Именно то, что задумал Сатоши»: Скарамуччи объясняет встроенный в Биткойн амортизатор",
+  "Zcash Sees 999% Spot Netflow Plunge as Seller Mystery Deepens": "Zcash видит падение спотового чистого потока на 999% по мере того, как тайна продавца углубляется",
+  "'Nothing Ever Happens': BTC Creator Satoshi Nakamoto's Odds Hit 99% on Polymarket": "«Ничего не происходит»: шансы создателя BTC Сатоши Накамото достигают 99% на Polymarket"
  },
  "_last_post_header": "☕ Каша с рынка:",
  "_used_comments": [
