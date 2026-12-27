@@ -124,8 +124,7 @@ function load(){
           h += '<div style="margin-top:10px;border-top:1px solid #21262d;padding-top:8px">'
             + '<span class="big '+(s.hits/s.total>=0.5?"pos":"neg")+'">'+(s.hits/s.total*100).toFixed(0)+'%</span>'
             + ' <span class="muted">('+s.hits+"/"+s.total+' дней)</span>'
-            + (s.last ? ' · <span class="muted">вчера</span> '+(s.last.hit?'<span class="pos">✓':'<span class="neg">✗</span><span class="muted" style="margin-left:0"> ') : "")
-            + (s.last ? (s.last.hit? esc(s.last.direction)+" "+pct(s.last.move)+"</span>" : esc(s.last.direction)+" "+pct(s.last.move)) : "")
+            + (s.last ? ' · <span class="muted">вчера</span> <span class="'+(s.last.hit?"pos":"neg")+'">'+esc(s.last.direction)+" "+pct(s.last.move)+(s.last.hit?" ✓":" ✗")+'</span>' : "")
             + '<div class="chips" style="margin-top:6px">' + (st.forecast_recent||[]).slice(-8).map(function(r2){
                 return '<span class="pill '+(r2.hit?"pos":"neg")+'">'+esc(r2.date.slice(5))+' '+(r2.hit?"✓":"✗")+' '+pct(r2.move)+'</span>';}).join("") + '</div></div>';
         }
