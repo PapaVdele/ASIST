@@ -152,6 +152,13 @@ def scan_candidates(st, data):
             new_signals.append(sig)
             log.info("Сигнал открыт: %s (дно %.0f%%, копилось %s дн.)", cid, ath_change, days)
 
+    # pure zombie-candidates: coin left the filters and never refreshed
+    stale = [cid for cid, e in cands.items()
+             if e.get("last_seen") and (_now() - (_parse(e["last_seen"]) or _now())).total_seconds() > 3 * 86400]
+    for cid in stale:
+        cands.pop(cid, None)
+        log.info("stale candidate removed: %s", cid)
+
     if not new_signals:
         return None, None
     btc_change = None
