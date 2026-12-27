@@ -114,6 +114,9 @@ SIGNAL_VOL_KEEP = float(os.environ.get("SIGNAL_VOL_KEEP", "0.8"))
 SIGNAL_PROFIT_LEVELS = [10, 25, 50, 100]
 # Уровни риска (в % от цены сигнала)
 SIGNAL_RISK_LEVELS = [-10, -20]
+# Таймстоп: если за N дней сигнал не дал первого подтверждения (+10%),
+# закрываем автоматически (0 — выключено).
+SIGNAL_TIMESTOP_DAYS = int(os.environ.get("SIGNAL_TIMESTOP_DAYS", "30"))
 # Через сколько дней открытый сигнал автоматически уходит в архив
 SIGNAL_MAX_AGE_DAYS = int(os.environ.get("SIGNAL_MAX_AGE_DAYS", "365"))
 
