@@ -64,6 +64,7 @@ var NAMES = {
  "0x220866b1a2219f40e72f5c628b65d54268ca3a9d": "Vitalik Buterin"
 };
 var DIR = {LONG: ["🟢 ЛОНГ", "b-long"], SHORT: ["🔴 ШОРТ", "b-short"], FLAT: ["⚪ ФЛЭТ", "b-flat"]};
+var LEGACY = {"bc1qazcm763858nkj2dj986etajv6wquslv8uxwcz4rrt2k4m86ff0gd6f6jd":1,"bc1qm34lsc65zpw79lxes69zkq26np2re8dtcn7wga94emk6a2d9mx5wgyrgvg":1,"1FzWLkAahHooV3kzTgyx6qssEa69cWPbud":1,"3QxTDbxp4fh64qcoR7nY1WYZW4kR7U9p4W":1,"3JzDRUoYkD7A2Gym3aAkcn9egcUqHHyFs9":1,"1FeexV6bAHb8ybZjqQMJircCrHGW9sb6uF":1,"1LdRcdxfbSnmCYYNdeYpUnztiYzvfBEQeC":1,"1LruNZjwamxwtaDX5K2DBpe8f83fNTMQWL":1,"bc1q3w5e8u2lhulg5pdpv7vn0gcjfh9k6vlp0tm4se":1};
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g, function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];})}
 function usd(n){return (n>=1000? Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g," ") : (Math.round(n*100)/100).toString()) + "$";}
 function btc(n){return n.toLocaleString("ru-RU", {maximumFractionDigits: n<1?4:0});}
@@ -118,7 +119,7 @@ function load(){
       } catch(e){}
       try {
         var b = st.balances || {}, keys = Object.keys(b);
-        var rows = keys.map(function(a){
+        var rows = keys.filter(function(a){return !LEGACY[a];}).map(function(a){
           var v = b[a] || {};
           var nm = NAMES[a] || a.slice(0,12)+"…";
           var val = v.asset==="BTC" ? btc(v.balance)+" BTC" : (Math.round(v.balance*100)/100+" "+(v.asset||""));
