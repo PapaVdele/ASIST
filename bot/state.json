@@ -797,7 +797,7 @@
  "daily_sent": "2026-12-27",
  "final_sent": "2026-12-26",
  "tg_offset": 227452619,
- "last_run": "2026-12-27T09:01:28+00:00",
+ "last_run": "2026-12-27T09:31:19+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -1342,12 +1342,12 @@
    "name": "Ondo",
    "symbol": "ONDO",
    "first_seen": "2026-12-27T09:01:27+00:00",
-   "last_seen": "2026-12-27T09:01:27+00:00",
+   "last_seen": "2026-12-27T09:31:17+00:00",
    "first_price": 0.15436,
-   "last_price": 0.15436,
+   "last_price": 0.154201,
    "first_vol": 44757267,
-   "last_vol": 44757267,
-   "vol_ratio_max": 0.05942318597232327
+   "last_vol": 45669001,
+   "vol_ratio_max": 0.06089549040135137
   },
   "apenft": {
    "name": "AINFT",
@@ -1798,7 +1798,7 @@
    "notified": [
     10
    ],
-   "max_change": 10.104753013651429,
+   "max_change": 10.816899974887972,
    "dd_notified": false
   },
   "vaulta": {
@@ -2313,7 +2313,7 @@
    "vol_ratio": 0.030714912154898896,
    "observe_days": 3,
    "notified": [],
-   "max_change": 0.37529877483704066,
+   "max_change": 0.5566730929993653,
    "dd_notified": false
   }
  },
