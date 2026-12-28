@@ -821,7 +821,7 @@
  "daily_sent": "2026-12-28",
  "final_sent": "2026-12-27",
  "tg_offset": 227452619,
- "last_run": "2026-12-28T07:31:12+00:00",
+ "last_run": "2026-12-28T08:02:00+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -2360,7 +2360,7 @@
  },
  "signals_log": [],
  "fng_last": 13,
- "auto_done": "2026-12-28-10",
+ "auto_done": "2026-12-28-11",
  "magnets_alerted": [],
  "whale_snap": {
   "0x5078C2fBeA2b2aD61bc840Bc023E35Fce56BeDb6": {
@@ -2914,7 +2914,15 @@
   "Bitcoin’s government adoption came with a hefty price tag in 2026": "Принятие Биткойна правительством в 2026 году обошлось ему дорого",
   "Bitcoin slips under $48,500 as Trump clears way for China chip curbs": "Биткойн упал ниже 48 500 долларов, поскольку Трамп расчищает путь для ограничения чипов в Китае",
   "How to talk to journalists: State of Crypto": "Как разговаривать с журналистами: состояние криптографии",
-  "21Shares and ProShares to Close Eight US Crypto ETFs, Most Under $2 Million": "21Shares и ProShares закроют восемь крипто-ETF в США, большинство из которых менее 2 миллионов долларов"
+  "21Shares and ProShares to Close Eight US Crypto ETFs, Most Under $2 Million": "21Shares и ProShares закроют восемь крипто-ETF в США, большинство из которых менее 2 миллионов долларов",
+  "U.S. launches military strike on Cuba. Bitcoin and gold drop": "США наносят военный удар по Кубе. Биткойн и золото падение",
+  "Trump names America's most dangerous enemy, and it's the same one early bitcoiners fought": "Трамп назвал самого опасного врага Америки, и это тот самый, с которым сражались первые биткойнеры",
+  "It's almost 2027, and XRP bulls still haven't solved the 2017 problem": "На дворе почти 2027 год, а быки по XRP до сих пор не решили проблему 2017 года.",
+  "Bitcoin mining difficulty heads for its first annual decline since its 2009 launch": "Сложность майнинга биткойнов приближается к первому ежегодному снижению с момента его запуска в 2009 году",
+  "BREAKING: Bitcoin Drops Again as US Launches ‘Precision Strike Against Cuba’": "СРОЧНО: Биткойн снова падает, поскольку США наносят «точечный удар по Кубе»",
+  "Bitcoin Tanks to $48K as Mt. Gox Moves BTC Again and US-Cuba Tensions Escalate": "Биткойн подскочил до 48 тысяч долларов, поскольку Mt. Gox снова перемещает BTC и усиливается напряженность в отношениях между США и Кубой",
+  "XRP ETFs Finally See a Glimmer of Hope, but SOL Funds Keep Bleeding": "XRP ETF наконец видят проблеск надежды, но фонды SOL продолжают кровоточить",
+  "Why Are Top House Lawmakers Rushing Wall Street and Crypto Toward Post-Quantum Security": "Почему ведущие законодатели Палаты представителей торопят Уолл-стрит и криптовалюту к постквантовой безопасности"
  },
  "_last_post_header": "☕ Каша с рынка:",
  "_used_comments": [
