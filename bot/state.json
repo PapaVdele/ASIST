@@ -821,7 +821,7 @@
  "daily_sent": "2026-12-28",
  "final_sent": "2026-12-27",
  "tg_offset": 227452619,
- "last_run": "2026-12-28T08:31:17+00:00",
+ "last_run": "2026-12-28T09:01:46+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -1002,13 +1002,13 @@
   "pyth-network": {
    "name": "Pyth Network",
    "symbol": "PYTH",
-   "first_seen": "2026-12-18T15:25:48+00:00",
-   "last_seen": "2026-12-20T12:12:42+00:00",
-   "first_price": 0.0407324,
-   "last_price": 0.04386287,
-   "first_vol": 16177680,
-   "last_vol": 10688787,
-   "vol_ratio_max": 0.05043452943751465
+   "first_seen": "2026-12-28T09:01:45+00:00",
+   "last_seen": "2026-12-28T09:01:45+00:00",
+   "first_price": 0.03636099,
+   "last_price": 0.03636099,
+   "first_vol": 8655628,
+   "last_vol": 8655628,
+   "vol_ratio_max": 0.030228362990979907
   },
   "aptos": {
    "name": "Aptos",
@@ -1366,12 +1366,12 @@
    "name": "Ondo",
    "symbol": "ONDO",
    "first_seen": "2026-12-27T09:01:27+00:00",
-   "last_seen": "2026-12-28T06:01:26+00:00",
+   "last_seen": "2026-12-28T09:01:45+00:00",
    "first_price": 0.15436,
-   "last_price": 0.148865,
+   "last_price": 0.144734,
    "first_vol": 44757267,
-   "last_vol": 57115265,
-   "vol_ratio_max": 0.07879343634779275
+   "last_vol": 59721099,
+   "vol_ratio_max": 0.08474002376769195
   },
   "apenft": {
    "name": "AINFT",
@@ -1449,6 +1449,28 @@
    "first_vol": 21103091,
    "last_vol": 22325786,
    "vol_ratio_max": 0.04422359348633508
+  },
+  "kaia": {
+   "name": "Kaia",
+   "symbol": "KAIA",
+   "first_seen": "2026-12-28T09:01:45+00:00",
+   "last_seen": "2026-12-28T09:01:45+00:00",
+   "first_price": 0.02402067,
+   "last_price": 0.02402067,
+   "first_vol": 4841217,
+   "last_vol": 4841217,
+   "vol_ratio_max": 0.031040132650129667
+  },
+  "akash-network": {
+   "name": "Akash Network",
+   "symbol": "AKT",
+   "first_seen": "2026-12-28T09:01:45+00:00",
+   "last_seen": "2026-12-28T09:01:45+00:00",
+   "first_price": 0.340888,
+   "last_price": 0.340888,
+   "first_vol": 3173650,
+   "last_vol": 3173650,
+   "vol_ratio_max": 0.03093007741246807
   }
  },
  "open_signals": {
@@ -2293,7 +2315,9 @@
    "ath_change": -93.10076,
    "vol_ratio": 0.10529047123330579,
    "observe_days": 2,
-   "notified": [],
+   "notified": [
+    -10
+   ],
    "max_change": 2.19879742281257,
    "dd_notified": false
   },
@@ -2353,6 +2377,18 @@
    "ath_change": -99.99997,
    "vol_ratio": 0.031180481034307282,
    "observe_days": 5,
+   "notified": [],
+   "max_change": 0.0,
+   "dd_notified": false
+  },
+  "kamino": {
+   "name": "Kamino",
+   "symbol": "KMNO",
+   "opened": "2026-12-28T09:01:45+00:00",
+   "entry_price": 0.01642427,
+   "ath_change": -93.3731,
+   "vol_ratio": 0.03537018325117986,
+   "observe_days": 4,
    "notified": [],
    "max_change": 0.0,
    "dd_notified": false
