@@ -821,7 +821,7 @@
  "daily_sent": "2026-12-28",
  "final_sent": "2026-12-27",
  "tg_offset": 227452619,
- "last_run": "2026-12-28T10:31:14+00:00",
+ "last_run": "2026-12-28T11:04:38+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -2396,7 +2396,7 @@
  },
  "signals_log": [],
  "fng_last": 13,
- "auto_done": "2026-12-28-13",
+ "auto_done": "2026-12-28-14",
  "magnets_alerted": [],
  "whale_snap": {
   "0x5078C2fBeA2b2aD61bc840Bc023E35Fce56BeDb6": {
@@ -2958,7 +2958,15 @@
   "BREAKING: Bitcoin Drops Again as US Launches ‘Precision Strike Against Cuba’": "СРОЧНО: Биткойн снова падает, поскольку США наносят «точечный удар по Кубе»",
   "Bitcoin Tanks to $48K as Mt. Gox Moves BTC Again and US-Cuba Tensions Escalate": "Биткойн подскочил до 48 тысяч долларов, поскольку Mt. Gox снова перемещает BTC и усиливается напряженность в отношениях между США и Кубой",
   "XRP ETFs Finally See a Glimmer of Hope, but SOL Funds Keep Bleeding": "XRP ETF наконец видят проблеск надежды, но фонды SOL продолжают кровоточить",
-  "Why Are Top House Lawmakers Rushing Wall Street and Crypto Toward Post-Quantum Security": "Почему ведущие законодатели Палаты представителей торопят Уолл-стрит и криптовалюту к постквантовой безопасности"
+  "Why Are Top House Lawmakers Rushing Wall Street and Crypto Toward Post-Quantum Security": "Почему ведущие законодатели Палаты представителей торопят Уолл-стрит и криптовалюту к постквантовой безопасности",
+  "Cuba strike clouds $50K BTC price outlook: Three things to know in Bitcoin this week": "Забастовка на Кубе омрачила прогноз цены BTC на 50 тысяч долларов: три вещи, которые нужно знать о биткойнах на этой неделе",
+  "GOPAX partially resumes crypto deposits and withdrawals after 52-day halt": "GOPAX частично возобновляет ввод и вывод средств в криптовалюте после 52-дневного перерыва",
+  "China warns of crypto mining malware targeting AI developers": "Китай предупреждает о вредоносном ПО для майнинга криптовалют, нацеленном на разработчиков искусственного интеллекта",
+  "Defunct exchange Mt. Gox moves $1.6 billion in bitcoin, ending six-months of inactivity": "Несуществующая биржа Mt.Gox перевела биткойны на 1,6 миллиарда долларов, положив конец шестимесячному бездействию",
+  "XRPL Lending Network Introduces Credit Market Infrastructure Amid Growing Institutional Activity on the XRP Ledger": "Кредитная сеть XRPL представляет инфраструктуру кредитного рынка на фоне растущей институциональной активности в реестре XRP",
+  "Bitcoin Faces One Last Test in 2026: Several Events That Could Move BTC Before the New Year": "Биткойну предстоит последнее испытание в 2026 году: несколько событий, которые могут сдвинуть BTC до Нового года",
+  "How Trump’s Crypto Venture Sent $366 Million to Family-Linked Wallets: Report": "Как криптовалютное предприятие Трампа перевело 366 миллионов долларов на семейные кошельки: отчет",
+  "Ethereum Price Prediction: Will ETH Finally Break Above $1.6K This Week": "Прогноз цен на Ethereum: наконец-то ETH превысит $1,6 тыс. на этой неделе"
  },
  "_last_post_header": "☕ Каша с рынка:",
  "_used_comments": [
