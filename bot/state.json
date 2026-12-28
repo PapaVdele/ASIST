@@ -821,7 +821,7 @@
  "daily_sent": "2026-12-28",
  "final_sent": "2026-12-27",
  "tg_offset": 227452619,
- "last_run": "2026-12-28T09:01:46+00:00",
+ "last_run": "2026-12-28T09:31:15+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -1003,12 +1003,12 @@
    "name": "Pyth Network",
    "symbol": "PYTH",
    "first_seen": "2026-12-28T09:01:45+00:00",
-   "last_seen": "2026-12-28T09:01:45+00:00",
+   "last_seen": "2026-12-28T09:31:14+00:00",
    "first_price": 0.03636099,
-   "last_price": 0.03636099,
+   "last_price": 0.03658765,
    "first_vol": 8655628,
-   "last_vol": 8655628,
-   "vol_ratio_max": 0.030228362990979907
+   "last_vol": 9473968,
+   "vol_ratio_max": 0.03288131141663778
   },
   "aptos": {
    "name": "Aptos",
@@ -1366,12 +1366,12 @@
    "name": "Ondo",
    "symbol": "ONDO",
    "first_seen": "2026-12-27T09:01:27+00:00",
-   "last_seen": "2026-12-28T09:01:45+00:00",
+   "last_seen": "2026-12-28T09:31:14+00:00",
    "first_price": 0.15436,
-   "last_price": 0.144734,
+   "last_price": 0.145477,
    "first_vol": 44757267,
-   "last_vol": 59721099,
-   "vol_ratio_max": 0.08474002376769195
+   "last_vol": 60970857,
+   "vol_ratio_max": 0.08607137657620668
   },
   "apenft": {
    "name": "AINFT",
@@ -1420,13 +1420,13 @@
   "quack-ai": {
    "name": "Quack AI",
    "symbol": "Q",
-   "first_seen": "2026-12-24T06:01:21+00:00",
-   "last_seen": "2026-12-25T12:01:22+00:00",
-   "first_price": 0.02544691,
-   "last_price": 0.0256342,
-   "first_vol": 24005045,
-   "last_vol": 6337895,
-   "vol_ratio_max": 0.19216010893518426
+   "first_seen": "2026-12-28T09:31:14+00:00",
+   "last_seen": "2026-12-28T09:31:14+00:00",
+   "first_price": 0.02401967,
+   "last_price": 0.02401967,
+   "first_vol": 3891235,
+   "last_vol": 3891235,
+   "vol_ratio_max": 0.031623521141107336
   },
   "kamino": {
    "name": "Kamino",
@@ -1454,12 +1454,12 @@
    "name": "Kaia",
    "symbol": "KAIA",
    "first_seen": "2026-12-28T09:01:45+00:00",
-   "last_seen": "2026-12-28T09:01:45+00:00",
+   "last_seen": "2026-12-28T09:31:14+00:00",
    "first_price": 0.02402067,
-   "last_price": 0.02402067,
+   "last_price": 0.02419232,
    "first_vol": 4841217,
-   "last_vol": 4841217,
-   "vol_ratio_max": 0.031040132650129667
+   "last_vol": 5045435,
+   "vol_ratio_max": 0.03211996948834149
   },
   "akash-network": {
    "name": "Akash Network",
@@ -2390,7 +2390,7 @@
    "vol_ratio": 0.03537018325117986,
    "observe_days": 4,
    "notified": [],
-   "max_change": 0.0,
+   "max_change": 2.5394127105801365,
    "dd_notified": false
   }
  },
