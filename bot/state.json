@@ -480,9 +480,13 @@
     {
      "t": "2026-12-28T06:01:29+00:00",
      "price": 4.5
+    },
+    {
+     "t": "2026-12-28T12:01:48+00:00",
+     "price": 4.4
     }
    ],
-   "last_volume": 220045213
+   "last_volume": 204153928
   },
   "ethena": {
    "history": [
@@ -581,9 +585,13 @@
     {
      "t": "2026-12-28T06:01:29+00:00",
      "price": 2.14
+    },
+    {
+     "t": "2026-12-28T12:01:48+00:00",
+     "price": 2.11
     }
    ],
-   "last_volume": 242187671
+   "last_volume": 290369693
   },
   "sui": {
    "history": [
@@ -643,9 +651,13 @@
     {
      "t": "2026-12-28T06:01:29+00:00",
      "price": 59.04
+    },
+    {
+     "t": "2026-12-28T12:01:48+00:00",
+     "price": 58.52
     }
    ],
-   "last_volume": 1438377002
+   "last_volume": 1630517502
   }
  },
  "checked_txs": {
@@ -821,7 +833,7 @@
  "daily_sent": "2026-12-28",
  "final_sent": "2026-12-27",
  "tg_offset": 227452619,
- "last_run": "2026-12-28T11:31:14+00:00",
+ "last_run": "2026-12-28T12:01:50+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -1003,12 +1015,12 @@
    "name": "Pyth Network",
    "symbol": "PYTH",
    "first_seen": "2026-12-28T09:01:45+00:00",
-   "last_seen": "2026-12-28T09:31:14+00:00",
+   "last_seen": "2026-12-28T12:01:48+00:00",
    "first_price": 0.03636099,
-   "last_price": 0.03658765,
+   "last_price": 0.03693694,
    "first_vol": 8655628,
-   "last_vol": 9473968,
-   "vol_ratio_max": 0.03288131141663778
+   "last_vol": 10081754,
+   "vol_ratio_max": 0.03465987066347838
   },
   "aptos": {
    "name": "Aptos",
@@ -1366,12 +1378,12 @@
    "name": "Ondo",
    "symbol": "ONDO",
    "first_seen": "2026-12-27T09:01:27+00:00",
-   "last_seen": "2026-12-28T09:31:14+00:00",
+   "last_seen": "2026-12-28T12:01:48+00:00",
    "first_price": 0.15436,
-   "last_price": 0.145477,
+   "last_price": 0.144535,
    "first_vol": 44757267,
-   "last_vol": 60970857,
-   "vol_ratio_max": 0.08607137657620668
+   "last_vol": 69107691,
+   "vol_ratio_max": 0.0981935692683138
   },
   "apenft": {
    "name": "AINFT",
@@ -1454,12 +1466,12 @@
    "name": "Kaia",
    "symbol": "KAIA",
    "first_seen": "2026-12-28T09:01:45+00:00",
-   "last_seen": "2026-12-28T09:31:14+00:00",
+   "last_seen": "2026-12-28T12:01:48+00:00",
    "first_price": 0.02402067,
-   "last_price": 0.02419232,
+   "last_price": 0.0241251,
    "first_vol": 4841217,
-   "last_vol": 5045435,
-   "vol_ratio_max": 0.03211996948834149
+   "last_vol": 5172717,
+   "vol_ratio_max": 0.03302202514661691
   },
   "akash-network": {
    "name": "Akash Network",
@@ -2354,7 +2366,7 @@
    "vol_ratio": 0.04264357067331995,
    "observe_days": 2,
    "notified": [],
-   "max_change": 2.1266944177607003,
+   "max_change": 3.969778753640423,
    "dd_notified": false
   },
   "the-graph": {
@@ -2396,7 +2408,7 @@
  },
  "signals_log": [],
  "fng_last": 13,
- "auto_done": "2026-12-28-14",
+ "auto_done": "2026-12-28-15",
  "magnets_alerted": [],
  "whale_snap": {
   "0x5078C2fBeA2b2aD61bc840Bc023E35Fce56BeDb6": {
@@ -3284,6 +3296,11 @@
    "ts": "2026-12-28 13:01",
    "task": "analysis",
    "line": "13:01 analysis: 📈 Анализ прошлых сигналов за неделю (только значимые >5%):"
+  },
+  {
+   "ts": "2026-12-28 15:01",
+   "task": "alerts",
+   "line": "15:01 alerts: 🚨 Свежие аккумуляторы с аномальным объёмом — киты в деле! 🚨"
   }
  ],
  "magnets_auto": {
