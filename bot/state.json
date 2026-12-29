@@ -857,7 +857,7 @@
  "daily_sent": "2026-12-29",
  "final_sent": "2026-12-28",
  "tg_offset": 227452619,
- "last_run": "2026-12-29T09:01:25+00:00",
+ "last_run": "2026-12-29T09:31:16+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -1039,11 +1039,11 @@
    "name": "Pyth Network",
    "symbol": "PYTH",
    "first_seen": "2026-12-28T09:01:45+00:00",
-   "last_seen": "2026-12-29T09:01:23+00:00",
+   "last_seen": "2026-12-29T09:31:15+00:00",
    "first_price": 0.03636099,
-   "last_price": 0.0374749,
+   "last_price": 0.03748501,
    "first_vol": 8655628,
-   "last_vol": 10342417,
+   "last_vol": 10420739,
    "vol_ratio_max": 0.03929087003091739
   },
   "aptos": {
@@ -1490,11 +1490,11 @@
    "name": "Kaia",
    "symbol": "KAIA",
    "first_seen": "2026-12-28T09:01:45+00:00",
-   "last_seen": "2026-12-29T06:01:34+00:00",
+   "last_seen": "2026-12-29T09:31:15+00:00",
    "first_price": 0.02402067,
-   "last_price": 0.02455243,
+   "last_price": 0.02432011,
    "first_vol": 4841217,
-   "last_vol": 5193290,
+   "last_vol": 4916316,
    "vol_ratio_max": 0.03302202514661691
   },
   "akash-network": {
@@ -2441,6 +2441,18 @@
    "ath_change": -99.30911,
    "vol_ratio": 0.0467481569433697,
    "observe_days": 5,
+   "notified": [],
+   "max_change": 0.0,
+   "dd_notified": false
+  },
+  "ondo-finance": {
+   "name": "Ondo",
+   "symbol": "ONDO",
+   "opened": "2026-12-29T09:31:15+00:00",
+   "entry_price": 0.148493,
+   "ath_change": -93.06159,
+   "vol_ratio": 0.09154232434228345,
+   "observe_days": 2,
    "notified": [],
    "max_change": 0.0,
    "dd_notified": false
