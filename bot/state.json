@@ -857,7 +857,7 @@
  "daily_sent": "2026-12-29",
  "final_sent": "2026-12-28",
  "tg_offset": 227452619,
- "last_run": "2026-12-29T08:31:11+00:00",
+ "last_run": "2026-12-29T09:01:25+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -1039,11 +1039,11 @@
    "name": "Pyth Network",
    "symbol": "PYTH",
    "first_seen": "2026-12-28T09:01:45+00:00",
-   "last_seen": "2026-12-29T06:01:34+00:00",
+   "last_seen": "2026-12-29T09:01:23+00:00",
    "first_price": 0.03636099,
-   "last_price": 0.03780581,
+   "last_price": 0.0374749,
    "first_vol": 8655628,
-   "last_vol": 11697646,
+   "last_vol": 10342417,
    "vol_ratio_max": 0.03929087003091739
   },
   "aptos": {
@@ -1402,11 +1402,11 @@
    "name": "Ondo",
    "symbol": "ONDO",
    "first_seen": "2026-12-27T09:01:27+00:00",
-   "last_seen": "2026-12-29T06:01:34+00:00",
+   "last_seen": "2026-12-29T09:01:23+00:00",
    "first_price": 0.15436,
-   "last_price": 0.149544,
+   "last_price": 0.148104,
    "first_vol": 44757267,
-   "last_vol": 72202293,
+   "last_vol": 67477550,
    "vol_ratio_max": 0.09915474922452977
   },
   "apenft": {
