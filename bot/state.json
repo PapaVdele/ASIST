@@ -490,9 +490,13 @@
     {
      "t": "2026-12-28T12:01:48+00:00",
      "price": 4.4
+    },
+    {
+     "t": "2026-12-29T06:01:36+00:00",
+     "price": 4.73
     }
    ],
-   "last_volume": 204153928
+   "last_volume": 279102685
   },
   "ethena": {
    "history": [
@@ -595,9 +599,13 @@
     {
      "t": "2026-12-28T12:01:48+00:00",
      "price": 2.11
+    },
+    {
+     "t": "2026-12-29T06:01:36+00:00",
+     "price": 2.24
     }
    ],
-   "last_volume": 290369693
+   "last_volume": 280063663
   },
   "sui": {
    "history": [
@@ -661,9 +669,13 @@
     {
      "t": "2026-12-28T12:01:48+00:00",
      "price": 58.52
+    },
+    {
+     "t": "2026-12-29T06:01:36+00:00",
+     "price": 60.09
     }
    ],
-   "last_volume": 1630517502
+   "last_volume": 1515216514
   }
  },
  "checked_txs": {
@@ -839,7 +851,7 @@
  "daily_sent": "2026-12-29",
  "final_sent": "2026-12-28",
  "tg_offset": 227452619,
- "last_run": "2026-12-29T05:31:15+00:00",
+ "last_run": "2026-12-29T06:01:42+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -1021,12 +1033,12 @@
    "name": "Pyth Network",
    "symbol": "PYTH",
    "first_seen": "2026-12-28T09:01:45+00:00",
-   "last_seen": "2026-12-28T12:01:48+00:00",
+   "last_seen": "2026-12-29T06:01:34+00:00",
    "first_price": 0.03636099,
-   "last_price": 0.03693694,
+   "last_price": 0.03780581,
    "first_vol": 8655628,
-   "last_vol": 10081754,
-   "vol_ratio_max": 0.03465987066347838
+   "last_vol": 11697646,
+   "vol_ratio_max": 0.03929087003091739
   },
   "aptos": {
    "name": "Aptos",
@@ -1384,12 +1396,12 @@
    "name": "Ondo",
    "symbol": "ONDO",
    "first_seen": "2026-12-27T09:01:27+00:00",
-   "last_seen": "2026-12-28T12:01:48+00:00",
+   "last_seen": "2026-12-29T06:01:34+00:00",
    "first_price": 0.15436,
-   "last_price": 0.144535,
+   "last_price": 0.149544,
    "first_vol": 44757267,
-   "last_vol": 69107691,
-   "vol_ratio_max": 0.0981935692683138
+   "last_vol": 72202293,
+   "vol_ratio_max": 0.09915474922452977
   },
   "apenft": {
    "name": "AINFT",
@@ -1472,11 +1484,11 @@
    "name": "Kaia",
    "symbol": "KAIA",
    "first_seen": "2026-12-28T09:01:45+00:00",
-   "last_seen": "2026-12-28T12:01:48+00:00",
+   "last_seen": "2026-12-29T06:01:34+00:00",
    "first_price": 0.02402067,
-   "last_price": 0.0241251,
+   "last_price": 0.02455243,
    "first_vol": 4841217,
-   "last_vol": 5172717,
+   "last_vol": 5193290,
    "vol_ratio_max": 0.03302202514661691
   },
   "akash-network": {
@@ -2350,7 +2362,7 @@
    "vol_ratio": 0.04779669985498202,
    "observe_days": 3,
    "notified": [],
-   "max_change": 1.8248175182481685,
+   "max_change": 2.5547445255474392,
    "dd_notified": false
   },
   "the-sandbox": {
@@ -2412,29 +2424,41 @@
    "notified": [
     10
    ],
-   "max_change": 16.708992241359887,
+   "max_change": 21.271386795273077,
+   "dd_notified": false
+  },
+  "neo": {
+   "name": "NEO",
+   "symbol": "NEO",
+   "opened": "2026-12-29T06:01:34+00:00",
+   "entry_price": 1.37,
+   "ath_change": -99.30911,
+   "vol_ratio": 0.0467481569433697,
+   "observe_days": 5,
+   "notified": [],
+   "max_change": 0.0,
    "dd_notified": false
   }
  },
  "signals_log": [],
  "fng_last": 12,
- "auto_done": "2026-12-29-8",
+ "auto_done": "2026-12-29-9",
  "magnets_alerted": [],
  "whale_snap": {
   "0x5078C2fBeA2b2aD61bc840Bc023E35Fce56BeDb6": {
    "__eq": 0.0,
-   "__ts": "2026-12-28"
+   "__ts": "2026-12-29"
   },
   "0x7ab8c59db7b959bb8c3481d5b9836dfbc939af21": {
    "__eq": 0.0,
-   "__ts": "2026-12-28"
+   "__ts": "2026-12-29"
   },
   "0x0ddf9bae2af4b874b96d287a5ad42eb47138a902": {
    "__eq": 0.0,
-   "__ts": "2026-12-28"
+   "__ts": "2026-12-29"
   }
  },
- "whale_scan_date": "2026-12-28",
+ "whale_scan_date": "2026-12-29",
  "whale_discovered": [
   {
    "addr": "0xca4903c207a0df58bf37d4bc8bbc5210726f53c8",
@@ -3062,7 +3086,7 @@
   "bitget wallet отрицает взлом после обнаружения поддельных инструментов агента искусственного интеллекта.",
   "xrp etf наконец видят проблеск надежды, но фонды sol продолжают кровоточить."
  ],
- "gold_alerted": "gold-2026-12-28",
+ "gold_alerted": "gold-2026-12-29",
  "gold_active_day": "2026-12-29",
  "forecast": {
   "date": "2026-12-29",
@@ -3319,6 +3343,11 @@
    "ts": "2026-12-29 08:10",
    "task": "news",
    "line": "08:10 news: 🚽 Бомжатское чтиво:"
+  },
+  {
+   "ts": "2026-12-29 09:01",
+   "task": "alerts",
+   "line": "09:01 alerts: 🎯 НОВЫЕ СИГНАЛЫ — монета на дне, объёмы копились 🎯"
   }
  ],
  "magnets_auto": {
