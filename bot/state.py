@@ -165,6 +165,66 @@ def _merge_state(remote, local, base):
     return out
 
 
+BACKUP_BRANCH = "state-backup"
+BACKUP_DOW = 5  # суббота
+
+
+def backup_state(st):
+    """Тихий снимок state.json в ветку state-backup по субботам (раз в сутки).
+    Правило «спит = молчит»: сбои логируются, в группу ничего не постится."""
+    token = os.environ.get("GITHUB_TOKEN") or ""
+    if not token:
+        return None
+    today = datetime.now(timezone.utc).date()
+    if st.get("state_backup_done") == today.isoformat():
+        return None
+    if today.weekday() != BACKUP_DOW:
+        return None
+    api = "https://api.github.com/repos/%s" % _REPO
+    headers = {"Authorization": "Bearer " + token,
+               "Accept": "application/vnd.github+json",
+               "User-Agent": "crypto-assist-bot"}
+    try:
+        r = requests.get(api + "/git/refs/heads/" + BACKUP_BRANCH, headers=headers, timeout=25)
+        if r.status_code == 200:
+            pass
+        elif r.status_code == 404:
+            r2 = requests.get(api + "/git/refs/heads/main", headers=headers, timeout=25)
+            if r2.status_code != 200:
+                log.warning("state backup: main ref %s", r2.status_code)
+                return None
+            r3 = requests.post(api + "/git/refs", headers=headers, timeout=25,
+                               json={"ref": "refs/heads/" + BACKUP_BRANCH,
+                                     "sha": r2.json()["object"]["sha"]})
+            if r3.status_code not in (200, 201):
+                log.warning("state backup: create ref %s", r3.status_code)
+                return None
+        else:
+            log.warning("state backup: ref %s", r.status_code)
+            return None
+        sha = None
+        r4 = requests.get(api + "/contents/" + STATE_FILE, headers=headers,
+                          params={"ref": BACKUP_BRANCH}, timeout=25)
+        if r4.status_code == 200:
+            sha = r4.json().get("sha")
+        payload = {"message": "backup state %s (снимок недели)" % today.isoformat(),
+                   "branch": BACKUP_BRANCH,
+                   "content": base64.b64encode(
+                       json.dumps(st, ensure_ascii=False, indent=1).encode()).decode()}
+        if sha:
+            payload["sha"] = sha
+        r5 = requests.put(api + "/contents/" + STATE_FILE, headers=headers, timeout=25, json=payload)
+        if r5.status_code in (200, 201):
+            st["state_backup_done"] = today.isoformat()
+            log.info("state backup: снимок %s в ветку %s записан", today.isoformat(), BACKUP_BRANCH)
+            return True
+        log.warning("state backup: PUT %s", r5.status_code)
+        return None
+    except Exception as e:
+        log.warning("state backup: %s", e.__class__.__name__)
+        return None
+
+
 def _push_state_api(st):
     """Сохраняет state.json через Contents API со слиянием версий.
     Возвращает слитое состояние или None, если API-путь недоступен."""
