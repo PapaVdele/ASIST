@@ -314,16 +314,19 @@ def weekly_digest(st, now=None):
             scored.sort(key=lambda x: -(x[1] / x[2] if x[2] else 0.0))
             lines.append("🧭 Голоса недели: " + " · ".join(
                 "%s %s %d/%d" % (mark(h, t), n, h, t) for n, h, t in scored[:4]))
-            worst = min(scored, key=lambda x: (x[1] / x[2] if x[2] else 1.0, -x[2]))
-            if worst[2] >= 2:
-                lines.append("📉 Худший за неделю: %s %d/%d" % (worst[0], worst[1], worst[2]))
+            if len(scored) >= 2:
+                worst = min(scored, key=lambda x: (x[1] / x[2] if x[2] else 1.0, -x[2]))
+                if worst[2] >= 2:
+                    lines.append("📉 Худший за неделю: %s %d/%d" % (worst[0], worst[1], worst[2]))
     lines.append("🚨 Сигналы: %d открытых, %d добавлены за неделю" % (len(sig), len(new_sig)))
     if whales:
         top = max(whales, key=lambda w: w.get("eq") or 0)
         pos = top.get("pos") or {}
         side = "шорт" if pos.get("side") == "short" else "лонг"
-        lines.append("🐋 Киты: %d новых кошелька за неделю (топ: %s %s ~%.1fM$)"
-                     % (len(whales), pos.get("coin", "?"), side, (top.get("eq") or 0) / 1e6))
+        n_wh = len(whales)
+        lines.append("🐋 Киты: %d %s за неделю (топ: %s %s ~%.1fM$)"
+                     % (n_wh, _plural(n_wh, "новый кошелёк", "новых кошелька", "новых кошельков"),
+                        pos.get("coin", "?"), side, (top.get("eq") or 0) / 1e6))
     stats = st.get("forecast_stats") or {}
     if stats.get("total"):
         lines.append("📊 Общий счёт прогнозов: %d/%d (%d%%)"
@@ -408,12 +411,12 @@ def _digest_block(title, word, stats, vstats, sig_since, sig_open, whales, total
                         total_all["hits"] / total_all["total"] * 100))
     if tail == "month":
         arch = [a for a in (st.get("digest_archive") or []) if a.get("kind") == "month"]
-        if arch:
+        if len(arch) >= 2:
             lines.append("🗃 В архиве: %d %s истории — учёт ведётся годами"
                          % (len(arch), _plural(len(arch), "месяц", "месяца", "месяцев")))
     else:
         arch = [a for a in (st.get("digest_archive") or []) if a.get("kind") == "year"]
-        if arch:
+        if len(arch) >= 2:
             lines.append("🗃 В архиве: %d %s истории" % (len(arch), _plural(len(arch), "год", "года", "лет")))
     lines.append("Фон, не команда на вход.")
     return "\n".join(lines)
@@ -451,8 +454,19 @@ def yearly_digest(st, now=None):
     new_sig = [v for v in sig.values() if (v.get("opened") or "")[:10] >= year_start]
     whales = [w for w in (st.get("whale_discovered") or []) if (w.get("date") or "") >= year_start]
     vstats = (st.get("vote_year") or {}).get("stats") or {}
-    if not (st.get("year_stats") or {}).get("total") and not new_sig and not whales:
+    yst = st.get("year_stats") or {}
+    if not yst.get("total") and not new_sig and not whales:
         return None
+    if yst.get("total", 0) < 7:
+        # Учёт начался недавно — честный пролог вместо смешного итога года.
+        since = yst.get("since") or (ykey + "-01-01")
+        lines = ["🧾 ИТОГИ ГОДА · " + ykey, "",
+                 "Учёт ведётся с " + since + " — полный итог года ждёт в конце " + str(int(ykey) + 1) + "."]
+        if yst.get("total"):
+            wr = yst["hits"] / yst["total"]
+            lines.append("Пока: %d/%d прогнозов в плюс (%d%%)." % (yst["hits"], yst["total"], wr * 100))
+        lines.append("Фон, не команда на вход.")
+        return "\n".join(lines)
     title = "ИТОГИ ГОДА · " + ykey
     block = _digest_block(title, "Год", st.get("year_stats"), vstats,
                           len(new_sig), len(sig), whales, st.get("forecast_stats"), "year", st)
@@ -511,7 +525,7 @@ def morning(st, data):
             if not isinstance(mst, dict) or mst.get("month") != mkey:
                 if isinstance(mst, dict) and mst.get("month") and mst.get("total"):
                     _archive_period(st, "month", mst, st.get("vote_month"))
-                st["month_stats"] = {"month": mkey, "total": 0, "hits": 0, "moves": 0.0}
+                st["month_stats"] = {"month": mkey, "total": 0, "hits": 0, "moves": 0.0, "since": wkd.isoformat()}
                 st["vote_month"] = {"month": mkey, "stats": {}}
             mst = st["month_stats"]
             mst["total"] += 1
@@ -522,7 +536,7 @@ def morning(st, data):
             if not isinstance(yst, dict) or yst.get("year") != ykey:
                 if isinstance(yst, dict) and yst.get("year") and yst.get("total"):
                     _archive_period(st, "year", yst, st.get("vote_year"))
-                st["year_stats"] = {"year": ykey, "total": 0, "hits": 0, "moves": 0.0}
+                st["year_stats"] = {"year": ykey, "total": 0, "hits": 0, "moves": 0.0, "since": wkd.isoformat()}
                 st["vote_year"] = {"year": ykey, "stats": {}}
             yst = st["year_stats"]
             yst["total"] += 1
