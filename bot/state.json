@@ -915,9 +915,9 @@
   }
  },
  "daily_sent": "2026-12-30",
- "final_sent": "2026-12-29",
+ "final_sent": "2026-12-30",
  "tg_offset": 227452619,
- "last_run": "2026-12-30T13:31:16+00:00",
+ "last_run": "2026-12-30T14:01:29+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -1735,7 +1735,7 @@
     10,
     25
    ],
-   "max_change": 35.65169523576346,
+   "max_change": 45.19184269762213,
    "dd_notified": true
   },
   "bittorrent": {
@@ -1771,7 +1771,7 @@
    "vol_ratio": 0.04419173155429806,
    "observe_days": 3,
    "notified": [],
-   "max_change": 7.288716411040008,
+   "max_change": 8.548522181660088,
    "dd_notified": false
   },
   "celestia": {
@@ -1783,7 +1783,7 @@
    "vol_ratio": 0.06512163770838113,
    "observe_days": 3,
    "notified": [],
-   "max_change": 9.421974754137425,
+   "max_change": 9.553895636904318,
    "dd_notified": false
   },
   "curve-dao-token": {
@@ -1902,8 +1902,10 @@
    "ath_change": -97.77991,
    "vol_ratio": 0.03369056692146289,
    "observe_days": 3,
-   "notified": [],
-   "max_change": 8.585858585858583,
+   "notified": [
+    10
+   ],
+   "max_change": 10.101010101010111,
    "dd_notified": false
   },
   "soon-2": {
@@ -2148,7 +2150,7 @@
    "notified": [
     10
    ],
-   "max_change": 12.465940054495926,
+   "max_change": 13.589918256130797,
    "dd_notified": false
   },
   "ether-fi": {
@@ -2321,7 +2323,7 @@
    "vol_ratio": 0.09488989880382331,
    "observe_days": 2,
    "notified": [],
-   "max_change": 2.3976023976024,
+   "max_change": 2.4975024975024978,
    "dd_notified": false
   },
   "trust-wallet-token": {
@@ -2399,7 +2401,7 @@
    "notified": [
     10
    ],
-   "max_change": 13.615654500479572,
+   "max_change": 15.327628855570705,
    "dd_notified": false
   },
   "apenft": {
@@ -2535,13 +2537,13 @@
    "vol_ratio": 0.034986047508552734,
    "observe_days": 2,
    "notified": [],
-   "max_change": 1.3207235194829101,
+   "max_change": 2.2518175655018755,
    "dd_notified": false
   }
  },
  "signals_log": [],
  "fng_last": 10,
- "auto_done": "2026-12-30-16",
+ "auto_done": "2026-12-30-17",
  "magnets_alerted": [],
  "whale_snap": {
   "0x5078C2fBeA2b2aD61bc840Bc023E35Fce56BeDb6": {
@@ -3508,43 +3510,7 @@
    "total": 3
   }
  },
- "report_log": [
-  {
-   "ts": "2026-12-30 07:02",
-   "task": "daily",
-   "line": "07:02 daily: Топ роста и падения на сегодня."
-  },
-  {
-   "ts": "2026-12-30 08:02",
-   "task": "news",
-   "line": "08:02 news: 💬 Разбор бомжа:"
-  },
-  {
-   "ts": "2026-12-30 09:01",
-   "task": "alerts",
-   "line": "09:01 alerts: 🔍 Скан китов Hyperliquid — кто реально в игре:"
-  },
-  {
-   "ts": "2026-12-30 11:02",
-   "task": "news",
-   "line": "11:02 news: 🗞 Слово бомжа:"
-  },
-  {
-   "ts": "2026-12-30 13:01",
-   "task": "analysis",
-   "line": "13:01 analysis: 📈 Анализ прошлых сигналов за неделю (только значимые >5%):"
-  },
-  {
-   "ts": "2026-12-30 14:01",
-   "task": "news",
-   "line": "14:01 news: 🧻 Новости для сортира (у кого есть квартира):"
-  },
-  {
-   "ts": "2026-12-30 15:01",
-   "task": "alerts",
-   "line": "15:01 alerts: 🚨 Свежие аккумуляторы с аномальным объёмом — киты в деле! 🚨"
-  }
- ],
+ "report_log": [],
  "magnets_auto": {
   "date": "2026-12-30",
   "text": "🧲 Автомагниты — реальные ликвидации OKX за 24ч:\n  BTC шорт: 48100–48200$ (0.6M), 48200–48300$ (1.1M), 48300–48400$ (0.7M)\n  BTC лонг: 47900–48000$ (1.6M), 48000–48100$ (1.1M), 47800–47900$ (1.0M)\n  ETH шорт: 1540–1545$ (0.7M), 1545–1550$ (0.6M), 1550–1555$ (0.2M)\n  ETH лонг: 1540–1545$ (0.9M), 1535–1540$ (1.9M), 1545–1550$ (1.8M)\n  SOL лонг: 59–60$ (0.7M)\n  HYPE лонг: 66–66$ (0.5M), 64–65$ (0.4M), 64–64$ (0.9M)",
