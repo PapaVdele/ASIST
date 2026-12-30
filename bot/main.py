@@ -7,7 +7,7 @@ import sys
 from datetime import datetime, timedelta, timezone
 
 from . import config, market, news, alerts, transfers, signals, charts, binance, unlocks, magnets, whales, momentum, ratio, forecast, tg
-from .state import load_state, save_state, _REPO
+from .state import load_state, save_state, _REPO, backup_state
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
 log = logging.getLogger(__name__)
@@ -276,6 +276,11 @@ def run_task(task, st):
 
     if task == "night":
         # Ночное дежурство: постов нет, но handle_commands в main() сработает и ответит на команды.
+        # v19.2: суббота 21:00 МСК — тихий снимок state.json в ветку state-backup.
+        try:
+            backup_state(st)
+        except Exception:
+            pass
         return None
 
     if task == "final":
