@@ -307,6 +307,13 @@ def run_task(task, st):
         fi_ = forecast.intraday(st, data)
         if fi_:
             text += "\n\n" + fi_
+        try:
+            wd_ = forecast.weekly_digest(st)
+        except Exception as e:
+            wd_ = None
+            log.error("weekly digest: %s: %s", e.__class__.__name__, e)
+        if wd_:
+            text += "\n\n" + wd_
         extra = signals.track_signals(st, data)
         # v16.2: карточка сигнальной сводки — фото без подписи, при сбое молча
         try:
