@@ -331,6 +331,142 @@ def weekly_digest(st, now=None):
     lines.append("Фон, не команда на вход.")
     return "\n".join(lines)
 
+def _archive_period(st, kind, bucket, votes):
+    """Ролловер периода: перед обнулением счётчика уводим итог в digest_archive."""
+    total, hits = bucket.get("total", 0), bucket.get("hits", 0)
+    if not total:
+        return
+    entry = {"kind": kind, "key": bucket.get("month") or bucket.get("year"),
+             "total": total, "hits": hits, "moves": bucket.get("moves", 0.0)}
+    if isinstance(votes, dict) and votes.get("stats"):
+        scored = [(n, r.get("hits", 0), r.get("total", 0))
+                  for n, r in votes["stats"].items() if r.get("total")]
+        if scored:
+            best = max(scored, key=lambda x: (x[1] / x[2], x[2]))
+            worst = min(scored, key=lambda x: (x[1] / x[2], -x[2]))
+            entry["best"] = "%s %d/%d" % (best[0], best[1], best[2])
+            entry["worst"] = "%s %d/%d" % (worst[0], worst[1], worst[2])
+    st["digest_archive"] = (st.get("digest_archive") or []) + [entry]
+    st["digest_archive"] = st["digest_archive"][-48:] if kind == "month" else st["digest_archive"][-20:]
+
+
+def _plural(n, one, few, many):
+    if n % 10 == 1 and n % 100 != 11:
+        return one
+    if n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14):
+        return few
+    return many
+
+
+RU_MONTHS = ["январь", "февраль", "март", "апрель", "май", "июнь",
+             "июль", "август", "сентябрь", "октябрь", "ноябрь", "декабрь"]
+
+
+def _digest_verdict(wr, word):
+    if wr >= 0.6:
+        return word + " в плюс — прогнозы удались: рынок качнуло, но мы удержались."
+    if wr >= 0.4:
+        return word + " ровно пополам: рынок то в плюс, то в минус по волнам."
+    return word + " рынок нас качал — зато счёт копится и ни дня не соврал."
+
+
+def _digest_block(title, word, stats, vstats, sig_since, sig_open, whales, total_all, tail, st):
+    lines = ["🧾 " + title]
+    if stats and stats.get("total"):
+        wr = stats["hits"] / stats["total"]
+        avg = (stats.get("moves") or 0.0) / stats["total"]
+        lines += ["", _digest_verdict(wr, word), ""]
+        lines.append("🎯 Прогнозы: %d/%d в плюс (%d%%) · средний ход ±%.1f%%"
+                     % (stats["hits"], stats["total"], wr * 100, avg))
+    if vstats:
+        scored = [(n, r.get("hits", 0), r.get("total", 0))
+                  for n, r in vstats.items() if r.get("total")]
+        if scored:
+            scored.sort(key=lambda x: -(x[1] / x[2] if x[2] else 0.0))
+            def mark(h, t):
+                wr2 = h / t if t else 0.0
+                return "🟢" if wr2 >= 0.6 else ("🔴" if wr2 < 0.45 else "⚪")
+            label = "месяца" if tail == "month" else "года"
+            lines.append("🧭 Голоса " + label + ": " + " · ".join(
+                "%s %s %d/%d" % (mark(h, t), n, h, t) for n, h, t in scored[:4]))
+            if len(scored) >= 2:
+                worst = min(scored, key=lambda x: (x[1] / x[2] if x[2] else 1.0, -x[2]))
+                if worst[2] >= 2:
+                    lines.append("📉 Худший: %s %d/%d" % (worst[0], worst[1], worst[2]))
+    lines.append("🚨 Сигналы: %d открытых, %d добавлены" % (sig_open, sig_since))
+    if whales:
+        top = max(whales, key=lambda w: w.get("eq") or 0)
+        pos = top.get("pos") or {}
+        side = "шорт" if pos.get("side") == "short" else "лонг"
+        n_wh = len(whales)
+        lines.append("🐋 Киты: %d %s (топ: %s %s ~%.1fM$)"
+                     % (n_wh, _plural(n_wh, "новый кошелёк", "новых кошелька", "новых кошельков"),
+                        pos.get("coin", "?"), side, (top.get("eq") or 0) / 1e6))
+    if total_all and total_all.get("total"):
+        lines.append("📊 Общий счёт прогнозов: %d/%d (%d%%)"
+                     % (total_all["hits"], total_all["total"],
+                        total_all["hits"] / total_all["total"] * 100))
+    if tail == "month":
+        arch = [a for a in (st.get("digest_archive") or []) if a.get("kind") == "month"]
+        if arch:
+            lines.append("🗃 В архиве: %d %s истории — учёт ведётся годами"
+                         % (len(arch), _plural(len(arch), "месяц", "месяца", "месяцев")))
+    else:
+        arch = [a for a in (st.get("digest_archive") or []) if a.get("kind") == "year"]
+        if arch:
+            lines.append("🗃 В архиве: %d %s истории" % (len(arch), _plural(len(arch), "год", "года", "лет")))
+    lines.append("Фон, не команда на вход.")
+    return "\n".join(lines)
+
+
+def monthly_digest(st, now=None):
+    """Итоги месяца — в финальном отчёте последнего дня месяца. None — не тот день."""
+    dt = now or datetime.now(timezone.utc)
+    today = dt.date()
+    nxt = today + timedelta(days=1)
+    if nxt.month == today.month:
+        return None
+    mkey = today.isoformat()[:7]
+    month_start = today.replace(day=1).isoformat()
+    sig = st.get("open_signals") or {}
+    new_sig = [v for v in sig.values() if (v.get("opened") or "")[:10] >= month_start]
+    whales = [w for w in (st.get("whale_discovered") or []) if (w.get("date") or "") >= month_start]
+    vstats = (st.get("vote_month") or {}).get("stats") or {}
+    if not (st.get("month_stats") or {}).get("total") and not new_sig and not whales:
+        return None
+    title = "ИТОГИ МЕСЯЦА · " + RU_MONTHS[today.month - 1]
+    return _digest_block(title, "Месяц", st.get("month_stats"), vstats,
+                         len(new_sig), len(sig), whales, st.get("forecast_stats"), "month", st)
+
+
+def yearly_digest(st, now=None):
+    """Итоги года — в финальном отчёте 31 декабря. None — не тот день."""
+    dt = now or datetime.now(timezone.utc)
+    today = dt.date()
+    if today.month != 12 or today.day != 31:
+        return None
+    ykey = today.isoformat()[:4]
+    sig = st.get("open_signals") or {}
+    year_start = ykey + "-01-01"
+    new_sig = [v for v in sig.values() if (v.get("opened") or "")[:10] >= year_start]
+    whales = [w for w in (st.get("whale_discovered") or []) if (w.get("date") or "") >= year_start]
+    vstats = (st.get("vote_year") or {}).get("stats") or {}
+    if not (st.get("year_stats") or {}).get("total") and not new_sig and not whales:
+        return None
+    title = "ИТОГИ ГОДА · " + ykey
+    block = _digest_block(title, "Год", st.get("year_stats"), vstats,
+                          len(new_sig), len(sig), whales, st.get("forecast_stats"), "year", st)
+    months = [a for a in (st.get("digest_archive") or [])
+              if a.get("kind") == "month" and (a.get("key") or "").startswith(ykey) and a.get("total")]
+    if months:
+        best = max(months, key=lambda a: (a["hits"] / a["total"], a["total"]))
+        bm = int(best["key"].split("-")[1])
+        block = block.replace("📊 Общий счёт прогнозов",
+            "🏆 Лучший месяц года: %s %d/%d (%d%%)\n📊 Общий счёт прогнозов"
+            % (RU_MONTHS[bm - 1], best["hits"], best["total"], best["hits"] / best["total"] * 100))
+    return block
+
+
 def morning(st, data):
     """Аудит вчерашнего прогноза + новый прогноз. Блок текста или None."""
     today = datetime.now(timezone.utc).date().isoformat()
@@ -368,6 +504,35 @@ def morning(st, data):
             vw = {"week": week_key, "stats": {}}
             st["vote_week"] = vw
         wstats = vw.setdefault("stats", {})
+        mkey, ykey = wkd.isoformat()[:7], wkd.isoformat()[:4]
+        try:
+            st.setdefault("digest_archive", [])
+            mst = st.get("month_stats")
+            if not isinstance(mst, dict) or mst.get("month") != mkey:
+                if isinstance(mst, dict) and mst.get("month") and mst.get("total"):
+                    _archive_period(st, "month", mst, st.get("vote_month"))
+                st["month_stats"] = {"month": mkey, "total": 0, "hits": 0, "moves": 0.0}
+                st["vote_month"] = {"month": mkey, "stats": {}}
+            mst = st["month_stats"]
+            mst["total"] += 1
+            if hit:
+                mst["hits"] += 1
+            mst["moves"] = round(mst.get("moves", 0.0) + abs(move), 2)
+            yst = st.get("year_stats")
+            if not isinstance(yst, dict) or yst.get("year") != ykey:
+                if isinstance(yst, dict) and yst.get("year") and yst.get("total"):
+                    _archive_period(st, "year", yst, st.get("vote_year"))
+                st["year_stats"] = {"year": ykey, "total": 0, "hits": 0, "moves": 0.0}
+                st["vote_year"] = {"year": ykey, "stats": {}}
+            yst = st["year_stats"]
+            yst["total"] += 1
+            if hit:
+                yst["hits"] += 1
+            yst["moves"] = round(yst.get("moves", 0.0) + abs(move), 2)
+        except Exception as e:
+            log.warning("digest counters: %s", e.__class__.__name__)
+        vmstats = (st.get("vote_month") or {}).get("stats") or {}
+        vystats = (st.get("vote_year") or {}).get("stats") or {}
         for name, raw_vote in (prev.get("votes_list") or []):
             if raw_vote == 0:
                 continue
@@ -380,6 +545,14 @@ def morning(st, data):
             wrec["total"] += 1
             if ok:
                 wrec["hits"] += 1
+            mrec = vmstats.setdefault(name, {"hits": 0, "total": 0})
+            mrec["total"] += 1
+            if ok:
+                mrec["hits"] += 1
+            yrec = vystats.setdefault(name, {"hits": 0, "total": 0})
+            yrec["total"] += 1
+            if ok:
+                yrec["hits"] += 1
         ok_word = "\u2705 подтвердился" if hit else "\u274C ошибся"
         parts.append(
             f"\U0001F9ED Аудит вчерашнего: {DIRECTIONS.get(direction, direction)} → "
