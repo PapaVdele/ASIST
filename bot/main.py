@@ -319,6 +319,20 @@ def run_task(task, st):
             log.error("weekly digest: %s: %s", e.__class__.__name__, e)
         if wd_:
             text += "\n\n" + wd_
+        try:
+            md_ = forecast.monthly_digest(st)
+        except Exception as e:
+            md_ = None
+            log.error("monthly digest: %s: %s", e.__class__.__name__, e)
+        if md_:
+            text += "\n\n" + md_
+        try:
+            yd_ = forecast.yearly_digest(st)
+        except Exception as e:
+            yd_ = None
+            log.error("yearly digest: %s: %s", e.__class__.__name__, e)
+        if yd_:
+            text += "\n\n" + yd_
         extra = signals.track_signals(st, data)
         # v16.2: карточка сигнальной сводки — фото без подписи, при сбое молча
         try:
