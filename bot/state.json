@@ -899,7 +899,7 @@
  "daily_sent": "2026-12-30",
  "final_sent": "2026-12-29",
  "tg_offset": 227452619,
- "last_run": "2026-12-30T09:31:15+00:00",
+ "last_run": "2026-12-30T10:01:30+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -2517,13 +2517,13 @@
    "vol_ratio": 0.034986047508552734,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.0,
+   "max_change": 0.3140273708001727,
    "dd_notified": false
   }
  },
  "signals_log": [],
  "fng_last": 10,
- "auto_done": "2026-12-30-11",
+ "auto_done": "2026-12-30-13",
  "magnets_alerted": [],
  "whale_snap": {
   "0x5078C2fBeA2b2aD61bc840Bc023E35Fce56BeDb6": {
@@ -3502,6 +3502,11 @@
    "ts": "2026-12-30 11:02",
    "task": "news",
    "line": "11:02 news: 🗞 Слово бомжа:"
+  },
+  {
+   "ts": "2026-12-30 13:01",
+   "task": "analysis",
+   "line": "13:01 analysis: 📈 Анализ прошлых сигналов за неделю (только значимые >5%):"
   }
  ],
  "magnets_auto": {
