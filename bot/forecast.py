@@ -11,7 +11,7 @@ winrate — после 20 голосов веса автоматически п�
 import logging
 import os
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from . import binance, config, magnets, momentum
 
@@ -271,6 +271,65 @@ def _conf_word(total):
     return "низкая (порог не пройден)"
 
 
+
+def weekly_digest(st, now=None):
+    """Воскресная редакторская колонка: итоги недели по прогнозам, голосам,
+    сигналам и китам. None — если не воскресенье или данных нет (спит = молчит)."""
+    dt = now or datetime.now(timezone.utc)
+    if dt.weekday() != 6:  # воскресенье
+        return None
+    today = dt.date()
+    wk = today.isocalendar()
+    week_key = "%d-W%02d" % (wk[0], wk[1])
+    cutoff = (today - timedelta(days=7)).isoformat()
+    recent = [r for r in (st.get("forecast_recent") or []) if (r.get("date") or "") >= cutoff]
+    sig = st.get("open_signals") or {}
+    new_sig = [v for v in sig.values() if (v.get("opened") or "")[:10] >= cutoff]
+    whales = [w for w in (st.get("whale_discovered") or []) if (w.get("date") or "") >= cutoff]
+    wvw = st.get("vote_week") if isinstance(st.get("vote_week"), dict) else {}
+    if wvw.get("week") != week_key and not recent and not new_sig and not whales:
+        return None
+    lines = ["🧾 ИТОГИ НЕДЕЛИ"]
+    if recent:
+        hits = sum(1 for r in recent if r.get("hit"))
+        avg = sum(abs(r.get("move") or 0) for r in recent) / len(recent)
+        wr = hits / len(recent)
+        if wr >= 0.6:
+            verdict = "Прогнозы удались — рынок качнуло, но мы удержались."
+        elif wr >= 0.4:
+            verdict = "Ровно пополам — рынок то в плюс, то в минус по волнам."
+        else:
+            verdict = "Рынок нас качал — зато счёт копится и ни дня не соврал."
+        lines += ["", verdict, ""]
+        lines.append("🎯 Прогнозы (аудиты за 7 дней): %d/%d в плюс (%d%%) · средний ход ±%.1f%%"
+                     % (hits, len(recent), wr * 100, avg))
+    wstats = (wvw.get("stats") or {})
+    if wstats:
+        def mark(h, t):
+            wr2 = h / t if t else 0.0
+            return "🟢" if wr2 >= 0.6 else ("🔴" if wr2 < 0.45 else "⚪")
+        scored = [(n, r.get("hits", 0), r.get("total", 0))
+                  for n, r in wstats.items() if r.get("total")]
+        if scored:
+            scored.sort(key=lambda x: -(x[1] / x[2] if x[2] else 0.0))
+            lines.append("🧭 Голоса недели: " + " · ".join(
+                "%s %s %d/%d" % (mark(h, t), n, h, t) for n, h, t in scored[:4]))
+            worst = min(scored, key=lambda x: (x[1] / x[2] if x[2] else 1.0, -x[2]))
+            if worst[2] >= 2:
+                lines.append("📉 Худший за неделю: %s %d/%d" % (worst[0], worst[1], worst[2]))
+    lines.append("🚨 Сигналы: %d открытых, %d добавлены за неделю" % (len(sig), len(new_sig)))
+    if whales:
+        top = max(whales, key=lambda w: w.get("eq") or 0)
+        side = "шорт" if (top.get("pos") or {}).get("side") == "short" else "лонг"
+        lines.append("🐋 Киты: %d новых кошелька за неделю (топ: %s %s ~%.1fM$)"
+                     % (len(whales), top.get("coin", "?"), side, (top.get("eq") or 0) / 1e6))
+    stats = st.get("forecast_stats") or {}
+    if stats.get("total"):
+        lines.append("📊 Общий счёт прогнозов: %d/%d (%d%%)"
+                     % (stats["hits"], stats["total"], stats["hits"] / stats["total"] * 100))
+    lines.append("Фон, не команда на вход.")
+    return "\n".join(lines)
+
 def morning(st, data):
     """Аудит вчерашнего прогноза + новый прогноз. Блок текста или None."""
     today = datetime.now(timezone.utc).date().isoformat()
@@ -301,6 +360,13 @@ def morning(st, data):
         if len(recent) > 90:
             st["forecast_recent"] = recent[-90:]
         vstats = st.setdefault("vote_stats", {})
+        wkd = datetime.now(timezone.utc).date()
+        week_key = "%d-W%02d" % (wkd.isocalendar()[0], wkd.isocalendar()[1])
+        vw = st.get("vote_week")
+        if not isinstance(vw, dict) or vw.get("week") != week_key:
+            vw = {"week": week_key, "stats": {}}
+            st["vote_week"] = vw
+        wstats = vw.setdefault("stats", {})
         for name, raw_vote in (prev.get("votes_list") or []):
             if raw_vote == 0:
                 continue
@@ -309,6 +375,10 @@ def morning(st, data):
             ok = (raw_vote > 0 and move >= FLAT_PCT) or (raw_vote < 0 and move <= -FLAT_PCT)
             if ok:
                 rec["hits"] += 1
+            wrec = wstats.setdefault(name, {"hits": 0, "total": 0})
+            wrec["total"] += 1
+            if ok:
+                wrec["hits"] += 1
         ok_word = "\u2705 подтвердился" if hit else "\u274C ошибся"
         parts.append(
             f"\U0001F9ED Аудит вчерашнего: {DIRECTIONS.get(direction, direction)} → "
