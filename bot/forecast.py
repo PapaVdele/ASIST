@@ -320,9 +320,10 @@ def weekly_digest(st, now=None):
     lines.append("🚨 Сигналы: %d открытых, %d добавлены за неделю" % (len(sig), len(new_sig)))
     if whales:
         top = max(whales, key=lambda w: w.get("eq") or 0)
-        side = "шорт" if (top.get("pos") or {}).get("side") == "short" else "лонг"
+        pos = top.get("pos") or {}
+        side = "шорт" if pos.get("side") == "short" else "лонг"
         lines.append("🐋 Киты: %d новых кошелька за неделю (топ: %s %s ~%.1fM$)"
-                     % (len(whales), top.get("coin", "?"), side, (top.get("eq") or 0) / 1e6))
+                     % (len(whales), pos.get("coin", "?"), side, (top.get("eq") or 0) / 1e6))
     stats = st.get("forecast_stats") or {}
     if stats.get("total"):
         lines.append("📊 Общий счёт прогнозов: %d/%d (%d%%)"
