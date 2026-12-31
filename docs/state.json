@@ -929,7 +929,7 @@
  "daily_sent": "2026-12-31",
  "final_sent": "2026-12-30",
  "tg_offset": 227452619,
- "last_run": "2026-12-31T09:31:19+00:00",
+ "last_run": "2026-12-31T10:01:25+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -1832,7 +1832,7 @@
    "notified": [
     10
    ],
-   "max_change": 10.65544424056824,
+   "max_change": 11.139099691202134,
    "dd_notified": false
   },
   "celestia": {
@@ -1846,7 +1846,7 @@
    "notified": [
     10
    ],
-   "max_change": 11.607272855623844,
+   "max_change": 11.815522543469928,
    "dd_notified": false
   },
   "curve-dao-token": {
@@ -2662,13 +2662,13 @@
    "vol_ratio": 0.05733848598821882,
    "observe_days": 12,
    "notified": [],
-   "max_change": 1.6129032258064528,
+   "max_change": 2.4193548387096793,
    "dd_notified": false
   }
  },
  "signals_log": [],
  "fng_last": 19,
- "auto_done": "2026-12-31-11",
+ "auto_done": "2026-12-31-13",
  "magnets_alerted": [],
  "whale_snap": {
   "0x5078C2fBeA2b2aD61bc840Bc023E35Fce56BeDb6": {
@@ -3692,6 +3692,11 @@
    "ts": "2026-12-31 09:01",
    "task": "alerts",
    "line": "09:01 alerts: 🐋 Киты проснулись:"
+  },
+  {
+   "ts": "2026-12-31 13:01",
+   "task": "analysis",
+   "line": "13:01 analysis: 📈 Анализ прошлых сигналов за неделю (только значимые >5%):"
   }
  ],
  "magnets_auto": {
