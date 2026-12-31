@@ -941,7 +941,7 @@
  "daily_sent": "2026-12-31",
  "final_sent": "2026-12-31",
  "tg_offset": 227452619,
- "last_run": "2026-12-31T17:01:32+00:00",
+ "last_run": "2026-12-31T17:31:12+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
