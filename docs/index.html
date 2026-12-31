@@ -169,6 +169,37 @@ function renderArchive(st, month){
       if (sel) sel.onchange = function(){ renderArchive(st, sel.value); };
     });
 }
+function renderMonthsHTML(st2){
+  var RU_SHORT = ["янв","фев","мар","апр","май","июн","июл","авг","сен","окт","ноя","дек"];
+  var items = [];
+  var arch = (st2.digest_archive || []).slice(-8).reverse();
+  arch.forEach(function(a){
+    var wr = a.total ? Math.round(a.hits / a.total * 100) : 0;
+    var cls = wr >= 60 ? "pos" : (wr < 45 ? "neg" : "neu");
+    if (a.kind === "month"){
+      var p = (a.key || "").split("-");
+      var mi = parseInt(p[1], 10);
+      if (mi >= 1 && mi <= 12) items.push({label: RU_SHORT[mi-1] + " " + p[0], v: a.hits + "/" + a.total + " · " + wr + "%", cls: cls});
+    } else {
+      items.push({label: a.key + " (год)", v: a.hits + "/" + a.total + " · " + wr + "%", cls: cls});
+    }
+  });
+  var yst = st2.year_stats;
+  if (yst && yst.total){
+    var wy = Math.round(yst.hits / yst.total * 100);
+    items.unshift({label: yst.year + " · идёт", v: yst.hits + "/" + yst.total + " · " + wy + "%", cls: wy >= 60 ? "pos" : (wy < 45 ? "neg" : "neu")});
+  }
+  var mst = st2.month_stats;
+  if (mst && mst.total){
+    var wm = Math.round(mst.hits / mst.total * 100);
+    items.unshift({label: "текущий месяц · идёт", v: mst.hits + "/" + mst.total + " · " + wm + "%", cls: wm >= 60 ? "pos" : (wm < 45 ? "neg" : "neu")});
+  }
+  if (!items.length) return '<span class="muted" style="font-size:11.5px">Итоги появятся в конце первого полного месяца — счёт уже ведётся.</span>';
+  return items.map(function(it){
+    return '<div class="row"><span class="k">'+esc(it.label)+'</span><span class="v '+it.cls+'">'+esc(it.v)+'</span></div>';
+  }).join("");
+}
+
 function loadArchive(st2){
   var now = new Date();
   ARCH_MONTHS = [];
@@ -303,7 +334,8 @@ app.innerHTML = stat + h + h2;
                 var rl = st.report_log || [];
                 if (rl.length) h2 += card("Журнал сегодня", false, rl.length+" постов", tagl('Пост за постом — день под отчётом.')+'<div class="mono muted" style="font-size:11.5px;line-height:1.7;white-space:pre-wrap">'+esc(rl.map(function(x){return x.line;}).join("\n"))+'</div>');
               } catch(e){}
-              h2 += card("Архив отчётов", false, "по месяцам", tagl('Было дело — осталось цело.')+'<div id="arch"><span class="muted" style="font-size:11.5px">открой карточку — подтянем архив</span></div>', "archdetails");
+              h2 += card("Итоги по месяцам", false, "копим годами", tagl('Месяцы шагают — итоги не тают.')+renderMonthsHTML(st2));
+h2 += card("Архив отчётов", false, "по месяцам", tagl('Было дело — осталось цело.')+'<div id="arch"><span class="muted" style="font-size:11.5px">открой карточку — подтянем архив</span></div>', "archdetails");
               finish(st, h2 + sigHtml);
             });
         } else { finish(st, h2); }
