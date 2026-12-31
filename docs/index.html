@@ -84,13 +84,14 @@ var DIR = {LONG: ["🟢 ЛОНГ", "b-long"], SHORT: ["🔴 ШОРТ", "b-short"
 var BTC_DAYS = 30;
 var CUR_ST = null;
 var ARCH_MONTHS = [];
+var OPEN_KEEP = {};
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g, function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];});}
 function usd(n){n = Math.round(n*100)/100; return (Math.abs(n)>=1000? Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g," ") : String(n)) + "$";}
 function btc(n){return n.toLocaleString("ru-RU", {maximumFractionDigits: n<1?4:0});}
 function pct(n){return (n>=0?"+":"") + (Math.round(n*10)/10).toFixed(1) + "%";}
 function el(html){return html;}
 var app = document.getElementById("app");
-function card(title, open, hint, inner, id){return '<details'+(id?' id="'+id+'"':'')+(open?' open':'')+'><summary><span>'+esc(title)+'</span>'+(hint?'<span class="hint">'+hint+'</span>':'')+'<span class="chev">›</span></summary><div class="body">'+inner+'</div></details>';}
+function card(title, open, hint, inner, id){return '<details'+(id?' id="'+id+'"':'')+((open||OPEN_KEEP[title])?' open':'')+'><summary><span>'+esc(title)+'</span>'+(hint?'<span class="hint">'+hint+'</span>':'')+'<span class="chev">›</span></summary><div class="body">'+inner+'</div></details>';}
 function row(k, v, cls){return '<div class="row"><span class="k">'+esc(k)+'</span><span class="v '+(cls||"")+'">'+v+'</span></div>';}
 function tagl(t){return '<div class="tagl">'+esc(t)+'</div>';}
 function tape(frec){
@@ -245,7 +246,15 @@ function load(){
           if (st2.fng_last != null) stat += row("Fear & Greed", esc(st2.fng_last)+" / 100", st2.fng_last<=25?"neg":(st2.fng_last>=75?"pos":"neu"));
           if (st2.gold_active_day === today) stat += row("золотая зона", "🟡 активна сегодня", "neu");
           stat += '</div>';
-          app.innerHTML = stat + h + h2;
+            try {
+    var keep = {};
+    Array.prototype.forEach.call(document.querySelectorAll("details"), function(d){
+      var s = d.querySelector("summary span");
+      if (s) keep[s.textContent] = d.hasAttribute("open");
+    });
+    OPEN_KEEP = keep;
+  } catch(e){}
+app.innerHTML = stat + h + h2;
         } catch(e){ app.innerHTML = h + h2; }
         document.getElementById("upd").textContent = "обновлено " + new Date().toLocaleTimeString("ru-RU");
         drawBtc();
