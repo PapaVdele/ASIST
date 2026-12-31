@@ -929,7 +929,7 @@
  "daily_sent": "2026-12-31",
  "final_sent": "2026-12-30",
  "tg_offset": 227452619,
- "last_run": "2026-12-31T07:01:45+00:00",
+ "last_run": "2026-12-31T07:31:26+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -2600,7 +2600,7 @@
    "vol_ratio": 0.036939514885653904,
    "observe_days": 8,
    "notified": [],
-   "max_change": 0.0,
+   "max_change": 0.050552582752970365,
    "dd_notified": false
   },
   "vechain": {
