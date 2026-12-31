@@ -64,7 +64,7 @@ body.fest .rh{color:#e3b341}
 <body>
 <div style="display:flex;justify-content:space-between;align-items:center;position:relative">
   <div class="fw" aria-hidden="true"><i style="left:8%;background:#e3b341;animation-delay:.2s"></i><i style="left:18%;background:#3fb950;animation-delay:1.1s"></i><i style="left:29%;background:#f85149;animation-delay:.6s"></i><i style="left:41%;background:#ffd700;animation-delay:1.7s"></i><i style="left:54%;background:#3fb950;animation-delay:.9s"></i><i style="left:66%;background:#ffd700;animation-delay:1.4s"></i><i style="left:78%;background:#e3b341;animation-delay:.4s"></i><i style="left:89%;background:#f85149;animation-delay:2.0s"></i></div>
-  <div><h1>🎲 КРИПТОБОМЖАТНИК</h1><div class="sub">Асист · PapaVdele/ASIST · v19.9.4 · <span id="upd">—</span></div>
+  <div><h1>🎲 КРИПТОБОМЖАТНИК</h1><div class="sub">Асист · PapaVdele/ASIST · v19.10.0 · <span id="upd">—</span></div>
   <div class="sub rh">Курс поматросил — статистику не бросил.</div></div>
   <button class="btn" type="button" onclick="window.__reload &amp;&amp; window.__reload()" id="refresh">↻</button>
 </div>
@@ -370,12 +370,17 @@ app.innerHTML = stat + h + h2;
               enriched.sort(function(a2,b2){return (b2.__c||-999)-(a2.__c||-999);});
               var movers = enriched.slice(0,4);
               var hint = movers.map(function(s3){return esc(s3.symbol)+" "+(s3.__c!=null? pct(s3.__c):"");}).join(" · ");
-              var srows = enriched.map(function(s3){
+              var sall = enriched.map(function(s3){
                 var chg = (s3.__p && s3.entry_price) ? (s3.__p/s3.entry_price-1)*100 : null;
-                return "<tr><td>"+esc(s3.symbol||s3.__id)+"<br><span class='muted' style='font-size:11px'>с "+esc((s3.opened||"").slice(5,10))+" · вход "+esc(usd(s3.entry_price||0))+(s3.__c!=null?" · 24ч "+pct(s3.__c):"")+"</span></td>"
+                var __row = "<tr><td>"+esc(s3.symbol||s3.__id)+"<br><span class='muted' style='font-size:11px'>с "+esc((s3.opened||"").slice(5,10))+" · вход "+esc(usd(s3.entry_price||0))+(s3.__c!=null?" · 24ч "+pct(s3.__c):"")+"</span></td>"
                   + "<td class='num'>"+(s3.__p?esc(usd(s3.__p)):"—")+(chg!=null?"<br><span class='"+(chg>=0?"pos":"neg")+"' style='font-size:11.5px'>"+pct(chg)+" от входа</span>":"")+"</td></tr>";
-              }).join("");
-              return card("Открытые сигналы", false, ks.length+" шт. · "+hint, tagl('Сигналы на приколе — рынок в дозоре.')+'<table><tr><th>Монета</th><th style="text-align:right">Сейчас</th></tr>'+srows+'</table>');
+                return {row: __row, key: (chg!=null?Math.abs(chg):0)};
+              });
+              sall.sort(function(a2,b2){return b2.key-a2.key;});
+              var srows = "";
+              for (var si = 0; si < sall.length && si < 10; si++) srows += sall[si].row;
+              if (sall.length > 10) srows += '<tr><td class="muted" style="font-size:11.5px">и ещё '+(sall.length-10)+' копят силу — полный список: /сигналы</td><td></td></tr>';
+              return card("Открытые сигналы", false, sall.length+" шт. · "+hint, tagl('Сигналы на приколе — рынок в дозоре.')+'<table><tr><th>Монета</th><th style="text-align:right">Сейчас</th></tr>'+srows+'</table>');
             })
             .then(function(sigHtml){
               try {
