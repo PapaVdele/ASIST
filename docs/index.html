@@ -64,7 +64,7 @@ body.fest .rh{color:#e3b341}
 <body>
 <div style="display:flex;justify-content:space-between;align-items:center;position:relative">
   <div class="fw" aria-hidden="true"><i style="left:8%;background:#e3b341;animation-delay:.2s"></i><i style="left:18%;background:#3fb950;animation-delay:1.1s"></i><i style="left:29%;background:#f85149;animation-delay:.6s"></i><i style="left:41%;background:#ffd700;animation-delay:1.7s"></i><i style="left:54%;background:#3fb950;animation-delay:.9s"></i><i style="left:66%;background:#ffd700;animation-delay:1.4s"></i><i style="left:78%;background:#e3b341;animation-delay:.4s"></i><i style="left:89%;background:#f85149;animation-delay:2.0s"></i></div>
-  <div><h1>🎲 КРИПТОБОМЖАТНИК</h1><div class="sub">Асист · PapaVdele/ASIST · v19.9.2 · <span id="upd">—</span></div>
+  <div><h1>🎲 КРИПТОБОМЖАТНИК</h1><div class="sub">Асист · PapaVdele/ASIST · v19.9.3 · <span id="upd">—</span></div>
   <div class="sub rh">Курс поматросил — статистику не бросил.</div></div>
   <button class="btn" type="button" onclick="window.__reload &amp;&amp; window.__reload()" id="refresh">↻</button>
 </div>
@@ -267,6 +267,15 @@ function fetchJSON(url, ms){
   }
   return fetch(url, opts).then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); });
 }
+function fetchTEXT(url, ms){
+  var opts = {};
+  if (window.AbortController){
+    var ctrl = new AbortController();
+    opts.signal = ctrl.signal;
+    setTimeout(function(){ ctrl.abort(); }, ms || 15000);
+  }
+  return fetch(url, opts).then(function(r){ if (!r.ok) throw new Error(r.status); return r.text(); });
+}
 function b64text(j){
   var bin = atob((j.content || "").replace(/\n/g, ""));
   if (window.TextDecoder) return new TextDecoder("utf-8").decode(Uint8Array.from(bin, function(c){ return c.charCodeAt(0); }));
@@ -281,7 +290,7 @@ function fetchState(){
 }
 function fetchReport(m){
   var bust = "?t=" + Date.now();
-  return fetch("reports/" + m + ".md" + bust).then(function(r){ if (!r.ok) throw new Error(r.status); return r.text(); })
+  return fetchTEXT("reports/" + m + ".md" + bust, 15000)
     .catch(function(){ return fetchJSON("https://api.github.com/repos/PapaVdele/ASIST/contents/bot/reports/" + m + ".md" + bust).then(b64text); })
     .catch(function(){ return fetchJSON("https://raw.githubusercontent.com/PapaVdele/ASIST/main/bot/reports/" + m + ".md" + bust).then(function(r2){ return r2.text(); }); });
 }
@@ -354,8 +363,7 @@ app.innerHTML = stat + h + h2;
       try {
         var osig = st.open_signals || {}, ks = Object.keys(osig);
         if (ks.length){
-          fetch("https://api.coingecko.com/api/v3/simple/price?ids="+ks.join(",")+"&vs_currencies=usd&include_24hr_change=true")
-            .then(function(r){return r.json();}).catch(function(){return {};})
+          fetchJSON("https://api.coingecko.com/api/v3/simple/price?ids="+ks.join(",")+"&vs_currencies=usd&include_24hr_change=true&t="+Date.now(), 10000).catch(function(){return {};})
             .then(function(pr){
               var enriched = ks.map(function(kk){var s3 = osig[kk]||{}; s3.__id = kk; s3.__p = pr && pr[kk] && pr[kk].usd; s3.__c = pr && pr[kk] && pr[kk].usd_24h_change; return s3;});
               enriched.sort(function(a2,b2){return (b2.__c||-999)-(a2.__c||-999);});
