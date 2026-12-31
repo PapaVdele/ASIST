@@ -37,7 +37,7 @@ th{color:#8b949e;font-size:11px;text-align:left;padding:3px 4px;font-weight:600;
 td{padding:5px 4px;border-top:1px solid #21262d;vertical-align:top}
 td.num{text-align:right;font-family:ui-monospace,Consolas,monospace;white-space:nowrap}
 .chips{display:flex;flex-wrap:wrap;gap:4px}
-.btn{background:#1f6feb;color:#fff;border:0;border-radius:9px;padding:8px 18px;font-size:13.5px;font-weight:600}
+.btn{background:#1f6feb;color:#fff;border:0;border-radius:9px;padding:8px 18px;font-size:13.5px;font-weight:600;cursor:pointer}
 .spin{display:inline-block;width:12px;height:12px;border:2px solid #8b949e;border-top-color:#e3b341;border-radius:50%;animation:sp 1s linear infinite;vertical-align:-2px;margin-right:6px}
 @keyframes sp{to{transform:rotate(360deg)}}
 .err{color:#f85149;font-size:12px}
@@ -58,18 +58,20 @@ body.fest .fw{display:block}
 @keyframes fwup{0%{opacity:0;transform:translateY(0) scale(1)}12%{opacity:1}72%{opacity:.8}100%{opacity:0;transform:translateY(-62px) scale(.35)}}
 body.fest h1{color:#e3b341;text-shadow:0 0 12px rgba(227,179,65,.45)}
 body.fest .rh{color:#e3b341}
+.btn:active{transform:scale(.96)}
 </style>
 </head>
 <body>
 <div style="display:flex;justify-content:space-between;align-items:center;position:relative">
   <div class="fw" aria-hidden="true"><i style="left:8%;background:#e3b341;animation-delay:.2s"></i><i style="left:18%;background:#3fb950;animation-delay:1.1s"></i><i style="left:29%;background:#f85149;animation-delay:.6s"></i><i style="left:41%;background:#ffd700;animation-delay:1.7s"></i><i style="left:54%;background:#3fb950;animation-delay:.9s"></i><i style="left:66%;background:#ffd700;animation-delay:1.4s"></i><i style="left:78%;background:#e3b341;animation-delay:.4s"></i><i style="left:89%;background:#f85149;animation-delay:2.0s"></i></div>
-  <div><h1>🎲 КРИПТОБОМЖАТНИК</h1><div class="sub">Асист · PapaVdele/ASIST · <span id="upd">—</span></div>
+  <div><h1>🎲 КРИПТОБОМЖАТНИК</h1><div class="sub">Асист · PapaVdele/ASIST · v19.9.2 · <span id="upd">—</span></div>
   <div class="sub rh">Курс поматросил — статистику не бросил.</div></div>
-  <button class="btn" id="refresh">↻</button>
+  <button class="btn" type="button" onclick="window.__reload &amp;&amp; window.__reload()" id="refresh">↻</button>
 </div>
 <div id="app"></div>
 <div class="notice">Фон и статистика, не команда на вход · state.json + CoinGecko · автообновление 5 мин</div>
 <script>
+window.__reload = load;
 var NAMES = {
  "34xp4vRoCGJym3xR7yCVPFHoCNxv4Twseo": "Binance Cold 1 (пуст после миграции)",
  "bc1qnpzv8j5q0m05s8axksa8z56mgr8h4crgpqz5mc": "Binance Cold 2",
@@ -392,7 +394,6 @@ h2 += card("Архив отчётов", false, "по месяцам", tagl('Бы
       app.innerHTML = '<div class="card"><div class="err">Не смог прочитать state.json. Жми ↻ — если повторится, разберёмся.</div></div>';
     });
 }
-document.getElementById("refresh").onclick = load;
 if (window.Telegram && Telegram.WebApp){ Telegram.WebApp.ready(); Telegram.WebApp.expand(); }
 load();
 setInterval(load, 5*60*1000);
