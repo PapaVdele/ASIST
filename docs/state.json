@@ -657,9 +657,13 @@
     {
      "t": "2026-12-31T06:01:50+00:00",
      "price": 2.62
+    },
+    {
+     "t": "2026-12-31T12:01:37+00:00",
+     "price": 2.66
     }
    ],
-   "last_volume": 756587434
+   "last_volume": 660950276
   },
   "sui": {
    "history": [
@@ -686,9 +690,13 @@
     {
      "t": "2026-12-30T12:01:37+00:00",
      "price": 0.559508
+    },
+    {
+     "t": "2026-12-31T12:01:37+00:00",
+     "price": 0.567754
     }
    ],
-   "last_volume": 176496797
+   "last_volume": 296950735
   },
   "solana": {
    "history": [
@@ -751,9 +759,13 @@
     {
      "t": "2026-12-31T06:01:50+00:00",
      "price": 61.26
+    },
+    {
+     "t": "2026-12-31T12:01:37+00:00",
+     "price": 61.35
     }
    ],
-   "last_volume": 2363891844
+   "last_volume": 2485940706
   }
  },
  "checked_txs": {
@@ -929,7 +941,7 @@
  "daily_sent": "2026-12-31",
  "final_sent": "2026-12-30",
  "tg_offset": 227452619,
- "last_run": "2026-12-31T11:31:34+00:00",
+ "last_run": "2026-12-31T12:01:44+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -1375,11 +1387,11 @@
    "name": "Gnosis",
    "symbol": "GNO",
    "first_seen": "2026-12-31T06:01:48+00:00",
-   "last_seen": "2026-12-31T09:31:18+00:00",
+   "last_seen": "2026-12-31T12:01:37+00:00",
    "first_price": 69.27,
-   "last_price": 69.25,
+   "last_price": 70.01,
    "first_vol": 5487976,
-   "last_vol": 6136026,
+   "last_vol": 6118370,
    "vol_ratio_max": 0.03356858818009502
   },
   "eigenlayer": {
@@ -1429,13 +1441,13 @@
   "tezos": {
    "name": "Tezos",
    "symbol": "XTZ",
-   "first_seen": "2026-12-22T06:01:22+00:00",
-   "last_seen": "2026-12-22T06:01:22+00:00",
-   "first_price": 0.18037,
-   "last_price": 0.18037,
-   "first_vol": 9485123,
-   "last_vol": 9485123,
-   "vol_ratio_max": 0.04757476044675777
+   "first_seen": "2026-12-31T12:01:37+00:00",
+   "last_seen": "2026-12-31T12:01:37+00:00",
+   "first_price": 0.194503,
+   "last_price": 0.194503,
+   "first_vol": 6632488,
+   "last_vol": 6632488,
+   "vol_ratio_max": 0.03084954258987646
   },
   "terra-luna": {
    "name": "Terra Luna Classic",
@@ -1551,12 +1563,12 @@
    "name": "Bitway",
    "symbol": "BTW",
    "first_seen": "2026-12-31T06:01:48+00:00",
-   "last_seen": "2026-12-31T06:01:48+00:00",
+   "last_seen": "2026-12-31T12:01:37+00:00",
    "first_price": 0.37156,
-   "last_price": 0.37156,
+   "last_price": 0.262417,
    "first_vol": 16016164,
-   "last_vol": 16016164,
-   "vol_ratio_max": 0.059829887023681874
+   "last_vol": 12586076,
+   "vol_ratio_max": 0.06674140393168765
   },
   "kaia": {
    "name": "Kaia",
@@ -1584,23 +1596,23 @@
    "name": "Hedera",
    "symbol": "HBAR",
    "first_seen": "2026-12-31T06:01:48+00:00",
-   "last_seen": "2026-12-31T09:31:18+00:00",
+   "last_seen": "2026-12-31T12:01:37+00:00",
    "first_price": 0.04595213,
-   "last_price": 0.04521073,
+   "last_price": 0.04512708,
    "first_vol": 62269221,
-   "last_vol": 61398503,
-   "vol_ratio_max": 0.030622445797262372
+   "last_vol": 62230375,
+   "vol_ratio_max": 0.031094878020347962
   },
   "shiba-inu": {
    "name": "Shiba Inu",
    "symbol": "SHIB",
    "first_seen": "2026-12-31T06:01:48+00:00",
-   "last_seen": "2026-12-31T09:31:18+00:00",
+   "last_seen": "2026-12-31T12:01:37+00:00",
    "first_price": 3.08e-06,
    "last_price": 3.04e-06,
    "first_vol": 57142716,
-   "last_vol": 60229820,
-   "vol_ratio_max": 0.0336317759490156
+   "last_vol": 64641232,
+   "vol_ratio_max": 0.03614279706251303
   },
   "stellar": {
    "name": "Stellar",
@@ -1617,12 +1629,12 @@
    "name": "Theta Network",
    "symbol": "THETA",
    "first_seen": "2026-12-31T09:31:18+00:00",
-   "last_seen": "2026-12-31T09:31:18+00:00",
+   "last_seen": "2026-12-31T12:01:37+00:00",
    "first_price": 0.097599,
-   "last_price": 0.097599,
+   "last_price": 0.099087,
    "first_vol": 3183951,
-   "last_vol": 3183951,
-   "vol_ratio_max": 0.032622717172560343
+   "last_vol": 7400571,
+   "vol_ratio_max": 0.07468796062011737
   }
  },
  "open_signals": {
@@ -1832,7 +1844,7 @@
    "notified": [
     10
    ],
-   "max_change": 11.139099691202134,
+   "max_change": 12.238752533357196,
    "dd_notified": false
   },
   "celestia": {
@@ -1846,7 +1858,7 @@
    "notified": [
     10
    ],
-   "max_change": 11.815522543469928,
+   "max_change": 12.963984275383735,
    "dd_notified": false
   },
   "curve-dao-token": {
@@ -2101,7 +2113,7 @@
    "notified": [
     10
    ],
-   "max_change": 17.2566371681416,
+   "max_change": 17.699115044247804,
    "dd_notified": false
   },
   "avalanche-2": {
@@ -2602,7 +2614,7 @@
    "vol_ratio": 0.034986047508552734,
    "observe_days": 2,
    "notified": [],
-   "max_change": 9.320193568721539,
+   "max_change": 9.885421806369765,
    "dd_notified": false
   },
   "chainlink": {
@@ -2662,13 +2674,13 @@
    "vol_ratio": 0.05733848598821882,
    "observe_days": 12,
    "notified": [],
-   "max_change": 2.4193548387096793,
+   "max_change": 3.2258064516129057,
    "dd_notified": false
   }
  },
  "signals_log": [],
  "fng_last": 19,
- "auto_done": "2026-12-31-14",
+ "auto_done": "2026-12-31-15",
  "magnets_alerted": [],
  "whale_snap": {
   "0x5078C2fBeA2b2aD61bc840Bc023E35Fce56BeDb6": {
@@ -2680,14 +2692,14 @@
    "__ts": "2026-12-31"
   },
   "0x0ddf9bae2af4b874b96d287a5ad42eb47138a902": {
-   "__eq": 6327321.187812,
+   "__eq": 6436652.790936,
    "__ts": "2026-12-31",
    "BTC-short": {
     "coin": "BTC",
     "side": "short",
-    "value": 12853500.0,
+    "value": 12745125.0,
     "entry": 50939.0,
-    "liq": "81911.145367439"
+    "liq": "81914.9245402746"
    }
   }
  },
@@ -3705,6 +3717,11 @@
    "ts": "2026-12-31 13:01",
    "task": "analysis",
    "line": "13:01 analysis: 📈 Анализ прошлых сигналов за неделю (только значимые >5%):"
+  },
+  {
+   "ts": "2026-12-31 15:01",
+   "task": "alerts",
+   "line": "15:01 alerts: 🚨 Свежие аккумуляторы с аномальным объёмом — киты в деле! 🚨"
   }
  ],
  "magnets_auto": {
