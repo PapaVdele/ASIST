@@ -77,6 +77,14 @@ def scan_candidates(st, data):
     now = _now()
     cands = st.setdefault("signals_candidates", {})
     opens = st.setdefault("open_signals", {})
+    cooldown = st.setdefault("signals_cooldown", {})
+    stale = []
+    for ck, cv in cooldown.items():
+        cd_dt = _parse(cv) if cv else None
+        if not cd_dt or (now - cd_dt).days >= config.SIGNAL_COOLDOWN_DAYS * 2:
+            stale.append(ck)
+    for ck in stale:
+        cooldown.pop(ck, None)
     new_signals = []
 
     chart_ids = []
@@ -84,6 +92,12 @@ def scan_candidates(st, data):
         cid = coin["id"]
         if cid in opens:
             continue
+        # Кулдаун: свежезакрытая монета не переоткрывается автоматически.
+        cd_iso = cooldown.get(cid)
+        if cd_iso:
+            cd_dt = _parse(cd_iso)
+            if cd_dt and (now - cd_dt).days < config.SIGNAL_COOLDOWN_DAYS:
+                continue
         price = coin.get("current_price") or 0
         vol = coin.get("total_volume") or 0
         cap = coin.get("market_cap") or 0
@@ -134,6 +148,10 @@ def scan_candidates(st, data):
             continue
 
         if days >= config.SIGNAL_MIN_DAYS:
+            # Лимит открытых: без жизненного цикла сигналы копились в свалку.
+            if len(opens) >= config.SIGNAL_MAX_OPEN:
+                log.info("Сигнал %s отложен: открыто %d (лимит %d)", cid, len(opens), config.SIGNAL_MAX_OPEN)
+                continue
             sig = {
                 "name": entry["name"],
                 "symbol": entry["symbol"],
@@ -219,6 +237,7 @@ def track_signals(st, data=None):
 
     now = _now()
     lines = []
+    close_out = []
     for cid in list(opens):
         s = opens[cid]
         if not isinstance(s, dict):
@@ -232,17 +251,25 @@ def track_signals(st, data=None):
         days = (now - opened_dt).days if opened_dt else 0
 
         if days >= config.SIGNAL_MAX_AGE_DAYS:
-            _close(st, cid, change, "авто-закрытие по сроку")
-            lines.append(f"🗃 {s.get('name', cid)}: сигнал закрыт по сроку ({config.SIGNAL_MAX_AGE_DAYS} дн.), итог {change:+.1f}%.")
+            rec = _close(st, cid, change, "авто-закрытие по сроку")
+            close_out.append((rec, f"🗃 {s.get('name', cid)}: сигнал закрыт по сроку ({config.SIGNAL_MAX_AGE_DAYS} дн.), итог {change:+.1f}%."))
             continue
         # Таймстоп: за N дней сигнал не дал первого подтверждения (+10%) —
         # закрываем автоматически и фиксируем исход в signals_log (0 = выключено).
         if config.SIGNAL_TIMESTOP_DAYS and days >= config.SIGNAL_TIMESTOP_DAYS and s.get("max_change", 0.0) < 10.0:
-            _close(st, cid, change, f"таймстоп: {config.SIGNAL_TIMESTOP_DAYS} дн. без +10%")
-            lines.append(
-                f"⌛ {s.get('name', cid)}: закрыт по таймстопу — {config.SIGNAL_TIMESTOP_DAYS} дн. "
-                f"без подтверждения (+10%), итог {change:+.1f}%."
-            )
+            rec = _close(st, cid, change, f"таймстоп: {config.SIGNAL_TIMESTOP_DAYS} дн. без +10%")
+            close_out.append((rec, f"⌛ {s.get('name', cid)}: закрыт по таймстопу — {config.SIGNAL_TIMESTOP_DAYS} дн. без подтверждения (+10%), итог {change:+.1f}%."))
+            continue
+        # Стоп-лосс: идея не отыграла — не тащим труп в портфеле.
+        if change <= config.SIGNAL_STOPLOSS_PCT:
+            rec = _close(st, cid, change, f"стоп {config.SIGNAL_STOPLOSS_PCT:.0f}%")
+            close_out.append((rec, f"🛑 {s.get('name', cid)} ({s.get('symbol', '?')}): стоп-лосс на {change:+.1f}% — закрыт."))
+            continue
+        # Фиксация профита: пик взят и отдача от пика велика — закрываем в плюс.
+        mx_tp = s.get("max_change", 0.0)
+        if mx_tp >= config.SIGNAL_TP_PEAK and change <= mx_tp - config.SIGNAL_TP_GIVEBACK:
+            rec = _close(st, cid, change, f"фиксация: пик +{mx_tp:.1f}%, откат до {change:+.1f}%")
+            close_out.append((rec, f"💰 {s.get('name', cid)} ({s.get('symbol', '?')}): пик был +{mx_tp:.1f}%, откат до {change:+.1f}% — закрыт."))
             continue
 
         s["max_change"] = max(s.get("max_change", 0.0), change)
@@ -272,6 +299,25 @@ def track_signals(st, data=None):
                 f"за {days} дн. ({market.format_price(entry)} → {market.format_price(price)}).\n"
                 + "\n".join(notes)
             )
+    if close_out:
+        if len(close_out) > 6:
+            recs = [r for r, _ in close_out]
+            pluses = [r for r in recs if r["final_change"] > 0]
+            minuses = [r for r in recs if r["final_change"] < 0]
+            flat = len(recs) - len(pluses) - len(minuses)
+            parts_b = [f"📦 Закрыто {len(recs)} сигналов:"]
+            if pluses:
+                pb = max(pluses, key=lambda r: r["final_change"])
+                parts_b.append(f"в плюс {len(pluses)} — лучший {pb['name']} {pb['final_change']:+.1f}%")
+            if minuses:
+                pw = min(minuses, key=lambda r: r["final_change"])
+                parts_b.append(f"в минус {len(minuses)} — худший {pw['name']} {pw['final_change']:+.1f}%")
+            if flat:
+                parts_b.append(f"в ноль {flat}")
+            lines.append("\n".join(parts_b) + "\nИстория в журнале сигналов, статистика копится честно.")
+        else:
+            for _, line in close_out:
+                lines.append(line)
     if not lines:
         return None
     return "🔔 Обновление открытых сигналов:\n\n" + "\n\n".join(lines) + DISCLAIMER
@@ -289,8 +335,10 @@ def _close(st, cid, change, reason):
         "closed": _now().isoformat(timespec="seconds"),
         "entry_price": s.get("entry_price"),
         "final_change": round(change, 2),
+        "max_change": round((s.get("max_change") or 0.0), 2),
         "reason": reason,
     }
+    st.setdefault("signals_cooldown", {})[cid] = _now().isoformat(timespec="seconds")
     st.setdefault("signals_log", []).append(record)
     return record
 
