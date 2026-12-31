@@ -929,7 +929,7 @@
  "daily_sent": "2026-12-31",
  "final_sent": "2026-12-30",
  "tg_offset": 227452619,
- "last_run": "2026-12-31T10:31:12+00:00",
+ "last_run": "2026-12-31T11:02:01+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -2668,7 +2668,7 @@
  },
  "signals_log": [],
  "fng_last": 19,
- "auto_done": "2026-12-31-13",
+ "auto_done": "2026-12-31-14",
  "magnets_alerted": [],
  "whale_snap": {
   "0x5078C2fBeA2b2aD61bc840Bc023E35Fce56BeDb6": {
@@ -3358,7 +3358,15 @@
   "Bitcoin jumps above $51,000, and ZEC and DASH steal the show": "Биткойн подскочил выше 51 000 долларов, а ZEC и DASH затмили всех",
   "'Rough consensus' in sight as Bitcoin developers update initial Waystone quantum upgrade proposal": "«Приблизительный консенсус» на виду, поскольку разработчики Биткойна обновляют первоначальное предложение по квантовому обновлению Waystone",
   "New York says new stablecoin regime meets GENIUS Act standards": "Нью-Йорк заявляет, что новый режим стейблкоинов соответствует стандартам GENIUS Act",
-  "Coinbase says Solana deposit bug behind $87.5 million hack of corporate funds": "Coinbase заявляет, что ошибка депозита Solana стала причиной взлома корпоративных фондов на сумму 87,5 миллионов долларов"
+  "Coinbase says Solana deposit bug behind $87.5 million hack of corporate funds": "Coinbase заявляет, что ошибка депозита Solana стала причиной взлома корпоративных фондов на сумму 87,5 миллионов долларов",
+  "Bitcoin active addresses fall 11% in a week to lowest since 2019": "Активные биткойн-адреса упали на 11% за неделю до самого низкого уровня с 2019 года",
+  "Bitcoin ETFs draw $53M in inflows on penultimate trading day of 2026": "Биткойн-ETF привлекли $53 млн притока в предпоследний торговый день 2026 года",
+  "Bitcoin buyers on Coinbase, Binance in focus as $50K breakout stays in play": "Покупатели биткойнов на Coinbase, Binance в центре внимания, поскольку прорыв в 50 тысяч долларов остается в игре",
+  "Crypto Long & Short: 10 crypto predictions for 2027 and a report card for 2026": "Crypto Long & Short: 10 криптопрогнозов на 2027 год и табель успеваемости на 2026 год",
+  "Crypto exchanges warn European users of trading, withdrawal restrictions as tax deadline looms": "Криптовалютные биржи предупреждают европейских пользователей об ограничениях на торговлю и вывод средств, поскольку приближается крайний срок уплаты налогов",
+  "21Shares shuts dogecoin, ether and SOL ETFs as it cuts most of its U.S. lineup": "21Shares закрывает ETF dogecoin, ether и SOL, поскольку сокращает большую часть своей линейки в США",
+  "BTC Hits 4-Week High as Quantum FUD Fades, ZEC Explodes Past $1K: Market Watch": "BTC достиг 4-недельного максимума на фоне угасания квантового FUD, а ZEC превысил 1 тысячу долларов: обзор рынка",
+  "Bitcoin Reclaims $51K After Waystone Compromise: But Is the Security Threat Really Over": "Биткойн возвращает 51 тысячу долларов после компрометации Waystone: но действительно ли угроза безопасности миновала"
  },
  "_last_post_header": "🧻 Новости для сортира (у кого есть квартира):",
  "_used_comments": [
