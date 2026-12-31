@@ -52,10 +52,17 @@ td.num{text-align:right;font-family:ui-monospace,Consolas,monospace;white-space:
 .rh{color:#4a5568;font-style:italic}
 .rhyme{color:#4a5568;font-style:italic;font-size:11.5px;margin-top:8px;border-top:1px solid #21262d;padding-top:7px;text-align:center}
 .rhyme-day{color:#e3b341;font-size:11.5px;font-weight:700;letter-spacing:.4px}
+.fw{position:absolute;top:-4px;left:0;right:0;height:70px;pointer-events:none;overflow:hidden;display:none}
+body.fest .fw{display:block}
+.fw i{position:absolute;bottom:-6px;width:5px;height:5px;border-radius:50%;opacity:0;animation:fwup 3.4s ease-out infinite}
+@keyframes fwup{0%{opacity:0;transform:translateY(0) scale(1)}12%{opacity:1}72%{opacity:.8}100%{opacity:0;transform:translateY(-62px) scale(.35)}}
+body.fest h1{color:#e3b341;text-shadow:0 0 12px rgba(227,179,65,.45)}
+body.fest .rh{color:#e3b341}
 </style>
 </head>
 <body>
-<div style="display:flex;justify-content:space-between;align-items:center">
+<div style="display:flex;justify-content:space-between;align-items:center;position:relative">
+  <div class="fw" aria-hidden="true"><i style="left:8%;background:#e3b341;animation-delay:.2s"></i><i style="left:18%;background:#3fb950;animation-delay:1.1s"></i><i style="left:29%;background:#f85149;animation-delay:.6s"></i><i style="left:41%;background:#ffd700;animation-delay:1.7s"></i><i style="left:54%;background:#3fb950;animation-delay:.9s"></i><i style="left:66%;background:#ffd700;animation-delay:1.4s"></i><i style="left:78%;background:#e3b341;animation-delay:.4s"></i><i style="left:89%;background:#f85149;animation-delay:2.0s"></i></div>
   <div><h1>🎲 КРИПТОБОМЖАТНИК</h1><div class="sub">Асист · PapaVdele/ASIST · <span id="upd">—</span></div>
   <div class="sub rh">Курс поматросил — статистику не бросил.</div></div>
   <button class="btn" id="refresh">↻</button>
@@ -85,6 +92,13 @@ var BTC_DAYS = 30;
 var CUR_ST = null;
 var ARCH_MONTHS = [];
 var OPEN_KEEP = {};
+var NOW_D = new Date();
+var FEST = (NOW_D.getMonth() === 11 && NOW_D.getDate() === 31) || (NOW_D.getMonth() === 0 && NOW_D.getDate() <= 7);
+if (FEST) {
+  document.body.classList.add("fest");
+  var _rh = document.querySelector(".rh");
+  if (_rh) _rh.textContent = (NOW_D.getMonth() === 11) ? "Год закрыли красиво — статистика справедливо." : "Салюты гремят — итоги не врут.";
+}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g, function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];});}
 function usd(n){n = Math.round(n*100)/100; return (Math.abs(n)>=1000? Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g," ") : String(n)) + "$";}
 function btc(n){return n.toLocaleString("ru-RU", {maximumFractionDigits: n<1?4:0});}
