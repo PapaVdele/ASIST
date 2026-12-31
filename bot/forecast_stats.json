@@ -1,12 +1,12 @@
 {
  "forecast_stats": {
-  "total": 5,
-  "hits": 2,
+  "total": 6,
+  "hits": 3,
   "last": {
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "direction": "LONG",
-   "move": -2.5,
-   "hit": false
+   "move": 6.71,
+   "hit": true
   }
  },
  "forecast_recent": [
@@ -39,60 +39,66 @@
    "direction": "LONG",
    "move": -2.5,
    "hit": false
+  },
+  {
+   "date": "2026-12-30",
+   "direction": "LONG",
+   "move": 6.71,
+   "hit": true
   }
  ],
  "vote_stats": {
   "MACD 1D BTC": {
-   "hits": 2,
-   "total": 5
+   "hits": 3,
+   "total": 6
   },
   "MACD 1H BTC": {
-   "hits": 1,
-   "total": 5
+   "hits": 2,
+   "total": 6
   },
   "MACD 1D ETH": {
-   "hits": 2,
-   "total": 5
+   "hits": 3,
+   "total": 6
   },
   "MACD 1H ETH": {
-   "hits": 1,
-   "total": 5
+   "hits": 2,
+   "total": 6
   },
   "MACD 1D SOL": {
-   "hits": 2,
-   "total": 5
+   "hits": 3,
+   "total": 6
   },
   "MACD 1H SOL": {
    "hits": 0,
-   "total": 5
+   "total": 6
   },
   "MACD 1D HYPE": {
-   "hits": 2,
-   "total": 5
+   "hits": 3,
+   "total": 6
   },
   "MACD 1H HYPE": {
-   "hits": 1,
-   "total": 5
+   "hits": 2,
+   "total": 6
   },
   "Fear&Greed": {
-   "hits": 2,
-   "total": 5
+   "hits": 3,
+   "total": 6
   },
   "Толпа лонг/шорт": {
    "hits": 3,
-   "total": 5
+   "total": 6
   },
   "Тренд 7д BTC": {
-   "hits": 2,
-   "total": 5
+   "hits": 3,
+   "total": 6
   },
   "Киты Hyperliquid": {
-   "hits": 2,
-   "total": 5
+   "hits": 3,
+   "total": 6
   },
   "Taker-агрессия BTC": {
    "hits": 1,
-   "total": 3
+   "total": 4
   }
  }
 }
