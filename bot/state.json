@@ -528,9 +528,13 @@
     {
      "t": "2026-12-30T06:01:28+00:00",
      "price": 4.63
+    },
+    {
+     "t": "2026-12-31T06:01:50+00:00",
+     "price": 4.99
     }
    ],
-   "last_volume": 206981421
+   "last_volume": 342827769
   },
   "ethena": {
    "history": [
@@ -649,9 +653,13 @@
     {
      "t": "2026-12-30T12:01:37+00:00",
      "price": 2.44
+    },
+    {
+     "t": "2026-12-31T06:01:50+00:00",
+     "price": 2.62
     }
    ],
-   "last_volume": 534214357
+   "last_volume": 756587434
   },
   "sui": {
    "history": [
@@ -739,9 +747,13 @@
     {
      "t": "2026-12-30T12:01:37+00:00",
      "price": 60.33
+    },
+    {
+     "t": "2026-12-31T06:01:50+00:00",
+     "price": 61.26
     }
    ],
-   "last_volume": 1518850921
+   "last_volume": 2363891844
   }
  },
  "checked_txs": {
@@ -917,7 +929,7 @@
  "daily_sent": "2026-12-31",
  "final_sent": "2026-12-30",
  "tg_offset": 227452619,
- "last_run": "2026-12-31T05:31:15+00:00",
+ "last_run": "2026-12-31T06:01:57+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -1362,13 +1374,13 @@
   "gnosis": {
    "name": "Gnosis",
    "symbol": "GNO",
-   "first_seen": "2026-12-20T12:12:42+00:00",
-   "last_seen": "2026-12-20T12:12:42+00:00",
-   "first_price": 71.97,
-   "last_price": 71.97,
-   "first_vol": 9246845,
-   "last_vol": 9246845,
-   "vol_ratio_max": 0.04867203698020925
+   "first_seen": "2026-12-31T06:01:48+00:00",
+   "last_seen": "2026-12-31T06:01:48+00:00",
+   "first_price": 69.27,
+   "last_price": 69.27,
+   "first_vol": 5487976,
+   "last_vol": 5487976,
+   "vol_ratio_max": 0.03002849562395413
   },
   "eigenlayer": {
    "name": "EigenCloud (prev. EigenLayer)",
@@ -1538,13 +1550,13 @@
   "bitway": {
    "name": "Bitway",
    "symbol": "BTW",
-   "first_seen": "2026-12-27T06:01:24+00:00",
-   "last_seen": "2026-12-27T12:01:27+00:00",
-   "first_price": 0.70218,
-   "last_price": 0.702502,
-   "first_vol": 21103091,
-   "last_vol": 22325786,
-   "vol_ratio_max": 0.04422359348633508
+   "first_seen": "2026-12-31T06:01:48+00:00",
+   "last_seen": "2026-12-31T06:01:48+00:00",
+   "first_price": 0.37156,
+   "last_price": 0.37156,
+   "first_vol": 16016164,
+   "last_vol": 16016164,
+   "vol_ratio_max": 0.059829887023681874
   },
   "kaia": {
    "name": "Kaia",
@@ -1567,6 +1579,28 @@
    "first_vol": 3173650,
    "last_vol": 3173650,
    "vol_ratio_max": 0.03093007741246807
+  },
+  "hedera-hashgraph": {
+   "name": "Hedera",
+   "symbol": "HBAR",
+   "first_seen": "2026-12-31T06:01:48+00:00",
+   "last_seen": "2026-12-31T06:01:48+00:00",
+   "first_price": 0.04595213,
+   "last_price": 0.04595213,
+   "first_vol": 62269221,
+   "last_vol": 62269221,
+   "vol_ratio_max": 0.030555339471541272
+  },
+  "shiba-inu": {
+   "name": "Shiba Inu",
+   "symbol": "SHIB",
+   "first_seen": "2026-12-31T06:01:48+00:00",
+   "last_seen": "2026-12-31T06:01:48+00:00",
+   "first_price": 3.08e-06,
+   "last_price": 3.08e-06,
+   "first_vol": 57142716,
+   "last_vol": 57142716,
+   "vol_ratio_max": 0.03143847590436481
   }
  },
  "open_signals": {
@@ -1736,7 +1770,7 @@
     25,
     50
    ],
-   "max_change": 65.7375140001208,
+   "max_change": 69.09997515143237,
    "dd_notified": true
   },
   "bittorrent": {
@@ -1772,7 +1806,7 @@
    "vol_ratio": 0.04419173155429806,
    "observe_days": 3,
    "notified": [],
-   "max_change": 9.156208243560329,
+   "max_change": 9.572733724178946,
    "dd_notified": false
   },
   "celestia": {
@@ -2141,7 +2175,7 @@
    "vol_ratio": 0.0779587378608909,
    "observe_days": 2,
    "notified": [],
-   "max_change": 2.1461902219680717,
+   "max_change": 2.715797327090738,
    "dd_notified": false
   },
   "dash": {
@@ -2155,7 +2189,7 @@
    "notified": [
     10
    ],
-   "max_change": 23.160762942779282,
+   "max_change": 24.012261580381463,
    "dd_notified": false
   },
   "ether-fi": {
@@ -2217,7 +2251,7 @@
    "vol_ratio": 0.09926252373548668,
    "observe_days": 2,
    "notified": [],
-   "max_change": 2.66457822162265,
+   "max_change": 4.232722795136215,
    "dd_notified": false
   },
   "world-liberty-financial": {
@@ -2328,7 +2362,7 @@
    "vol_ratio": 0.09488989880382331,
    "observe_days": 2,
    "notified": [],
-   "max_change": 3.5964035964035905,
+   "max_change": 3.8961038961039014,
    "dd_notified": false
   },
   "trust-wallet-token": {
@@ -2444,7 +2478,7 @@
    "vol_ratio": 0.04779669985498202,
    "observe_days": 3,
    "notified": [],
-   "max_change": 7.29927007299269,
+   "max_change": 8.029197080291961,
    "dd_notified": false
   },
   "the-sandbox": {
@@ -2542,30 +2576,177 @@
    "vol_ratio": 0.034986047508552734,
    "observe_days": 2,
    "notified": [],
-   "max_change": 9.21683214046219,
+   "max_change": 9.320193568721539,
+   "dd_notified": false
+  },
+  "chainlink": {
+   "name": "Chainlink",
+   "symbol": "LINK",
+   "opened": "2026-12-31T06:01:48+00:00",
+   "entry_price": 7.83,
+   "ath_change": -85.14508,
+   "vol_ratio": 0.03238945220813349,
+   "observe_days": 12,
+   "notified": [],
+   "max_change": 0.0,
+   "dd_notified": false
+  },
+  "blockstack": {
+   "name": "Stacks",
+   "symbol": "STX",
+   "opened": "2026-12-31T06:01:48+00:00",
+   "entry_price": 0.185945,
+   "ath_change": -95.18815,
+   "vol_ratio": 0.036939514885653904,
+   "observe_days": 8,
+   "notified": [],
+   "max_change": 0.0,
+   "dd_notified": false
+  },
+  "vechain": {
+   "name": "VeChain",
+   "symbol": "VET",
+   "opened": "2026-12-31T06:01:48+00:00",
+   "entry_price": 0.00401242,
+   "ath_change": -98.57205,
+   "vol_ratio": 0.04532632608254948,
+   "observe_days": 10,
+   "notified": [],
+   "max_change": 0.0,
    "dd_notified": false
   }
  },
  "signals_log": [],
  "fng_last": 19,
- "auto_done": "2026-12-31-8",
+ "auto_done": "2026-12-31-9",
  "magnets_alerted": [],
  "whale_snap": {
   "0x5078C2fBeA2b2aD61bc840Bc023E35Fce56BeDb6": {
    "__eq": 0.0,
-   "__ts": "2026-12-30"
+   "__ts": "2026-12-31"
   },
   "0x7ab8c59db7b959bb8c3481d5b9836dfbc939af21": {
    "__eq": 0.0,
-   "__ts": "2026-12-30"
+   "__ts": "2026-12-31"
   },
   "0x0ddf9bae2af4b874b96d287a5ad42eb47138a902": {
-   "__eq": 0.0,
-   "__ts": "2026-12-30"
+   "__eq": 6327321.187812,
+   "__ts": "2026-12-31",
+   "BTC-short": {
+    "coin": "BTC",
+    "side": "short",
+    "value": 12853500.0,
+    "entry": 50939.0,
+    "liq": "81911.145367439"
+   }
   }
  },
- "whale_scan_date": "2026-12-30",
+ "whale_scan_date": "2026-12-31",
  "whale_discovered": [
+  {
+   "addr": "0xf17ee7727b73d356efcca6156f96e0be27de1332",
+   "eq": 5182256.177094,
+   "date": "2026-12-31",
+   "day": 2633899.930352,
+   "week": 3528860.589825,
+   "pos": {
+    "coin": "BTC",
+    "side": "long",
+    "value": 44230652.88708,
+    "entry": 47689.8
+   }
+  },
+  {
+   "addr": "0xf08193e61aedd3139bcb0c95c773e3c65de9e39e",
+   "eq": 7727797.286595,
+   "date": "2026-12-31",
+   "day": 3119629.46923,
+   "week": 2927886.128248,
+   "pos": {
+    "coin": "BTC",
+    "side": "long",
+    "value": 45879511.17816,
+    "entry": 47953.3
+   }
+  },
+  {
+   "addr": "0xd4f0e0b9d37d0941a49710a875242e68ea453b0e",
+   "eq": 5785307.267996,
+   "date": "2026-12-31",
+   "day": 2145696.921549,
+   "week": 1626496.966979,
+   "pos": {
+    "coin": "ETH",
+    "side": "long",
+    "value": 21341272.66404,
+    "entry": 1560.04
+   }
+  },
+  {
+   "addr": "0x874226b22939904f436ff0434e1fd0ab257c8427",
+   "eq": 10641330.797874,
+   "date": "2026-12-31",
+   "day": 2905014.727185,
+   "week": 3978257.832443,
+   "pos": {
+    "coin": "BTC",
+    "side": "long",
+    "value": 35989800.0,
+    "entry": 48306.6
+   }
+  },
+  {
+   "addr": "0x1525b082ac0e0224bea7069b76632ed109ad2f3f",
+   "eq": 3752263.702472,
+   "date": "2026-12-31",
+   "day": 2189723.387698,
+   "week": 2216705.925573,
+   "pos": {
+    "coin": "BTC",
+    "side": "long",
+    "value": 25705500.0,
+    "entry": 48296.7
+   }
+  },
+  {
+   "addr": "0xeeade075ad49c18774e0aee2443633389226ec4d",
+   "eq": 4981093.278061,
+   "date": "2026-12-31",
+   "day": 2250285.519327,
+   "week": 3156929.199309,
+   "pos": {
+    "coin": "ZEC",
+    "side": "long",
+    "value": 18234970.152996,
+    "entry": 801.2112
+   }
+  },
+  {
+   "addr": "0x603351dc1d59709d75f230e2fef348d069db520a",
+   "eq": 12447804.3754,
+   "date": "2026-12-31",
+   "day": 2081552.769299,
+   "week": 2662191.610958,
+   "pos": {
+    "coin": "BTC",
+    "side": "long",
+    "value": 33455918.00688,
+    "entry": 50182.6
+   }
+  },
+  {
+   "addr": "0x10e14ba2d77263543be1bdb2851b0933ddf4f4bd",
+   "eq": 19824315.15688,
+   "date": "2026-12-31",
+   "day": 2708559.090254,
+   "week": 1712933.708202,
+   "pos": {
+    "coin": "HYPE",
+    "side": "long",
+    "value": 24581466.46776,
+    "entry": 60.4016
+   }
+  },
   {
    "addr": "0xdf954bbe619273a56e0cfa90dad8382195dc7d72",
    "eq": 51549231.165546,
@@ -2786,92 +2967,6 @@
     "value": 95574854.4183,
     "entry": 38.6755
    }
-  },
-  {
-   "addr": "0x7fdafde5cfb5465924316eced2d3715494c517d1",
-   "eq": 39104126.08931299,
-   "date": "2026-12-23",
-   "day": -3715882.795396,
-   "week": -5661162.964463,
-   "pos": {
-    "coin": "BTC",
-    "side": "short",
-    "value": 74230737.37339,
-    "entry": 46076.5
-   }
-  },
-  {
-   "addr": "0xfc27136e42af1732ddc9ce2605ea9bff1b959d9d",
-   "eq": 33251450.758626,
-   "date": "2026-12-23",
-   "day": -1734411.970009,
-   "week": -4954749.364404,
-   "pos": {
-    "coin": "BTC",
-    "side": "short",
-    "value": 37465003.1678,
-    "entry": 44933.2
-   }
-  },
-  {
-   "addr": "0x64b766b07362405a9cc19c2226490f3015929da9",
-   "eq": 30829400.308331,
-   "date": "2026-12-23",
-   "day": 912985.45716,
-   "week": 6117338.472297,
-   "pos": {
-    "coin": "ETH",
-    "side": "long",
-    "value": 36004494.96816,
-    "entry": 1507.45
-   }
-  },
-  {
-   "addr": "0x156115e100141e9330620c253225cc5ee598a31a",
-   "eq": 30683080.207558,
-   "date": "2026-12-23",
-   "day": 1474170.256922,
-   "week": 1767021.746512,
-   "pos": {
-    "coin": "BTC",
-    "side": "long",
-    "value": 15408457.908,
-    "entry": 46536.8
-   }
-  },
-  {
-   "addr": "0x5d2822d7cf7f3aeefa3b92826645b5838b75caca",
-   "eq": 21341641.975113,
-   "date": "2026-12-23",
-   "day": 2338242.402158,
-   "week": 4194015.857872,
-   "pos": {
-    "coin": "BTC",
-    "side": "long",
-    "value": 69688913.196,
-    "entry": 42926.3
-   }
-  },
-  {
-   "addr": "0x05cafe987297448f21a3c7ae0ae815fddecac655",
-   "eq": 153053146.628527,
-   "date": "2026-12-22",
-   "day": 0.0,
-   "week": 9848967.117528
-  },
-  {
-   "addr": "0xdfc24b077bc1425ad1dea75bcb6f8158e10df303",
-   "eq": 135003668.556054,
-   "date": "2026-12-22",
-   "day": 18650.522441,
-   "week": 422530.256921
-  },
-  {
-   "addr": "0x527366e601d2e378aa0e6f488ce318be4948065f",
-   "eq": 131418495.615,
-   "date": "2026-12-22",
-   "day": 0.0,
-   "week": 0.0
   }
  ],
  "news_trans": {
@@ -3270,7 +3365,7 @@
   "📡 путин подписал закон. на радар.",
   "📡 квантовое обновление биткойна требует правил кошелька. не пыль."
  ],
- "gold_alerted": "gold-2026-12-30",
+ "gold_alerted": "gold-2026-12-31",
  "gold_active_day": "2026-12-31",
  "forecast": {
   "date": "2026-12-31",
@@ -3534,6 +3629,11 @@
    "ts": "2026-12-31 07:02",
    "task": "daily",
    "line": "07:02 daily: Анализ рынка на утро."
+  },
+  {
+   "ts": "2026-12-31 09:01",
+   "task": "alerts",
+   "line": "09:01 alerts: 🐋 Киты проснулись:"
   }
  ],
  "magnets_auto": {
