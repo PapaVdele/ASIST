@@ -236,8 +236,14 @@ function drawBtc(){
     return '<button class="'+(dd===BTC_DAYS?"on":"")+'" onclick="window.__btc('+dd+')">'+dd+'д</button>';
   }).join("") + '</div>';
   holder.innerHTML = pills + '<div class="chart-cap" style="margin-top:6px"><span>BTC · минус не спрячем — график покажет</span></div><span class="muted" style="font-size:11.5px">тяну '+BTC_DAYS+' дней…</span>';
-  fetch("https://api.coingecko.com/api/v3/coins/bitcoin/market_chart?vs_currency=usd&days="+BTC_DAYS)
-    .then(function(r){return r.json();}).catch(function(){return null;})
+  fetchJSON("https://api.coingecko.com/api/v3/coins/bitcoin/market_chart?vs_currency=usd&days="+BTC_DAYS, 15000)
+    .then(function(mc){ return (mc && mc.prices) ? mc : null; })
+    .catch(function(){
+      var bar = BTC_DAYS <= 31 ? "1D" : (BTC_DAYS <= 92 ? "4D" : "1W");
+      return fetchJSON("https://www.okx.com/api/v5/market/candles?instId=BTC-USDT&bar=" + bar + "&limit=100", 15000)
+        .then(function(j){ return {prices: ((j.data || []).slice()).reverse().map(function(x){ return [parseFloat(x[0]), parseFloat(x[4])]; })}; })
+        .catch(function(){ return null; });
+    })
     .then(function(mc){
       var holder2 = document.getElementById("btcchart");
       if (!holder2) return;
