@@ -90,7 +90,7 @@ function btc(n){return n.toLocaleString("ru-RU", {maximumFractionDigits: n<1?4:0
 function pct(n){return (n>=0?"+":"") + (Math.round(n*10)/10).toFixed(1) + "%";}
 function el(html){return html;}
 var app = document.getElementById("app");
-function card(title, open, hint, inner){return '<details'+(open?' open':'')+'><summary><span>'+esc(title)+'</span>'+(hint?'<span class="hint">'+hint+'</span>':'')+'<span class="chev">›</span></summary><div class="body">'+inner+'</div></details>';}
+function card(title, open, hint, inner, id){return '<details'+(id?' id="'+id+'"':'')+(open?' open':'')+'><summary><span>'+esc(title)+'</span>'+(hint?'<span class="hint">'+hint+'</span>':'')+'<span class="chev">›</span></summary><div class="body">'+inner+'</div></details>';}
 function row(k, v, cls){return '<div class="row"><span class="k">'+esc(k)+'</span><span class="v '+(cls||"")+'">'+v+'</span></div>';}
 function tagl(t){return '<div class="tagl">'+esc(t)+'</div>';}
 function tape(frec){
@@ -175,7 +175,14 @@ function loadArchive(st2){
     var d0 = new Date(now.getFullYear(), now.getMonth()-i, 1);
     ARCH_MONTHS.push(d0.getFullYear()+"-"+("0"+(d0.getMonth()+1)).slice(-2));
   }
-  renderArchive(st2, ARCH_MONTHS[0]);
+  var dd = document.getElementById("archdetails");
+  if (dd && !dd.open){
+    dd.addEventListener("toggle", function(){
+      if (dd.open) renderArchive(st2, ARCH_MONTHS[0]);
+    }, {once:true});
+  } else {
+    renderArchive(st2, ARCH_MONTHS[0]);
+  }
 }
 function drawBtc(){
   var holder = document.getElementById("btcchart");
@@ -287,7 +294,7 @@ function load(){
                 var rl = st.report_log || [];
                 if (rl.length) h2 += card("Журнал сегодня", false, rl.length+" постов", tagl('Пост за постом — день под отчётом.')+'<div class="mono muted" style="font-size:11.5px;line-height:1.7;white-space:pre-wrap">'+esc(rl.map(function(x){return x.line;}).join("\n"))+'</div>');
               } catch(e){}
-              h2 += card("Архив отчётов", false, "по месяцам", tagl('Было дело — осталось цело.')+'<div id="arch"><span class="muted" style="font-size:11.5px">тянем архив…</span></div>');
+              h2 += card("Архив отчётов", false, "по месяцам", tagl('Было дело — осталось цело.')+'<div id="arch"><span class="muted" style="font-size:11.5px">открой карточку — подтянем архив</span></div>', "archdetails");
               finish(st, h2 + sigHtml);
             });
         } else { finish(st, h2); }
