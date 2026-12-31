@@ -114,11 +114,17 @@ SIGNAL_VOL_KEEP = float(os.environ.get("SIGNAL_VOL_KEEP", "0.8"))
 SIGNAL_PROFIT_LEVELS = [10, 25, 50, 100]
 # Уровни риска (в % от цены сигнала)
 SIGNAL_RISK_LEVELS = [-10, -20]
+# Разумное закрытие: не тащим живые идеи до бесконечности
+SIGNAL_STOPLOSS_PCT = float(os.environ.get("SIGNAL_STOPLOSS_PCT", "-25"))
+SIGNAL_TP_PEAK = float(os.environ.get("SIGNAL_TP_PEAK", "15"))
+SIGNAL_TP_GIVEBACK = float(os.environ.get("SIGNAL_TP_GIVEBACK", "12"))
+SIGNAL_MAX_OPEN = int(os.environ.get("SIGNAL_MAX_OPEN", "15"))
+SIGNAL_COOLDOWN_DAYS = int(os.environ.get("SIGNAL_COOLDOWN_DAYS", "14"))
 # Таймстоп: если за N дней сигнал не дал первого подтверждения (+10%),
 # закрываем автоматически (0 — выключено).
-SIGNAL_TIMESTOP_DAYS = int(os.environ.get("SIGNAL_TIMESTOP_DAYS", "30"))
+SIGNAL_TIMESTOP_DAYS = int(os.environ.get("SIGNAL_TIMESTOP_DAYS", "14"))
 # Через сколько дней открытый сигнал автоматически уходит в архив
-SIGNAL_MAX_AGE_DAYS = int(os.environ.get("SIGNAL_MAX_AGE_DAYS", "365"))
+SIGNAL_MAX_AGE_DAYS = int(os.environ.get("SIGNAL_MAX_AGE_DAYS", "60"))
 
 NEWS_EMOJIS = ["\U0001F4E2", "\U0001F525", "\U0001F680", "\U0001F4A5", "\U0001F4F0", "\u26A1", "\U0001F336", "\U0001F3AF"]
 
