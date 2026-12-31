@@ -113,7 +113,6 @@ def run_task(task, st):
         if st.get("daily_sent") == today:
             log.info("Утренний отчёт уже был (%s) — пропуск", today)
             return None
-        st["daily_sent"] = today
         catchup = st.pop("_daily_catchup", False)
         data = market.get_crypto_data()
         text = market.daily_report(data)
@@ -276,6 +275,12 @@ def run_task(task, st):
 
     if task == "night":
         # Ночное дежурство: постов нет, но handle_commands в main() сработает и ответит на команды.
+        # v19.7: если финал за день так и не ушёл (сбои отправки) — досылаем его первым ночным запуском.
+        try:
+            if st.get("final_sent") != datetime.now(MSK).date().isoformat():
+                return run_task("final", st)
+        except Exception as e:
+            log.error("night final retry: %s: %s", e.__class__.__name__, e)
         # v19.2: суббота 21:00 МСК — тихий снимок state.json в ветку state-backup.
         try:
             backup_state(st)
@@ -288,7 +293,6 @@ def run_task(task, st):
         if st.get("final_sent") == today:
             log.info("Финальный отчёт уже был (%s) — пропуск", today)
             return None
-        st["final_sent"] = today
         data = market.get_crypto_data()
         text = market.final_report(data)
         fg = signals.fear_greed_line(st)
@@ -580,6 +584,12 @@ def main():
             if ok:
                 log.info("Задача %s: сообщение отправлено", task)
                 done = True
+                # v19.7: отметки «уже отправлено» — только после успешной отправки,
+                # иначе сбой Telegram съедал финал/утренник до следующего дня.
+                if task == "daily":
+                    st["daily_sent"] = datetime.now(MSK).date().isoformat()
+                elif task == "final":
+                    st["final_sent"] = datetime.now(MSK).date().isoformat()
             else:
                 done = False
                 log.error("Задача %s: отправка в Telegram не удалась — повторю в следующий запуск", task)
