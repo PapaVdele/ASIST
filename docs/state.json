@@ -929,7 +929,7 @@
  "daily_sent": "2026-12-31",
  "final_sent": "2026-12-30",
  "tg_offset": 227452619,
- "last_run": "2026-12-31T08:31:12+00:00",
+ "last_run": "2026-12-31T09:01:29+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -1375,12 +1375,12 @@
    "name": "Gnosis",
    "symbol": "GNO",
    "first_seen": "2026-12-31T06:01:48+00:00",
-   "last_seen": "2026-12-31T06:01:48+00:00",
+   "last_seen": "2026-12-31T09:01:27+00:00",
    "first_price": 69.27,
-   "last_price": 69.27,
+   "last_price": 68.6,
    "first_vol": 5487976,
-   "last_vol": 5487976,
-   "vol_ratio_max": 0.03002849562395413
+   "last_vol": 6015504,
+   "vol_ratio_max": 0.03322310427742696
   },
   "eigenlayer": {
    "name": "EigenCloud (prev. EigenLayer)",
@@ -1584,23 +1584,23 @@
    "name": "Hedera",
    "symbol": "HBAR",
    "first_seen": "2026-12-31T06:01:48+00:00",
-   "last_seen": "2026-12-31T06:01:48+00:00",
+   "last_seen": "2026-12-31T09:01:27+00:00",
    "first_price": 0.04595213,
-   "last_price": 0.04595213,
+   "last_price": 0.04562698,
    "first_vol": 62269221,
-   "last_vol": 62269221,
-   "vol_ratio_max": 0.030555339471541272
+   "last_vol": 61952442,
+   "vol_ratio_max": 0.03061684146401745
   },
   "shiba-inu": {
    "name": "Shiba Inu",
    "symbol": "SHIB",
    "first_seen": "2026-12-31T06:01:48+00:00",
-   "last_seen": "2026-12-31T06:01:48+00:00",
+   "last_seen": "2026-12-31T09:01:27+00:00",
    "first_price": 3.08e-06,
-   "last_price": 3.08e-06,
+   "last_price": 3.06e-06,
    "first_vol": 57142716,
-   "last_vol": 57142716,
-   "vol_ratio_max": 0.03143847590436481
+   "last_vol": 60011970,
+   "vol_ratio_max": 0.033259309681112584
   }
  },
  "open_signals": {
@@ -1739,8 +1739,10 @@
    "ath_change": -97.96362,
    "vol_ratio": 0.04080701795126022,
    "observe_days": 3,
-   "notified": [],
-   "max_change": 9.23312986503892,
+   "notified": [
+    10
+   ],
+   "max_change": 13.008904071232555,
    "dd_notified": false
   },
   "pancakeswap-token": {
@@ -1805,8 +1807,10 @@
    "ath_change": -91.96286,
    "vol_ratio": 0.04419173155429806,
    "observe_days": 3,
-   "notified": [],
-   "max_change": 9.572733724178946,
+   "notified": [
+    10
+   ],
+   "max_change": 10.65544424056824,
    "dd_notified": false
   },
   "celestia": {
@@ -2600,7 +2604,7 @@
    "vol_ratio": 0.036939514885653904,
    "observe_days": 8,
    "notified": [],
-   "max_change": 0.050552582752970365,
+   "max_change": 0.9110220764204474,
    "dd_notified": false
   },
   "vechain": {
@@ -2611,6 +2615,30 @@
    "ath_change": -98.57205,
    "vol_ratio": 0.04532632608254948,
    "observe_days": 10,
+   "notified": [],
+   "max_change": 0.0,
+   "dd_notified": false
+  },
+  "kaia": {
+   "name": "Kaia",
+   "symbol": "KAIA",
+   "opened": "2026-12-31T09:01:27+00:00",
+   "entry_price": 0.02514825,
+   "ath_change": -93.81648,
+   "vol_ratio": 0.03829695598412868,
+   "observe_days": 2,
+   "notified": [],
+   "max_change": 0.0,
+   "dd_notified": false
+  },
+  "instadapp": {
+   "name": "Fluid",
+   "symbol": "FLUID",
+   "opened": "2026-12-31T09:01:27+00:00",
+   "entry_price": 1.24,
+   "ath_change": -94.92109,
+   "vol_ratio": 0.05733848598821882,
+   "observe_days": 12,
    "notified": [],
    "max_change": 0.0,
    "dd_notified": false
