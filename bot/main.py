@@ -276,8 +276,12 @@ def run_task(task, st):
     if task == "night":
         # Ночное дежурство: постов нет, но handle_commands в main() сработает и ответит на команды.
         # v19.7: если финал за день так и не ушёл (сбои отправки) — досылаем его первым ночным запуском.
+        # v19.9: досыл ТОЛЬКО с 18:00 МСК. Днём финал за «сегодня» ещё не должен был выйти,
+        # и без этой проверки ночной досыл публиковал финал прямо утром.
         try:
-            if st.get("final_sent") != datetime.now(MSK).date().isoformat():
+            now_msk = datetime.now(MSK)
+            if now_msk.hour >= 18 and st.get("final_sent") != now_msk.date().isoformat():
+                st["_retry_final"] = True
                 return run_task("final", st)
         except Exception as e:
             log.error("night final retry: %s: %s", e.__class__.__name__, e)
@@ -295,6 +299,9 @@ def run_task(task, st):
             return None
         data = market.get_crypto_data()
         text = market.final_report(data)
+        # v19.9: новогодний куплет — только 31 декабря
+        if today.endswith("-12-31"):
+            text = "🎆 Год закрыли красиво — статистика справедливо.\nС наступающим, бомжи! 🎇\n\n" + text
         fg = signals.fear_greed_line(st)
         if fg:
             text += fg
@@ -328,15 +335,17 @@ def run_task(task, st):
         except Exception as e:
             md_ = None
             log.error("monthly digest: %s: %s", e.__class__.__name__, e)
-        if md_:
+        if md_ and st.get("digest_month_posted") != today:
             text += "\n\n" + md_
+            st["_digest_month_now"] = True
         try:
             yd_ = forecast.yearly_digest(st)
         except Exception as e:
             yd_ = None
             log.error("yearly digest: %s: %s", e.__class__.__name__, e)
-        if yd_:
+        if yd_ and st.get("digest_year_posted") != today:
             text += "\n\n" + yd_
+            st["_digest_year_now"] = True
         extra = signals.track_signals(st, data)
         # v16.2: карточка сигнальной сводки — фото без подписи, при сбое молча
         try:
@@ -576,8 +585,10 @@ def main():
         sys.exit(2)
 
     log.info("КриптоАСИСТ: запуск задачи %s", task)
+    was_retry = False
     try:
         text = run_task(task, st)
+        was_retry = bool(st.pop("_retry_final", None))
         if text:
             ok = tg.send_message(config.GROUP_CHAT_ID, text,
                                  parse_mode="HTML" if task == "news" else None)
@@ -586,29 +597,40 @@ def main():
                 done = True
                 # v19.7: отметки «уже отправлено» — только после успешной отправки,
                 # иначе сбой Telegram съедал финал/утренник до следующего дня.
+                # v19.9: досланный ночью финал тоже помечается — иначе ночная задача
+                # повторяла его каждые полчаса.
+                dm_ = st.pop("_digest_month_now", None)
+                dy_ = st.pop("_digest_year_now", None)
                 if task == "daily":
                     st["daily_sent"] = datetime.now(MSK).date().isoformat()
-                elif task == "final":
+                elif task == "final" or was_retry:
                     st["final_sent"] = datetime.now(MSK).date().isoformat()
+                    if dm_:
+                        st["digest_month_posted"] = datetime.now(MSK).date().isoformat()
+                    if dy_:
+                        st["digest_year_posted"] = datetime.now(MSK).date().isoformat()
             else:
                 done = False
                 log.error("Задача %s: отправка в Telegram не удалась — повторю в следующий запуск", task)
         else:
             log.info("Задача %s: нечего отправлять", task)
             done = True
-        if done and task in ("daily", "news", "alerts", "transfers", "analysis", "final"):
+        if done and (task in ("daily", "news", "alerts", "transfers", "analysis", "final") or was_retry):
             # Час отмечаем отработанным только после УСПЕШНОЙ отправки
             # (или честного «нечего отправлять»). Упавшая задача будет повторена
             # следующим полчасовым запуском того же часа — отчёт не теряется.
             now_msk = datetime.now(MSK)
             st["auto_done"] = f"{now_msk.date().isoformat()}-{now_msk.hour}"
-            _log_report_line(st, task, text)
-            if task == "final":
+            _log_report_line(st, "final" if was_retry else task, text)
+            if task == "final" or was_retry:
                 _flush_report_log(st)
     except SystemExit:
         raise
     except Exception as e:
         log.exception("Ошибка выполнения задачи %s: %s", task, e)
+        st.pop("_retry_final", None)
+        st.pop("_digest_month_now", None)
+        st.pop("_digest_year_now", None)
         # Пользователь должен видеть, что бот жив и что сломалось, а не тишину.
         try:
             now_msk = datetime.now(MSK)
