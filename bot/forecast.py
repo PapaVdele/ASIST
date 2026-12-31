@@ -374,7 +374,7 @@ def _digest_verdict(wr, word):
 
 
 def _digest_block(title, word, stats, vstats, sig_since, sig_open, whales, total_all, tail, st):
-    lines = ["🧾 " + title]
+    lines = [title]
     if stats and stats.get("total"):
         wr = stats["hits"] / stats["total"]
         avg = (stats.get("moves") or 0.0) / stats["total"]
@@ -396,7 +396,7 @@ def _digest_block(title, word, stats, vstats, sig_since, sig_open, whales, total
                 worst = min(scored, key=lambda x: (x[1] / x[2] if x[2] else 1.0, -x[2]))
                 if worst[2] >= 2:
                     lines.append("📉 Худший: %s %d/%d" % (worst[0], worst[1], worst[2]))
-    lines.append("🚨 Сигналы: %d открытых, %d добавлены" % (sig_open, sig_since))
+    lines.append("🚨 Сигналы: %d открытых, %d добавлены за %s" % (sig_open, sig_since, "месяц" if tail == "month" else "год"))
     if whales:
         top = max(whales, key=lambda w: w.get("eq") or 0)
         pos = top.get("pos") or {}
@@ -437,9 +437,14 @@ def monthly_digest(st, now=None):
     vstats = (st.get("vote_month") or {}).get("stats") or {}
     if not (st.get("month_stats") or {}).get("total") and not new_sig and not whales:
         return None
-    title = "ИТОГИ МЕСЯЦА · " + RU_MONTHS[today.month - 1]
-    return _digest_block(title, "Месяц", st.get("month_stats"), vstats,
-                         len(new_sig), len(sig), whales, st.get("forecast_stats"), "month", st)
+    title = "📅 ИТОГИ МЕСЯЦА · " + RU_MONTHS[today.month - 1] + " " + str(today.year)
+    block = _digest_block(title, "Месяц", st.get("month_stats"), vstats,
+                          len(new_sig), len(sig), whales, st.get("forecast_stats"), "month", st)
+    since = (st.get("month_stats") or {}).get("since")
+    if since and since > month_start and "\n\n" in block:
+        block = block.replace("\n\n",
+            "\nУчёт ведётся с " + since + " — итог месяца честно неполный.\n\n", 1)
+    return block
 
 
 def yearly_digest(st, now=None):
@@ -457,7 +462,7 @@ def yearly_digest(st, now=None):
     yst = st.get("year_stats") or {}
     if not yst.get("total") and not new_sig and not whales:
         return None
-    if yst.get("total", 0) < 7:
+    if yst.get("total", 0) < 14:
         # Учёт начался недавно — честный пролог вместо смешного итога года.
         since = yst.get("since") or (ykey + "-01-01")
         lines = ["🧾 ИТОГИ ГОДА · " + ykey, "",
@@ -467,7 +472,7 @@ def yearly_digest(st, now=None):
             lines.append("Пока: %d/%d прогнозов в плюс (%d%%)." % (yst["hits"], yst["total"], wr * 100))
         lines.append("Фон, не команда на вход.")
         return "\n".join(lines)
-    title = "ИТОГИ ГОДА · " + ykey
+    title = "🎆 ИТОГИ ГОДА · " + ykey
     block = _digest_block(title, "Год", st.get("year_stats"), vstats,
                           len(new_sig), len(sig), whales, st.get("forecast_stats"), "year", st)
     months = [a for a in (st.get("digest_archive") or [])
