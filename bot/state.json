@@ -917,7 +917,7 @@
  "daily_sent": "2026-12-31",
  "final_sent": "2026-12-30",
  "tg_offset": 227452619,
- "last_run": "2026-12-31T04:31:18+00:00",
+ "last_run": "2026-12-31T05:02:19+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -2548,7 +2548,7 @@
  },
  "signals_log": [],
  "fng_last": 19,
- "auto_done": "2026-12-31-7",
+ "auto_done": "2026-12-31-8",
  "magnets_alerted": [],
  "whale_snap": {
   "0x5078C2fBeA2b2aD61bc840Bc023E35Fce56BeDb6": {
@@ -3197,7 +3197,15 @@
   "Venice’s AI token, VVV, extends December gains to nearly 60% as AI sales fund buybacks": "Венецианский токен AI, VVV, увеличивает декабрьскую прибыль почти до 60% за счет обратного выкупа фонда продаж AI.",
   "GitHub user asks XRP Ledger Foundation to clarify rules for trusted validators": "Пользователь GitHub просит XRP Ledger Foundation разъяснить правила для доверенных валидаторов",
   "India names CoinSwitch in $5 billion crypto foreign exchange investigation": "Индия включила CoinSwitch в расследование по криптовалюте на сумму 5 миллиардов долларов",
-  "Here's how bitcoin and XRP bear markets keep getting deeper": "Вот как медвежьи рынки биткойнов и XRP продолжают углубляться"
+  "Here's how bitcoin and XRP bear markets keep getting deeper": "Вот как медвежьи рынки биткойнов и XRP продолжают углубляться",
+  "Bitcoin briefly tops $51K as $350M in BTC shorts liquidated": "Биткоин ненадолго превысил отметку в $51 000, когда были ликвидированы короткие позиции по BTC на сумму $350 млн",
+  "NSA names cryptographic algorithms at risk from AI advances": "АНБ назвало криптографические алгоритмы, которым угрожает развитие ИИ",
+  "Zcash nears $1K, heads for back-to-back annual gains despite crypto downturn": "Zcash приближается к 1000 $ и движется к очередному годовому росту, несмотря на спад на крипторынке",
+  "New York overhauls stablecoin rules ahead of GENIUS Act rollout": "Нью-Йорк пересматривает правила, касающиеся стейблкоинов, в преддверии введения в действие закона GENIUS Act",
+  "Ethereum researcher claims AI advance that could weaken crypto wallet security": "Исследователь Ethereum заявляет о прогрессе в области ИИ, который может снизить уровень безопасности криптокошельков",
+  "Why Coinbase may need a new clearinghouse for Bitcoin perpetuals": "Почему Coinbase может понадобиться новая клиринговая палата для бессрочных контрактов на биткоин",
+  "Bitcoin price tests $49K as markets brace for Fed minutes": "Цена биткоина тестирует уровень $49 000, пока рынки готовятся к публикации протокола заседания ФРС",
+  "US judge freezes approvals for stock perps on Coinbase and Kalshi": "Судья США приостанавливает выдачу разрешений на запуск бессрочных свопов на акции на платформах Coinbase и Kalshi"
  },
  "_last_post_header": "🧻 Новости для сортира (у кого есть квартира):",
  "_used_comments": [
