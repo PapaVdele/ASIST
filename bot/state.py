@@ -77,6 +77,38 @@ def load_state(path=None):
     return st
 
 
+def _mirror_docs(st):
+    """Публикует копию state.json на Pages (docs/state.json).
+    Дашборд мини-аппа тянет данные с того же домена, что и сам сайт:
+    raw.githubusercontent.com из РФ-сетей местами недоступен, а github.io — жив.
+    Сбои не фатальны."""
+    token = os.environ.get("GITHUB_TOKEN") or ""
+    if not token:
+        return
+    api = "https://api.github.com/repos/%s/contents/docs/state.json" % _REPO
+    headers = {
+        "Authorization": "Bearer " + token,
+        "Accept": "application/vnd.github+json",
+        "User-Agent": "crypto-assist-bot",
+    }
+    body = json.dumps(st, ensure_ascii=False, indent=1)
+    try:
+        r = requests.get(api, params={"ref": "main"}, headers=headers, timeout=25)
+        sha = r.json().get("sha") if r.status_code == 200 else None
+        payload = {
+            "message": "docs mirror [skip ci]",
+            "branch": "main",
+            "content": base64.b64encode(body.encode("utf-8")).decode("ascii"),
+        }
+        if sha:
+            payload["sha"] = sha
+        r2 = requests.put(api, headers=headers, data=json.dumps(payload), timeout=30)
+        if r2.status_code not in (200, 201):
+            log.warning("docs mirror: PUT %s", r2.status_code)
+    except Exception as e:
+        log.warning("docs mirror: %s", e)
+
+
 def save_state(st, path=None):
     path = path or config.STATE_PATH
     st["last_run"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -126,6 +158,10 @@ def save_state(st, path=None):
         with open(tmp, "w", encoding="utf-8") as f:
             json.dump(merged, f, ensure_ascii=False, indent=1)
         os.replace(tmp, path)
+    try:
+        _mirror_docs(merged if merged is not None else st)
+    except Exception as e:
+        log.warning("docs mirror: %s", e)
 
 
 def _merge_node(remote, local, base):
