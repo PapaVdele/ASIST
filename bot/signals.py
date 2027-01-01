@@ -65,6 +65,80 @@ def fear_greed_line(st):
     return line
 
 
+def _clamp01(x):
+    return max(0.0, min(1.0, x))
+
+
+def _qscore(coin, entry, fng):
+    """Качество кандидата 0..1: глубина дна, объём, срок наблюдения, дрейф цены, фон рынка."""
+    ath_change = coin.get("ath_change_percentage") or 0
+    vol_ratio = entry.get("vol_ratio_max") or 0
+    fp = entry.get("first_price") or 0
+    lp = entry.get("last_price") or 0
+    first_dt = _parse(entry.get("first_seen"))
+    days = (datetime.now(timezone.utc) - first_dt).days if first_dt else 0
+    s_depth = _clamp01((abs(ath_change) - abs(config.SIGNAL_BOTTOM_PCT)) / 15.0)
+    s_vol = _clamp01((vol_ratio - config.SIGNAL_MIN_VOL_RATIO) / 0.07)
+    s_days = _clamp01((days - config.SIGNAL_MIN_DAYS) / 5.0)
+    drift = 0.5
+    if fp > 0 and lp > 0:
+        drift = _clamp01(0.5 + ((lp / fp) - 1) * 10)
+    s_fng = 0.5
+    if fng:
+        s_fng = 1.0 if fng[0] <= 25 else (0.6 if fng[0] <= 45 else 0.2)
+    return round(config.SIGNAL_W_DEPTH * s_depth + config.SIGNAL_W_VOL * s_vol
+                 + config.SIGNAL_W_DAYS * s_days + config.SIGNAL_W_DRIFT * drift
+                 + config.SIGNAL_W_FNG * s_fng, 3)
+
+
+def _learn_min_score(st):
+    learn = st.get("signals_learn") or {}
+    ms = learn.get("min_score") or config.SIGNAL_MIN_SCORE
+    return max(config.SIGNAL_SCORE_FLOOR, min(config.SIGNAL_SCORE_CEIL, ms))
+
+
+def _learn_update(st, closed_records):
+    """Самонастройка порога: если высокооценённые исторически отыгрывают
+    лучше слабооценённых — порог растёт, иначе мягко снижается."""
+    learn = st.setdefault("signals_learn", {})
+    for r in closed_records:
+        q = r.get("qscore")
+        if q is None:
+            continue
+        hi = q >= 0.55
+        nk = "n_hi" if hi else "n_lo"
+        wk = "wins_hi" if hi else "wins_lo"
+        learn[nk] = learn.get(nk, 0) + 1
+        if (r.get("final_change") or 0) > 0:
+            learn[wk] = learn.get(wk, 0) + 1
+    nh, nl = learn.get("n_hi", 0), learn.get("n_lo", 0)
+    if nh >= 5 and nl >= 5 and (nh + nl) % 5 == 0:
+        wr_hi = learn.get("wins_hi", 0) / nh
+        wr_lo = learn.get("wins_lo", 0) / nl
+        if wr_hi - wr_lo >= 0.15:
+            learn["min_score"] = min(config.SIGNAL_SCORE_CEIL, learn.get("min_score", config.SIGNAL_MIN_SCORE) + 0.05)
+            learn["last_tune"] = _now().isoformat(timespec="seconds")
+        elif wr_hi - wr_lo < 0.05:
+            learn["min_score"] = max(config.SIGNAL_SCORE_FLOOR, learn.get("min_score", config.SIGNAL_MIN_SCORE) - 0.05)
+            learn["last_tune"] = _now().isoformat(timespec="seconds")
+
+
+def quality_line(st):
+    """🧪 Качество отбора: текущий порог и сравнение итогов принятых и отсеянных."""
+    acc = [r for r in (st.get("signals_log") or []) if r.get("qscore") is not None and r.get("final_change") is not None]
+    rejres = [r for r in (st.get("signals_rej") or []) if r.get("final_change") is not None]
+    if len(acc) < 3 and len(rejres) < 3:
+        return None
+    parts = []
+    if len(acc) >= 3:
+        m = sum(r["final_change"] for r in acc) / len(acc)
+        parts.append(f"принятые: ср. итог {m:+.1f}% (n={len(acc)})")
+    if len(rejres) >= 3:
+        m = sum(r["final_change"] for r in rejres) / len(rejres)
+        parts.append(f"отсеянные: ср. итог {m:+.1f}% (n={len(rejres)})")
+    return "🧪 Отбор: порог %.2f. %s." % (_learn_min_score(st), "; ".join(parts))
+
+
 def scan_candidates(st, data):
     """Накапливает кандидатов и выдаёт сигнал, когда условия собраны.
 
@@ -85,6 +159,21 @@ def scan_candidates(st, data):
             stale.append(ck)
     for ck in stale:
         cooldown.pop(ck, None)
+    # Разбираемся с отсеянными раньше: чем они стали через неделю.
+    rej = st.setdefault("signals_rej", [])
+    if rej:
+        price_map = {c["id"]: (c.get("current_price") or 0) for c in (data.get("all_coins") or [])}
+        for r in rej:
+            if r.get("final_change") is None:
+                dt = _parse(r.get("dropped"))
+                if dt and (now - dt).days >= config.SIGNAL_REJ_RESOLVE_DAYS:
+                    p = price_map.get(r.get("cid"))
+                    fp = r.get("first_price") or 0
+                    if p and fp > 0:
+                        r["final_change"] = round((p / fp - 1) * 100, 2)
+                        r["resolved"] = now.isoformat(timespec="seconds")
+        st["signals_rej"] = rej[-300:]
+    eligible = []
     new_signals = []
 
     chart_ids = []
@@ -148,18 +237,40 @@ def scan_candidates(st, data):
             continue
 
         if days >= config.SIGNAL_MIN_DAYS:
-            # Лимит открытых: без жизненного цикла сигналы копились в свалку.
-            if len(opens) >= config.SIGNAL_MAX_OPEN:
-                log.info("Сигнал %s отложен: открыто %d (лимит %d)", cid, len(opens), config.SIGNAL_MAX_OPEN)
+            eligible.append((cid, coin, entry, days))
+
+    if eligible:
+        fng_q = fear_greed()
+        scored = [(_qscore(coin, entry, fng_q), cid, coin, entry, days) for cid, coin, entry, days in eligible]
+        scored.sort(key=lambda r: r[0], reverse=True)
+        opened_n = 0
+        min_score = _learn_min_score(st)
+        for score, cid, coin, entry, days in scored:
+            if opened_n >= config.SIGNAL_MAX_NEW_PER_RUN or len(opens) >= config.SIGNAL_MAX_OPEN:
+                break
+            if score < min_score:
+                first_dt = _parse(entry["first_seen"])
+                if first_dt and (now - first_dt).days >= config.SIGNAL_OBSERVE_MAX:
+                    fp = entry.get("first_price") or 0
+                    lp = coin.get("current_price") or entry.get("last_price") or 0
+                    st.setdefault("signals_rej", []).append({
+                        "cid": cid, "name": entry["name"], "symbol": entry["symbol"],
+                        "qscore": score, "first_price": fp,
+                        "dropped": now.isoformat(timespec="seconds"),
+                        "change_at_drop": round((lp / fp - 1) * 100, 2) if fp > 0 and lp > 0 else None,
+                    })
+                    cands.pop(cid, None)
+                    log.info("Кандидат отсеян по качеству: %s (score %.2f)", cid, score)
                 continue
             sig = {
                 "name": entry["name"],
                 "symbol": entry["symbol"],
                 "opened": now.isoformat(timespec="seconds"),
-                "entry_price": price,
-                "ath_change": ath_change,
-                "vol_ratio": vol_ratio,
+                "entry_price": coin.get("current_price") or entry["last_price"],
+                "ath_change": coin.get("ath_change_percentage") or 0,
+                "vol_ratio": entry.get("vol_ratio_max") or 0,
                 "observe_days": days,
+                "qscore": score,
                 "notified": [],
                 "max_change": 0.0,
                 "dd_notified": False,
@@ -168,8 +279,8 @@ def scan_candidates(st, data):
             cands.pop(cid, None)
             chart_ids.append(cid)
             new_signals.append(sig)
-            log.info("Сигнал открыт: %s (дно %.0f%%, копилось %s дн.)", cid, ath_change, days)
-
+            opened_n += 1
+            log.info("Сигнал открыт: %s (качество %.2f, копилось %s дн.)", cid, score, days)
     if not new_signals:
         return None, None
     btc_change = None
@@ -185,6 +296,7 @@ def scan_candidates(st, data):
         msg += f"На дне: {s['ath_change']:.0f}% от ATH\n"
         msg += f"Объём: {s['vol_ratio'] * 100:.1f}% капитализации, копился {s['observe_days']} дн.\n"
         msg += "Возможная аккумуляция китами на дне.\n"
+        msg += f"Качество отбора: {s['qscore']:.2f}/1.0 (порог {_learn_min_score(st):.2f}).\n"
         ctx = []
         if fng:
             ctx.append(f"настроение рынка: {LABEL_RU.get(fng[1], fng[1])} {fng[0]}/100")
@@ -336,10 +448,12 @@ def _close(st, cid, change, reason):
         "entry_price": s.get("entry_price"),
         "final_change": round(change, 2),
         "max_change": round((s.get("max_change") or 0.0), 2),
+        "qscore": s.get("qscore"),
         "reason": reason,
     }
     st.setdefault("signals_cooldown", {})[cid] = _now().isoformat(timespec="seconds")
     st.setdefault("signals_log", []).append(record)
+    _learn_update(st, [record])
     return record
 
 
@@ -621,8 +735,10 @@ def stats_block(st):
     if opens == 0 and n == 0:
         return None
     if n < 20:
-        return ("📊 Сигналы 30 дней: открыто %d, закрыто %d — копим честную статистику, "
+        base = ("📊 Сигналы 30 дней: открыто %d, закрыто %d — копим честную статистику, "
                 "проценты покажу с 20 закрытий." % (opens, n))
+        q = quality_line(st)
+        return base + ("\n" + q if q else "")
     wins = [r.get("final_change", 0) for r in closed if r.get("final_change", 0) > 0]
     losses = [r.get("final_change", 0) for r in closed if r.get("final_change", 0) < 0]
     flat = n - len(wins) - len(losses)
@@ -634,4 +750,6 @@ def stats_block(st):
         tail += ", средний минус −%.0f%%" % (abs(sum(losses) / len(losses)))
     if flat:
         tail += ", в ноль %d" % flat
-    return "📊 Сигналы 30 дней: открыто %d, закрыто %d. Winrate %.0f%% (n=%d)%s." % (opens, n, wr, n, tail)
+    base = "📊 Сигналы 30 дней: открыто %d, закрыто %d. Winrate %.0f%% (n=%d)%s." % (opens, n, wr, n, tail)
+    q = quality_line(st)
+    return base + ("\n" + q if q else "")
