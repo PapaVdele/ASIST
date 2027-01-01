@@ -202,6 +202,13 @@ def run_task(task, st):
         disc = whales.whale_discovery(st)
         if disc:
             parts.append(disc)
+        # v19.14: спот-радар — все крупные BTC-переводы в цепочке, не только известные кошельки
+        try:
+            spot = transfers.spot_whale_scan(st, data.get("btc_price", 0))
+            if spot:
+                parts.append(spot)
+        except Exception as e:
+            log.error("spot whale scan: %s: %s", e.__class__.__name__, e)
         send_results(parts, chart_targets)
         if gold:
             gpng = None
@@ -218,9 +225,19 @@ def run_task(task, st):
     if task == "transfers":
         data = market.get_crypto_data()
         txs = transfers.get_large_transfers(st, data.get("eth_price", 0), data.get("btc_price", 0))
+        # v19.14: спот-радар китов — дополнение к известным кошелькам
+        spot = None
+        try:
+            spot = transfers.spot_whale_scan(st, data.get("btc_price", 0))
+        except Exception as e:
+            log.error("spot whale scan: %s: %s", e.__class__.__name__, e)
         if txs:
-            return "🐋 Крупные транзакции:\n\n" + "\n\n".join(txs[:10])
-        return transfers.wallet_balances_report(st, data.get("eth_price", 0), data.get("btc_price", 0))
+            body = "🐋 Крупные транзакции:\n\n" + "\n\n".join(txs[:10])
+        else:
+            body = transfers.wallet_balances_report(st, data.get("eth_price", 0), data.get("btc_price", 0))
+        if spot:
+            body = (body + "\n\n" + spot) if body else spot
+        return body
 
     if task == "analysis":
         data = market.get_crypto_data()
