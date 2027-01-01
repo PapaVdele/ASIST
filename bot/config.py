@@ -115,8 +115,8 @@ SIGNAL_PROFIT_LEVELS = [10, 25, 50, 100]
 # Уровни риска (в % от цены сигнала)
 SIGNAL_RISK_LEVELS = [-10, -20]
 # Разумное закрытие: не тащим живые идеи до бесконечности
-SIGNAL_STOPLOSS_PCT = float(os.environ.get("SIGNAL_STOPLOSS_PCT", "-25"))
-SIGNAL_TP_PEAK = float(os.environ.get("SIGNAL_TP_PEAK", "15"))
+SIGNAL_STOPLOSS_PCT = float(os.environ.get("SIGNAL_STOPLOSS_PCT", "-18"))
+SIGNAL_TP_PEAK = float(os.environ.get("SIGNAL_TP_PEAK", "14"))
 SIGNAL_TP_GIVEBACK = float(os.environ.get("SIGNAL_TP_GIVEBACK", "12"))
 SIGNAL_MAX_OPEN = int(os.environ.get("SIGNAL_MAX_OPEN", "15"))
 SIGNAL_COOLDOWN_DAYS = int(os.environ.get("SIGNAL_COOLDOWN_DAYS", "14"))
@@ -166,6 +166,7 @@ HELP_TEXT_FULL = (
     "/фьючерсы — funding rates и перекосы толпы на Binance\n"
     "/разблок — календарь разблокировок токенов\n"
     "/киты — позиции крупных трейдеров Hyperliquid\n"
+    "/кит МОНЕТА — поток китов по монете за сегодня (без аргумента — по всем)\n"
     "/магниты — уровни ликвидаций и дистанция до них\n"
     "/свипы — снятия ликвидности по BTC/ETH/SOL/HYPE\n"
     "/радар — спот-радар китов прямо сейчас\n"
@@ -176,6 +177,8 @@ HELP_TEXT_FULL = (
     "/статистика — счёт сигналов-предсказателей\n"
     "/сигналы — открытые сигналы и статистика закрытых\n"
     "/закрыть ТИКЕР — закрыть сигнал вручную\n"
+    "/викторина — вопрос из фактов дня, счёт копится\n"
+    "/ответ 1|2|3 — ответ на викторину\n"
     "/живой — проверить, что бот работает\n"
     "/помощь — основная справка\n"
     "/команды — полный список команд\n\n"
@@ -215,6 +218,8 @@ WHALE_TRACK_MIN = int(os.environ.get("WHALE_TRACK_MIN", "10000000"))
 # v19.14: спот-радар китов (цепочка BTC) — сканируем свежие блоки и ловим
 # транзакции крупнее порога, даже если кошелёк нам неизвестен.
 SPOT_TX_MIN_BTC = int(os.environ.get("SPOT_TX_MIN_BTC", "100"))
+# v19.14.16: «спящий кит ожил» — известный адрес шевельнулся после N дней тишины
+SPOT_SLEEP_WAKE_DAYS = int(os.environ.get("SPOT_SLEEP_WAKE_DAYS", "45"))
 # v19.14.3: сколько биржевых движений показывать строками (остальное — агрегатом)
 SPOT_TOP_ROWS = int(os.environ.get("SPOT_TOP_ROWS", "4"))
 # v19.14.4: биржевой контур — автометки соседей известных адресов
