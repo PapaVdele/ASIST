@@ -532,9 +532,13 @@
     {
      "t": "2026-12-31T06:01:50+00:00",
      "price": 4.99
+    },
+    {
+     "t": "2027-01-01T06:01:29+00:00",
+     "price": 4.8
     }
    ],
-   "last_volume": 342827769
+   "last_volume": 186716695
   },
   "ethena": {
    "history": [
@@ -661,9 +665,13 @@
     {
      "t": "2026-12-31T12:01:37+00:00",
      "price": 2.66
+    },
+    {
+     "t": "2027-01-01T06:01:29+00:00",
+     "price": 2.54
     }
    ],
-   "last_volume": 660950276
+   "last_volume": 450537879
   },
   "sui": {
    "history": [
@@ -763,9 +771,13 @@
     {
      "t": "2026-12-31T12:01:37+00:00",
      "price": 61.35
+    },
+    {
+     "t": "2027-01-01T06:01:29+00:00",
+     "price": 59.84
     }
    ],
-   "last_volume": 2485940706
+   "last_volume": 2649682427
   }
  },
  "checked_txs": {
@@ -941,7 +953,7 @@
  "daily_sent": "2027-01-01",
  "final_sent": "2026-12-31",
  "tg_offset": 227452619,
- "last_run": "2027-01-01T05:31:08+00:00",
+ "last_run": "2027-01-01T06:01:37+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -1442,12 +1454,12 @@
    "name": "Tezos",
    "symbol": "XTZ",
    "first_seen": "2026-12-31T12:01:37+00:00",
-   "last_seen": "2026-12-31T12:01:37+00:00",
+   "last_seen": "2027-01-01T06:01:27+00:00",
    "first_price": 0.194503,
-   "last_price": 0.194503,
+   "last_price": 0.197082,
    "first_vol": 6632488,
-   "last_vol": 6632488,
-   "vol_ratio_max": 0.03084954258987646
+   "last_vol": 7008503,
+   "vol_ratio_max": 0.032171117312501704
   },
   "terra-luna": {
    "name": "Terra Luna Classic",
@@ -1596,22 +1608,22 @@
    "name": "Hedera",
    "symbol": "HBAR",
    "first_seen": "2026-12-31T06:01:48+00:00",
-   "last_seen": "2026-12-31T12:01:37+00:00",
+   "last_seen": "2027-01-01T06:01:27+00:00",
    "first_price": 0.04595213,
-   "last_price": 0.04512708,
+   "last_price": 0.04313131,
    "first_vol": 62269221,
-   "last_vol": 62230375,
+   "last_vol": 58682874,
    "vol_ratio_max": 0.031094878020347962
   },
   "shiba-inu": {
    "name": "Shiba Inu",
    "symbol": "SHIB",
    "first_seen": "2026-12-31T06:01:48+00:00",
-   "last_seen": "2026-12-31T12:01:37+00:00",
+   "last_seen": "2027-01-01T06:01:27+00:00",
    "first_price": 3.08e-06,
-   "last_price": 3.04e-06,
+   "last_price": 2.96e-06,
    "first_vol": 57142716,
-   "last_vol": 64641232,
+   "last_vol": 61004229,
    "vol_ratio_max": 0.03614279706251303
   },
   "stellar": {
@@ -1629,12 +1641,12 @@
    "name": "Theta Network",
    "symbol": "THETA",
    "first_seen": "2026-12-31T09:31:18+00:00",
-   "last_seen": "2026-12-31T12:01:37+00:00",
+   "last_seen": "2027-01-01T06:01:27+00:00",
    "first_price": 0.097599,
-   "last_price": 0.099087,
+   "last_price": 0.095629,
    "first_vol": 3183951,
-   "last_vol": 7400571,
-   "vol_ratio_max": 0.07468796062011737
+   "last_vol": 11370887,
+   "vol_ratio_max": 0.11890638335566811
   }
  },
  "open_signals": {
@@ -2667,7 +2679,7 @@
    "vol_ratio": 0.03829695598412868,
    "observe_days": 2,
    "notified": [],
-   "max_change": 0.3670235503464457,
+   "max_change": 0.5658445418667222,
    "dd_notified": false
   },
   "instadapp": {
@@ -2713,34 +2725,93 @@
    "final_change": -45.27,
    "max_change": 4.83,
    "reason": "стоп -25%"
+  },
+  {
+   "name": "Starknet",
+   "symbol": "STRK",
+   "opened": "2026-12-22T06:01:22+00:00",
+   "closed": "2027-01-01T06:01:30+00:00",
+   "entry_price": 0.04933886,
+   "final_change": 54.42,
+   "max_change": 69.1,
+   "reason": "фиксация: пик +69.1%, откат до +54.4%"
+  },
+  {
+   "name": "Virtuals Protocol",
+   "symbol": "VIRTUAL",
+   "opened": "2026-12-22T06:01:22+00:00",
+   "closed": "2027-01-01T06:01:30+00:00",
+   "entry_price": 0.280863,
+   "final_change": 2.06,
+   "max_change": 17.77,
+   "reason": "фиксация: пик +17.8%, откат до +2.1%"
+  },
+  {
+   "name": "SkyAI",
+   "symbol": "SKYAI",
+   "opened": "2026-12-23T06:01:26+00:00",
+   "closed": "2027-01-01T06:01:30+00:00",
+   "entry_price": 0.120609,
+   "final_change": -87.18,
+   "max_change": 0.0,
+   "reason": "стоп -25%"
+  },
+  {
+   "name": "Falcon Finance",
+   "symbol": "FF",
+   "opened": "2026-12-24T09:01:23+00:00",
+   "closed": "2027-01-01T06:01:30+00:00",
+   "entry_price": 0.04218884,
+   "final_change": -44.54,
+   "max_change": 4.83,
+   "reason": "стоп -25%"
   }
  ],
  "fng_last": 19,
- "auto_done": "2027-01-01-8",
+ "auto_done": "2027-01-01-9",
  "magnets_alerted": [],
  "whale_snap": {
   "0x5078C2fBeA2b2aD61bc840Bc023E35Fce56BeDb6": {
    "__eq": 0.0,
-   "__ts": "2026-12-31"
+   "__ts": "2027-01-01"
   },
   "0x7ab8c59db7b959bb8c3481d5b9836dfbc939af21": {
    "__eq": 0.0,
-   "__ts": "2026-12-31"
+   "__ts": "2027-01-01"
   },
   "0x0ddf9bae2af4b874b96d287a5ad42eb47138a902": {
-   "__eq": 6436652.790936,
-   "__ts": "2026-12-31",
-   "BTC-short": {
-    "coin": "BTC",
-    "side": "short",
-    "value": 12745125.0,
-    "entry": 50939.0,
-    "liq": "81914.9245402746"
-   }
+   "__eq": 0.0,
+   "__ts": "2027-01-01"
   }
  },
- "whale_scan_date": "2026-12-31",
+ "whale_scan_date": "2027-01-01",
  "whale_discovered": [
+  {
+   "addr": "0x7fdafde5cfb5465924316eced2d3715494c517d1",
+   "eq": 48403598.24108499,
+   "date": "2027-01-01",
+   "day": 3830398.168327,
+   "week": -1112109.483062,
+   "pos": {
+    "coin": "BTC",
+    "side": "short",
+    "value": 128784186.4699,
+    "entry": 47562.4
+   }
+  },
+  {
+   "addr": "0xfc27136e42af1732ddc9ce2605ea9bff1b959d9d",
+   "eq": 19573100.298713,
+   "date": "2027-01-01",
+   "day": 2333155.254354,
+   "week": 238867.699991,
+   "pos": {
+    "coin": "BTC",
+    "side": "short",
+    "value": 55161455.67335,
+    "entry": 47534.6
+   }
+  },
   {
    "addr": "0xf17ee7727b73d356efcca6156f96e0be27de1332",
    "eq": 5182256.177094,
@@ -3038,32 +3109,6 @@
     "side": "long",
     "value": 2859300.0,
     "entry": 47508.5
-   }
-  },
-  {
-   "addr": "0xf02d16a272a842f8bac1d9a9e773aba1933454c6",
-   "eq": 17479391.51427,
-   "date": "2026-12-24",
-   "day": 2486434.471739,
-   "week": 2908453.195128,
-   "pos": {
-    "coin": "HYPE",
-    "side": "long",
-    "value": 15582375.0,
-    "entry": 63.6851
-   }
-  },
-  {
-   "addr": "0x082e843a431aef031264dc232693dd710aedca88",
-   "eq": 23104206.351429,
-   "date": "2026-12-24",
-   "day": 3198573.753727,
-   "week": 2876670.579586,
-   "pos": {
-    "coin": "HYPE",
-    "side": "long",
-    "value": 95574854.4183,
-    "entry": 38.6755
    }
   }
  ],
@@ -3479,7 +3524,7 @@
   "📡 путин подписал закон. на радар.",
   "📡 квантовое обновление биткойна требует правил кошелька. не пыль."
  ],
- "gold_alerted": "gold-2026-12-31",
+ "gold_alerted": "gold-2027-01-01",
  "gold_active_day": "2027-01-01",
  "forecast": {
   "date": "2027-01-01",
@@ -3753,6 +3798,11 @@
    "ts": "2027-01-01 07:02",
    "task": "daily",
    "line": "07:02 daily: Топ роста и падения на сегодня."
+  },
+  {
+   "ts": "2027-01-01 09:01",
+   "task": "alerts",
+   "line": "09:01 alerts: 🐋 Киты проснулись:"
   }
  ],
  "magnets_auto": {
@@ -3897,8 +3947,9 @@
  "digest_month_posted": "2026-12-31",
  "digest_year_posted": "2026-12-31",
  "signals_cooldown": {
-  "virtual-protocol": "2027-01-01T04:02:14+00:00",
-  "skyai": "2027-01-01T04:02:14+00:00",
-  "falcon-finance-ff": "2027-01-01T04:02:14+00:00"
+  "virtual-protocol": "2027-01-01T06:01:30+00:00",
+  "skyai": "2027-01-01T06:01:30+00:00",
+  "falcon-finance-ff": "2027-01-01T06:01:30+00:00",
+  "starknet": "2027-01-01T06:01:30+00:00"
  }
 }
