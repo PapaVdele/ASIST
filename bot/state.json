@@ -953,7 +953,7 @@
  "daily_sent": "2027-01-01",
  "final_sent": "2026-12-31",
  "tg_offset": 227452619,
- "last_run": "2027-01-01T07:31:17+00:00",
+ "last_run": "2027-01-01T08:01:47+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -2768,7 +2768,7 @@
   }
  ],
  "fng_last": 19,
- "auto_done": "2027-01-01-10",
+ "auto_done": "2027-01-01-11",
  "magnets_alerted": [],
  "whale_snap": {
   "0x5078C2fBeA2b2aD61bc840Bc023E35Fce56BeDb6": {
@@ -3459,7 +3459,15 @@
   "Crypto exchanges warn European users of trading, withdrawal restrictions as tax deadline looms": "Криптовалютные биржи предупреждают европейских пользователей об ограничениях на торговлю и вывод средств, поскольку приближается крайний срок уплаты налогов",
   "21Shares shuts dogecoin, ether and SOL ETFs as it cuts most of its U.S. lineup": "21Shares закрывает ETF dogecoin, ether и SOL, поскольку сокращает большую часть своей линейки в США",
   "BTC Hits 4-Week High as Quantum FUD Fades, ZEC Explodes Past $1K: Market Watch": "BTC достиг 4-недельного максимума на фоне угасания квантового FUD, а ZEC превысил 1 тысячу долларов: обзор рынка",
-  "Bitcoin Reclaims $51K After Waystone Compromise: But Is the Security Threat Really Over": "Биткойн возвращает 51 тысячу долларов после компрометации Waystone: но действительно ли угроза безопасности миновала"
+  "Bitcoin Reclaims $51K After Waystone Compromise: But Is the Security Threat Really Over": "Биткойн возвращает 51 тысячу долларов после компрометации Waystone: но действительно ли угроза безопасности миновала",
+  "Crypto’s New Year’s resolutions: What industry leaders want to see in 2027": "Новогодние обещания Crypto: что лидеры отрасли хотят видеть в 2027 году",
+  "Bitcoin battles for $50K as US stocks fall in last 2026 trading session": "Биткойн борется за 50 тысяч долларов, поскольку акции США падают в последнюю торговую сессию 2026 года",
+  "Ethereum researcher urges privacy protocol withdrawals, warns $500M at risk": "Исследователь Ethereum призывает отказаться от протокола конфиденциальности и предупреждает, что 500 миллионов долларов под угрозой",
+  "A serial hacker Bittensor attacker’s wallets linked to 19 incidents": "Кошельки серийного хакера Bittensor связаны с 19 инцидентами",
+  "Latvia draws Polish firms seeking crypto licenses amid MiCA deadlock": "Латвия привлекает польские фирмы, желающие получить лицензии на криптовалюту на фоне тупика MiCA",
+  "'NYE day massacre': Bond market melts down, hitting bitcoin, as Trump approves copper tariffs, mulls Iran strikes": "«Новогодняя резня»: рынок облигаций рушится, ударяя по биткойнам, поскольку Трамп утверждает тарифы на медь и обдумывает удары Ирана",
+  "Crypto for Advisors: Crypto is about to get boring, and that's a good thing": "Крипто для советников: Крипто скоро станет скучным, и это хорошо",
+  "Crypto's center of gravity moves to New York": "Центр тяжести криптовалюты переместился в Нью-Йорк"
  },
  "_last_post_header": "🧻 Новости для сортира (у кого есть квартира):",
  "_used_comments": [
