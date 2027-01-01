@@ -953,7 +953,7 @@
  "daily_sent": "2027-01-01",
  "final_sent": "2026-12-31",
  "tg_offset": 227452619,
- "last_run": "2027-01-01T09:01:22+00:00",
+ "last_run": "2027-01-01T09:31:20+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -1619,11 +1619,11 @@
    "name": "Shiba Inu",
    "symbol": "SHIB",
    "first_seen": "2026-12-31T06:01:48+00:00",
-   "last_seen": "2027-01-01T09:01:22+00:00",
+   "last_seen": "2027-01-01T09:31:19+00:00",
    "first_price": 3.08e-06,
    "last_price": 2.99e-06,
    "first_vol": 57142716,
-   "last_vol": 60649724,
+   "last_vol": 60165732,
    "vol_ratio_max": 0.03614279706251303
   },
   "stellar": {
@@ -1641,11 +1641,11 @@
    "name": "Theta Network",
    "symbol": "THETA",
    "first_seen": "2026-12-31T09:31:18+00:00",
-   "last_seen": "2027-01-01T09:01:22+00:00",
+   "last_seen": "2027-01-01T09:31:19+00:00",
    "first_price": 0.097599,
-   "last_price": 0.095321,
+   "last_price": 0.09513,
    "first_vol": 3183951,
-   "last_vol": 8531372,
+   "last_vol": 8636470,
    "vol_ratio_max": 0.11890638335566811
   }
  },
@@ -2794,6 +2794,28 @@
    "entry_price": 0.04218884,
    "final_change": -44.22,
    "max_change": 4.83,
+   "reason": "стоп -25%"
+  },
+  {
+   "name": "Virtuals Protocol",
+   "symbol": "VIRTUAL",
+   "opened": "2026-12-22T06:01:22+00:00",
+   "closed": "2027-01-01T09:31:19+00:00",
+   "entry_price": 0.280863,
+   "final_change": 2.86,
+   "max_change": 17.77,
+   "qscore": null,
+   "reason": "фиксация: пик +17.8%, откат до +2.9%"
+  },
+  {
+   "name": "Falcon Finance",
+   "symbol": "FF",
+   "opened": "2026-12-24T09:01:23+00:00",
+   "closed": "2027-01-01T09:31:19+00:00",
+   "entry_price": 0.04218884,
+   "final_change": -43.97,
+   "max_change": 4.83,
+   "qscore": null,
    "reason": "стоп -25%"
   }
  ],
@@ -3985,9 +4007,11 @@
  "digest_month_posted": "2026-12-31",
  "digest_year_posted": "2026-12-31",
  "signals_cooldown": {
-  "virtual-protocol": "2027-01-01T09:01:22+00:00",
+  "virtual-protocol": "2027-01-01T09:31:19+00:00",
   "skyai": "2027-01-01T09:01:22+00:00",
-  "falcon-finance-ff": "2027-01-01T09:01:22+00:00",
+  "falcon-finance-ff": "2027-01-01T09:31:19+00:00",
   "starknet": "2027-01-01T06:01:30+00:00"
- }
+ },
+ "signals_learn": {},
+ "signals_rej": []
 }
