@@ -199,7 +199,9 @@ def whale_changes(st, whales=None):
     """Сравнение позиций китов с прошлым снапшотом. Возвращает алерт-текст или None."""
     if whales is None:
         from . import config
-        whales = config.WHALES
+        whales = list(config.WHALES)
+        # v19.13: под слежением и автонайденные крупные киты
+        whales += [(a, "кит") for a in (st.get("whales_track") or []) if isinstance(a, str)]
     snap_all = st.setdefault("whale_snap", {})
     blocks = []
     ok = 0
@@ -425,14 +427,14 @@ def whale_discovery(st):
         a = r.get("ethAddress")
         if not a:
             continue
-        if len(picks) >= 15:
+        if len(picks) >= 20:
             break
         if a in known:
             continue
         eq = _num(r.get("accountValue"))
         if eq >= plat_eq:
             continue
-        if eq < 10 * USD:
+        if eq < 5 * USD:
             break
         day = _num(perf(r).get("day", {}).get("pnl"))
         week = _num(perf(r).get("week", {}).get("pnl"))
@@ -441,7 +443,7 @@ def whale_discovery(st):
             continue
         picks.append({"addr": a, "eq": eq, "date": today, "day": day, "week": week})
 
-    # свежие с большой дневной прибылью (equity > $1M, день > $2M)
+    # v19.13: свежие с большим дневным или месячным PnL — и прибыльные, и крупные лузеры
     for r in rows:
         a = r.get("ethAddress")
         if not a:
@@ -450,12 +452,16 @@ def whale_discovery(st):
             continue
         eq = _num(r.get("accountValue"))
         day = _num(perf(r).get("day", {}).get("pnl"))
+        month = _num(perf(r).get("month", {}).get("pnl"))
         if eq >= plat_eq:
             continue
-        if eq > USD and day > 2 * USD:
+        hit = (eq > USD and abs(day) > 2 * USD) or (eq > USD and abs(month) > 3 * USD)
+        if hit:
             if not any(p["addr"] == a for p in picks):
-                picks.append({"addr": a, "eq": eq, "date": today, "day": day, "week": _num(perf(r).get("week", {}).get("pnl"))})
-        if len(picks) >= 25:
+                picks.append({"addr": a, "eq": eq, "date": today, "day": day,
+                              "week": _num(perf(r).get("week", {}).get("pnl")),
+                              "month": month})
+        if len(picks) >= 40:
             break
 
     old_list = st.get("whale_discovered") or []
@@ -464,7 +470,7 @@ def whale_discovery(st):
     # Проверка в Hyperliquid: кандидат обязан иметь активную позицию от $1 млн.
     # Деньги без позиций (казна, кэш) не кит-трейдер — мимо.
     for p in picks:
-        if len(new) >= 10:
+        if len(new) >= 15:
             break
         if p["addr"] in known_addr:
             continue
@@ -474,7 +480,18 @@ def whale_discovery(st):
             continue
         p["pos"] = pos
         new.append(p)
-    st["whale_discovered"] = (new + old_list)[:25]
+    st["whale_discovered"] = (new + old_list)[:60]
+
+    # v19.13: крупные автонайденные киты — под слежение (радар + китовый поток)
+    track = st.setdefault("whales_track", [])
+    for p in new:
+        if _num(p.get("eq")) >= config.WHALE_TRACK_MIN and p["addr"] not in track:
+            track.append(p["addr"])
+    if len(track) > 12:
+        dropped, track[:] = track[:-12], track[-12:]
+        snap_all = st.get("whale_snap") or {}
+        for a in dropped:
+            snap_all.pop(a, None)
 
     if not new:
         return "🔍 Скан китов: новых активных китов не нашлось. Спокойный день."
