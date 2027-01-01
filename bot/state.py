@@ -119,6 +119,11 @@ def save_state(st, path=None):
         st["checked_txs"] = dict(list(txs.items())[-2000:])
     if len(st.get("signals_log") or []) > 1000:
         st["signals_log"] = st["signals_log"][-1000:]
+    # v19.14.15: кеш переводов новостей — чистые тексты копились без капа
+    # (на момент аудита 363 записи = треть state.json). Хвост-400 стабилен.
+    nt = st.get("news_trans") or {}
+    if len(nt) > 400:
+        st["news_trans"] = dict(list(nt.items())[-400:])
     for cid in list((st.get("signals_candidates") or {}).keys()):
         info = st["signals_candidates"][cid]
         if isinstance(info, dict):
