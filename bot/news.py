@@ -981,20 +981,43 @@ def _guess_subj(title):
         return w
     return None
 
-# Шапки «разбора» — вайбовые, ротация без повторов подряд
-_POST_HEADERS = [
-    "🚽 Бомжатское чтиво — по краю, но красиво:",
-    "🧻 Новости для сортира (у кого есть квартира):",
-    "☕ Каша с рынка:",
+# Шапки «разбора» — конструктор: ядро рубрики × хвост-панч. Каждый выпуск — свежая комбинация
+_HEADER_CORES = [
+    ("🚽", "Бомжатское чтиво"),
+    ("🧻", "Новости для сортира"),
+    ("☕", "Каша с рынка"),
+    ("💬", "Разбор бомжа"),
+    ("🗞", "Слово бомжа"),
+    ("🚬", "Дым под забором"),
+    ("📰", "Газета у подъезда"),
+    ("🗑", "Свалка слухов"),
+]
+_HEADER_TAILS = [
+    "— по краю, но красиво:",
+    "— у кого есть квартира:",
+    "— свежачок с рынка:",
+    "— с пылу с жару:",
+    "— подписано печатью бомжа:",
+    "— без глянца и пыли:",
+    "— всё как в жизни:",
+    "— проверено на вшивость:",
 ]
 
 
 def _post_header(st):
-    """Случайная шапка разбора, не как в прошлый раз."""
+    """Уникальная стильная шапка: ядро × хвост; не как в прошлый раз и не из последних 20."""
     last = st.get("_last_post_header")
-    cands = [h for h in _POST_HEADERS if h != last] or _POST_HEADERS
-    h = random.choice(cands)
+    seen = list(st.get("_post_headers_seen") or [])
+    h = last or ""
+    for _ in range(60):
+        emoji, core = random.choice(_HEADER_CORES)
+        tail = random.choice(_HEADER_TAILS)
+        h = f"{emoji} {core} {tail}" if tail else f"{emoji} {core}:"
+        if h != last and h not in seen:
+            break
     st["_last_post_header"] = h
+    seen.append(h)
+    st["_post_headers_seen"] = seen[-20:]
     return h
 
 
