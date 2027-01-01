@@ -478,6 +478,17 @@ def track_signals(st, data=None):
         entry = s.get("entry_price") or 0
         price = prices.get(cid, 0)
         if entry <= 0 or not price:
+            # v19.14.15: бессмертные сигналы. Цена может пропасть навсегда (монету
+            # сняли с торгов, сменился id) — раньше такие висели вечно. Ждём срока
+            # и закрываем по последнему известному максимуму.
+            od0 = _parse(s.get("opened"))
+            d0 = (now - od0).days if od0 else None
+            if d0 is not None and d0 >= config.SIGNAL_MAX_AGE_DAYS:
+                mx0 = float(s.get("max_change") or 0.0)
+                rec = _close(st, cid, mx0, "авто-закрытие по сроку (цена недоступна)")
+                close_out.append((rec, "🗃 " + (s.get("name") or cid) +
+                                  ": сигнал закрыт по сроку — цену давно не удавалось достать, " +
+                                  "итог по последнему известному максимуму " + f"{mx0:+.1f}" + "%."))
             continue
         change = (price - entry) / entry * 100
         opened_dt = _parse(s.get("opened"))
