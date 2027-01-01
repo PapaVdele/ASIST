@@ -953,7 +953,7 @@
  "daily_sent": "2027-01-01",
  "final_sent": "2026-12-31",
  "tg_offset": 227452619,
- "last_run": "2027-01-01T10:31:05+00:00",
+ "last_run": "2027-01-01T11:01:44+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -2853,7 +2853,7 @@
   }
  ],
  "fng_last": 19,
- "auto_done": "2027-01-01-13",
+ "auto_done": "2027-01-01-14",
  "magnets_alerted": [],
  "whale_snap": {
   "0x5078C2fBeA2b2aD61bc840Bc023E35Fce56BeDb6": {
@@ -3552,7 +3552,15 @@
   "Latvia draws Polish firms seeking crypto licenses amid MiCA deadlock": "Латвия привлекает польские фирмы, желающие получить лицензии на криптовалюту на фоне тупика MiCA",
   "'NYE day massacre': Bond market melts down, hitting bitcoin, as Trump approves copper tariffs, mulls Iran strikes": "«Новогодняя резня»: рынок облигаций рушится, ударяя по биткойнам, поскольку Трамп утверждает тарифы на медь и обдумывает удары Ирана",
   "Crypto for Advisors: Crypto is about to get boring, and that's a good thing": "Крипто для советников: Крипто скоро станет скучным, и это хорошо",
-  "Crypto's center of gravity moves to New York": "Центр тяжести криптовалюты переместился в Нью-Йорк"
+  "Crypto's center of gravity moves to New York": "Центр тяжести криптовалюты переместился в Нью-Йорк",
+  "Top Ripple (XRP) Price Predictions for 2027": "Лучшие прогнозы цен Ripple (XRP) на 2027 год",
+  "Ethereum Price Analysis: ETH Faces a Crucial Test Between $1.55K and $1.7K": "Анализ цен на Ethereum: ETH сталкивается с решающим испытанием между $1,55 тыс. и $1,7 тыс.",
+  "Bitcoin Breaks Its Historical Cycle With a Painful 43.6% Drop in 2026": "Биткойн прерывает свой исторический цикл болезненным падением на 43,6% в 2026 году",
+  "WLD’s Price Disconnect, Binance Life’s Telegram Frenzy, and Arbitrum’s Dormant Tokens: Crypto’s Latest Red Flags": "Отключение цен WLD, безумие Telegram Binance Life и бездействующие токены Arbitrum: последние тревожные сигналы Crypto",
+  "Exchanges in Iran Now Face Mandatory Central Bank Licensing": "Биржам в Иране теперь грозит обязательное лицензирование Центрального банка",
+  "Vitalik Buterin Details Plan to Move Ethereum Wallets to Quantum-Safe Keys in One Transaction": "Виталик Бутерин подробно рассказал о плане перевода кошельков Ethereum на квантовобезопасные ключи за одну транзакцию",
+  "Coinbase Bitcoin Premium Stays Negative for 99 Straight Days, but There’s a Catch": "Биткойн-премиум Coinbase остается отрицательным в течение 99 дней подряд, но есть загвоздка",
+  "$68,600, $93,000, $100K: The Bitcoin Price Levels Bulls Need to Watch": "$68 600, $93 000, $100 000: уровни цен на биткойны, за которыми стоит следить быкам"
  },
  "_last_post_header": "🧻 Новости для сортира (у кого есть квартира):",
  "_used_comments": [
