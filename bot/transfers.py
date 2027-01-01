@@ -265,7 +265,7 @@ def _xfer_word(n):
     return "переводов"
 
 
-def _spot_btc_scan(st, btc_price):
+def _spot_btc_scan(st, btc_price, record=True):
     """v19.14: спот-радар китов — все крупные BTC-переводы в свежих блоках.
 
     Спот-покупка внутри биржи снаружи не видна (ордербуки приватны), зато
@@ -275,7 +275,11 @@ def _spot_btc_scan(st, btc_price):
     """
     if not btc_price:
         return None
-    seen = st.setdefault("spot_seen_txids", {})
+    if record:
+        seen = st.setdefault("spot_seen_txids", {})
+    else:
+        # команда /радар: смотрим, не отмечая txid — пост по расписанию ничего не потеряет
+        seen = dict(st.get("spot_seen_txids") or {})
     now_iso = datetime.now(timezone.utc).isoformat(timespec="seconds")
     known = {a.lower(): info["name"] for a, info in config.KNOWN_ADDRESSES.items()
              if info.get("asset") == "BTC"}
@@ -352,7 +356,7 @@ def _spot_btc_scan(st, btc_price):
             break
     if not big:
         return None
-    if len(seen) > 800:
+    if record and len(seen) > 800:
         st["spot_seen_txids"] = dict(list(seen.items())[-500:])
     big.sort(reverse=True)
     agg = {"🟢": [0, 0.0], "🔴": [0, 0.0], "🐳": [0, 0.0], "⛓": [0, 0.0], "🏛": [0, 0.0]}
@@ -391,7 +395,7 @@ def _spot_btc_scan(st, btc_price):
     return "\n".join(out)
 
 
-def _spot_eth_scan(st, eth_price):
+def _spot_eth_scan(st, eth_price, record=True):
     """v19.14.1: спот-радар китов по ETH — крупные переводы в свежих блоках.
 
     Источник — eth.blockscout.com, публичный API без ключа. Логика та же:
@@ -400,7 +404,11 @@ def _spot_eth_scan(st, eth_price):
     """
     if not eth_price:
         return None
-    seen = st.setdefault("spot_seen_txids", {})
+    if record:
+        seen = st.setdefault("spot_seen_txids", {})
+    else:
+        # команда /радар: смотрим, не отмечая txid — пост по расписанию ничего не потеряет
+        seen = dict(st.get("spot_seen_txids") or {})
     now_iso = datetime.now(timezone.utc).isoformat(timespec="seconds")
     known = {a.lower(): info["name"] for a, info in config.KNOWN_ADDRESSES.items()
              if info.get("asset") == "ETH"}
@@ -478,7 +486,7 @@ def _spot_eth_scan(st, eth_price):
         big.append((eth, emoji, label, hsh))
     if not big:
         return None
-    if len(seen) > 800:
+    if record and len(seen) > 800:
         st["spot_seen_txids"] = dict(list(seen.items())[-500:])
     big.sort(reverse=True)
     agg = {"🟢": [0, 0.0], "🔴": [0, 0.0], "🐳": [0, 0.0], "⛓": [0, 0.0], "🏛": [0, 0.0]}
@@ -516,19 +524,32 @@ def _spot_eth_scan(st, eth_price):
     return "\n".join(out)
 
 
-def spot_whale_scan(st, btc_price, eth_price=0):
+def spot_whale_scan(st, btc_price, eth_price=0, record=True):
     """v19.14/v19.14.1: спот-радар китов — BTC и ETH, все крупные переводы в свежих блоках."""
     sections = []
     try:
-        b = _spot_btc_scan(st, btc_price)
+        b = _spot_btc_scan(st, btc_price, record=record)
         if b:
             sections.append(b)
     except Exception as e:
         log.warning("spot radar btc: %s: %s", e.__class__.__name__, e)
     try:
-        e = _spot_eth_scan(st, eth_price)
+        e = _spot_eth_scan(st, eth_price, record=record)
         if e:
             sections.append(e)
     except Exception as e2:
         log.warning("spot radar eth: %s: %s", e2.__class__.__name__, e2)
     return "\n\n".join(sections) or None
+
+
+def spot_radar_command(st, data):
+    """/радар: прогон спот-радара прямо сейчас — не отмечая txid, пост по расписанию не теряет движений."""
+    if not isinstance(data, dict):
+        return "🛰 Радар подскользнулся — рынок не отвечает. Попробуй позже."
+    try:
+        txt = spot_whale_scan(st, data.get("btc_price", 0), data.get("eth_price", 0), record=False)
+    except Exception as e:
+        log.error("spot radar command: %s: %s", e.__class__.__name__, e)
+        return "🛰 Радар подскользнулся (%s) — попробуй позже." % e.__class__.__name__
+    return txt or ("😴 Радар молчит: в свежих блоках только перегоны бирж —"
+                   " гигантов от 1000 BTC/ETH не видно. Движение с бирж или кит — покажу в постах.")
