@@ -120,6 +120,18 @@ SIGNAL_TP_PEAK = float(os.environ.get("SIGNAL_TP_PEAK", "15"))
 SIGNAL_TP_GIVEBACK = float(os.environ.get("SIGNAL_TP_GIVEBACK", "12"))
 SIGNAL_MAX_OPEN = int(os.environ.get("SIGNAL_MAX_OPEN", "15"))
 SIGNAL_COOLDOWN_DAYS = int(os.environ.get("SIGNAL_COOLDOWN_DAYS", "14"))
+# Качество отбора: скоринг кандидатов и самонастройка порога
+SIGNAL_MIN_SCORE = float(os.environ.get("SIGNAL_MIN_SCORE", "0.50"))
+SIGNAL_SCORE_FLOOR = float(os.environ.get("SIGNAL_SCORE_FLOOR", "0.35"))
+SIGNAL_SCORE_CEIL = float(os.environ.get("SIGNAL_SCORE_CEIL", "0.80"))
+SIGNAL_MAX_NEW_PER_RUN = int(os.environ.get("SIGNAL_MAX_NEW_PER_RUN", "2"))
+SIGNAL_OBSERVE_MAX = int(os.environ.get("SIGNAL_OBSERVE_MAX", "10"))
+SIGNAL_REJ_RESOLVE_DAYS = int(os.environ.get("SIGNAL_REJ_RESOLVE_DAYS", "7"))
+SIGNAL_W_DEPTH = 0.30
+SIGNAL_W_VOL = 0.30
+SIGNAL_W_DAYS = 0.15
+SIGNAL_W_DRIFT = 0.15
+SIGNAL_W_FNG = 0.10
 # Таймстоп: если за N дней сигнал не дал первого подтверждения (+10%),
 # закрываем автоматически (0 — выключено).
 SIGNAL_TIMESTOP_DAYS = int(os.environ.get("SIGNAL_TIMESTOP_DAYS", "14"))
