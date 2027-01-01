@@ -3,7 +3,7 @@ from datetime import datetime, timedelta, timezone
 
 import requests
 
-from . import config, market
+from . import config, market, binance
 
 log = logging.getLogger(__name__)
 
@@ -69,7 +69,72 @@ def _clamp01(x):
     return max(0.0, min(1.0, x))
 
 
-def _qscore(coin, entry, fng):
+def _near_level(book, sides, price, below):
+    """Ближайший магнит указанных сторон относительно цены (в %). None — если пусто."""
+    best = None
+    for side in sides:
+        for b in (book or {}).get(side) or []:
+            try:
+                lv = float(b)
+            except (TypeError, ValueError):
+                continue
+            if lv <= 0 or price <= 0:
+                continue
+            d = (lv / price - 1) * 100
+            if (below and d < 0) or (not below and d > 0):
+                if best is None or abs(d) < abs(best):
+                    best = d
+    return best
+
+
+def _magnet_score(st, sym, price, btc_price):
+    """Магниты ликвидаций: «шорт» над ценой — цель вверх (топливо для лонга),
+    «лонг» под ценой — магнит вниз (риск). Свои уровни монеты, иначе контекст BTC."""
+    levels = ((st.get("magnets_auto") or {}).get("levels")) or {}
+    sym = (sym or "").upper()
+    own = levels.get(sym) or levels.get(sym.lower())
+    if own:
+        up = _near_level(own, ("шорт",), price, False)
+        down = _near_level(own, ("лонг",), price, True)
+        cand = [d for d in (up, down) if d is not None]
+        if cand:
+            best = min(cand, key=abs)
+            if abs(best) <= 15:
+                if best >= 0:
+                    return 1.0, f"магнит сверху +{best:.1f}%"
+                return 0.3, f"магнит снизу −{abs(best):.1f}%"
+        return 0.5, None
+    btc = levels.get("BTC")
+    if btc and btc_price and btc_price > 0:
+        bup = _near_level(btc, ("шорт",), btc_price, False)
+        bdown = _near_level(btc, ("лонг",), btc_price, True)
+        cand = [d for d in (bup, bdown) if d is not None]
+        if cand:
+            best = min(cand, key=abs)
+            if abs(best) <= 3:
+                if best >= 0:
+                    return 0.7, f"BTC-магнит сверху +{best:.1f}%"
+                return 0.35, f"BTC-магнит снизу −{abs(best):.1f}%"
+    return 0.5, None
+
+
+def _funding_score(sym, frows):
+    """Фандинг: толпа в шортах (отрицательный) — топливо для роста, в лонгах — риск."""
+    if not frows:
+        return 0.5, None
+    rate = frows.get((sym or "").upper())
+    if rate is None:
+        return 0.5, None
+    s = _clamp01(0.5 - rate / 0.1)
+    note = None
+    if rate <= -0.05:
+        note = f"фандинг {rate:+.3f}% — толпа в шортах"
+    elif rate >= 0.05:
+        note = f"фандинг {rate:+.3f}% — толпа в лонгах"
+    return s, note
+
+
+def _qscore(coin, entry, fng, mag_s=0.5, fund_s=0.5):
     """Качество кандидата 0..1: глубина дна, объём, срок наблюдения, дрейф цены, фон рынка."""
     ath_change = coin.get("ath_change_percentage") or 0
     vol_ratio = entry.get("vol_ratio_max") or 0
@@ -88,7 +153,9 @@ def _qscore(coin, entry, fng):
         s_fng = 1.0 if fng[0] <= 25 else (0.6 if fng[0] <= 45 else 0.2)
     return round(config.SIGNAL_W_DEPTH * s_depth + config.SIGNAL_W_VOL * s_vol
                  + config.SIGNAL_W_DAYS * s_days + config.SIGNAL_W_DRIFT * drift
-                 + config.SIGNAL_W_FNG * s_fng, 3)
+                 + config.SIGNAL_W_FNG * s_fng
+                 + config.SIGNAL_W_MAG * _clamp01(mag_s)
+                 + config.SIGNAL_W_FUND * _clamp01(fund_s), 3)
 
 
 def _learn_min_score(st):
@@ -241,11 +308,21 @@ def scan_candidates(st, data):
 
     if eligible:
         fng_q = fear_greed()
-        scored = [(_qscore(coin, entry, fng_q), cid, coin, entry, days) for cid, coin, entry, days in eligible]
+        frows = {}
+        try:
+            fr = binance._funding_binance() or []
+            frows = {r[0]: r[1] for r in fr if r and r[0]}
+        except Exception as e:
+            log.warning("Фандинг для скоринга недоступен: %s", e.__class__.__name__)
+        scored = []
+        for cid, coin, entry, days in eligible:
+            ms, mnote = _magnet_score(st, entry.get("symbol") or "", coin.get("current_price") or 0, data.get("btc_price") or 0)
+            fs, fnote = _funding_score(entry.get("symbol") or "", frows)
+            scored.append((_qscore(coin, entry, fng_q, ms, fs), cid, coin, entry, days, mnote, fnote))
         scored.sort(key=lambda r: r[0], reverse=True)
         opened_n = 0
         min_score = _learn_min_score(st)
-        for score, cid, coin, entry, days in scored:
+        for score, cid, coin, entry, days, mnote, fnote in scored:
             if opened_n >= config.SIGNAL_MAX_NEW_PER_RUN or len(opens) >= config.SIGNAL_MAX_OPEN:
                 break
             if score < min_score:
@@ -271,6 +348,8 @@ def scan_candidates(st, data):
                 "vol_ratio": entry.get("vol_ratio_max") or 0,
                 "observe_days": days,
                 "qscore": score,
+                "mag_note": mnote,
+                "fund_note": fnote,
                 "notified": [],
                 "max_change": 0.0,
                 "dd_notified": False,
@@ -297,6 +376,8 @@ def scan_candidates(st, data):
         msg += f"Объём: {s['vol_ratio'] * 100:.1f}% капитализации, копился {s['observe_days']} дн.\n"
         msg += "Возможная аккумуляция китами на дне.\n"
         msg += f"Качество отбора: {s['qscore']:.2f}/1.0 (порог {_learn_min_score(st):.2f}).\n"
+        if s.get("mag_note") or s.get("fund_note"):
+            msg += "Подсказки: " + ", ".join(x for x in (s.get("mag_note"), s.get("fund_note")) if x) + ".\n"
         ctx = []
         if fng:
             ctx.append(f"настроение рынка: {LABEL_RU.get(fng[1], fng[1])} {fng[0]}/100")
