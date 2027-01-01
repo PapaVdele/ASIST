@@ -6,7 +6,7 @@ import os
 import sys
 from datetime import datetime, timedelta, timezone
 
-from . import config, market, news, alerts, transfers, signals, charts, binance, unlocks, magnets, whales, momentum, ratio, forecast, tg
+from . import config, market, news, alerts, transfers, signals, charts, binance, unlocks, magnets, whales, momentum, ratio, forecast, tg, watch, stablewatch
 from .state import load_state, save_state, _REPO, backup_state
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
@@ -237,6 +237,14 @@ def run_task(task, st):
             body = transfers.wallet_balances_report(st, data.get("eth_price", 0), data.get("btc_price", 0))
         if spot:
             body = (body + "\n\n" + spot) if body else spot
+        # v19.14.14: печатный станок — эмиссия USDT/USDC, только при заметной печати/сжигании
+        try:
+            mint = stablewatch.mint_line()
+        except Exception as e:
+            mint = None
+            log.error("stable mint: %s: %s", e.__class__.__name__, e)
+        if mint:
+            body = (body + "\n\n" + mint) if body else mint
         return body
 
     if task == "analysis":
@@ -457,6 +465,7 @@ def handle_commands(st):
         "/свипы": lambda: binance.sweep_report(),
         "/sweeps": lambda: binance.sweep_report(),
         "/радар": lambda: transfers.spot_radar_command(st, data()),
+        "/станок": lambda: stablewatch.stable_command(st),
         "/живой": lambda: alive_report(st),
         "/помощь": lambda: config.HELP_MAIN,
         "/help": lambda: config.HELP_MAIN,
@@ -494,6 +503,9 @@ def handle_commands(st):
                 log.error("Ошибка обработки команды %s: %s", text, e)
                 tg.send_message(chat_id, f"⚠️ Ошибка при выполнении {text} ({e.__class__.__name__}) — попробуй позже.")
             continue
+        elif text.lower() == "/следить":
+            # v19.14.14: цели группы — команда с аргументами
+            handler = (lambda t=full_text: watch.watch_command(st, t))
         elif text.lower() in ("/киты", "/whales"):
             # Кит-радар: отчёт с балансами + график PnL позиций
             chat_id = msg["chat"]["id"]
@@ -691,6 +703,12 @@ def main():
         handle_commands(st)
     except Exception as e:
         log.error("Ошибка обработки команд: %s", e)
+
+    try:
+        # v19.14.14: цели группы — проверка на каждом прогоне, крик при пробое
+        watch.check_watches(st)
+    except Exception as e:
+        log.error("watch check: %s: %s", e.__class__.__name__, e)
 
     st["last_run"] = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M")
     save_state(st)
