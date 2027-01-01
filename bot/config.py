@@ -219,7 +219,7 @@ SPOT_TX_MIN_BTC = int(os.environ.get("SPOT_TX_MIN_BTC", "100"))
 SPOT_TOP_ROWS = int(os.environ.get("SPOT_TOP_ROWS", "4"))
 # v19.14.4: биржевой контур — автометки соседей известных адресов
 SPOT_TAG_MIN_N = int(os.environ.get("SPOT_TAG_MIN_N", "2"))
-SPOT_ADDR_TAGS_MAX = int(os.environ.get("SPOT_ADDR_TAGS_MAX", "5000"))
+SPOT_ADDR_TAGS_MAX = int(os.environ.get("SPOT_ADDR_TAGS_MAX", "2500"))
 SPOT_SCAN_BLOCKS = int(os.environ.get("SPOT_SCAN_BLOCKS", "4"))
 # v19.14.1: спот-радар ETH — blockscout без ключа, порог и глубина в страницах
 SPOT_TX_MIN_ETH = int(os.environ.get("SPOT_TX_MIN_ETH", "100"))
