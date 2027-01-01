@@ -405,7 +405,7 @@ def transfers_report_for_command(st):
     for period_name, delta in periods:
         txs = transfers.get_large_transfers(st, eth, btc, start_time=now_utc - delta)
         if txs:
-            return f"🔥 Крупные транзакции {period_name}:\n\n" + "\n\n".join(txs[:10])
+            return f"🐋 Крупные транзакции {period_name}:\n\n" + "\n\n".join(txs[:10])
     return transfers.wallet_balances_report(st, eth, btc)
 
 
@@ -421,7 +421,17 @@ def links_report(st):
 
 def alive_report(st):
     last_run = st.get("last_run")
-    tail = f" Последний запуск: {last_run} (UTC)." if last_run else ""
+    tail = ""
+    if last_run:
+        try:
+            from datetime import datetime, timedelta, timezone
+            dt = datetime.fromisoformat(str(last_run))
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=timezone.utc)
+            dt = dt.astimezone(timezone(timedelta(hours=3)))
+            tail = f" Последний запуск: {dt.strftime('%d.%m %H:%M')} МСК."
+        except ValueError:
+            tail = f" Последний запуск: {last_run} МСК."
     return "✅ КриптоАСИСТ на связи." + tail + " Расписание держу, команды отвечаю."
 
 
@@ -670,7 +680,7 @@ def main():
                 st["last_error_key"] = ekey
                 tg.send_message(
                     config.GROUP_CHAT_ID,
-                    f"⚠️ Плановая задача {task} не удалась ({e.__class__.__name__}). "
+                    f"⚠️ Прогон {task} не удался ({e.__class__.__name__}). "
                     "Повторю в следующий запуск — отчёт не потерян.",
                 )
         except Exception:
