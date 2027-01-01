@@ -142,7 +142,7 @@ def anomaly_alerts(st, data):
                 continue
             price_str = f"{price_change:+.2f}% за 24ч"
             percent_market = round(volume / market_cap * 100)
-            volume_str = f"{percent_market}% market_cap"
+            volume_str = f"{percent_market}% от капы"
             status = "новый сигнал — возможная аккумуляция!"
 
         hype_flag = ""
@@ -151,7 +151,7 @@ def anomaly_alerts(st, data):
 
         humor = "" if fomo else random.choice(config.alert_phrases)
         reason = (
-            f"Выбран за высокий объём > {round(volume / market_cap * 100)}% market_cap, "
+            f"Выбран за высокий объём > {round(volume / market_cap * 100)}% от капы, "
             f"на дне {ath_change:.1f}% от ATH."
         )
         block = f"🚨 АНОМАЛЬНЫЙ ОБЪЁМ — {status} 🚨\n\n"
