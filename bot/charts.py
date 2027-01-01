@@ -47,7 +47,7 @@ def build_signal_chart(cid, name, entry_price, days=90):
     ax.set_facecolor("#141821")
     ax.plot(xs, ys, color="#58a6ff", linewidth=1.6, label="Цена (90 дней)")
     ax.axhline(entry_price, color="#f2cc60", linewidth=1.1, linestyle="--",
-               label=f"Сигнал: {entry_price:,.6g}$")
+               label=f"Сигнал: ${entry_price:,.6g}")
     ax.scatter([xs[-1]], [ys[-1]], color="#3fb950", zorder=5, s=28, label="Сейчас")
     ax.set_title(f"{name} — от точки сигнала", color="#e6edf3", fontsize=12)
     ax.grid(color="#2d333b", linewidth=0.6)
@@ -89,7 +89,7 @@ def build_whale_chart(rows):
             x = v + span * 0.02 if v >= 0 else v - span * 0.02
             ha = "left" if v >= 0 else "right"
             sign = "+" if v >= 0 else ""
-            ax.text(x, b.get_y() + b.get_height() / 2, f"{sign}${v:,.2f} млн",
+            ax.text(x, b.get_y() + b.get_height() / 2, f"${sign}{v:,.2f} млн",
                     va="center", ha=ha, fontsize=9, color="#e6edf3")
         ax.axvline(0, color="#8b949e", linewidth=0.8)
         ax.set_title("Киты Hyperliquid — нереализованный PnL", color="#e6edf3", fontsize=12)
@@ -151,9 +151,9 @@ def build_gold_chart(days=90, st=None):
     for kind, level, note in levels:
         col = "#f85149" if kind == "шорт" else "#3fb950"
         ax.axhline(level, color=col, linewidth=1.0, linestyle="--",
-                   label="Магнит %s %s$ (%s)" % (kind, f"{level:,.0f}".replace(",", " "), note))
+                   label="Магнит %s $%s (%s)" % (kind, f"{level:,.0f}".replace(",", " "), note))
     ax.scatter([xs[-1]], [ys[-1]], color="#e3b341", zorder=5, s=45,
-               label="Сейчас %s$" % f"{ys[-1]:,.0f}".replace(",", " "))
+               label="Сейчас $%s" % f"{ys[-1]:,.0f}".replace(",", " "))
     ax.set_title("BTC — золотая зона: цена у магнита ликвидаций", color="#e6edf3", fontsize=12)
     ax.grid(color="#2d333b", linewidth=0.6)
     for spine in ax.spines.values():
