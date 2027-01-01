@@ -6,7 +6,7 @@ import os
 import sys
 from datetime import datetime, timedelta, timezone
 
-from . import config, market, news, alerts, transfers, signals, charts, binance, unlocks, magnets, whales, momentum, ratio, forecast, tg, watch, stablewatch
+from . import config, market, news, alerts, transfers, signals, charts, binance, unlocks, magnets, whales, momentum, ratio, forecast, tg, watch, stablewatch, quiz
 from .state import load_state, save_state, _REPO, backup_state
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
@@ -363,6 +363,16 @@ def run_task(task, st):
         if fi_:
             text += "\n\n" + fi_
         try:
+            sk_ = forecast.streak_line(st)
+        except Exception as e:
+            sk_ = None
+            log.error("streak line: %s: %s", e.__class__.__name__, e)
+        if sk_:
+            text += "\n\n" + sk_
+        if datetime.now(MSK).weekday() == 4:
+            # v19.14.16: пятница — зовём на викторину
+            text += "\n\n🎲 Пятничная викторина: /викторина — вопрос из фактов дня, счёт копится."
+        try:
             wd_ = forecast.weekly_digest(st)
         except Exception as e:
             wd_ = None
@@ -386,6 +396,15 @@ def run_task(task, st):
             text += "\n\n" + yd_
             st["_digest_year_now"] = True
         extra = signals.track_signals(st, data)
+        if datetime.now(MSK).weekday() == 6:
+            # v19.14.16: карта недели — китовый поток по дням, фото без подписи
+            try:
+                wmap = charts.build_flow_week_chart(st.get("whale_flow_history") or [])
+            except Exception as e:
+                wmap = None
+                log.error("flow week chart: %s: %s", e.__class__.__name__, e)
+            if wmap:
+                tg.send_photo(config.GROUP_CHAT_ID, wmap)
         # v16.2: карточка сигнальной сводки — фото без подписи, при сбое молча
         try:
             sp = signals.signals_card_png(st)
@@ -506,6 +525,16 @@ def handle_commands(st):
         elif text.lower() == "/следить":
             # v19.14.14: цели группы — команда с аргументами
             handler = (lambda t=full_text: watch.watch_command(st, t))
+        elif text.lower() in ("/кит", "/whale"):
+            # v19.14.16: поток китов по монете — команда с аргументом
+            handler = (lambda t=full_text: whales.whale_coin_command(st, t))
+        elif text.lower() == "/викторина":
+            # v19.14.16: пятничная викторина — вопрос из живых фактов дня
+            handler = (lambda: quiz.quiz_command(st, data()))
+        elif text.lower() in ("/ответ", "/answer"):
+            # v19.14.16: ответ на викторину — /ответ 1|2|3
+            uname = ((msg.get("from") or {}).get("first_name") or "").strip()
+            handler = (lambda t=full_text, n=uname: quiz.quiz_answer_command(st, t, n))
         elif text.lower() in ("/киты", "/whales"):
             # Кит-радар: отчёт с балансами + график PnL позиций
             chat_id = msg["chat"]["id"]
