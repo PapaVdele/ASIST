@@ -11,7 +11,7 @@ import logging
 import requests
 
 log = logging.getLogger("whales")
-from datetime import date
+from datetime import date, timedelta
 
 INFO_URL = "https://api.hyperliquid.xyz/info"
 LB_URL = "https://stats-data.hyperliquid.xyz/Mainnet/leaderboard"
@@ -362,9 +362,31 @@ def _whales_report_inner(st=None, collect=None):
         lines.append("🔍 Новые крупные киты (авто-поиск, только с позициями):")
         lines.extend(disc_lines)
 
+    # v19.14.13: автокиты — сколько на радаре и кто самый жирный
+    track = (st or {}).get("whales_track") or []
+    if track:
+        cut = (date.today() - timedelta(days=7)).isoformat()
+        fresh = sum(1 for w in (st.get("whale_discovered") or [])
+                    if isinstance(w, dict) and w.get("addr") in track
+                    and (w.get("date") or "")[:10] >= cut)
+        best = None
+        for w in (st.get("whale_discovered") or []):
+            if isinstance(w, dict) and w.get("addr") in track and _num(w.get("eq")) > 0:
+                if best is None or _num(w.get("eq")) > _num(best.get("eq")):
+                    best = w
+        tail = ""
+        if best:
+            lbl = (st.get("whale_labels") or {}).get(best.get("addr", ""), "авто-кит")
+            tail = " · самый жирный: %s (%s)" % (lbl, _money(best["eq"]))
+        auto_line = "🛰 Авто-киты на радаре: %d%s · за неделю новых: %d" % (len(track), tail, fresh)
+        lines.append(auto_line)
+
     if not active:
-        return ("😴 Все киты спят: активных позиций нет. "
+        base = ("😴 Все киты спят: активных позиций нет. "
                 "Кто проснётся — покажу сразу в алертах и /киты.")
+        if auto_line:
+            base += "\n" + auto_line
+        return base
     lines.append("")
     lines.append("Позиции публичны on-chain. Китовый шорт может быть хеджем — не копируй вслепую.")
     return "\n".join(lines)
