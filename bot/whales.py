@@ -201,7 +201,8 @@ def whale_changes(st, whales=None):
         from . import config
         whales = list(config.WHALES)
         # v19.13: под слежением и автонайденные крупные киты
-        whales += [(a, "кит") for a in (st.get("whales_track") or []) if isinstance(a, str)]
+        labels = st.get("whale_labels") or {}
+        whales += [(a, labels.get(a, "кит")) for a in (st.get("whales_track") or []) if isinstance(a, str)]
     snap_all = st.setdefault("whale_snap", {})
     blocks = []
     ok = 0
@@ -348,8 +349,10 @@ def _whales_report_inner(st=None, collect=None):
             pos = _position_summary(sstate)
         if not pos or _num(pos.get("value")) < USD:
             continue  # спит — мимо
+        lbl = (st or {}).get("whale_labels", {}).get(a)
+        head = (lbl + " · " if lbl else "") + f"{a[:6]}…{a[-4:]}"
         disc_lines.append(
-            f"  {a[:6]}…{a[-4:]} · {pos.get('coin', '?')} "
+            f"  {head} · {pos.get('coin', '?')} "
             f"{'ЛОНГ' if pos.get('side') == 'long' else 'ШОРТ'} {_money(pos.get('value'))}"
             f" · капитал {_money(d.get('eq'))} · день {_pnls(d.get('day'))}"
         )
@@ -484,14 +487,19 @@ def whale_discovery(st):
 
     # v19.13: крупные автонайденные киты — под слежение (радар + китовый поток)
     track = st.setdefault("whales_track", [])
+    labels = st.setdefault("whale_labels", {})
     for p in new:
         if _num(p.get("eq")) >= config.WHALE_TRACK_MIN and p["addr"] not in track:
             track.append(p["addr"])
+            n = st.setdefault("whale_label_next", 1)
+            labels.setdefault(p["addr"], f"авто-кит #{n}")
+            st["whale_label_next"] = n + 1
     if len(track) > 12:
         dropped, track[:] = track[:-12], track[-12:]
         snap_all = st.get("whale_snap") or {}
         for a in dropped:
             snap_all.pop(a, None)
+            labels.pop(a, None)
 
     if not new:
         return "🔍 Скан китов: новых активных китов не нашлось. Спокойный день."
@@ -499,7 +507,9 @@ def whale_discovery(st):
     for p in new[:10]:
         pos = p.get("pos") or {}
         side_ru = "ЛОНГ" if pos.get("side") == "long" else "ШОРТ"
-        lines.append(f"    {p['addr'][:6]}…{p['addr'][-4:]} · {pos.get('coin', '?')} {side_ru} "
+        lbl = labels.get(p["addr"])
+        head = (lbl + " · " if lbl else "") + f"{p['addr'][:6]}…{p['addr'][-4:]}"
+        lines.append(f"    {head} · {pos.get('coin', '?')} {side_ru} "
                      f"{_money(pos.get('value'))} · капитал {_money(p['eq'])} · день {_pnls(p['day'])}")
     lines.append("")
     lines.append("Позиции проверены в Hyperliquid. /киты — детали по известным китам.")
