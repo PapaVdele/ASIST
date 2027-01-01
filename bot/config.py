@@ -127,6 +127,10 @@ SIGNAL_SCORE_CEIL = float(os.environ.get("SIGNAL_SCORE_CEIL", "0.80"))
 SIGNAL_MAX_NEW_PER_RUN = int(os.environ.get("SIGNAL_MAX_NEW_PER_RUN", "2"))
 SIGNAL_OBSERVE_MAX = int(os.environ.get("SIGNAL_OBSERVE_MAX", "10"))
 SIGNAL_REJ_RESOLVE_DAYS = int(os.environ.get("SIGNAL_REJ_RESOLVE_DAYS", "7"))
+# Память по монете: мультипликатор качества на истории закрытий
+SIGNAL_COIN_BOOST = float(os.environ.get("SIGNAL_COIN_BOOST", "1.15"))
+SIGNAL_COIN_PENALTY = float(os.environ.get("SIGNAL_COIN_PENALTY", "0.5"))
+SIGNAL_COIN_MIN_N = int(os.environ.get("SIGNAL_COIN_MIN_N", "2"))
 SIGNAL_W_DEPTH = 0.25
 SIGNAL_W_VOL = 0.25
 SIGNAL_W_DAYS = 0.12
