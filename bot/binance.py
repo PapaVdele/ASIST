@@ -132,7 +132,7 @@ def funding_extremes():
     hot = [p for p in top_pos if p[1] >= 0.05]
     cold = [p for p in top_neg if p[1] <= -0.05]
     if hot:
-        parts.append("  🔥 Толпа в лонгах (funding переплачен): " + ", ".join(fmt(p) for p in hot))
+        parts.append("  🔥 Толпа в лонгах (funding перегрет): " + ", ".join(fmt(p) for p in hot))
         parts.append("     → при развороте возможен слив лонгов; осторожнее с покупкой")
     if cold:
         parts.append("  🥶 Толпа в шортах (funding отрицательный): " + ", ".join(fmt(p) for p in cold))
