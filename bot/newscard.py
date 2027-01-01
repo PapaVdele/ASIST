@@ -216,7 +216,7 @@ def build_newspaper(items, when=None):
         img = Image.new("RGB", (W, H), _PAPER)
         d = ImageDraw.Draw(img)
 
-        mast = "КРИПТО-БРИФИНГ"
+        mast = "КРИПТОАСИСТ · БРИФИНГ"
         d.text(((W - d.textlength(mast, font=f_mast)) / 2, 40), mast,
                font=f_mast, fill=_INK)
         issue = (f"{when.strftime('%d.%m.%Y')} · "
