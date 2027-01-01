@@ -87,6 +87,21 @@ def _near_level(book, sides, price, below):
     return best
 
 
+def _percoin_factor(st, cid):
+    """Память по монете: множитель качества на истории её закрытий.
+    Плохая история (winrate < 40% при n ≥ 2) режет скор, хорошая (≥ 60%) бустит."""
+    hist = (st.get("signals_percoin") or {}).get(cid) or {}
+    n = (hist.get("w") or 0) + (hist.get("l") or 0)
+    if n < config.SIGNAL_COIN_MIN_N:
+        return 1.0, None
+    wr = hist["w"] / n
+    if wr >= 0.6:
+        return config.SIGNAL_COIN_BOOST, f"история монеты: {hist['w']} из {n} в плюс"
+    if wr < 0.4:
+        return config.SIGNAL_COIN_PENALTY, f"история монеты: {hist['w']} из {n} в плюс — слабая"
+    return 1.0, None
+
+
 def _magnet_score(st, sym, price, btc_price):
     """Магниты ликвидаций: «шорт» над ценой — цель вверх (топливо для лонга),
     «лонг» под ценой — магнит вниз (риск). Свои уровни монеты, иначе контекст BTC."""
@@ -318,11 +333,12 @@ def scan_candidates(st, data):
         for cid, coin, entry, days in eligible:
             ms, mnote = _magnet_score(st, entry.get("symbol") or "", coin.get("current_price") or 0, data.get("btc_price") or 0)
             fs, fnote = _funding_score(entry.get("symbol") or "", frows)
-            scored.append((_qscore(coin, entry, fng_q, ms, fs), cid, coin, entry, days, mnote, fnote))
+            cf, cnote = _percoin_factor(st, cid)
+            scored.append((round(_qscore(coin, entry, fng_q, ms, fs) * cf, 3), cid, coin, entry, days, mnote, fnote, cnote))
         scored.sort(key=lambda r: r[0], reverse=True)
         opened_n = 0
         min_score = _learn_min_score(st)
-        for score, cid, coin, entry, days, mnote, fnote in scored:
+        for score, cid, coin, entry, days, mnote, fnote, cnote in scored:
             if opened_n >= config.SIGNAL_MAX_NEW_PER_RUN or len(opens) >= config.SIGNAL_MAX_OPEN:
                 break
             if score < min_score:
@@ -350,6 +366,7 @@ def scan_candidates(st, data):
                 "qscore": score,
                 "mag_note": mnote,
                 "fund_note": fnote,
+                "coin_note": cnote,
                 "notified": [],
                 "max_change": 0.0,
                 "dd_notified": False,
@@ -376,8 +393,9 @@ def scan_candidates(st, data):
         msg += f"Объём: {s['vol_ratio'] * 100:.1f}% капитализации, копился {s['observe_days']} дн.\n"
         msg += "Возможная аккумуляция китами на дне.\n"
         msg += f"Качество отбора: {s['qscore']:.2f}/1.0 (порог {_learn_min_score(st):.2f}).\n"
-        if s.get("mag_note") or s.get("fund_note"):
-            msg += "Подсказки: " + ", ".join(x for x in (s.get("mag_note"), s.get("fund_note")) if x) + ".\n"
+        hints = [x for x in (s.get("mag_note"), s.get("fund_note"), s.get("coin_note")) if x]
+        if hints:
+            msg += "Подсказки: " + ", ".join(hints) + ".\n"
         ctx = []
         if fng:
             ctx.append(f"настроение рынка: {LABEL_RU.get(fng[1], fng[1])} {fng[0]}/100")
@@ -533,6 +551,11 @@ def _close(st, cid, change, reason):
         "reason": reason,
     }
     st.setdefault("signals_cooldown", {})[cid] = _now().isoformat(timespec="seconds")
+    pc = st.setdefault("signals_percoin", {}).setdefault(cid, {"w": 0, "l": 0})
+    if (record.get("final_change") or 0) > 0:
+        pc["w"] = pc.get("w", 0) + 1
+    else:
+        pc["l"] = pc.get("l", 0) + 1
     st.setdefault("signals_log", []).append(record)
     _learn_update(st, [record])
     return record
