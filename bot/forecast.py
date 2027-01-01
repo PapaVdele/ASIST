@@ -791,3 +791,23 @@ def forecast_card_png(st):
     except Exception as e:
         log.error("forecast card: %s: %s", e.__class__.__name__, e)
         return None
+
+
+def streak_line(st):
+    """v19.14.16: стрик прогноза дня — сколько аудитов подряд попали. None — если аудитов нет."""
+    recent = st.get("forecast_recent") or []
+    if not recent:
+        return None
+    n = 0
+    for r in reversed(recent):
+        if r.get("hit"):
+            n += 1
+        else:
+            break
+    if n == 0:
+        return "🩹 Прогноз промазал — серия оборвалась. Завтра отыгрываемся."
+    if n == 1:
+        return "🔥 Прогноз попал — начинаем серию."
+    if n == 2:
+        return "🔥 Прогноз попал второй день подряд."
+    return "🔥 Прогноз бьёт %d дней подряд — рынок о нас что-то знает." % n
