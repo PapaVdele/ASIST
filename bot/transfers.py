@@ -290,7 +290,7 @@ def _spot_btc_scan(st, btc_price):
             elif in_names and out_names:
                 emoji, label = "🐳", "перегон " + ", ".join(in_names) + " → " + ", ".join(out_names)
             else:
-                emoji, label = "🐳", "мимо бирж — on-chain кит"
+                emoji, label = "⛓", "по цепочке"
             big.append((total, emoji, label, hsh))
         block_hash = data.get("prev_block")
         if not block_hash:
@@ -298,24 +298,31 @@ def _spot_btc_scan(st, btc_price):
     if not big:
         return None
     big.sort(reverse=True)
-    agg = {"🟢": [0, 0.0], "🔴": [0, 0.0], "🐳": [0, 0.0]}
+    agg = {"🟢": [0, 0.0], "🔴": [0, 0.0], "🐳": [0, 0.0], "⛓": [0, 0.0]}
     for total, emoji, _label, _hsh in big:
         agg[emoji][0] += 1
         agg[emoji][1] += total / 10**8
-    lines = []
-    for total, emoji, label, hsh in big[:8]:
-        btc = total / 10**8
-        lines.append(f"  {emoji} {btc:,.1f} BTC (${btc * btc_price:,.0f}) — {label}\n      https://mempool.space/tx/{hsh}")
+    ex = [x for x in big if x[1] != "⛓"]
+    rows = ex[:config.SPOT_TOP_ROWS]
     out = ["🐋 Спот-радар китов (BTC, цепочка):"]
     if agg["🟢"][0]:
         out.append(f"  🟢 с бирж выведено {agg['🟢'][1]:,.1f} BTC (${agg['🟢'][1] * btc_price:,.0f}, {agg['🟢'][0]} tx) — копят")
     if agg["🔴"][0]:
         out.append(f"  🔴 на биржи внесено {agg['🔴'][1]:,.1f} BTC (${agg['🔴'][1] * btc_price:,.0f}, {agg['🔴'][0]} tx) — готовятся продавать")
     if agg["🐳"][0]:
-        out.append(f"  🐳 мимо бирж {agg['🐳'][1]:,.1f} BTC ({agg['🐳'][0]} tx)")
-    out.append("\nКрупнейшие движения:\n" + "\n".join(lines))
-    if len(big) > 8:
-        out.append(f"  + ещё {len(big) - 8} крупных переводов")
+        out.append(f"  🐳 перегон между известными адресами: {agg['🐳'][1]:,.1f} BTC ({agg['🐳'][0]} tx)")
+    if agg["⛓"][0]:
+        out.append(f"  ⛓ по цепочке: {agg['⛓'][1]:,.1f} BTC ({agg['⛓'][0]} tx) — обычно внутренние перегоны бирж")
+    if rows:
+        lines = []
+        for total, emoji, label, hsh in rows:
+            btc = total / 10**8
+            lines.append(f"  {emoji} {btc:,.1f} BTC (${btc * btc_price:,.0f}) — {label}\n      https://mempool.space/tx/{hsh}")
+        out.append("\nКрупнейшие движения:\n" + "\n".join(lines))
+    rest = len(big) - len(rows)
+    if rest > 0:
+        tot = (sum(x[0] for x in big) - sum(x[0] for x in rows)) / 10**8
+        out.append(f"  + ещё {rest} переводов на {tot:,.1f} BTC (${tot * btc_price:,.0f})")
     if len(seen) > 800:
         st["spot_seen_txids"] = dict(list(seen.items())[-500:])
     return "\n".join(out)
@@ -326,7 +333,7 @@ def _spot_eth_scan(st, eth_price):
 
     Источник — eth.blockscout.com, публичный API без ключа. Логика та же:
     вывод с биржевого адреса (копят), ввод на биржу (готовятся продавать),
-    переводы мимо бирж — on-chain кит.
+    переводы по цепочке — обычно внутренние перегоны бирж.
     """
     if not eth_price:
         return None
@@ -374,28 +381,35 @@ def _spot_eth_scan(st, eth_price):
         elif in_names and out_names:
             emoji, label = "🐳", "перегон " + ", ".join(in_names) + " → " + ", ".join(out_names)
         else:
-            emoji, label = "🐳", "мимо бирж — on-chain кит"
+            emoji, label = "⛓", "по цепочке"
         big.append((eth, emoji, label, hsh))
     if not big:
         return None
     big.sort(reverse=True)
-    agg = {"🟢": [0, 0.0], "🔴": [0, 0.0], "🐳": [0, 0.0]}
+    agg = {"🟢": [0, 0.0], "🔴": [0, 0.0], "🐳": [0, 0.0], "⛓": [0, 0.0]}
     for eth, emoji, _label, _hsh in big:
         agg[emoji][0] += 1
         agg[emoji][1] += eth
-    lines = []
-    for eth, emoji, label, hsh in big[:6]:
-        lines.append(f"  {emoji} {eth:,.1f} ETH (${eth * eth_price:,.0f}) — {label}\n      https://etherscan.io/tx/{hsh}")
+    ex = [x for x in big if x[1] != "⛓"]
+    rows = ex[:config.SPOT_TOP_ROWS]
     out = ["🐋 Спот-радар китов (ETH, цепочка):"]
     if agg["🟢"][0]:
         out.append(f"  🟢 с бирж выведено {agg['🟢'][1]:,.1f} ETH (${agg['🟢'][1] * eth_price:,.0f}, {agg['🟢'][0]} tx) — копят")
     if agg["🔴"][0]:
         out.append(f"  🔴 на биржи внесено {agg['🔴'][1]:,.1f} ETH (${agg['🔴'][1] * eth_price:,.0f}, {agg['🔴'][0]} tx) — готовятся продавать")
     if agg["🐳"][0]:
-        out.append(f"  🐳 мимо бирж {agg['🐳'][1]:,.1f} ETH ({agg['🐳'][0]} tx)")
-    out.append("\nКрупнейшие движения:\n" + "\n".join(lines))
-    if len(big) > 6:
-        out.append(f"  + ещё {len(big) - 6} крупных переводов")
+        out.append(f"  🐳 перегон между известными адресами: {agg['🐳'][1]:,.1f} ETH ({agg['🐳'][0]} tx)")
+    if agg["⛓"][0]:
+        out.append(f"  ⛓ по цепочке: {agg['⛓'][1]:,.1f} ETH ({agg['⛓'][0]} tx) — обычно внутренние перегоны бирж")
+    if rows:
+        lines = []
+        for eth, emoji, label, hsh in rows:
+            lines.append(f"  {emoji} {eth:,.1f} ETH (${eth * eth_price:,.0f}) — {label}\n      https://etherscan.io/tx/{hsh}")
+        out.append("\nКрупнейшие движения:\n" + "\n".join(lines))
+    rest = len(big) - len(rows)
+    if rest > 0:
+        tot = (sum(x[0] for x in big) - sum(x[0] for x in rows)) / 10**18
+        out.append(f"  + ещё {rest} переводов на {tot:,.1f} ETH (${tot * eth_price:,.0f})")
     if len(seen) > 800:
         st["spot_seen_txids"] = dict(list(seen.items())[-500:])
     return "\n".join(out)
