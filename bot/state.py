@@ -214,6 +214,31 @@ def _merge_node(remote, local, base):
     return local
 
 
+_CAP_KEYS = ("news_trans", "sent_news_urls", "sent_news_titles", "checked_txs", "signals_log")
+_CAP_LIMITS = {"news_trans": 250, "sent_news_urls": 250, "sent_news_titles": 250,
+               "checked_txs": 800, "signals_log": 1000}
+
+
+def _merge_cap(remote, local, base, limit):
+    """v19.14.15: кап-ключи нельзя сливать поэлементно — merge восстановит
+    записи, которые локально срезал кап (news_trans 363 вместо 250).
+    Правило: чужой прирост поверх base подтягиваем, затем режем тем же капом,
+    что и в save_state. Порядок хвоста сохраняется: свежее — в конце."""
+    if isinstance(remote, list):
+        b = base if isinstance(base, list) else []
+        new = remote[len(b):] if len(remote) > len(b) and remote[:len(b)] == b else [x for x in remote if x not in b]
+        merged = list(local or []) + list(new)
+        return merged[-limit:]
+    if isinstance(remote, dict):
+        bkeys = set(base.keys()) if isinstance(base, dict) else set()
+        merged = dict(local or {})
+        for kk, vv in remote.items():
+            if kk not in bkeys:
+                merged[kk] = vv
+        return dict(list(merged.items())[-limit:])
+    return local
+
+
 def _merge_state(remote, local, base):
     out = {}
     for k, rv in remote.items():
@@ -224,6 +249,12 @@ def _merge_state(remote, local, base):
         bv = base.get(k)
         if k in _ALWAYS_LOCAL:
             out[k] = lv
+            continue
+        if k in _CAP_KEYS:
+            # v19.14.15: срезание капой — не «изменение», merge-узел вернёт
+            # срезанное с удалённого. Чужой прирост поверх base подтягиваем
+            # и режем тем же капом, что и в save_state.
+            out[k] = _merge_cap(rv, lv, bv if bv is not None else ({} if isinstance(rv, dict) else []), _CAP_LIMITS.get(k, 250))
             continue
         if k in base and lv == base.get(k):
             out[k] = rv  # локально не менялось — берём удалённое
