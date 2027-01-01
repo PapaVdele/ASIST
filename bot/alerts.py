@@ -161,7 +161,7 @@ def anomaly_alerts(st, data):
         block += "Надёжный аккумулятор на дне — киты грузят, ждут мощного отскока.\n"
         if ath_change < -80:
             block += f"На дне: {ath_change:.1f}% от ATH \U0001F525\n"
-        block += f"Причина отбора: {reason}\n"
+        block += f"Почему зашёл: {reason}\n"
         block += long_fomo + fomo
         if hype_flag:
             block += hype_flag + "\n"
