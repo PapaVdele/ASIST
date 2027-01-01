@@ -17,6 +17,8 @@ INFO_URL = "https://api.hyperliquid.xyz/info"
 LB_URL = "https://stats-data.hyperliquid.xyz/Mainnet/leaderboard"
 USD = 1_000_000
 BIG_CHANGE = 0.30  # изменение позиции >30% — заметка
+FLOW_MIN = 1_000_000  # заметный чистый поток китов за день
+FLOW_EDGE = 0.2  # доля чистого потока от оборота для вердикта
 
 
 def _num(x):
@@ -44,6 +46,33 @@ def _money(x):
 def _pnls(x):
     x = _num(x)
     return ("+" + _money(x)) if x >= 0 else _money(x)
+
+
+def _dir_tag(sign, side):
+    """Куда кит деньгами: наращивает лонг или гасит шорт — покупка; наоборот — продажа."""
+    buy = (sign > 0) == (side == "long")
+    return ("🟢", 1) if buy else ("🔴", -1)
+
+
+def _flow_add(st, usd, tag, coin=None):
+    """Копилка потока китов за день: покупки против продаж в USD (v19.12)."""
+    today = date.today().isoformat()
+    f = st.setdefault("whale_flow", {})
+    if f.get("date") != today:
+        f.clear()
+        f["date"] = today
+    usd = abs(_num(usd))
+    if usd <= 0:
+        return
+    if tag > 0:
+        f["buy"] = round(f.get("buy", 0.0) + usd, 2)
+    else:
+        f["sell"] = round(f.get("sell", 0.0) + usd, 2)
+    cs = f.setdefault("coins", {}).setdefault(coin or "?", {"buy": 0.0, "sell": 0.0})
+    if tag > 0:
+        cs["buy"] = round(cs.get("buy", 0.0) + usd, 2)
+    else:
+        cs["sell"] = round(cs.get("sell", 0.0) + usd, 2)
 
 
 def _fetch_state(addr):
@@ -143,12 +172,16 @@ def _snapshot_pos(st, addr):
         old_val = _num((old or {}).get("value"))
         if not old or old_val <= 0:
             side_ru = "ЛОНГ" if p.get("side") == "long" else "ШОРТ"
-            lines.append(f"    🆕 ОТКРЫЛ {side_ru} {p.get('coin', '?')} на {_money(_num(p.get('value')))} (вход {_num(p.get('entry')):,.2f}, ликвидация {_num(p.get('liq')):,.2f})")
+            emoji, tag = _dir_tag(1, p.get("side"))
+            lines.append(f"    {emoji} 🆕 ОТКРЫЛ {side_ru} {p.get('coin', '?')} на {_money(_num(p.get('value')))} (вход {_num(p.get('entry')):,.2f}, ликвидация {_num(p.get('liq')):,.2f})")
+            _flow_add(st, _num(p.get("value")), tag, p.get("coin", "?"))
         else:
             dv = _num(p.get("value")) - old_val
             if abs(dv / old_val) > BIG_CHANGE:
                 verb = "НАРАСТИЛ" if dv > 0 else "СОКРАТИЛ"
-                lines.append(f"    {verb} {p.get('coin', '?')} {p.get('side', '?')}: {_money(old_val)} → {_money(_num(p.get('value')))}")
+                emoji, tag = _dir_tag(dv, p.get("side"))
+                lines.append(f"    {emoji} {verb} {p.get('coin', '?')} {p.get('side', '?')}: {_money(old_val)} → {_money(_num(p.get('value')))}")
+                _flow_add(st, dv, tag, p.get("coin", "?"))
     for key, p in prev.items():
         if key.startswith("__"):
             continue
@@ -156,7 +189,9 @@ def _snapshot_pos(st, addr):
             continue
         if key not in snaps:
             side_ru = "лонг" if p.get("side") == "long" else "шорт"
-            lines.append(f"    ✅ ЗАКРЫЛ {side_ru} {p.get('coin', '?')} ({_money(_num(p.get('value')))})")
+            emoji, tag = _dir_tag(-1, p.get("side"))
+            lines.append(f"    {emoji} ✅ ЗАКРЫЛ {side_ru} {p.get('coin', '?')} ({_money(_num(p.get('value')))})")
+            _flow_add(st, _num(p.get("value")), tag, p.get("coin", "?"))
     return snaps, lines, True
 
 
@@ -178,7 +213,47 @@ def whale_changes(st, whales=None):
         snap_all[addr] = snaps
     if not blocks:
         return None  # спят или Hyperliquid не отвечает — молчим
+    fl = _flow_line_inner(st)
+    if fl:
+        blocks.append("\n".join(fl))
     return "🐋 Киты проснулись:\n" + "\n\n".join(blocks)
+
+
+def _flow_line_inner(st):
+    """Поток покупок/продаж китов за день: список строк отчёта или []."""
+    f = (st or {}).get("whale_flow") or {}
+    buy, sell = _num(f.get("buy")), _num(f.get("sell"))
+    if buy + sell < USD:
+        return []
+    net = buy - sell
+    total = buy + sell
+    if abs(net) >= max(FLOW_MIN, FLOW_EDGE * total):
+        verdict = "чисто покупают" if net > 0 else "чисто продают"
+    else:
+        verdict = "покупают и продают вровень"
+    d = f.get("date") or ""
+    label = "сегодня" if d == date.today().isoformat() else "за вчера"
+    lines = [f"🐋 Киты {label}: покупок {_money(buy)}, продаж {_money(sell)} → {verdict}."]
+    rows = []
+    for c, cs in (f.get("coins") or {}).items():
+        if c == "?" or not isinstance(cs, dict):
+            continue
+        net_c = _num(cs.get("buy")) - _num(cs.get("sell"))
+        if abs(net_c) >= FLOW_MIN:
+            rows.append((net_c, c))
+    if rows:
+        rows.sort(key=lambda r: r[0], reverse=True)
+        s = f"Сильнее всего покупают {rows[0][1]} ({_pnls(rows[0][0])})"
+        if len(rows) > 1 and rows[-1][0] < 0:
+            s += f"; продают {rows[-1][1]} ({_pnls(rows[-1][0])})"
+        lines.append(s + ".")
+    return lines
+
+
+def flow_line(st):
+    """Строка потока китов для daily/final. None — нечего показать."""
+    fl = _flow_line_inner(st)
+    return "\n".join(fl) if fl else None
 
 
 def whales_report(st=None):
@@ -217,6 +292,10 @@ def _whales_report_inner(st=None, collect=None):
     st = st or {}
     from . import config
     lines = ["🛰 КИТ-РАДАР Hyperliquid", ""]
+    fl = _flow_line_inner(st or {})
+    if fl:
+        lines.extend(fl)
+        lines.append("")
     active = 0
     for item in config.WHALES:
         addr, label = (item if isinstance(item, (list, tuple)) else (item, "кит"))
