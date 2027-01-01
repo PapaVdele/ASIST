@@ -87,6 +87,25 @@ def _near_level(book, sides, price, below):
     return best
 
 
+def _voldrift_score(coin, entry):
+    """Тренд объёма: сколько остаётся от пикового объёма наблюдения.
+    Диапазон ограничен guard'ом затухания (ниже 80% пика наблюдение
+    перезапускается в scan_candidates) — тут различаем удержание и свежий пик."""
+    vol = coin.get("total_volume") or 0
+    cap = coin.get("market_cap") or 0
+    vr_max = entry.get("vol_ratio_max") or 0
+    if vol <= 0 or cap <= 0 or vr_max <= 0:
+        return 0.5, None
+    keep = vol / (vr_max * cap)
+    if keep >= 0.95:
+        return 1.0, ("объём обновил пик" if keep > 1.05 else None)
+    if keep >= 0.8:
+        return 0.7, f"объём осел ({keep * 100:.0f}% пика)"
+    if keep >= 0.55:
+        return 0.4, f"объём подувает ({keep * 100:.0f}% пика)"
+    return 0.15, f"объём подувает ({keep * 100:.0f}% пика)"
+
+
 def _percoin_factor(st, cid):
     """Память по монете: множитель качества на истории её закрытий.
     Плохая история (winrate < 40% при n ≥ 2) режет скор, хорошая (≥ 60%) бустит."""
@@ -149,7 +168,7 @@ def _funding_score(sym, frows):
     return s, note
 
 
-def _qscore(coin, entry, fng, mag_s=0.5, fund_s=0.5):
+def _qscore(coin, entry, fng, mag_s=0.5, fund_s=0.5, vold_s=0.5):
     """Качество кандидата 0..1: глубина дна, объём, срок наблюдения, дрейф цены, фон рынка."""
     ath_change = coin.get("ath_change_percentage") or 0
     vol_ratio = entry.get("vol_ratio_max") or 0
@@ -170,7 +189,8 @@ def _qscore(coin, entry, fng, mag_s=0.5, fund_s=0.5):
                  + config.SIGNAL_W_DAYS * s_days + config.SIGNAL_W_DRIFT * drift
                  + config.SIGNAL_W_FNG * s_fng
                  + config.SIGNAL_W_MAG * _clamp01(mag_s)
-                 + config.SIGNAL_W_FUND * _clamp01(fund_s), 3)
+                 + config.SIGNAL_W_FUND * _clamp01(fund_s)
+                 + config.SIGNAL_W_VOLD * _clamp01(vold_s), 3)
 
 
 def _learn_min_score(st):
@@ -333,12 +353,13 @@ def scan_candidates(st, data):
         for cid, coin, entry, days in eligible:
             ms, mnote = _magnet_score(st, entry.get("symbol") or "", coin.get("current_price") or 0, data.get("btc_price") or 0)
             fs, fnote = _funding_score(entry.get("symbol") or "", frows)
+            vs, vnote = _voldrift_score(coin, entry)
             cf, cnote = _percoin_factor(st, cid)
-            scored.append((round(_qscore(coin, entry, fng_q, ms, fs) * cf, 3), cid, coin, entry, days, mnote, fnote, cnote))
+            scored.append((round(_qscore(coin, entry, fng_q, ms, fs, vs) * cf, 3), cid, coin, entry, days, mnote, fnote, cnote, vnote))
         scored.sort(key=lambda r: r[0], reverse=True)
         opened_n = 0
         min_score = _learn_min_score(st)
-        for score, cid, coin, entry, days, mnote, fnote, cnote in scored:
+        for score, cid, coin, entry, days, mnote, fnote, cnote, vnote in scored:
             if opened_n >= config.SIGNAL_MAX_NEW_PER_RUN or len(opens) >= config.SIGNAL_MAX_OPEN:
                 break
             if score < min_score:
@@ -367,6 +388,7 @@ def scan_candidates(st, data):
                 "mag_note": mnote,
                 "fund_note": fnote,
                 "coin_note": cnote,
+                "vol_note": vnote,
                 "notified": [],
                 "max_change": 0.0,
                 "dd_notified": False,
@@ -393,7 +415,7 @@ def scan_candidates(st, data):
         msg += f"Объём: {s['vol_ratio'] * 100:.1f}% капитализации, копился {s['observe_days']} дн.\n"
         msg += "Возможная аккумуляция китами на дне.\n"
         msg += f"Качество отбора: {s['qscore']:.2f}/1.0 (порог {_learn_min_score(st):.2f}).\n"
-        hints = [x for x in (s.get("mag_note"), s.get("fund_note"), s.get("coin_note")) if x]
+        hints = [x for x in (s.get("mag_note"), s.get("fund_note"), s.get("coin_note"), s.get("vol_note")) if x]
         if hints:
             msg += "Подсказки: " + ", ".join(hints) + ".\n"
         ctx = []
