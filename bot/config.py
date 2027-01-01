@@ -208,6 +208,9 @@ WHALE_TRACK_MIN = int(os.environ.get("WHALE_TRACK_MIN", "10000000"))
 # транзакции крупнее порога, даже если кошелёк нам неизвестен.
 SPOT_TX_MIN_BTC = int(os.environ.get("SPOT_TX_MIN_BTC", "100"))
 SPOT_SCAN_BLOCKS = int(os.environ.get("SPOT_SCAN_BLOCKS", "4"))
+# v19.14.1: спот-радар ETH — blockscout без ключа, порог и глубина в страницах
+SPOT_TX_MIN_ETH = int(os.environ.get("SPOT_TX_MIN_ETH", "100"))
+SPOT_SCAN_ETH_PAGES = int(os.environ.get("SPOT_SCAN_ETH_PAGES", "8"))
 
 # v16: крутилка весов прогноза дня. Имя сигнала -> вес (0 = выключить сигнал).
 # Имена сигналов — как в посте прогноза ("MACD 1D/1H", "Fear&Greed", ...).
