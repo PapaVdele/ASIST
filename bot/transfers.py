@@ -283,14 +283,46 @@ def _spot_btc_scan(st, btc_price):
             outs = [(o.get("addr") or "") for o in (tx.get("out") or [])]
             in_names = sorted({known[a.lower()] for a in ins if a.lower() in known})
             out_names = sorted({known[a.lower()] for a in outs if a.lower() in known})
+            fin = next((a for a in ins if a), "").lower()
+            tin = next((a for a in outs if a), "").lower()
+            tags = st.setdefault("addr_tags", {})
+            it = tags.get(fin)
+            ot = tags.get(tin)
+            in_tag = it["tag"] if it and it["n"] >= config.SPOT_TAG_MIN_N else None
+            out_tag = ot["tag"] if ot and ot["n"] >= config.SPOT_TAG_MIN_N else None
             if out_names and not in_names:
                 emoji, label = "🔴", "ввод на " + ", ".join(out_names) + " — готовятся продавать"
             elif in_names and not out_names:
                 emoji, label = "🟢", "вывод с " + ", ".join(in_names) + " — копят"
             elif in_names and out_names:
                 emoji, label = "🐳", "перегон " + ", ".join(in_names) + " → " + ", ".join(out_names)
+            elif in_tag and out_tag and in_tag == out_tag:
+                emoji, label = "🏛", "перегон " + in_tag + " (распознано по контуру)"
+            elif in_tag and out_tag:
+                emoji, label = "🏛", "межбиржевой перегон " + in_tag + " → " + out_tag
+            elif in_tag or out_tag:
+                if in_tag:
+                    emoji, label = "🏛", "вывод из контура " + in_tag + " — возможно вывод киту"
+                else:
+                    emoji, label = "🏛", "вход в контур " + out_tag
             else:
                 emoji, label = "⛓", "по цепочке"
+            sender_e = in_names[0] if in_names else in_tag
+            recv_e = out_names[0] if out_names else out_tag
+            if sender_e and tin and tin not in known:
+                e = tags.get(tin)
+                if e:
+                    e["n"] += 1
+                else:
+                    tags[tin] = {"tag": sender_e, "n": 1}
+            if recv_e and fin and fin not in known:
+                e = tags.get(fin)
+                if e:
+                    e["n"] += 1
+                else:
+                    tags[fin] = {"tag": recv_e, "n": 1}
+            if len(tags) > config.SPOT_ADDR_TAGS_MAX:
+                st["addr_tags"] = dict(sorted(tags.items(), key=lambda kv: -kv[1]["n"])[:config.SPOT_ADDR_TAGS_MAX])
             big.append((total, emoji, label, hsh))
         block_hash = data.get("prev_block")
         if not block_hash:
@@ -298,7 +330,7 @@ def _spot_btc_scan(st, btc_price):
     if not big:
         return None
     big.sort(reverse=True)
-    agg = {"🟢": [0, 0.0], "🔴": [0, 0.0], "🐳": [0, 0.0], "⛓": [0, 0.0]}
+    agg = {"🟢": [0, 0.0], "🔴": [0, 0.0], "🐳": [0, 0.0], "⛓": [0, 0.0], "🏛": [0, 0.0]}
     for total, emoji, _label, _hsh in big:
         agg[emoji][0] += 1
         agg[emoji][1] += total / 10**8
@@ -311,6 +343,8 @@ def _spot_btc_scan(st, btc_price):
         out.append(f"  🔴 на биржи внесено {agg['🔴'][1]:,.1f} BTC (${agg['🔴'][1] * btc_price:,.0f}, {agg['🔴'][0]} tx) — готовятся продавать")
     if agg["🐳"][0]:
         out.append(f"  🐳 перегон между известными адресами: {agg['🐳'][1]:,.1f} BTC ({agg['🐳'][0]} tx)")
+    if agg["🏛"][0]:
+        out.append(f"  🏛 биржевой контур (распознано): {agg['🏛'][1]:,.1f} BTC ({agg['🏛'][0]} tx)")
     if agg["⛓"][0]:
         out.append(f"  ⛓ по цепочке: {agg['⛓'][1]:,.1f} BTC ({agg['⛓'][0]} tx) — обычно внутренние перегоны бирж")
     if rows:
@@ -374,19 +408,49 @@ def _spot_eth_scan(st, eth_price):
         tin = ((t.get("to") or {}).get("hash") or "").lower()
         in_names = sorted({known[fin]} if fin in known else set())
         out_names = sorted({known[tin]} if tin in known else set())
+        tags = st.setdefault("addr_tags", {})
+        it = tags.get(fin)
+        ot = tags.get(tin)
+        in_tag = it["tag"] if it and it["n"] >= config.SPOT_TAG_MIN_N else None
+        out_tag = ot["tag"] if ot and ot["n"] >= config.SPOT_TAG_MIN_N else None
         if out_names and not in_names:
             emoji, label = "🔴", "ввод на " + ", ".join(out_names) + " — готовятся продавать"
         elif in_names and not out_names:
             emoji, label = "🟢", "вывод с " + ", ".join(in_names) + " — копят"
         elif in_names and out_names:
             emoji, label = "🐳", "перегон " + ", ".join(in_names) + " → " + ", ".join(out_names)
+        elif in_tag and out_tag and in_tag == out_tag:
+            emoji, label = "🏛", "перегон " + in_tag + " (распознано по контуру)"
+        elif in_tag and out_tag:
+            emoji, label = "🏛", "межбиржевой перегон " + in_tag + " → " + out_tag
+        elif in_tag or out_tag:
+            if in_tag:
+                emoji, label = "🏛", "вывод из контура " + in_tag + " — возможно вывод киту"
+            else:
+                emoji, label = "🏛", "вход в контур " + out_tag
         else:
             emoji, label = "⛓", "по цепочке"
+        sender_e = in_names[0] if in_names else in_tag
+        recv_e = out_names[0] if out_names else out_tag
+        if sender_e and tin and tin not in known:
+            e = tags.get(tin)
+            if e:
+                e["n"] += 1
+            else:
+                tags[tin] = {"tag": sender_e, "n": 1}
+        if recv_e and fin and fin not in known:
+            e = tags.get(fin)
+            if e:
+                e["n"] += 1
+            else:
+                tags[fin] = {"tag": recv_e, "n": 1}
+        if len(tags) > config.SPOT_ADDR_TAGS_MAX:
+            st["addr_tags"] = dict(sorted(tags.items(), key=lambda kv: -kv[1]["n"])[:config.SPOT_ADDR_TAGS_MAX])
         big.append((eth, emoji, label, hsh))
     if not big:
         return None
     big.sort(reverse=True)
-    agg = {"🟢": [0, 0.0], "🔴": [0, 0.0], "🐳": [0, 0.0], "⛓": [0, 0.0]}
+    agg = {"🟢": [0, 0.0], "🔴": [0, 0.0], "🐳": [0, 0.0], "⛓": [0, 0.0], "🏛": [0, 0.0]}
     for eth, emoji, _label, _hsh in big:
         agg[emoji][0] += 1
         agg[emoji][1] += eth
@@ -399,6 +463,8 @@ def _spot_eth_scan(st, eth_price):
         out.append(f"  🔴 на биржи внесено {agg['🔴'][1]:,.1f} ETH (${agg['🔴'][1] * eth_price:,.0f}, {agg['🔴'][0]} tx) — готовятся продавать")
     if agg["🐳"][0]:
         out.append(f"  🐳 перегон между известными адресами: {agg['🐳'][1]:,.1f} ETH ({agg['🐳'][0]} tx)")
+    if agg["🏛"][0]:
+        out.append(f"  🏛 биржевой контур (распознано): {agg['🏛'][1]:,.1f} ETH ({agg['🏛'][0]} tx)")
     if agg["⛓"][0]:
         out.append(f"  ⛓ по цепочке: {agg['⛓'][1]:,.1f} ETH ({agg['⛓'][0]} tx) — обычно внутренние перегоны бирж")
     if rows:
