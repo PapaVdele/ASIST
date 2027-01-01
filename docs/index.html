@@ -62,9 +62,13 @@ body.fest .rh{color:#e3b341}
 </style>
 </head>
 <body>
+<div style="border-radius:12px;overflow:hidden;margin-bottom:10px;border:1px solid #2d333b">
+  <img src="cover.jpg" alt="КРИПТОБОМЖАТНИК" style="width:100%;display:block;max-height:180px;object-fit:cover"
+       onerror="this.parentElement.style.display='none'">
+</div>
 <div style="display:flex;justify-content:space-between;align-items:center;position:relative">
   <div class="fw" aria-hidden="true"><i style="left:8%;background:#e3b341;animation-delay:.2s"></i><i style="left:18%;background:#3fb950;animation-delay:1.1s"></i><i style="left:29%;background:#f85149;animation-delay:.6s"></i><i style="left:41%;background:#ffd700;animation-delay:1.7s"></i><i style="left:54%;background:#3fb950;animation-delay:.9s"></i><i style="left:66%;background:#ffd700;animation-delay:1.4s"></i><i style="left:78%;background:#e3b341;animation-delay:.4s"></i><i style="left:89%;background:#f85149;animation-delay:2.0s"></i></div>
-  <div><h1>🎲 КРИПТОБОМЖАТНИК</h1><div class="sub">Асист · PapaVdele/ASIST · v19.10.0 · <span id="upd">—</span></div>
+  <div><h1>🎲 КРИПТОБОМЖАТНИК</h1><div class="sub">Асист · PapaVdele/ASIST · v19.14.2 · <span id="upd">—</span></div>
   <div class="sub rh">Курс поматросил — статистику не бросил.</div></div>
   <button class="btn" type="button" onclick="window.__reload &amp;&amp; window.__reload()" id="refresh">↻</button>
 </div>
@@ -195,24 +199,30 @@ function renderMonthsHTML(st2){
     if (a.kind === "month"){
       var p = (a.key || "").split("-");
       var mi = parseInt(p[1], 10);
-      if (mi >= 1 && mi <= 12) items.push({label: RU_SHORT[mi-1] + " " + p[0], v: a.hits + "/" + a.total + " · " + wr + "%", cls: cls});
+      if (mi >= 1 && mi <= 12) items.push({label: RU_SHORT[mi-1] + " " + p[0], v: a.hits + "/" + a.total + " · " + wr + "%", cls: cls, wr: wr});
     } else {
-      items.push({label: a.key + " (год)", v: a.hits + "/" + a.total + " · " + wr + "%", cls: cls});
+      items.push({label: a.key + " (год)", v: a.hits + "/" + a.total + " · " + wr + "%", cls: cls, wr: wr});
     }
   });
   var yst = st2.year_stats;
   if (yst && yst.total){
     var wy = Math.round(yst.hits / yst.total * 100);
-    items.unshift({label: yst.year + " · идёт", v: yst.hits + "/" + yst.total + " · " + wy + "%", cls: wy >= 60 ? "pos" : (wy < 45 ? "neg" : "neu")});
+    items.unshift({label: yst.year + " · идёт", v: yst.hits + "/" + yst.total + " · " + wy + "%", cls: wy >= 60 ? "pos" : (wy < 45 ? "neg" : "neu"), wr: wy});
   }
   var mst = st2.month_stats;
   if (mst && mst.total){
     var wm = Math.round(mst.hits / mst.total * 100);
-    items.unshift({label: "текущий месяц · идёт", v: mst.hits + "/" + mst.total + " · " + wm + "%", cls: wm >= 60 ? "pos" : (wm < 45 ? "neg" : "neu")});
+    items.unshift({label: "текущий месяц · идёт", v: mst.hits + "/" + mst.total + " · " + wm + "%", cls: wm >= 60 ? "pos" : (wm < 45 ? "neg" : "neu"), wr: wm});
   }
   if (!items.length) return '<span class="muted" style="font-size:11.5px">Итоги появятся в конце первого полного месяца — счёт уже ведётся.</span>';
+  if (items.length >= 2){
+    var bi = items.reduce(function(a,b){ return (b.wr||0) > (a.wr||0) ? b : a; });
+    var wi = items.reduce(function(a,b){ return (b.wr||0) < (a.wr||0) ? b : a; });
+    bi.mrk = "🥇";
+    if (wi !== bi) wi.mrk = "🐌";
+  }
   return items.map(function(it){
-    return '<div class="row"><span class="k">'+esc(it.label)+'</span><span class="v '+it.cls+'">'+esc(it.v)+'</span></div>';
+    return '<div class="row"><span class="k">'+(it.mrk ? it.mrk+" " : "")+esc(it.label)+'</span><span class="v '+it.cls+'">'+esc(it.v)+'</span></div>';
   }).join("");
 }
 
