@@ -1,5 +1,6 @@
 
 import logging
+import re
 import requests
 
 from . import config
@@ -7,7 +8,18 @@ from . import config
 log = logging.getLogger(__name__)
 
 
+def _fix_money(text):
+    """Стиль: тысячи через пробел, не через запятую — $38 850 000, а не $38,850,000."""
+    if not text:
+        return text or ""
+    try:
+        return re.sub(r"(?<=\d),(?=\d{3}(?!\d))", " ", text)
+    except Exception:
+        return text
+
+
 def send_message(chat_id, text, disable_preview=True, parse_mode=None):
+    text = _fix_money(text or "")
     if not config.BOT_TOKEN:
         log.error("BOT_TOKEN не задан — сообщение не отправлено")
         return False
@@ -67,10 +79,11 @@ def send_photo(chat_id, photo_bytes, caption=None):
     """Отправка изображения с подписью. Возвращает True/False."""
     if not config.BOT_TOKEN or not photo_bytes:
         return False
+    caption = _fix_money(caption or "")
     try:
         resp = requests.post(
             f"https://api.telegram.org/bot{config.BOT_TOKEN}/sendPhoto",
-            data={"chat_id": chat_id, "caption": (caption or "")[:1000]},
+            data={"chat_id": chat_id, "caption": caption[:1000]},
             files={"photo": ("chart.png", photo_bytes, "image/png")},
             timeout=60,
         )
