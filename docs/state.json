@@ -953,7 +953,7 @@
  "daily_sent": "2027-01-01",
  "final_sent": "2026-12-31",
  "tg_offset": 227452619,
- "last_run": "2027-01-01T09:31:20+00:00",
+ "last_run": "2027-01-01T10:01:20+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -1870,7 +1870,7 @@
    "notified": [
     10
    ],
-   "max_change": 12.963984275383735,
+   "max_change": 12.991780314227613,
    "dd_notified": false
   },
   "curve-dao-token": {
@@ -2817,10 +2817,43 @@
    "max_change": 4.83,
    "qscore": null,
    "reason": "стоп -25%"
+  },
+  {
+   "name": "Virtuals Protocol",
+   "symbol": "VIRTUAL",
+   "opened": "2026-12-22T06:01:22+00:00",
+   "closed": "2027-01-01T10:01:16+00:00",
+   "entry_price": 0.280863,
+   "final_change": 2.67,
+   "max_change": 17.77,
+   "qscore": null,
+   "reason": "фиксация: пик +17.8%, откат до +2.7%"
+  },
+  {
+   "name": "SkyAI",
+   "symbol": "SKYAI",
+   "opened": "2026-12-23T06:01:26+00:00",
+   "closed": "2027-01-01T10:01:16+00:00",
+   "entry_price": 0.120609,
+   "final_change": -87.25,
+   "max_change": 0.0,
+   "qscore": null,
+   "reason": "стоп -25%"
+  },
+  {
+   "name": "Falcon Finance",
+   "symbol": "FF",
+   "opened": "2026-12-24T09:01:23+00:00",
+   "closed": "2027-01-01T10:01:16+00:00",
+   "entry_price": 0.04218884,
+   "final_change": -44.64,
+   "max_change": 4.83,
+   "qscore": null,
+   "reason": "стоп -25%"
   }
  ],
  "fng_last": 19,
- "auto_done": "2027-01-01-11",
+ "auto_done": "2027-01-01-13",
  "magnets_alerted": [],
  "whale_snap": {
   "0x5078C2fBeA2b2aD61bc840Bc023E35Fce56BeDb6": {
@@ -3863,6 +3896,11 @@
    "ts": "2027-01-01 09:01",
    "task": "alerts",
    "line": "09:01 alerts: 🐋 Киты проснулись:"
+  },
+  {
+   "ts": "2027-01-01 13:01",
+   "task": "analysis",
+   "line": "13:01 analysis: 📈 Анализ прошлых сигналов за неделю (только значимые >5%):"
   }
  ],
  "magnets_auto": {
@@ -4007,11 +4045,25 @@
  "digest_month_posted": "2026-12-31",
  "digest_year_posted": "2026-12-31",
  "signals_cooldown": {
-  "virtual-protocol": "2027-01-01T09:31:19+00:00",
-  "skyai": "2027-01-01T09:01:22+00:00",
-  "falcon-finance-ff": "2027-01-01T09:31:19+00:00",
+  "virtual-protocol": "2027-01-01T10:01:16+00:00",
+  "skyai": "2027-01-01T10:01:16+00:00",
+  "falcon-finance-ff": "2027-01-01T10:01:16+00:00",
   "starknet": "2027-01-01T06:01:30+00:00"
  },
  "signals_learn": {},
- "signals_rej": []
+ "signals_rej": [],
+ "signals_percoin": {
+  "virtual-protocol": {
+   "w": 1,
+   "l": 0
+  },
+  "skyai": {
+   "w": 0,
+   "l": 1
+  },
+  "falcon-finance-ff": {
+   "w": 0,
+   "l": 1
+  }
+ }
 }
