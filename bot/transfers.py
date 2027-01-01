@@ -242,6 +242,10 @@ def wallet_balances_report(st, eth_price, btc_price):
     return "😴 Кошельки:\n" + "\n".join(lines)
 
 
+_SPOT_GIANT_BTC = 1000 * 10**8  # 1000 BTC — одиночный перегон-гигант остаётся новостью даже без бирж
+_SPOT_GIANT_ETH = 1000  # 1000 ETH
+
+
 def _amt(v):
     """Стиль: суммы без хвостовых нулей и с разделителями — 850 BTC, 1,131.5 BTC, 0.85 BTC."""
     s = f"{v:,.2f}".rstrip("0").rstrip(".")
@@ -348,13 +352,21 @@ def _spot_btc_scan(st, btc_price):
             break
     if not big:
         return None
+    if len(seen) > 800:
+        st["spot_seen_txids"] = dict(list(seen.items())[-500:])
     big.sort(reverse=True)
     agg = {"🟢": [0, 0.0], "🔴": [0, 0.0], "🐳": [0, 0.0], "⛓": [0, 0.0], "🏛": [0, 0.0]}
     for total, emoji, _label, _hsh in big:
         agg[emoji][0] += 1
         agg[emoji][1] += total / 10**8
     ex = [x for x in big if x[1] != "⛓"]
-    rows = ex[:config.SPOT_TOP_ROWS]
+    if not ex:
+        giant = [x for x in big if x[0] >= _SPOT_GIANT_BTC]
+        if not giant:
+            return None  # одни внутренние перегоны бирж — тишина, шума не постим
+        rows = sorted(giant, reverse=True)[:config.SPOT_TOP_ROWS]
+    else:
+        rows = ex[:config.SPOT_TOP_ROWS]
     out = ["🐋 Спот-радар китов (BTC, цепочка):"]
     if agg["🟢"][0]:
         out.append(f"  🟢 с бирж выведено {_amt(agg['🟢'][1])} BTC (${agg['🟢'][1] * btc_price:,.0f}, {agg['🟢'][0]} tx) — копят")
@@ -376,8 +388,6 @@ def _spot_btc_scan(st, btc_price):
     if rows and rest > 0:  # хвост печатаем только если движения уже показаны — без дублей агрегата
         tot = (sum(x[0] for x in big) - sum(x[0] for x in rows)) / 10**8
         out.append(f"  + ещё {rest} {_xfer_word(rest)} на {_amt(tot)} BTC (${tot * btc_price:,.0f})")
-    if len(seen) > 800:
-        st["spot_seen_txids"] = dict(list(seen.items())[-500:])
     return "\n".join(out)
 
 
@@ -468,13 +478,21 @@ def _spot_eth_scan(st, eth_price):
         big.append((eth, emoji, label, hsh))
     if not big:
         return None
+    if len(seen) > 800:
+        st["spot_seen_txids"] = dict(list(seen.items())[-500:])
     big.sort(reverse=True)
     agg = {"🟢": [0, 0.0], "🔴": [0, 0.0], "🐳": [0, 0.0], "⛓": [0, 0.0], "🏛": [0, 0.0]}
     for eth, emoji, _label, _hsh in big:
         agg[emoji][0] += 1
         agg[emoji][1] += eth
     ex = [x for x in big if x[1] != "⛓"]
-    rows = ex[:config.SPOT_TOP_ROWS]
+    if not ex:
+        giant = [x for x in big if x[0] >= _SPOT_GIANT_ETH]
+        if not giant:
+            return None  # одни внутренние перегоны бирж — тишина, шума не постим
+        rows = sorted(giant, reverse=True)[:config.SPOT_TOP_ROWS]
+    else:
+        rows = ex[:config.SPOT_TOP_ROWS]
     out = ["🐋 Спот-радар китов (ETH, цепочка):"]
     if agg["🟢"][0]:
         out.append(f"  🟢 с бирж выведено {_amt(agg['🟢'][1])} ETH (${agg['🟢'][1] * eth_price:,.0f}, {agg['🟢'][0]} tx) — копят")
@@ -493,10 +511,8 @@ def _spot_eth_scan(st, eth_price):
         out.append("\nКрупнейшие движения:\n" + "\n".join(lines))
     rest = len(big) - len(rows)
     if rows and rest > 0:  # хвост печатаем только если движения уже показаны — без дублей агрегата
-        tot = (sum(x[0] for x in big) - sum(x[0] for x in rows)) / 10**18
+        tot = (sum(x[0] for x in big) - sum(x[0] for x in rows))  # ETH уже в единицах, делить на 10**18 нельзя
         out.append(f"  + ещё {rest} {_xfer_word(rest)} на {_amt(tot)} ETH (${tot * eth_price:,.0f})")
-    if len(seen) > 800:
-        st["spot_seen_txids"] = dict(list(seen.items())[-500:])
     return "\n".join(out)
 
 
