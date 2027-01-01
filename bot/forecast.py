@@ -677,7 +677,7 @@ def forecast_report(st):
 
 
 def stats_report(st):
-    return "\U0001F4CA Сам-статистика прогнозов:\n\n" + _stats_block(st)
+    return "\U0001F4CA Статистика прогнозов:\n\n" + _stats_block(st)
 
 # Алиасы для main.py (v16): daily_forecast — то же, что morning;
 # forecast_command(st, data) — то же, что forecast_report(st).
