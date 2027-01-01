@@ -242,7 +242,7 @@ def wallet_balances_report(st, eth_price, btc_price):
     return "😴 Кошельки:\n" + "\n".join(lines)
 
 
-def spot_whale_scan(st, btc_price):
+def _spot_btc_scan(st, btc_price):
     """v19.14: спот-радар китов — все крупные BTC-переводы в свежих блоках.
 
     Спот-покупка внутри биржи снаружи не видна (ордербуки приватны), зато
@@ -319,3 +319,101 @@ def spot_whale_scan(st, btc_price):
     if len(seen) > 800:
         st["spot_seen_txids"] = dict(list(seen.items())[-500:])
     return "\n".join(out)
+
+
+def _spot_eth_scan(st, eth_price):
+    """v19.14.1: спот-радар китов по ETH — крупные переводы в свежих блоках.
+
+    Источник — eth.blockscout.com, публичный API без ключа. Логика та же:
+    вывод с биржевого адреса (копят), ввод на биржу (готовятся продавать),
+    переводы мимо бирж — on-chain кит.
+    """
+    if not eth_price:
+        return None
+    seen = st.setdefault("spot_seen_txids", {})
+    now_iso = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    known = {a.lower(): info["name"] for a, info in config.KNOWN_ADDRESSES.items()
+             if info.get("asset") == "ETH"}
+    items = []
+    url = "https://eth.blockscout.com/api/v2/transactions?filter=validated"
+    for _ in range(max(1, config.SPOT_SCAN_ETH_PAGES)):
+        try:
+            data = requests.get(url, timeout=30).json()
+        except Exception as e:
+            log.warning("spot radar eth page: %s: %s", e.__class__.__name__, e)
+            break
+        page = data.get("items") or []
+        if not page:
+            break
+        items.extend(page)
+        nxt = data.get("next_page_params")
+        if not nxt:
+            break
+        from urllib.parse import urlencode
+        url = "https://eth.blockscout.com/api/v2/transactions?" + urlencode(nxt)
+    big = []
+    for t in items:
+        hsh = t.get("hash")
+        if not hsh or hsh in seen:
+            continue
+        try:
+            eth = int(t.get("value") or 0) / 10**18
+        except Exception:
+            continue
+        if eth < config.SPOT_TX_MIN_ETH:
+            continue
+        seen[hsh] = now_iso
+        fin = ((t.get("from") or {}).get("hash") or "").lower()
+        tin = ((t.get("to") or {}).get("hash") or "").lower()
+        in_names = sorted({known[fin]} if fin in known else set())
+        out_names = sorted({known[tin]} if tin in known else set())
+        if out_names and not in_names:
+            emoji, label = "🔴", "ввод на " + ", ".join(out_names) + " — готовятся продавать"
+        elif in_names and not out_names:
+            emoji, label = "🟢", "вывод с " + ", ".join(in_names) + " — копят"
+        elif in_names and out_names:
+            emoji, label = "🐳", "перегон " + ", ".join(in_names) + " → " + ", ".join(out_names)
+        else:
+            emoji, label = "🐳", "мимо бирж — on-chain кит"
+        big.append((eth, emoji, label, hsh))
+    if not big:
+        return None
+    big.sort(reverse=True)
+    agg = {"🟢": [0, 0.0], "🔴": [0, 0.0], "🐳": [0, 0.0]}
+    for eth, emoji, _label, _hsh in big:
+        agg[emoji][0] += 1
+        agg[emoji][1] += eth
+    lines = []
+    for eth, emoji, label, hsh in big[:6]:
+        lines.append(f"  {emoji} {eth:,.1f} ETH (${eth * eth_price:,.0f}) — {label}\n      https://etherscan.io/tx/{hsh}")
+    out = ["🐋 Спот-радар китов (ETH, цепочка):"]
+    if agg["🟢"][0]:
+        out.append(f"  🟢 с бирж выведено {agg['🟢'][1]:,.1f} ETH (${agg['🟢'][1] * eth_price:,.0f}, {agg['🟢'][0]} tx) — копят")
+    if agg["🔴"][0]:
+        out.append(f"  🔴 на биржи внесено {agg['🔴'][1]:,.1f} ETH (${agg['🔴'][1] * eth_price:,.0f}, {agg['🔴'][0]} tx) — готовятся продавать")
+    if agg["🐳"][0]:
+        out.append(f"  🐳 мимо бирж {agg['🐳'][1]:,.1f} ETH ({agg['🐳'][0]} tx)")
+    out.append("\nКрупнейшие движения:\n" + "\n".join(lines))
+    if len(big) > 6:
+        out.append(f"  + ещё {len(big) - 6} крупных переводов")
+    if len(seen) > 800:
+        st["spot_seen_txids"] = dict(list(seen.items())[-500:])
+    return "\n".join(out)
+
+
+def spot_whale_scan(st, btc_price, eth_price=0):
+    """v19.14/v19.14.1: спот-радар китов — BTC и ETH, все крупные переводы в свежих блоках."""
+    sections = []
+    try:
+        b = _spot_btc_scan(st, btc_price)
+        if b:
+            sections.append(b)
+    except Exception as e:
+        log.warning("spot radar btc: %s: %s", e.__class__.__name__, e)
+    try:
+        e = _spot_eth_scan(st, eth_price)
+        if e:
+            sections.append(e)
+    except Exception as e2:
+        log.warning("spot radar eth: %s: %s", e2.__class__.__name__, e2)
+    return "\n\n".join(sections) or None
