@@ -963,9 +963,9 @@
   }
  },
  "daily_sent": "2027-01-01",
- "final_sent": "2026-12-31",
+ "final_sent": "2027-01-01",
  "tg_offset": 227452619,
- "last_run": "2027-01-01T13:31:24+00:00",
+ "last_run": "2027-01-01T14:01:22+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -1882,7 +1882,7 @@
    "notified": [
     10
    ],
-   "max_change": 16.234210305712317,
+   "max_change": 16.257153067932645,
    "dd_notified": false
   },
   "curve-dao-token": {
@@ -2139,7 +2139,7 @@
    "notified": [
     10
    ],
-   "max_change": 18.14159292035399,
+   "max_change": 19.469026548672584,
    "dd_notified": false
   },
   "avalanche-2": {
@@ -2317,7 +2317,7 @@
    "vol_ratio": 0.09926252373548668,
    "observe_days": 2,
    "notified": [],
-   "max_change": 4.232722795136215,
+   "max_change": 4.243134840514623,
    "dd_notified": false
   },
   "world-liberty-financial": {
@@ -2428,7 +2428,7 @@
    "vol_ratio": 0.09488989880382331,
    "observe_days": 2,
    "notified": [],
-   "max_change": 3.8961038961039014,
+   "max_change": 4.595404595404604,
    "dd_notified": false
   },
   "trust-wallet-token": {
@@ -2702,8 +2702,11 @@
    "ath_change": -94.92109,
    "vol_ratio": 0.05733848598821882,
    "observe_days": 12,
-   "notified": [],
-   "max_change": 8.870967741935491,
+   "notified": [
+    10,
+    25
+   ],
+   "max_change": 25.000000000000007,
    "dd_notified": false
   }
  },
@@ -2895,10 +2898,43 @@
    "max_change": 4.83,
    "qscore": null,
    "reason": "стоп -25%"
+  },
+  {
+   "name": "Virtuals Protocol",
+   "symbol": "VIRTUAL",
+   "opened": "2026-12-22T06:01:22+00:00",
+   "closed": "2027-01-01T14:01:20+00:00",
+   "entry_price": 0.280863,
+   "final_change": 4.72,
+   "max_change": 17.77,
+   "qscore": null,
+   "reason": "фиксация: пик +17.8%, откат до +4.7%"
+  },
+  {
+   "name": "SkyAI",
+   "symbol": "SKYAI",
+   "opened": "2026-12-23T06:01:26+00:00",
+   "closed": "2027-01-01T14:01:20+00:00",
+   "entry_price": 0.120609,
+   "final_change": -87.42,
+   "max_change": 0.0,
+   "qscore": null,
+   "reason": "стоп -25%"
+  },
+  {
+   "name": "Falcon Finance",
+   "symbol": "FF",
+   "opened": "2026-12-24T09:01:23+00:00",
+   "closed": "2027-01-01T14:01:20+00:00",
+   "entry_price": 0.04218884,
+   "final_change": -44.46,
+   "max_change": 4.83,
+   "qscore": null,
+   "reason": "стоп -25%"
   }
  ],
  "fng_last": 19,
- "auto_done": "2027-01-01-16",
+ "auto_done": "2027-01-01-17",
  "magnets_alerted": [],
  "whale_snap": {
   "0x5078C2fBeA2b2aD61bc840Bc023E35Fce56BeDb6": {
@@ -3939,33 +3975,7 @@
    "total": 1
   }
  },
- "report_log": [
-  {
-   "ts": "2027-01-01 07:02",
-   "task": "daily",
-   "line": "07:02 daily: Топ роста и падения на сегодня."
-  },
-  {
-   "ts": "2027-01-01 09:01",
-   "task": "alerts",
-   "line": "09:01 alerts: 🐋 Киты проснулись:"
-  },
-  {
-   "ts": "2027-01-01 13:01",
-   "task": "analysis",
-   "line": "13:01 analysis: 📈 Анализ прошлых сигналов за неделю (только значимые >5%):"
-  },
-  {
-   "ts": "2027-01-01 15:01",
-   "task": "alerts",
-   "line": "15:01 alerts: 🚨 Свежие аккумуляторы с аномальным объёмом — киты в деле! 🚨"
-  },
-  {
-   "ts": "2027-01-01 16:20",
-   "task": "transfers",
-   "line": "16:20 transfers: 🐋 Спот-радар китов (BTC, цепочка):"
-  }
- ],
+ "report_log": [],
  "magnets_auto": {
   "date": "2027-01-01",
   "text": "🧲 Автомагниты — реальные ликвидации OKX за 24ч:\n  BTC шорт: 49200–49300$ (0.5M), 49300–49400$ (0.3M), 49400–49500$ (0.3M)\n  BTC лонг: 49200–49300$ (2.9M), 49300–49400$ (1.4M), 49100–49200$ (0.5M)\n  ETH шорт: 1595–1600$ (0.4M), 1590–1595$ (0.3M), 1585–1590$ (0.4M)\n  ETH лонг: 1595–1600$ (0.9M), 1590–1595$ (0.5M), 1600–1605$ (1.2M)\n  SOL шорт: 62–63$ (0.4M)\n  SOL лонг: 60–61$ (0.6M), 59–60$ (0.9M)",
@@ -4108,25 +4118,25 @@
  "digest_month_posted": "2026-12-31",
  "digest_year_posted": "2026-12-31",
  "signals_cooldown": {
-  "virtual-protocol": "2027-01-01T12:01:21+00:00",
-  "skyai": "2027-01-01T12:01:21+00:00",
-  "falcon-finance-ff": "2027-01-01T12:01:21+00:00",
+  "virtual-protocol": "2027-01-01T14:01:20+00:00",
+  "skyai": "2027-01-01T14:01:20+00:00",
+  "falcon-finance-ff": "2027-01-01T14:01:20+00:00",
   "starknet": "2027-01-01T06:01:30+00:00"
  },
  "signals_learn": {},
  "signals_rej": [],
  "signals_percoin": {
   "virtual-protocol": {
-   "w": 2,
+   "w": 3,
    "l": 0
   },
   "skyai": {
    "w": 0,
-   "l": 2
+   "l": 3
   },
   "falcon-finance-ff": {
    "w": 0,
-   "l": 2
+   "l": 3
   }
  },
  "spot_seen_txids": {
