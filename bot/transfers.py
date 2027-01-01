@@ -373,7 +373,7 @@ def _spot_btc_scan(st, btc_price):
             lines.append(f"  {emoji} {_amt(btc)} BTC (${btc * btc_price:,.0f}) — {label} · \x01https://mempool.space/tx/{hsh}|tx {hsh[:8]}…\x02")
         out.append("\nКрупнейшие движения:\n" + "\n".join(lines))
     rest = len(big) - len(rows)
-    if rest > 0:
+    if rows and rest > 0:  # хвост печатаем только если движения уже показаны — без дублей агрегата
         tot = (sum(x[0] for x in big) - sum(x[0] for x in rows)) / 10**8
         out.append(f"  + ещё {rest} {_xfer_word(rest)} на {_amt(tot)} BTC (${tot * btc_price:,.0f})")
     if len(seen) > 800:
@@ -492,7 +492,7 @@ def _spot_eth_scan(st, eth_price):
             lines.append(f"  {emoji} {_amt(eth)} ETH (${eth * eth_price:,.0f}) — {label} · \x01https://etherscan.io/tx/{hsh}|tx {hsh[:8]}…\x02")
         out.append("\nКрупнейшие движения:\n" + "\n".join(lines))
     rest = len(big) - len(rows)
-    if rest > 0:
+    if rows and rest > 0:  # хвост печатаем только если движения уже показаны — без дублей агрегата
         tot = (sum(x[0] for x in big) - sum(x[0] for x in rows)) / 10**18
         out.append(f"  + ещё {rest} {_xfer_word(rest)} на {_amt(tot)} ETH (${tot * eth_price:,.0f})")
     if len(seen) > 800:
