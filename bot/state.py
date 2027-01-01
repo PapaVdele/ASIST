@@ -91,10 +91,39 @@ def _mirror_docs(st):
         "Accept": "application/vnd.github+json",
         "User-Agent": "crypto-assist-bot",
     }
-    body = json.dumps(st, ensure_ascii=False, indent=1)
+    # v19.14.15: минификация — дашборду пробелы без разницы, blob на ~35% тоньше.
     try:
         r = requests.get(api, params={"ref": "main"}, headers=headers, timeout=25)
+        remote_docs = None
+        if r.status_code == 200:
+            try:
+                remote_docs = json.loads(base64.b64decode(r.json().get("content") or "e30="))
+            except Exception:
+                remote_docs = None
         sha = r.json().get("sha") if r.status_code == 200 else None
+        # Тихие прогоны (изменился только last_run) в docs не коммитим: зеркало
+        # обновляется по реальному изменению state или раз в 40 минут, чтобы
+        # плашка «спит» на дашборде (порог 75 мин) не врала: 40 + 30 = 70 < 75.
+        due = True
+        prev_ts = None
+        if isinstance(remote_docs, dict):
+            prev_ts = remote_docs.get("docs_mirror_ts") or None
+        if prev_ts:
+            try:
+                prev = datetime.fromisoformat(prev_ts)
+                if (datetime.now(timezone.utc) - prev).total_seconds() < 40 * 60:
+                    due = False
+            except Exception:
+                due = True
+        if isinstance(remote_docs, dict) and not due:
+            a = {k: v for k, v in (st or {}).items() if k not in ("last_run", "docs_mirror_ts")}
+            b = {k: v for k, v in remote_docs.items() if k not in ("last_run", "docs_mirror_ts")}
+            if a == b:
+                log.info("docs mirror: тихий прогон — PUT пропущен")
+                return
+        st2 = dict(st or {})
+        st2["docs_mirror_ts"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        body = json.dumps(st2, ensure_ascii=False, separators=(",", ":"))
         payload = {
             "message": "docs mirror [skip ci]",
             "branch": "main",
@@ -112,18 +141,20 @@ def _mirror_docs(st):
 def save_state(st, path=None):
     path = path or config.STATE_PATH
     st["last_run"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
-    st["sent_news_urls"] = (st.get("sent_news_urls") or [])[-500:]
-    st["sent_news_titles"] = (st.get("sent_news_titles") or [])[-500:]
+    # v19.14.15 (аудит): дедуп-окнам хватает меньшего — 250 новостей это 2-3
+    # месяца свежести, 800 хэшей — дни. Меньше state — дешевле каждый коммит.
+    st["sent_news_urls"] = (st.get("sent_news_urls") or [])[-250:]
+    st["sent_news_titles"] = (st.get("sent_news_titles") or [])[-250:]
     txs = st.get("checked_txs") or {}
-    if len(txs) > 2000:
-        st["checked_txs"] = dict(list(txs.items())[-2000:])
+    if len(txs) > 800:
+        st["checked_txs"] = dict(list(txs.items())[-800:])
     if len(st.get("signals_log") or []) > 1000:
         st["signals_log"] = st["signals_log"][-1000:]
     # v19.14.15: кеш переводов новостей — чистые тексты копились без капа
     # (на момент аудита 363 записи = треть state.json). Хвост-400 стабилен.
     nt = st.get("news_trans") or {}
-    if len(nt) > 400:
-        st["news_trans"] = dict(list(nt.items())[-400:])
+    if len(nt) > 250:
+        st["news_trans"] = dict(list(nt.items())[-250:])
     for cid in list((st.get("signals_candidates") or {}).keys()):
         info = st["signals_candidates"][cid]
         if isinstance(info, dict):
@@ -289,6 +320,13 @@ def _push_state_api(st):
             merged = _merge_state(remote, st, _ST0)
             if merged == remote:
                 log.info("state push: свежее удалённое состояние уже включает наши изменения")
+                return merged
+            # v19.14.15: отличаемся только last_run — смысла в прогоне нет,
+            # коммит не нужен: свежий last_run живёт в зеркале docs и в локале.
+            a = {k: v for k, v in merged.items() if k != "last_run"}
+            b = {k: v for k, v in remote.items() if k != "last_run"}
+            if a == b:
+                log.info("state push: диф только last_run — PUT пропущен")
                 return merged
             payload = {
                 "message": "state merge [skip ci]",
