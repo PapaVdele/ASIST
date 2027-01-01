@@ -204,7 +204,7 @@ def run_task(task, st):
             parts.append(disc)
         # v19.14: спот-радар — все крупные BTC-переводы в цепочке, не только известные кошельки
         try:
-            spot = transfers.spot_whale_scan(st, data.get("btc_price", 0))
+            spot = transfers.spot_whale_scan(st, data.get("btc_price", 0), data.get("eth_price", 0))
             if spot:
                 parts.append(spot)
         except Exception as e:
@@ -228,7 +228,7 @@ def run_task(task, st):
         # v19.14: спот-радар китов — дополнение к известным кошелькам
         spot = None
         try:
-            spot = transfers.spot_whale_scan(st, data.get("btc_price", 0))
+            spot = transfers.spot_whale_scan(st, data.get("btc_price", 0), data.get("eth_price", 0))
         except Exception as e:
             log.error("spot whale scan: %s: %s", e.__class__.__name__, e)
         if txs:
