@@ -312,8 +312,10 @@ def weekly_digest(st, now=None):
                   for n, r in wstats.items() if r.get("total")]
         if scored:
             scored.sort(key=lambda x: -(x[1] / x[2] if x[2] else 0.0))
-            lines.append("🧭 Голоса недели: " + " · ".join(
-                "%s %s %d/%d" % (mark(h, t), n, h, t) for n, h, t in scored[:4]))
+            parts = []
+            for i, (n, h, t) in enumerate(scored[:4]):
+                parts.append(("🥇 " if i == 0 else "") + "%s %s %d/%d" % (mark(h, t), n, h, t))
+            lines.append("🧭 Голоса недели: " + " · ".join(parts))
             if len(scored) >= 2:
                 worst = min(scored, key=lambda x: (x[1] / x[2] if x[2] else 1.0, -x[2]))
                 if worst[2] >= 2:
@@ -636,8 +638,13 @@ def intraday(st, data):
         state = "в его сторону" if move <= 0 else "против него"
     else:
         state = "держится" if abs(move) < 1.0 else "выходит из флэта"
-    return (f"\U0001F9ED Прогноз дня: {DIRECTIONS.get(f['direction'], f['direction'])} \u00B7 "
-            f"BTC {move:+.1f}% с момента прогноза — {state}.")
+    dir_word = DIRECTIONS.get(f["direction"], f["direction"])
+    if f["direction"] == "FLAT":
+        head = "обещали флет — наблюдали"
+    else:
+        head = "обещали %s от $%s" % (dir_word.lower(), f"{f['price']:,.0f}")
+    return (f"\U0001F9ED Прогноз дня: {head} \u00B7 BTC сейчас ${price:,.0f}, "
+            f"ход {move:+.1f}% — {state}.")
 
 
 def _stats_block(st, limit=30):
