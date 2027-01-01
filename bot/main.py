@@ -118,6 +118,13 @@ def run_task(task, st):
         text = market.daily_report(data)
         if catchup:
             text = "☀️ Догнали утренний отчёт после пропуска крона:\n\n" + text
+        try:
+            wfl = whales.flow_line(st)
+        except Exception as e:
+            wfl = None
+            log.error("whale flow: %s: %s", e.__class__.__name__, e)
+        if wfl:
+            text += "\n\n" + wfl
         fg = signals.fear_greed_line(st)
         if fg:
             text += fg
@@ -302,6 +309,13 @@ def run_task(task, st):
         # v19.9: новогодний куплет — только 31 декабря
         if today.endswith("-12-31"):
             text = "🎆 Год закрыли красиво — статистика справедливо.\nС наступающим, бомжи! 🎇\n\n" + text
+        try:
+            wfl = whales.flow_line(st)
+        except Exception as e:
+            wfl = None
+            log.error("whale flow: %s: %s", e.__class__.__name__, e)
+        if wfl:
+            text += "\n\n" + wfl
         fg = signals.fear_greed_line(st)
         if fg:
             text += fg
