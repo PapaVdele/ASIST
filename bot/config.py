@@ -145,6 +145,11 @@ SIGNAL_TIMESTOP_DAYS = int(os.environ.get("SIGNAL_TIMESTOP_DAYS", "14"))
 # Через сколько дней открытый сигнал автоматически уходит в архив
 SIGNAL_MAX_AGE_DAYS = int(os.environ.get("SIGNAL_MAX_AGE_DAYS", "60"))
 
+# v19.14.14: /следить — общие цели группы; /станок — эмиссия USDT/USDC
+WATCH_MAX = int(os.environ.get("WATCH_MAX", "5"))
+WATCH_TTL_DAYS = int(os.environ.get("WATCH_TTL_DAYS", "30"))
+STABLE_MINT_ALERT = int(os.environ.get("STABLE_MINT_ALERT", "200000000"))
+
 NEWS_EMOJIS = ["\U0001F4E2", "\U0001F525", "\U0001F680", "\U0001F4A5", "\U0001F4F0", "\u26A1", "\U0001F336", "\U0001F3AF"]
 
 HELP_TEXT_FULL = (
@@ -164,6 +169,8 @@ HELP_TEXT_FULL = (
     "/магниты — уровни ликвидаций и дистанция до них\n"
     "/свипы — снятия ликвидности по BTC/ETH/SOL/HYPE\n"
     "/радар — спот-радар китов прямо сейчас\n"
+    "/следить МОНЕТА ЦЕНА — цель для всей группы: пробьёт — бот крикнет\n"
+    "/станок — эмиссия USDT и USDC: печать и сжигание\n"
     "/forecast — прогноз дня и точность\n"
     "/ratio (или /лонги) — соотношение лонгов и шортов\n"
     "/статистика — счёт сигналов-предсказателей\n"
