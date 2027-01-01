@@ -207,6 +207,8 @@ WHALE_TRACK_MIN = int(os.environ.get("WHALE_TRACK_MIN", "10000000"))
 # v19.14: спот-радар китов (цепочка BTC) — сканируем свежие блоки и ловим
 # транзакции крупнее порога, даже если кошелёк нам неизвестен.
 SPOT_TX_MIN_BTC = int(os.environ.get("SPOT_TX_MIN_BTC", "100"))
+# v19.14.3: сколько биржевых движений показывать строками (остальное — агрегатом)
+SPOT_TOP_ROWS = int(os.environ.get("SPOT_TOP_ROWS", "4"))
 SPOT_SCAN_BLOCKS = int(os.environ.get("SPOT_SCAN_BLOCKS", "4"))
 # v19.14.1: спот-радар ETH — blockscout без ключа, порог и глубина в страницах
 SPOT_TX_MIN_ETH = int(os.environ.get("SPOT_TX_MIN_ETH", "100"))
