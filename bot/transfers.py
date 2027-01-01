@@ -297,14 +297,14 @@ def _spot_btc_scan(st, btc_price):
             elif in_names and out_names:
                 emoji, label = "🐳", "перегон " + ", ".join(in_names) + " → " + ", ".join(out_names)
             elif in_tag and out_tag and in_tag == out_tag:
-                emoji, label = "🏛", "перегон " + in_tag + " (распознано по контуру)"
+                emoji, label = "🏛", "перегон внутри " + in_tag + " (узнали по соседям)"
             elif in_tag and out_tag:
-                emoji, label = "🏛", "межбиржевой перегон " + in_tag + " → " + out_tag
+                emoji, label = "🏛", "гонят из " + in_tag + " в " + out_tag
             elif in_tag or out_tag:
                 if in_tag:
-                    emoji, label = "🏛", "вывод из контура " + in_tag + " — возможно вывод киту"
+                    emoji, label = "🏛", "с " + in_tag + " ушло наружу — возможно, кит забрал"
                 else:
-                    emoji, label = "🏛", "вход в контур " + out_tag
+                    emoji, label = "🏛", "в " + out_tag + " прилетело снаружи"
             else:
                 emoji, label = "⛓", "по цепочке"
             sender_e = in_names[0] if in_names else in_tag
@@ -344,7 +344,7 @@ def _spot_btc_scan(st, btc_price):
     if agg["🐳"][0]:
         out.append(f"  🐳 перегон между известными адресами: {agg['🐳'][1]:,.1f} BTC ({agg['🐳'][0]} tx)")
     if agg["🏛"][0]:
-        out.append(f"  🏛 биржевой контур (распознано): {agg['🏛'][1]:,.1f} BTC ({agg['🏛'][0]} tx)")
+        out.append(f"  🏛 внутри бирж (распознали по соседям): {agg['🏛'][1]:,.1f} BTC ({agg['🏛'][0]} tx)")
     if agg["⛓"][0]:
         out.append(f"  ⛓ по цепочке: {agg['⛓'][1]:,.1f} BTC ({agg['⛓'][0]} tx) — обычно внутренние перегоны бирж")
     if rows:
@@ -420,14 +420,14 @@ def _spot_eth_scan(st, eth_price):
         elif in_names and out_names:
             emoji, label = "🐳", "перегон " + ", ".join(in_names) + " → " + ", ".join(out_names)
         elif in_tag and out_tag and in_tag == out_tag:
-            emoji, label = "🏛", "перегон " + in_tag + " (распознано по контуру)"
+            emoji, label = "🏛", "перегон внутри " + in_tag + " (узнали по соседям)"
         elif in_tag and out_tag:
-            emoji, label = "🏛", "межбиржевой перегон " + in_tag + " → " + out_tag
+            emoji, label = "🏛", "гонят из " + in_tag + " в " + out_tag
         elif in_tag or out_tag:
             if in_tag:
-                emoji, label = "🏛", "вывод из контура " + in_tag + " — возможно вывод киту"
+                emoji, label = "🏛", "с " + in_tag + " ушло наружу — возможно, кит забрал"
             else:
-                emoji, label = "🏛", "вход в контур " + out_tag
+                emoji, label = "🏛", "в " + out_tag + " прилетело снаружи"
         else:
             emoji, label = "⛓", "по цепочке"
         sender_e = in_names[0] if in_names else in_tag
@@ -464,7 +464,7 @@ def _spot_eth_scan(st, eth_price):
     if agg["🐳"][0]:
         out.append(f"  🐳 перегон между известными адресами: {agg['🐳'][1]:,.1f} ETH ({agg['🐳'][0]} tx)")
     if agg["🏛"][0]:
-        out.append(f"  🏛 биржевой контур (распознано): {agg['🏛'][1]:,.1f} ETH ({agg['🏛'][0]} tx)")
+        out.append(f"  🏛 внутри бирж (распознали по соседям): {agg['🏛'][1]:,.1f} ETH ({agg['🏛'][0]} tx)")
     if agg["⛓"][0]:
         out.append(f"  ⛓ по цепочке: {agg['⛓'][1]:,.1f} ETH ({agg['⛓'][0]} tx) — обычно внутренние перегоны бирж")
     if rows:
