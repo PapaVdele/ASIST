@@ -59,6 +59,11 @@ def _flow_add(st, usd, tag, coin=None):
     today = date.today().isoformat()
     f = st.setdefault("whale_flow", {})
     if f.get("date") != today:
+        # v19.14.16: прошлый день — в историю недели (кап 7), карта недели ест его по воскресеньям
+        if f.get("date") and (f.get("buy") or f.get("sell")):
+            hist = st.setdefault("whale_flow_history", [])
+            hist.append({"date": f["date"], "buy": f.get("buy", 0.0), "sell": f.get("sell", 0.0)})
+            st["whale_flow_history"] = hist[-7:]
         f.clear()
         f["date"] = today
     usd = abs(_num(usd))
@@ -536,3 +541,31 @@ def whale_discovery(st):
     lines.append("")
     lines.append("Позиции проверены в Hyperliquid. /киты — детали по известным китам.")
     return "\n".join(lines)
+
+
+def whale_coin_command(st, arg_text):
+    """v19.14.16: /кит SOL — поток китов по монете за сегодня. Без аргумента — по всем."""
+    parts = (arg_text or "").split()
+    f = st.get("whale_flow") or {}
+    today = date.today().isoformat()
+    if f.get("date") != today or not (f.get("buy") or f.get("sell")):
+        return ("🐋 Киты за сегодня молчат — потока ещё нет. Заметим первым в /алерт и /киты.")
+    coins = f.get("coins") or {}
+    if len(parts) < 2:
+        ranked = sorted(coins.items(), key=lambda kv: -((kv[1].get("buy", 0) or 0) + (kv[1].get("sell", 0) or 0)))[:3]
+        if not ranked:
+            return "🐋 Киты двигались, но по монетам — не разобрать. Погляди /киты."
+        lines = ["🐋 Киты за сегодня — по монетам:"]
+        for sym, c in ranked:
+            net = (c.get("buy", 0) or 0) - (c.get("sell", 0) or 0)
+            word = "набирают" if net > 0 else "сбрасывают"
+            lines.append("  %s: купили %s, продали %s → %s" % (sym, _money(c.get("buy", 0) or 0), _money(c.get("sell", 0) or 0), word))
+        return "\n".join(lines)
+    sym = parts[1].upper()
+    c = coins.get(sym)
+    if not c:
+        return "🐋 По %s за сегодня китов не видно — тишина по этой монете." % sym
+    net = (c.get("buy", 0) or 0) - (c.get("sell", 0) or 0)
+    word = "набирают" if net > 0 else ("сбрасывают" if net < 0 else "стоят ровно")
+    return "🐋 %s за сегодня: купили %s, продали %s → перевес: %s." % (
+        sym, _money(c.get("buy", 0) or 0), _money(c.get("sell", 0) or 0), word)
