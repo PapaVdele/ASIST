@@ -1,7 +1,7 @@
 
 import logging
 import random
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta, timezone, date
 
 import requests
 
@@ -252,6 +252,26 @@ def _amt(v):
     return s or "0"
 
 
+
+def _wake_note(st, names):
+    """v19.14.16: спящий кит ожил — известный адрес шевельнулся после долгой тишины."""
+    now = datetime.now(timezone.utc).date()
+    seen = st.setdefault("known_last_seen", {})
+    woke = []
+    for name in names:
+        last = seen.get(name)
+        seen[name] = now.isoformat()
+        if not last:
+            continue
+        try:
+            days = (now - date.fromisoformat(last)).days
+        except Exception:
+            continue
+        if days >= config.SPOT_SLEEP_WAKE_DAYS:
+            woke.append((name, days))
+    return woke
+
+
 def _xfer_word(n):
     """Грамматика: 1 перевод, 2 перевода, 5/11/104 переводов."""
     n %= 100
@@ -292,6 +312,7 @@ def _spot_btc_scan(st, btc_price, record=True):
         log.warning("spot radar latestblock: %s: %s", e.__class__.__name__, e)
         return None
     big = []
+    woke = []
     for _ in range(max(1, config.SPOT_SCAN_BLOCKS)):
         try:
             data = requests.get(f"https://blockchain.info/rawblock/{block_hash}", timeout=90).json()
@@ -310,6 +331,8 @@ def _spot_btc_scan(st, btc_price, record=True):
             outs = [(o.get("addr") or "") for o in (tx.get("out") or [])]
             in_names = sorted({known[a.lower()] for a in ins if a.lower() in known})
             out_names = sorted({known[a.lower()] for a in outs if a.lower() in known})
+            for _nm, _dd in _wake_note(st, in_names + out_names):
+                woke.append((_nm, _dd, total / 10**8))
             fin = next((a for a in ins if a), "").lower()
             tin = next((a for a in outs if a), "").lower()
             tags = st.setdefault("addr_tags", {})
@@ -392,6 +415,10 @@ def _spot_btc_scan(st, btc_price, record=True):
     if rows and rest > 0:  # хвост печатаем только если движения уже показаны — без дублей агрегата
         tot = (sum(x[0] for x in big) - sum(x[0] for x in rows)) / 10**8
         out.append(f"  + ещё {rest} {_xfer_word(rest)} на {_amt(tot)} BTC (${tot * btc_price:,.0f})")
+    if woke:
+        woke.sort(key=lambda x: -x[2])
+        parts = ["%s — молчал %d дн." % (nm, dd) for nm, dd, _b in woke[:3]]
+        out.append("🧊 Спящий кит ожил: " + "; ".join(parts))
     return "\n".join(out)
 
 
@@ -430,6 +457,7 @@ def _spot_eth_scan(st, eth_price, record=True):
         from urllib.parse import urlencode
         url = "https://eth.blockscout.com/api/v2/transactions?" + urlencode(nxt)
     big = []
+    woke = []
     for t in items:
         hsh = t.get("hash")
         if not hsh or hsh in seen:
@@ -445,6 +473,8 @@ def _spot_eth_scan(st, eth_price, record=True):
         tin = ((t.get("to") or {}).get("hash") or "").lower()
         in_names = sorted({known[fin]} if fin in known else set())
         out_names = sorted({known[tin]} if tin in known else set())
+        for _nm, _dd in _wake_note(st, in_names + out_names):
+            woke.append((_nm, _dd, 0.0))
         tags = st.setdefault("addr_tags", {})
         it = tags.get(fin)
         ot = tags.get(tin)
@@ -521,6 +551,9 @@ def _spot_eth_scan(st, eth_price, record=True):
     if rows and rest > 0:  # хвост печатаем только если движения уже показаны — без дублей агрегата
         tot = (sum(x[0] for x in big) - sum(x[0] for x in rows))  # ETH уже в единицах, делить на 10**18 нельзя
         out.append(f"  + ещё {rest} {_xfer_word(rest)} на {_amt(tot)} ETH (${tot * eth_price:,.0f})")
+    if woke:
+        parts = ["%s — молчал %d дн." % (nm, dd) for nm, dd, _e in woke[:3]]
+        out.append("🧊 Спящий кит ожил: " + "; ".join(parts))
     return "\n".join(out)
 
 
