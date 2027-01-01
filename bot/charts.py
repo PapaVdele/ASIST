@@ -169,3 +169,60 @@ def build_gold_chart(days=90, st=None):
     plt.close(fig)
     buf.seek(0)
     return buf.getvalue()
+
+
+def build_flow_week_chart(rows):
+    """v19.14.16: карта недели — покупки и продажи китов по дням. bytes или None."""
+    try:
+        from datetime import timedelta
+        rows = [r for r in (rows or []) if isinstance(r, dict) and r.get("date")]
+        if len(rows) < 3:
+            return None
+        rows = rows[-7:]
+        labels = []
+        buys = []
+        sells = []
+        for r in rows:
+            try:
+                d = datetime.strptime(str(r["date"]), "%Y-%m-%d")
+            except ValueError:
+                continue
+            labels.append(d.strftime("%d.%m"))
+            buys.append((r.get("buy") or 0) / 1e6)
+            sells.append((r.get("sell") or 0) / 1e6)
+        if not labels:
+            return None
+        x = list(range(len(labels)))
+        w = 0.38
+        fig, ax = plt.subplots(figsize=(8, 4.2), dpi=110)
+        fig.patch.set_facecolor("#141821")
+        ax.set_facecolor("#141821")
+        ax.bar([i - w / 2 for i in x], buys, width=w, color="#3fb950", label="купили")
+        ax.bar([i + w / 2 for i in x], sells, width=w, color="#f85149", label="продали")
+        for i, (b, s) in enumerate(zip(buys, sells)):
+            top = max(b, s)
+            if top > 0:
+                ax.text(i, top * 1.04, "$%s" % _num2(top * 1e6),
+                        ha="center", fontsize=8, color="#8b949e")
+        ax.set_xticks(x)
+        ax.set_xticklabels(labels)
+        ax.set_title("Китовый поток недели — покупки против продаж", color="#e6edf3", fontsize=12)
+        ax.set_ylabel("$ млн", color="#8b949e", fontsize=9)
+        ax.grid(color="#2d333b", axis="y", linewidth=0.6)
+        for spine in ax.spines.values():
+            spine.set_color("#2d333b")
+        ax.tick_params(colors="#8b949e", labelsize=9)
+        leg = ax.legend(facecolor="#141821", edgecolor="#2d333b", fontsize=9)
+        for t in leg.get_texts():
+            t.set_color("#e6edf3")
+        msk = datetime.now(timezone(timedelta(hours=3)))
+        ax.text(0.99, -0.18, f"{msk.strftime('%d.%m %H:%M')} МСК · не копируй вслепую",
+                transform=ax.transAxes, ha="right", fontsize=8, color="#8b949e")
+        buf = io.BytesIO()
+        fig.savefig(buf, format="png", facecolor=fig.get_facecolor(), bbox_inches="tight")
+        plt.close(fig)
+        buf.seek(0)
+        return buf.getvalue()
+    except Exception as e:
+        log.error("build_flow_week_chart: %s: %s", e.__class__.__name__, e)
+        return None
