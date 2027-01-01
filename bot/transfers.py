@@ -11,6 +11,9 @@ log = logging.getLogger(__name__)
 
 MIN_VALUE_USD = 1_000_000
 
+# v19.14: спот-радар — работает поверх известных кошельков: ловит ВСЕ крупные
+# BTC-переводы в свежих блоках, включая неизвестных китов (см. spot_whale_scan).
+
 
 
 def _btc_time_bc(tx):
@@ -237,3 +240,82 @@ def wallet_balances_report(st, eth_price, btc_price):
     if not lines:
         return None  # спит — молчит
     return "😴 Кошельки:\n" + "\n".join(lines)
+
+
+def spot_whale_scan(st, btc_price):
+    """v19.14: спот-радар китов — все крупные BTC-переводы в свежих блоках.
+
+    Спот-покупка внутри биржи снаружи не видна (ордербуки приватны), зато
+    китский след в цепочке открыт каждому: перевод с биржевого хранилища
+    (копят) или депозит на биржу (готовятся продавать). Сканируем последние
+    блоки и ловим всё крупнее порога — независимо от того, знаем ли мы кошелёк.
+    """
+    if not btc_price:
+        return None
+    seen = st.setdefault("spot_seen_txids", {})
+    now_iso = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    known = {a.lower(): info["name"] for a, info in config.KNOWN_ADDRESSES.items()
+             if info.get("asset") == "BTC"}
+    try:
+        tip = requests.get("https://blockchain.info/latestblock", timeout=30).json()
+        block_hash = tip.get("hash")
+        if not block_hash:
+            return None
+    except Exception as e:
+        log.warning("spot radar latestblock: %s: %s", e.__class__.__name__, e)
+        return None
+    big = []
+    for _ in range(max(1, config.SPOT_SCAN_BLOCKS)):
+        try:
+            data = requests.get(f"https://blockchain.info/rawblock/{block_hash}", timeout=90).json()
+        except Exception as e:
+            log.warning("spot radar block %s: %s: %s", str(block_hash)[:12], e.__class__.__name__, e)
+            break
+        for tx in data.get("tx") or []:
+            hsh = tx.get("hash")
+            if not hsh or hsh in seen:
+                continue
+            total = sum((o.get("value") or 0) for o in (tx.get("out") or []))
+            if total < config.SPOT_TX_MIN_BTC * 10**8:
+                continue
+            seen[hsh] = now_iso
+            ins = [((i.get("prev_out") or {}).get("addr") or "") for i in (tx.get("inputs") or [])]
+            outs = [(o.get("addr") or "") for o in (tx.get("out") or [])]
+            in_names = sorted({known[a.lower()] for a in ins if a.lower() in known})
+            out_names = sorted({known[a.lower()] for a in outs if a.lower() in known})
+            if out_names and not in_names:
+                emoji, label = "🔴", "ввод на " + ", ".join(out_names) + " — готовятся продавать"
+            elif in_names and not out_names:
+                emoji, label = "🟢", "вывод с " + ", ".join(in_names) + " — копят"
+            elif in_names and out_names:
+                emoji, label = "🐳", "перегон " + ", ".join(in_names) + " → " + ", ".join(out_names)
+            else:
+                emoji, label = "🐳", "мимо бирж — on-chain кит"
+            big.append((total, emoji, label, hsh))
+        block_hash = data.get("prev_block")
+        if not block_hash:
+            break
+    if not big:
+        return None
+    big.sort(reverse=True)
+    agg = {"🟢": [0, 0.0], "🔴": [0, 0.0], "🐳": [0, 0.0]}
+    for total, emoji, _label, _hsh in big:
+        agg[emoji][0] += 1
+        agg[emoji][1] += total / 10**8
+    lines = []
+    for total, emoji, label, hsh in big[:8]:
+        btc = total / 10**8
+        lines.append(f"  {emoji} {btc:,.1f} BTC (${btc * btc_price:,.0f}) — {label}\n      https://mempool.space/tx/{hsh}")
+    out = ["🐋 Спот-радар китов (BTC, цепочка):"]
+    if agg["🟢"][0]:
+        out.append(f"  🟢 с бирж выведено {agg['🟢'][1]:,.1f} BTC (${agg['🟢'][1] * btc_price:,.0f}, {agg['🟢'][0]} tx) — копят")
+    if agg["🔴"][0]:
+        out.append(f"  🔴 на биржи внесено {agg['🔴'][1]:,.1f} BTC (${agg['🔴'][1] * btc_price:,.0f}, {agg['🔴'][0]} tx) — готовятся продавать")
+    if agg["🐳"][0]:
+        out.append(f"  🐳 мимо бирж {agg['🐳'][1]:,.1f} BTC ({agg['🐳'][0]} tx)")
+    out.append("\nКрупнейшие движения:\n" + "\n".join(lines))
+    if len(big) > 8:
+        out.append(f"  + ещё {len(big) - 8} крупных переводов")
+    if len(seen) > 800:
+        st["spot_seen_txids"] = dict(list(seen.items())[-500:])
+    return "\n".join(out)
