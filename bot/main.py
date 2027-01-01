@@ -456,6 +456,7 @@ def handle_commands(st):
         "/магниты": lambda: magnets.magnets_report(st, ),
         "/свипы": lambda: binance.sweep_report(),
         "/sweeps": lambda: binance.sweep_report(),
+        "/радар": lambda: transfers.spot_radar_command(st, data()),
         "/живой": lambda: alive_report(st),
         "/помощь": lambda: config.HELP_MAIN,
         "/help": lambda: config.HELP_MAIN,
