@@ -487,7 +487,7 @@ def track_signals(st, data=None):
                 mx0 = float(s.get("max_change") or 0.0)
                 rec = _close(st, cid, mx0, "авто-закрытие по сроку (цена недоступна)")
                 close_out.append((rec, "🗃 " + (s.get("name") or cid) +
-                                  ": сигнал закрыт по сроку — цену давно не удавалось достать, " +
+                                  ": закрыл по сроку — цену с монеты уже не достать (сняли с торгов?), " +
                                   "итог по последнему известному максимуму " + f"{mx0:+.1f}" + "%."))
             continue
         change = (price - entry) / entry * 100
