@@ -544,9 +544,13 @@
     {
      "t": "2027-01-02T06:01:22+00:00",
      "price": 4.52
+    },
+    {
+     "t": "2027-01-02T12:01:19+00:00",
+     "price": 4.47
     }
    ],
-   "last_volume": 210790355
+   "last_volume": 268576559
   },
   "ethena": {
    "history": [
@@ -685,9 +689,13 @@
     {
      "t": "2027-01-02T06:01:22+00:00",
      "price": 2.46
+    },
+    {
+     "t": "2027-01-02T12:01:19+00:00",
+     "price": 2.47
     }
    ],
-   "last_volume": 536235788
+   "last_volume": 474421568
   },
   "sui": {
    "history": [
@@ -799,9 +807,13 @@
     {
      "t": "2027-01-02T06:01:22+00:00",
      "price": 57.44
+    },
+    {
+     "t": "2027-01-02T12:01:19+00:00",
+     "price": 57.63
     }
    ],
-   "last_volume": 1725758215
+   "last_volume": 1886930562
   }
  },
  "checked_txs": {
@@ -977,7 +989,7 @@
  "daily_sent": "2027-01-02",
  "final_sent": "2027-01-01",
  "tg_offset": 227452621,
- "last_run": "2027-01-02T11:31:17+00:00",
+ "last_run": "2027-01-02T12:01:36+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -1676,12 +1688,12 @@
    "name": "Ethereum Classic",
    "symbol": "ETC",
    "first_seen": "2027-01-02T06:01:20+00:00",
-   "last_seen": "2027-01-02T09:31:06+00:00",
+   "last_seen": "2027-01-02T12:01:18+00:00",
    "first_price": 4.43,
-   "last_price": 4.45,
+   "last_price": 4.44,
    "first_vol": 21574427,
-   "last_vol": 21845246,
-   "vol_ratio_max": 0.030895399929694534
+   "last_vol": 22125860,
+   "vol_ratio_max": 0.03123117411242297
   }
  },
  "open_signals": {
@@ -1892,7 +1904,7 @@
    "notified": [
     10
    ],
-   "max_change": 14.727036755256917,
+   "max_change": 15.267592847141861,
    "dd_notified": false
   },
   "celestia": {
@@ -3878,10 +3890,186 @@
    "max_change": 25.0,
    "qscore": null,
    "reason": "фиксация: пик +25.0%, откат до -1.6%"
+  },
+  {
+   "name": "Uniswap",
+   "symbol": "UNI",
+   "opened": "2026-12-22T06:01:22+00:00",
+   "closed": "2027-01-02T12:01:21+00:00",
+   "entry_price": 4.2,
+   "final_change": 6.43,
+   "max_change": 19.76,
+   "qscore": null,
+   "reason": "фиксация: пик +19.8%, откат до +6.4%"
+  },
+  {
+   "name": "Algorand",
+   "symbol": "ALGO",
+   "opened": "2026-12-22T06:01:22+00:00",
+   "closed": "2027-01-02T12:01:21+00:00",
+   "entry_price": 0.095285,
+   "final_change": 14.13,
+   "max_change": 26.39,
+   "qscore": null,
+   "reason": "фиксация: пик +26.4%, откат до +14.1%"
+  },
+  {
+   "name": "Starknet",
+   "symbol": "STRK",
+   "opened": "2026-12-22T06:01:22+00:00",
+   "closed": "2027-01-02T12:01:21+00:00",
+   "entry_price": 0.04933886,
+   "final_change": 51.0,
+   "max_change": 69.49,
+   "qscore": null,
+   "reason": "фиксация: пик +69.5%, откат до +51.0%"
+  },
+  {
+   "name": "Celestia",
+   "symbol": "TIA",
+   "opened": "2026-12-22T06:01:22+00:00",
+   "closed": "2027-01-02T12:01:21+00:00",
+   "entry_price": 0.226651,
+   "final_change": 3.93,
+   "max_change": 16.26,
+   "qscore": null,
+   "reason": "фиксация: пик +16.3%, откат до +3.9%"
+  },
+  {
+   "name": "Pudgy Penguins",
+   "symbol": "PENGU",
+   "opened": "2026-12-22T06:01:22+00:00",
+   "closed": "2027-01-02T12:01:21+00:00",
+   "entry_price": 0.00308589,
+   "final_change": 8.92,
+   "max_change": 22.14,
+   "qscore": null,
+   "reason": "фиксация: пик +22.1%, откат до +8.9%"
+  },
+  {
+   "name": "Virtuals Protocol",
+   "symbol": "VIRTUAL",
+   "opened": "2026-12-22T06:01:22+00:00",
+   "closed": "2027-01-02T12:01:21+00:00",
+   "entry_price": 0.280863,
+   "final_change": -5.87,
+   "max_change": 17.77,
+   "qscore": null,
+   "reason": "фиксация: пик +17.8%, откат до -5.9%"
+  },
+  {
+   "name": "THORChain",
+   "symbol": "RUNE",
+   "opened": "2026-12-22T06:01:22+00:00",
+   "closed": "2027-01-02T12:01:21+00:00",
+   "entry_price": 0.437705,
+   "final_change": 2.96,
+   "max_change": 15.5,
+   "qscore": null,
+   "reason": "фиксация: пик +15.5%, откат до +3.0%"
+  },
+  {
+   "name": "Optimism",
+   "symbol": "OP",
+   "opened": "2026-12-22T06:01:22+00:00",
+   "closed": "2027-01-02T12:01:21+00:00",
+   "entry_price": 0.058685,
+   "final_change": 1.61,
+   "max_change": 14.31,
+   "qscore": null,
+   "reason": "фиксация: пик +14.3%, откат до +1.6%"
+  },
+  {
+   "name": "Plasma",
+   "symbol": "XPL",
+   "opened": "2026-12-22T06:01:22+00:00",
+   "closed": "2027-01-02T12:01:21+00:00",
+   "entry_price": 0.02267491,
+   "final_change": 0.19,
+   "max_change": 15.82,
+   "qscore": null,
+   "reason": "фиксация: пик +15.8%, откат до +0.2%"
+  },
+  {
+   "name": "SkyAI",
+   "symbol": "SKYAI",
+   "opened": "2026-12-23T06:01:26+00:00",
+   "closed": "2027-01-02T12:01:21+00:00",
+   "entry_price": 0.120609,
+   "final_change": -85.72,
+   "max_change": 0.0,
+   "qscore": null,
+   "reason": "стоп -18%"
+  },
+  {
+   "name": "Dash",
+   "symbol": "DASH",
+   "opened": "2026-12-24T09:01:23+00:00",
+   "closed": "2027-01-02T12:01:21+00:00",
+   "entry_price": 29.36,
+   "final_change": 7.97,
+   "max_change": 24.01,
+   "qscore": null,
+   "reason": "фиксация: пик +24.0%, откат до +8.0%"
+  },
+  {
+   "name": "Falcon Finance",
+   "symbol": "FF",
+   "opened": "2026-12-24T09:01:23+00:00",
+   "closed": "2027-01-02T12:01:21+00:00",
+   "entry_price": 0.04218884,
+   "final_change": -48.46,
+   "max_change": 4.83,
+   "qscore": null,
+   "reason": "стоп -18%"
+  },
+  {
+   "name": "Pons",
+   "symbol": "PONS",
+   "opened": "2026-12-24T09:01:23+00:00",
+   "closed": "2027-01-02T12:01:21+00:00",
+   "entry_price": 0.139814,
+   "final_change": -22.27,
+   "max_change": 3.9,
+   "qscore": null,
+   "reason": "стоп -18%"
+  },
+  {
+   "name": "Jito",
+   "symbol": "JTO",
+   "opened": "2026-12-24T12:01:19+00:00",
+   "closed": "2027-01-02T12:01:21+00:00",
+   "entry_price": 0.158472,
+   "final_change": -0.68,
+   "max_change": 15.33,
+   "qscore": null,
+   "reason": "фиксация: пик +15.3%, откат до -0.7%"
+  },
+  {
+   "name": "Kamino",
+   "symbol": "KMNO",
+   "opened": "2026-12-28T09:01:45+00:00",
+   "closed": "2027-01-02T12:01:21+00:00",
+   "entry_price": 0.01642427,
+   "final_change": 7.7,
+   "max_change": 25.13,
+   "qscore": null,
+   "reason": "фиксация: пик +25.1%, откат до +7.7%"
+  },
+  {
+   "name": "Fluid",
+   "symbol": "FLUID",
+   "opened": "2026-12-31T09:01:27+00:00",
+   "closed": "2027-01-02T12:01:21+00:00",
+   "entry_price": 1.24,
+   "final_change": 1.61,
+   "max_change": 25.0,
+   "qscore": null,
+   "reason": "фиксация: пик +25.0%, откат до +1.6%"
   }
  ],
  "fng_last": 12,
- "auto_done": "2027-01-02-14",
+ "auto_done": "2027-01-02-15",
  "magnets_alerted": [],
  "whale_snap": {
   "0x5078C2fBeA2b2aD61bc840Bc023E35Fce56BeDb6": {
@@ -3893,8 +4081,580 @@
    "__ts": "2027-01-02"
   },
   "0x0ddf9bae2af4b874b96d287a5ad42eb47138a902": {
-   "__eq": 0.0,
-   "__ts": "2027-01-02"
+   "__eq": 9019792.148297,
+   "__ts": "2027-01-02",
+   "BTC-short": {
+    "coin": "BTC",
+    "side": "short",
+    "value": 17581104.387,
+    "entry": 47094.9,
+    "liq": "118987.5170581922"
+   }
+  },
+  "0x64b766b07362405a9cc19c2226490f3015929da9": {
+   "__eq": 12678716.733996,
+   "__ts": "2027-01-02",
+   "BTC-long": {
+    "coin": "BTC",
+    "side": "long",
+    "value": 40827021.09948,
+    "entry": 48614.9,
+    "liq": "40848.9256331707"
+   },
+   "SOL-short": {
+    "coin": "SOL",
+    "side": "short",
+    "value": 31131.65328,
+    "entry": 73.0375,
+    "liq": "14720.5022326609"
+   },
+   "BNB-short": {
+    "coin": "BNB",
+    "side": "short",
+    "value": 41065.74576,
+    "entry": 557.044,
+    "liq": "82773.0128479977"
+   },
+   "LTC-long": {
+    "coin": "LTC",
+    "side": "long",
+    "value": 2439502.29936,
+    "entry": 41.8299,
+    "liq": null
+   },
+   "ARB-short": {
+    "coin": "ARB",
+    "side": "short",
+    "value": 18193.720775,
+    "entry": 0.10847,
+    "liq": "36.4810037718"
+   },
+   "DOGE-long": {
+    "coin": "DOGE",
+    "side": "long",
+    "value": 21444.78336,
+    "entry": 0.05747,
+    "liq": null
+   },
+   "kPEPE-long": {
+    "coin": "kPEPE",
+    "side": "long",
+    "value": 12877.87032,
+    "entry": 0.004183,
+    "liq": null
+   },
+   "LINK-short": {
+    "coin": "LINK",
+    "side": "short",
+    "value": 11487.827723,
+    "entry": 9.00768,
+    "liq": "4784.5123938683"
+   },
+   "XRP-short": {
+    "coin": "XRP",
+    "side": "short",
+    "value": 8615.229,
+    "entry": 0.936505,
+    "liq": "663.772076918"
+   },
+   "AAVE-long": {
+    "coin": "AAVE",
+    "side": "long",
+    "value": 753363.15765,
+    "entry": 95.4618,
+    "liq": null
+   },
+   "COMP-long": {
+    "coin": "COMP",
+    "side": "long",
+    "value": 12433.853874,
+    "entry": 9.0433,
+    "liq": null
+   },
+   "WLD-long": {
+    "coin": "WLD",
+    "side": "long",
+    "value": 2231540.052768,
+    "entry": 0.25158,
+    "liq": null
+   },
+   "kSHIB-short": {
+    "coin": "kSHIB",
+    "side": "short",
+    "value": 42856.056075,
+    "entry": 0.003663,
+    "liq": "0.5124467443"
+   },
+   "UNI-short": {
+    "coin": "UNI",
+    "side": "short",
+    "value": 12719.8266,
+    "entry": 4.51825,
+    "liq": "2721.0674792099"
+   },
+   "ZRO-long": {
+    "coin": "ZRO",
+    "side": "long",
+    "value": 1224037.09038,
+    "entry": 0.623,
+    "liq": null
+   },
+   "DOT-short": {
+    "coin": "DOT",
+    "side": "short",
+    "value": 4111.72404,
+    "entry": 0.6551,
+    "liq": "911.6450624959"
+   },
+   "BLUR-long": {
+    "coin": "BLUR",
+    "side": "long",
+    "value": 525913.626084,
+    "entry": 0.004251,
+    "liq": null
+   },
+   "TIA-long": {
+    "coin": "TIA",
+    "side": "long",
+    "value": 730251.734016,
+    "entry": 0.27647,
+    "liq": null
+   },
+   "ADA-short": {
+    "coin": "ADA",
+    "side": "short",
+    "value": 7143.4215,
+    "entry": 0.144841,
+    "liq": "127.6052930506"
+   },
+   "NEAR-long": {
+    "coin": "NEAR",
+    "side": "long",
+    "value": 99533.343,
+    "entry": 2.18262,
+    "liq": null
+   },
+   "FIL-long": {
+    "coin": "FIL",
+    "side": "long",
+    "value": 174673.53755,
+    "entry": 0.83091,
+    "liq": null
+   },
+   "JUP-long": {
+    "coin": "JUP",
+    "side": "long",
+    "value": 1392593.5674,
+    "entry": 0.192208,
+    "liq": null
+   },
+   "WIF-long": {
+    "coin": "WIF",
+    "side": "long",
+    "value": 4506.145182,
+    "entry": 0.234919,
+    "liq": null
+   },
+   "ONDO-long": {
+    "coin": "ONDO",
+    "side": "long",
+    "value": 2525.73302,
+    "entry": 0.510685,
+    "liq": null
+   },
+   "STRK-long": {
+    "coin": "STRK",
+    "side": "long",
+    "value": 9882.70432,
+    "entry": 0.05561,
+    "liq": null
+   },
+   "TAO-long": {
+    "coin": "TAO",
+    "side": "long",
+    "value": 2415245.221074,
+    "entry": 170.479,
+    "liq": null
+   },
+   "ENA-long": {
+    "coin": "ENA",
+    "side": "long",
+    "value": 282892.150539,
+    "entry": 0.126879,
+    "liq": null
+   },
+   "SAGA-long": {
+    "coin": "SAGA",
+    "side": "long",
+    "value": 728494.41631,
+    "entry": 0.01399,
+    "liq": null
+   },
+   "HBAR-long": {
+    "coin": "HBAR",
+    "side": "long",
+    "value": 318812.775025,
+    "entry": 0.063406,
+    "liq": null
+   },
+   "EIGEN-long": {
+    "coin": "EIGEN",
+    "side": "long",
+    "value": 284101.294104,
+    "entry": 0.0796,
+    "liq": null
+   },
+   "HMSTR-long": {
+    "coin": "HMSTR",
+    "side": "long",
+    "value": 854134.24482,
+    "entry": 0.000133,
+    "liq": null
+   },
+   "GOAT-long": {
+    "coin": "GOAT",
+    "side": "long",
+    "value": 395039.613995,
+    "entry": 0.014918,
+    "liq": null
+   },
+   "HYPE-long": {
+    "coin": "HYPE",
+    "side": "long",
+    "value": 54210.11205,
+    "entry": 64.3756,
+    "liq": null
+   },
+   "BIO-long": {
+    "coin": "BIO",
+    "side": "long",
+    "value": 405346.2924,
+    "entry": 0.019923,
+    "liq": null
+   },
+   "BERA-long": {
+    "coin": "BERA",
+    "side": "long",
+    "value": 2430.811938,
+    "entry": 0.22134,
+    "liq": null
+   },
+   "NIL-long": {
+    "coin": "NIL",
+    "side": "long",
+    "value": 1317.522427,
+    "entry": 0.061227,
+    "liq": null
+   },
+   "ZORA-long": {
+    "coin": "ZORA",
+    "side": "long",
+    "value": 66204.2304,
+    "entry": 0.008365,
+    "liq": null
+   },
+   "RESOLV-long": {
+    "coin": "RESOLV",
+    "side": "long",
+    "value": 252231.92218,
+    "entry": 0.013014,
+    "liq": null
+   },
+   "SYRUP-long": {
+    "coin": "SYRUP",
+    "side": "long",
+    "value": 511657.959816,
+    "entry": 0.092887,
+    "liq": null
+   },
+   "XPL-long": {
+    "coin": "XPL",
+    "side": "long",
+    "value": 728172.254602,
+    "entry": 0.026368,
+    "liq": null
+   },
+   "STBL-long": {
+    "coin": "STBL",
+    "side": "long",
+    "value": 350396.66458,
+    "entry": 0.022563,
+    "liq": null
+   },
+   "0G-long": {
+    "coin": "0G",
+    "side": "long",
+    "value": 177423.300082,
+    "entry": 0.124885,
+    "liq": null
+   },
+   "HEMI-long": {
+    "coin": "HEMI",
+    "side": "long",
+    "value": 202816.46,
+    "entry": 0.002324,
+    "liq": null
+   },
+   "ZEC-long": {
+    "coin": "ZEC",
+    "side": "long",
+    "value": 13499.228,
+    "entry": 857.1852,
+    "liq": null
+   },
+   "MON-long": {
+    "coin": "MON",
+    "side": "long",
+    "value": 5471668.116426,
+    "entry": 0.014769,
+    "liq": null
+   },
+   "MEGA-long": {
+    "coin": "MEGA",
+    "side": "long",
+    "value": 2431065.631605,
+    "entry": 0.040701,
+    "liq": null
+   },
+   "AERO-long": {
+    "coin": "AERO",
+    "side": "long",
+    "value": 873546.6112,
+    "entry": 0.417621,
+    "liq": null
+   },
+   "LIT-long": {
+    "coin": "LIT",
+    "side": "long",
+    "value": 2273068.7811,
+    "entry": 2.39222,
+    "liq": null
+   },
+   "AZTEC-long": {
+    "coin": "AZTEC",
+    "side": "long",
+    "value": 60896.134308,
+    "entry": 0.009403,
+    "liq": null
+   },
+   "CHIP-long": {
+    "coin": "CHIP",
+    "side": "long",
+    "value": 1234351.529184,
+    "entry": 0.022869,
+    "liq": null
+   },
+   "GRAM-long": {
+    "coin": "GRAM",
+    "side": "long",
+    "value": 696201.820425,
+    "entry": 0.70646,
+    "liq": null
+   },
+   "CASHCAT-long": {
+    "coin": "CASHCAT",
+    "side": "long",
+    "value": 389334.338631,
+    "entry": 0.052261,
+    "liq": null
+   },
+   "PONS-short": {
+    "coin": "PONS",
+    "side": "short",
+    "value": 6261.857,
+    "entry": 0.388773,
+    "liq": "121.0074722543"
+   },
+   "USELESS-short": {
+    "coin": "USELESS",
+    "side": "short",
+    "value": 7064.93583,
+    "entry": 0.210598,
+    "liq": "92.7964666836"
+   }
+  },
+  "0x082e843a431aef031264dc232693dd710aedca88": {
+   "__eq": 15246688.991699,
+   "__ts": "2027-01-02",
+   "HYPE-long": {
+    "coin": "HYPE",
+    "side": "long",
+    "value": 94227932.78214,
+    "entry": 38.6755,
+    "liq": "60.0577205649"
+   }
+  },
+  "0x007d76eec0ba411ce873a8819df50dd443d967a0": {
+   "__eq": 1902621.721446,
+   "__ts": "2027-01-02",
+   "BTC-long": {
+    "coin": "BTC",
+    "side": "long",
+    "value": 24949453.0824,
+    "entry": 48894.1,
+    "liq": "33499.2503377914"
+   }
+  },
+  "0x5d2822d7cf7f3aeefa3b92826645b5838b75caca": {
+   "__eq": 12438830.309372,
+   "__ts": "2027-01-02",
+   "ETH-long": {
+    "coin": "ETH",
+    "side": "long",
+    "value": 36220949.82832,
+    "entry": 1598.61,
+    "liq": "1032.1085329305"
+   },
+   "NEAR-long": {
+    "coin": "NEAR",
+    "side": "long",
+    "value": 1297635.74808,
+    "entry": 2.50496,
+    "liq": "1.9926598824"
+   }
+  },
+  "0xcf90cfecf74e631feea816d02e757c0c8e895c0e": {
+   "__eq": 7877486.963025,
+   "__ts": "2027-01-02",
+   "BTC-short": {
+    "coin": "BTC",
+    "side": "short",
+    "value": 26964576.548118,
+    "entry": 43770.0,
+    "liq": "60140.3115100171"
+   }
+  },
+  "0x93ab7dbdeb996806454de19c35c8247f4b2511f8": {
+   "__eq": 3971917.022668,
+   "__ts": "2027-01-02",
+   "BTC-long": {
+    "coin": "BTC",
+    "side": "long",
+    "value": 28274940.0,
+    "entry": 82098.2,
+    "liq": "30082.6190544776"
+   }
+  },
+  "0xfc667adba8d4837586078f4fdcdc29804337ca06": {
+   "__eq": 16521069.550222,
+   "__ts": "2027-01-02",
+   "BTC-short": {
+    "coin": "BTC",
+    "side": "short",
+    "value": 15444529.525143,
+    "entry": 49347.7,
+    "liq": "94280.9143941365"
+   },
+   "ETH-long": {
+    "coin": "ETH",
+    "side": "long",
+    "value": 6331273.103812,
+    "entry": 1558.64,
+    "liq": null
+   },
+   "SOL-long": {
+    "coin": "SOL",
+    "side": "long",
+    "value": 135641.89184,
+    "entry": 60.296,
+    "liq": null
+   },
+   "XRP-long": {
+    "coin": "XRP",
+    "side": "long",
+    "value": 1337324.7449,
+    "entry": 0.777863,
+    "liq": null
+   },
+   "NEAR-short": {
+    "coin": "NEAR",
+    "side": "short",
+    "value": 2574033.8472,
+    "entry": 2.3621,
+    "liq": "16.7982896368"
+   },
+   "HYPE-long": {
+    "coin": "HYPE",
+    "side": "long",
+    "value": 6083390.87833,
+    "entry": 69.3846,
+    "liq": null
+   },
+   "PAXG-long": {
+    "coin": "PAXG",
+    "side": "long",
+    "value": 257825.6712,
+    "entry": 4091.681,
+    "liq": null
+   },
+   "ZEC-long": {
+    "coin": "ZEC",
+    "side": "long",
+    "value": 1417797.27,
+    "entry": 1000.2098,
+    "liq": null
+   }
+  },
+  "0x52a139ec4940ac130b0e50de39da8a696ba6633a": {
+   "__eq": 1560659.092209,
+   "__ts": "2027-01-02",
+   "BTC-short": {
+    "coin": "BTC",
+    "side": "short",
+    "value": 15551217.0,
+    "entry": 48276.0,
+    "liq": "69076.5675588687"
+   }
+  },
+  "0xb695651daa495f59dd2725c6fe98322d8b51a92d": {
+   "__eq": 7256655.626831,
+   "__ts": "2027-01-02",
+   "BTC-short": {
+    "coin": "BTC",
+    "side": "short",
+    "value": 8917070.655294,
+    "entry": 52032.8,
+    "liq": "83871.6647942373"
+   },
+   "ETH-short": {
+    "coin": "ETH",
+    "side": "short",
+    "value": 98146.045892,
+    "entry": 1611.98,
+    "liq": "109159.4229704522"
+   },
+   "HYPE-short": {
+    "coin": "HYPE",
+    "side": "short",
+    "value": 2046426.37927,
+    "entry": 83.0323,
+    "liq": "292.0500224264"
+   },
+   "LIT-short": {
+    "coin": "LIT",
+    "side": "short",
+    "value": 6932.394,
+    "entry": 2.56403,
+    "liq": "2154.3805091887"
+   }
+  },
+  "0x77375a8c9d13bf79afb2a87f1b0ac1dfd5f5bf66": {
+   "__eq": 2328125.825519,
+   "__ts": "2027-01-02",
+   "AAVE-short": {
+    "coin": "AAVE",
+    "side": "short",
+    "value": 8735154.44032,
+    "entry": 93.4231,
+    "liq": "308.0848786398"
+   },
+   "XMR-short": {
+    "coin": "XMR",
+    "side": "short",
+    "value": 7729561.5215,
+    "entry": 356.945,
+    "liq": "1405.3323617682"
+   }
   }
  },
  "whale_scan_date": "2027-01-02",
@@ -5037,6 +5797,11 @@
    "ts": "2027-01-02 13:01",
    "task": "analysis",
    "line": "13:01 analysis: 📈 Анализ прошлых сигналов за неделю (только значимые >5%):"
+  },
+  {
+   "ts": "2027-01-02 15:01",
+   "task": "alerts",
+   "line": "15:01 alerts: 🚨 Свежие аккумуляторы с аномальным объёмом — киты в деле! 🚨"
   }
  ],
  "magnets_auto": {
@@ -5187,23 +5952,23 @@
  "digest_month_posted": "2026-12-31",
  "digest_year_posted": "2026-12-31",
  "signals_cooldown": {
-  "virtual-protocol": "2027-01-02T10:01:20+00:00",
-  "skyai": "2027-01-02T10:01:20+00:00",
-  "falcon-finance-ff": "2027-01-02T10:01:20+00:00",
-  "starknet": "2027-01-02T10:01:20+00:00",
-  "algorand": "2027-01-02T10:01:20+00:00",
-  "celestia": "2027-01-02T10:01:20+00:00",
-  "pudgy-penguins": "2027-01-02T10:01:20+00:00",
-  "plasma": "2027-01-02T10:01:20+00:00",
+  "virtual-protocol": "2027-01-02T12:01:21+00:00",
+  "skyai": "2027-01-02T12:01:21+00:00",
+  "falcon-finance-ff": "2027-01-02T12:01:21+00:00",
+  "starknet": "2027-01-02T12:01:21+00:00",
+  "algorand": "2027-01-02T12:01:21+00:00",
+  "celestia": "2027-01-02T12:01:21+00:00",
+  "pudgy-penguins": "2027-01-02T12:01:21+00:00",
+  "plasma": "2027-01-02T12:01:21+00:00",
   "worldcoin-wld": "2027-01-02T09:01:16+00:00",
-  "dash": "2027-01-02T10:01:20+00:00",
-  "pons": "2027-01-02T10:01:20+00:00",
-  "jito-governance-token": "2027-01-02T10:01:20+00:00",
-  "kamino": "2027-01-02T10:01:20+00:00",
-  "instadapp": "2027-01-02T10:01:20+00:00",
-  "uniswap": "2027-01-02T10:01:20+00:00",
-  "thorchain": "2027-01-02T10:01:20+00:00",
-  "optimism": "2027-01-02T10:01:20+00:00",
+  "dash": "2027-01-02T12:01:21+00:00",
+  "pons": "2027-01-02T12:01:21+00:00",
+  "jito-governance-token": "2027-01-02T12:01:21+00:00",
+  "kamino": "2027-01-02T12:01:21+00:00",
+  "instadapp": "2027-01-02T12:01:21+00:00",
+  "uniswap": "2027-01-02T12:01:21+00:00",
+  "thorchain": "2027-01-02T12:01:21+00:00",
+  "optimism": "2027-01-02T12:01:21+00:00",
   "near": "2027-01-02T09:01:16+00:00"
  },
  "signals_learn": {},
@@ -5211,34 +5976,34 @@
  "signals_percoin": {
   "virtual-protocol": {
    "w": 3,
-   "l": 5
+   "l": 6
   },
   "skyai": {
    "w": 0,
-   "l": 8
+   "l": 9
   },
   "falcon-finance-ff": {
    "w": 0,
-   "l": 8
+   "l": 9
   },
   "algorand": {
-   "w": 5,
+   "w": 6,
    "l": 0
   },
   "starknet": {
-   "w": 5,
+   "w": 6,
    "l": 0
   },
   "celestia": {
-   "w": 5,
+   "w": 6,
    "l": 0
   },
   "pudgy-penguins": {
-   "w": 5,
+   "w": 6,
    "l": 0
   },
   "plasma": {
-   "w": 2,
+   "w": 3,
    "l": 3
   },
   "worldcoin-wld": {
@@ -5246,35 +6011,35 @@
    "l": 3
   },
   "dash": {
-   "w": 5,
+   "w": 6,
    "l": 0
   },
   "pons": {
    "w": 0,
-   "l": 5
+   "l": 6
   },
   "jito-governance-token": {
    "w": 1,
-   "l": 4
+   "l": 5
   },
   "kamino": {
-   "w": 5,
+   "w": 6,
    "l": 0
   },
   "instadapp": {
-   "w": 0,
+   "w": 1,
    "l": 5
   },
   "uniswap": {
-   "w": 4,
+   "w": 5,
    "l": 0
   },
   "thorchain": {
-   "w": 4,
+   "w": 5,
    "l": 0
   },
   "optimism": {
-   "w": 4,
+   "w": 5,
    "l": 0
   },
   "near": {
@@ -5505,7 +6270,42 @@
   "20f45d86c112ebb64bf12c3aba7fbbc14e8bf0fe931ee4861b4a809e4aa307a7": "2027-01-02T07:01:37+00:00",
   "551d71fdc79c37946a61c6d6642b9c404b13288762b4af56543b9e82e66bd397": "2027-01-02T07:01:37+00:00",
   "dfafe27ad5044efe23896517c8fd1ca60a60cebb74fee0cbb4682425c074d56b": "2027-01-02T07:01:37+00:00",
-  "0f571ea33352bcd720299c8dc7a29488603211311779d7bf423fc2c5e7089a2c": "2027-01-02T07:01:37+00:00"
+  "0f571ea33352bcd720299c8dc7a29488603211311779d7bf423fc2c5e7089a2c": "2027-01-02T07:01:37+00:00",
+  "98b6e0f9bddac85fd6c6eb0146447c7fc05bcf40cd779a931e6aa2bdc0e47f0b": "2027-01-02T12:01:21+00:00",
+  "dd271fbd263b49f97a6fccf58061dad9af398a3eb7c58c966c2e13f7a1ab6b8d": "2027-01-02T12:01:21+00:00",
+  "4b3ca6544369cb2cadd751b07eb525932bca6cf7537929b64befc97a84dfff93": "2027-01-02T12:01:21+00:00",
+  "93476f27adc777a08aabdec7f324c0def8fb6b3fa35e1b7f06a50d9e1ddc5e2c": "2027-01-02T12:01:21+00:00",
+  "31e261d43224df52e70ffae9d6eb09dbf6aa3b32810df62e48c591f30734d176": "2027-01-02T12:01:21+00:00",
+  "40c1effcd896e716d88f7c443e23050fda9f7e48eed8002c5c5dba268238206d": "2027-01-02T12:01:21+00:00",
+  "134d4763ca765f91738375c6864031125ab6de9ab7608d8e4cd50dc8e88aa87a": "2027-01-02T12:01:21+00:00",
+  "cceba8add26faec48b9321a2c722917b9365690e43015b7c21e4f0e664da3139": "2027-01-02T12:01:21+00:00",
+  "cb696eee03f86dc9bc3950005cf211b7721352190e11e2558415e88aadd4a258": "2027-01-02T12:01:21+00:00",
+  "9cf7253702a1f21da11e1d2bfaaa5d45b8dd125725d957b2ed39baaff79f77cb": "2027-01-02T12:01:21+00:00",
+  "7f7d3172bba595cbe84170d42da3949800d60cdc100099fd7fca96289479e30c": "2027-01-02T12:01:21+00:00",
+  "3c7fd12ce66ca9e1c3342efebc1c6bb15be6cf7db59cb1fed537ebc4969ab0b4": "2027-01-02T12:01:21+00:00",
+  "48362183f0145563a2dd07bdda439fcfc42ab158bef3c9d38aeca43b94c4967a": "2027-01-02T12:01:21+00:00",
+  "866211df0f39e45e56f721d0e7e663c34d105cbd32ac0c3ee0d079d6b4a092f5": "2027-01-02T12:01:21+00:00",
+  "ee6e5ce0a57aa4752ea678014651fe7ef6202b0d221b8ecda6abf3693f87cc5f": "2027-01-02T12:01:21+00:00",
+  "f906977c36b7a716f0018b6346a0427b3cb117e4929dd566a0905c43e5a05087": "2027-01-02T12:01:21+00:00",
+  "8ff75fbfde62d6866cbabdca5215314c50f579fc3910af5871d6aad75262e78f": "2027-01-02T12:01:21+00:00",
+  "f573ddb37adc365d906963c229c83c83460f5c4e4912e10cc16ed4e6099ebb3e": "2027-01-02T12:01:21+00:00",
+  "60bc908874c23c61bb010103d71289ad4acc10b123a9099616f1acd96ed41b85": "2027-01-02T12:01:21+00:00",
+  "2ad17fd221e66111c0f152ee0c124d6c3cde0b919a76dbf02e7f82194f060e64": "2027-01-02T12:01:21+00:00",
+  "492a68b4428a0dc0f6ff5154b66954143ee3953ec1d692e44ca745c15256f479": "2027-01-02T12:01:21+00:00",
+  "b50389478199db64dec7285843e364fa71405beaaf4f4e121d373700385b1ae6": "2027-01-02T12:01:21+00:00",
+  "5e773ee9b21483d4251f0839e56b40b1ccd6615805f0cd2af0c90ce1e6be21ca": "2027-01-02T12:01:21+00:00",
+  "673bd14510804113cb75babcb573d20ffcf457f91592691b511c6137191aec7b": "2027-01-02T12:01:21+00:00",
+  "fdf4eb7deae5910c9fe69e7f73d88773e4cab4cfb23d23eb82fd8289ed2ddfb7": "2027-01-02T12:01:21+00:00",
+  "052dfec5a7258bf77316feef1fe314099ee43f259e3b7bd294ef218d0f2b9c8e": "2027-01-02T12:01:21+00:00",
+  "4f71d4aa6ab796de83c374cfc51ceb9fc7568f9926f9834769934b3340c21861": "2027-01-02T12:01:21+00:00",
+  "547bba5d403a6a1b52432816868a92deafe3f37a19ce2f9bf148459d51e4adcb": "2027-01-02T12:01:21+00:00",
+  "18d4a128d36f1256f4169f4ee539bf9bd8ee18e3dcc40fcca1cffabfb805cafa": "2027-01-02T12:01:21+00:00",
+  "4e92273c8bdaebdf0f1fbcf83b54d04a9861d937b456012a2c33c2f6245f655a": "2027-01-02T12:01:21+00:00",
+  "3550a77f1d4bf24c740d6e368328d95c16ef29da67dca3d0c186f92a29f1e3be": "2027-01-02T12:01:21+00:00",
+  "58282a7ab11c90a692e549ca328c8dcceb8f9f3302dfcf1165b4d1425c2a3020": "2027-01-02T12:01:21+00:00",
+  "caf9ed1175ba34f3ee27713c29ce55f6b5cf1bb5d1735d0301c6f997dcc79ae3": "2027-01-02T12:01:21+00:00",
+  "70cbeda3fe766794902b69c34096cbf343eda1703f2d042fe37d573be974853c": "2027-01-02T12:01:21+00:00",
+  "bb24b09f8a6648a7f075ab56ab64e4834f502bdbc614b1b2bf314679176aac41": "2027-01-02T12:01:21+00:00"
  },
  "addr_tags": {},
  "price_watch": [
@@ -5544,5 +6344,15 @@
   "0x77375a8c9d13bf79afb2a87f1b0ac1dfd5f5bf66": "авто-кит #10"
  },
  "whale_label_next": 11,
- "known_last_seen": {}
+ "known_last_seen": {},
+ "whale_flow": {
+  "date": "2027-01-02",
+  "sell": 17581104.39,
+  "coins": {
+   "BTC": {
+    "buy": 0.0,
+    "sell": 17581104.39
+   }
+  }
+ }
 }
