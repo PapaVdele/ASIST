@@ -3278,6 +3278,273 @@
    }
   }
  ],
+ "forecast": {
+  "date": "2027-01-01",
+  "ts": 1798776132,
+  "price": 49174,
+  "direction": "LONG",
+  "sum": 2.25,
+  "votes_list": [
+   [
+    "MACD 1D BTC",
+    1.0
+   ],
+   [
+    "MACD 1H BTC",
+    -1.0
+   ],
+   [
+    "MACD 1D ETH",
+    1.0
+   ],
+   [
+    "MACD 1H ETH",
+    -1.0
+   ],
+   [
+    "MACD 1D SOL",
+    1.0
+   ],
+   [
+    "MACD 1H SOL",
+    -1.0
+   ],
+   [
+    "MACD 1D HYPE",
+    1.0
+   ],
+   [
+    "MACD 1H HYPE",
+    -1.0
+   ],
+   [
+    "Fear&Greed",
+    1.0
+   ],
+   [
+    "Толпа лонг/шорт",
+    -1.0
+   ],
+   [
+    "Funding BTC/ETH/SOL",
+    0.0
+   ],
+   [
+    "Магнит BTC",
+    0.0
+   ],
+   [
+    "Тренд 7д BTC",
+    0.0
+   ],
+   [
+    "Taker-агрессия BTC",
+    -0.5
+   ],
+   [
+    "Топы позиций BTC",
+    0.0
+   ],
+   [
+    "Киты Hyperliquid",
+    1.0
+   ]
+  ],
+  "votes_full": [
+   [
+    "MACD 1D BTC",
+    1.0,
+    "+842.5"
+   ],
+   [
+    "MACD 1H BTC",
+    -1.0,
+    "-90.7"
+   ],
+   [
+    "MACD 1D ETH",
+    1.0,
+    "+20.3"
+   ],
+   [
+    "MACD 1H ETH",
+    -1.0,
+    "-2.5"
+   ],
+   [
+    "MACD 1D SOL",
+    1.0,
+    "+0.7"
+   ],
+   [
+    "MACD 1H SOL",
+    -1.0,
+    "-0.0"
+   ],
+   [
+    "MACD 1D HYPE",
+    1.0,
+    "+0.4"
+   ],
+   [
+    "MACD 1H HYPE",
+    -1.0,
+    "-0.2"
+   ],
+   [
+    "Fear&Greed",
+    1.0,
+    "сейчас 19, вчера 19"
+   ],
+   [
+    "Толпа лонг/шорт",
+    -1.0,
+    "глобал лонгов 73% по 5 монетам"
+   ],
+   [
+    "Funding BTC/ETH/SOL",
+    0.0,
+    "BTC +0.001%, ETH +0.001%, SOL +0.002%"
+   ],
+   [
+    "Магнит BTC",
+    0.0,
+    "до магнита 42,459$ (+15.8%)"
+   ],
+   [
+    "Тренд 7д BTC",
+    0.0,
+    "BTC за 7 дней -0.5%"
+   ],
+   [
+    "Taker-агрессия BTC",
+    -0.5,
+    "агрессия покупателей 0.92 (OKX)"
+   ],
+   [
+    "Топы позиций BTC",
+    0.0,
+    ""
+   ],
+   [
+    "Киты Hyperliquid",
+    1.0,
+    "киты в лонгах на 543.5 млн против шортов 231.4 млн"
+   ]
+  ]
+ },
+ "forecast_stats": {
+  "total": 7,
+  "hits": 3,
+  "last": {
+   "date": "2026-12-31",
+   "direction": "LONG",
+   "move": -3.73,
+   "hit": false
+  }
+ },
+ "forecast_recent": [
+  {
+   "date": "2026-12-25",
+   "direction": "LONG",
+   "move": -0.7,
+   "hit": false
+  },
+  {
+   "date": "2026-12-26",
+   "direction": "LONG",
+   "move": 0.54,
+   "hit": true
+  },
+  {
+   "date": "2026-12-27",
+   "direction": "LONG",
+   "move": -1.41,
+   "hit": false
+  },
+  {
+   "date": "2026-12-28",
+   "direction": "LONG",
+   "move": 1.09,
+   "hit": true
+  },
+  {
+   "date": "2026-12-29",
+   "direction": "LONG",
+   "move": -2.5,
+   "hit": false
+  },
+  {
+   "date": "2026-12-30",
+   "direction": "LONG",
+   "move": 6.71,
+   "hit": true
+  },
+  {
+   "date": "2026-12-31",
+   "direction": "LONG",
+   "move": -3.73,
+   "hit": false
+  }
+ ],
+ "vote_stats": {
+  "MACD 1D BTC": {
+   "hits": 3,
+   "total": 7
+  },
+  "MACD 1H BTC": {
+   "hits": 2,
+   "total": 7
+  },
+  "MACD 1D ETH": {
+   "hits": 3,
+   "total": 7
+  },
+  "MACD 1H ETH": {
+   "hits": 2,
+   "total": 7
+  },
+  "MACD 1D SOL": {
+   "hits": 3,
+   "total": 7
+  },
+  "MACD 1H SOL": {
+   "hits": 0,
+   "total": 7
+  },
+  "MACD 1D HYPE": {
+   "hits": 3,
+   "total": 7
+  },
+  "MACD 1H HYPE": {
+   "hits": 2,
+   "total": 7
+  },
+  "Fear&Greed": {
+   "hits": 3,
+   "total": 7
+  },
+  "Толпа лонг/шорт": {
+   "hits": 4,
+   "total": 7
+  },
+  "Тренд 7д BTC": {
+   "hits": 3,
+   "total": 7
+  },
+  "Киты Hyperliquid": {
+   "hits": 3,
+   "total": 7
+  },
+  "Taker-агрессия BTC": {
+   "hits": 1,
+   "total": 5
+  },
+  "Топы позиций BTC": {
+   "hits": 1,
+   "total": 1
+  }
+ },
  "news_trans": {
   "Bitcoin climbs toward $50,000 as oil slides and tech stocks bounce": "Биткойн поднимается до $50 000 на фоне падения цен на нефть и роста акций технологических компаний",
   "Did Ripple Just Patent XRP as a Bridge The Christmas Eve Filing Tells a Different Story": "Ripple только что запатентовала XRP в качестве моста. Заявка в канун Рождества рассказывает другую историю",
@@ -3595,273 +3862,6 @@
  ],
  "gold_alerted": "gold-2027-01-01",
  "gold_active_day": "2027-01-01",
- "forecast": {
-  "date": "2027-01-01",
-  "ts": 1798776132,
-  "price": 49174,
-  "direction": "LONG",
-  "sum": 2.25,
-  "votes_list": [
-   [
-    "MACD 1D BTC",
-    1.0
-   ],
-   [
-    "MACD 1H BTC",
-    -1.0
-   ],
-   [
-    "MACD 1D ETH",
-    1.0
-   ],
-   [
-    "MACD 1H ETH",
-    -1.0
-   ],
-   [
-    "MACD 1D SOL",
-    1.0
-   ],
-   [
-    "MACD 1H SOL",
-    -1.0
-   ],
-   [
-    "MACD 1D HYPE",
-    1.0
-   ],
-   [
-    "MACD 1H HYPE",
-    -1.0
-   ],
-   [
-    "Fear&Greed",
-    1.0
-   ],
-   [
-    "Толпа лонг/шорт",
-    -1.0
-   ],
-   [
-    "Funding BTC/ETH/SOL",
-    0.0
-   ],
-   [
-    "Магнит BTC",
-    0.0
-   ],
-   [
-    "Тренд 7д BTC",
-    0.0
-   ],
-   [
-    "Taker-агрессия BTC",
-    -0.5
-   ],
-   [
-    "Топы позиций BTC",
-    0.0
-   ],
-   [
-    "Киты Hyperliquid",
-    1.0
-   ]
-  ],
-  "votes_full": [
-   [
-    "MACD 1D BTC",
-    1.0,
-    "+842.5"
-   ],
-   [
-    "MACD 1H BTC",
-    -1.0,
-    "-90.7"
-   ],
-   [
-    "MACD 1D ETH",
-    1.0,
-    "+20.3"
-   ],
-   [
-    "MACD 1H ETH",
-    -1.0,
-    "-2.5"
-   ],
-   [
-    "MACD 1D SOL",
-    1.0,
-    "+0.7"
-   ],
-   [
-    "MACD 1H SOL",
-    -1.0,
-    "-0.0"
-   ],
-   [
-    "MACD 1D HYPE",
-    1.0,
-    "+0.4"
-   ],
-   [
-    "MACD 1H HYPE",
-    -1.0,
-    "-0.2"
-   ],
-   [
-    "Fear&Greed",
-    1.0,
-    "сейчас 19, вчера 19"
-   ],
-   [
-    "Толпа лонг/шорт",
-    -1.0,
-    "глобал лонгов 73% по 5 монетам"
-   ],
-   [
-    "Funding BTC/ETH/SOL",
-    0.0,
-    "BTC +0.001%, ETH +0.001%, SOL +0.002%"
-   ],
-   [
-    "Магнит BTC",
-    0.0,
-    "до магнита 42,459$ (+15.8%)"
-   ],
-   [
-    "Тренд 7д BTC",
-    0.0,
-    "BTC за 7 дней -0.5%"
-   ],
-   [
-    "Taker-агрессия BTC",
-    -0.5,
-    "агрессия покупателей 0.92 (OKX)"
-   ],
-   [
-    "Топы позиций BTC",
-    0.0,
-    ""
-   ],
-   [
-    "Киты Hyperliquid",
-    1.0,
-    "киты в лонгах на 543.5 млн против шортов 231.4 млн"
-   ]
-  ]
- },
- "forecast_stats": {
-  "total": 7,
-  "hits": 3,
-  "last": {
-   "date": "2026-12-31",
-   "direction": "LONG",
-   "move": -3.73,
-   "hit": false
-  }
- },
- "forecast_recent": [
-  {
-   "date": "2026-12-25",
-   "direction": "LONG",
-   "move": -0.7,
-   "hit": false
-  },
-  {
-   "date": "2026-12-26",
-   "direction": "LONG",
-   "move": 0.54,
-   "hit": true
-  },
-  {
-   "date": "2026-12-27",
-   "direction": "LONG",
-   "move": -1.41,
-   "hit": false
-  },
-  {
-   "date": "2026-12-28",
-   "direction": "LONG",
-   "move": 1.09,
-   "hit": true
-  },
-  {
-   "date": "2026-12-29",
-   "direction": "LONG",
-   "move": -2.5,
-   "hit": false
-  },
-  {
-   "date": "2026-12-30",
-   "direction": "LONG",
-   "move": 6.71,
-   "hit": true
-  },
-  {
-   "date": "2026-12-31",
-   "direction": "LONG",
-   "move": -3.73,
-   "hit": false
-  }
- ],
- "vote_stats": {
-  "MACD 1D BTC": {
-   "hits": 3,
-   "total": 7
-  },
-  "MACD 1H BTC": {
-   "hits": 2,
-   "total": 7
-  },
-  "MACD 1D ETH": {
-   "hits": 3,
-   "total": 7
-  },
-  "MACD 1H ETH": {
-   "hits": 2,
-   "total": 7
-  },
-  "MACD 1D SOL": {
-   "hits": 3,
-   "total": 7
-  },
-  "MACD 1H SOL": {
-   "hits": 0,
-   "total": 7
-  },
-  "MACD 1D HYPE": {
-   "hits": 3,
-   "total": 7
-  },
-  "MACD 1H HYPE": {
-   "hits": 2,
-   "total": 7
-  },
-  "Fear&Greed": {
-   "hits": 3,
-   "total": 7
-  },
-  "Толпа лонг/шорт": {
-   "hits": 4,
-   "total": 7
-  },
-  "Тренд 7д BTC": {
-   "hits": 3,
-   "total": 7
-  },
-  "Киты Hyperliquid": {
-   "hits": 3,
-   "total": 7
-  },
-  "Taker-агрессия BTC": {
-   "hits": 1,
-   "total": 5
-  },
-  "Топы позиций BTC": {
-   "hits": 1,
-   "total": 1
-  }
- },
  "report_log": [],
  "magnets_auto": {
   "date": "2027-01-01",
