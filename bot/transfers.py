@@ -271,6 +271,14 @@ def _wake_note(st, names):
             woke.append((name, days))
     return woke
 
+def _wake_post(woke):
+    """v19.14.16.1: строка про спящих китов (топ-3) или None."""
+    if not woke:
+        return None
+    woke.sort(key=lambda x: -x[2])
+    parts = ["%s — молчал %d дн." % (nm, dd) for nm, dd, _u in woke[:3]]
+    return "🧊 Спящий кит ожил: " + "; ".join(parts)
+
 
 def _xfer_word(n):
     """Грамматика: 1 перевод, 2 перевода, 5/11/104 переводов."""
@@ -378,6 +386,8 @@ def _spot_btc_scan(st, btc_price, record=True):
         if not block_hash:
             break
     if not big:
+        if woke:  # спящий кит ожил — важнее «тишины на шуме», постим даже без движений бирж
+            return _wake_post(woke)
         return None
     if record and len(seen) > 800:
         st["spot_seen_txids"] = dict(list(seen.items())[-500:])
@@ -390,6 +400,8 @@ def _spot_btc_scan(st, btc_price, record=True):
     if not ex:
         giant = [x for x in big if x[0] >= _SPOT_GIANT_BTC]
         if not giant:
+            if woke:  # спящий кит ожил — важнее «тишины на шуме»
+                return _wake_post(woke)
             return None  # одни внутренние перегоны бирж — тишина, шума не постим
         rows = sorted(giant, reverse=True)[:config.SPOT_TOP_ROWS]
     else:
@@ -416,9 +428,7 @@ def _spot_btc_scan(st, btc_price, record=True):
         tot = (sum(x[0] for x in big) - sum(x[0] for x in rows)) / 10**8
         out.append(f"  + ещё {rest} {_xfer_word(rest)} на {_amt(tot)} BTC (${tot * btc_price:,.0f})")
     if woke:
-        woke.sort(key=lambda x: -x[2])
-        parts = ["%s — молчал %d дн." % (nm, dd) for nm, dd, _b in woke[:3]]
-        out.append("🧊 Спящий кит ожил: " + "; ".join(parts))
+        out.append(_wake_post(woke))
     return "\n".join(out)
 
 
@@ -552,8 +562,7 @@ def _spot_eth_scan(st, eth_price, record=True):
         tot = (sum(x[0] for x in big) - sum(x[0] for x in rows))  # ETH уже в единицах, делить на 10**18 нельзя
         out.append(f"  + ещё {rest} {_xfer_word(rest)} на {_amt(tot)} ETH (${tot * eth_price:,.0f})")
     if woke:
-        parts = ["%s — молчал %d дн." % (nm, dd) for nm, dd, _e in woke[:3]]
-        out.append("🧊 Спящий кит ожил: " + "; ".join(parts))
+        out.append(_wake_post(woke))
     return "\n".join(out)
 
 
