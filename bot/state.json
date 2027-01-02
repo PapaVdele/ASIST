@@ -965,7 +965,7 @@
  "daily_sent": "2027-01-02",
  "final_sent": "2027-01-01",
  "tg_offset": 227452620,
- "last_run": "2027-01-02T04:31:10+00:00",
+ "last_run": "2027-01-02T05:02:05+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -3111,7 +3111,7 @@
   }
  ],
  "fng_last": 12,
- "auto_done": "2027-01-02-7",
+ "auto_done": "2027-01-02-8",
  "magnets_alerted": [],
  "whale_snap": {
   "0x5078C2fBeA2b2aD61bc840Bc023E35Fce56BeDb6": {
@@ -3456,14 +3456,6 @@
   }
  ],
  "news_trans": {
-  "Bitcoin climbs toward $50,000 as oil slides and tech stocks bounce": "Биткойн поднимается до $50 000 на фоне падения цен на нефть и роста акций технологических компаний",
-  "Did Ripple Just Patent XRP as a Bridge The Christmas Eve Filing Tells a Different Story": "Ripple только что запатентовала XRP в качестве моста. Заявка в канун Рождества рассказывает другую историю",
-  "Bitcoin Price Analysis: Can BTC Extend Its Rally and Conquer $50K Next": "Анализ цен на биткойны: может ли BTC продлить свое ралли и завоевать $50 000 дальше",
-  "Fidelity's Timmer Admits He Got Bitcoin's Bear Market Wrong": "Тиммер из Fidelity признает, что неправильно понял медвежий рынок Биткойна",
-  "Schiff Urges Saylor to Admit Bitcoin Failure to Avoid Bankruptcy": "Шифф призывает Сэйлора признать неспособность Биткойна избежать банкротства",
-  "Solana to Bring Blockchain Services to Mobile Plans in South Korea": "Solana внедрит услуги блокчейна в мобильные планы в Южной Корее",
-  "Bitmine Unites BNY and Top Crypto Exchanges to Quantum-Proof Ethereum Before ‘Q-Day’": "Bitmine объединяет BNY и ведущие криптовалютные биржи для создания квантово-устойчивого Ethereum перед «Q-Day»",
-  "Bitcoin taps $50K for first time in 2 weeks as Santa rally holds": "Биткойн набрал 50 тысяч долларов впервые за 2 недели во время митинга Санты",
   "Bitcoin ETFs draw $282M on Christmas Eve, reversing weekly outflows": "Биткойн-ETF привлекли 282 миллиона долларов в канун Рождества, обратив вспять еженедельные оттоки",
   "Bitcoin jumps above $50,000 as oil slides and tech stocks bounce": "Биткойн подскочил выше 50 000 долларов на фоне падения нефти и роста акций технологических компаний",
   "XRP Legend Bearableguy123 Hides Garlinghouse's Childhood PC in Art": "Легенда XRP Bearableguy123 скрывает компьютер детства Гарлингхауса в искусстве",
@@ -3705,7 +3697,15 @@
   "Exchanges in Iran Now Face Mandatory Central Bank Licensing": "Биржам в Иране теперь грозит обязательное лицензирование Центрального банка",
   "Vitalik Buterin Details Plan to Move Ethereum Wallets to Quantum-Safe Keys in One Transaction": "Виталик Бутерин подробно рассказал о плане перевода кошельков Ethereum на квантовобезопасные ключи за одну транзакцию",
   "Coinbase Bitcoin Premium Stays Negative for 99 Straight Days, but There’s a Catch": "Биткойн-премиум Coinbase остается отрицательным в течение 99 дней подряд, но есть загвоздка",
-  "$68,600, $93,000, $100K: The Bitcoin Price Levels Bulls Need to Watch": "$68 600, $93 000, $100 000: уровни цен на биткойны, за которыми стоит следить быкам"
+  "$68,600, $93,000, $100K: The Bitcoin Price Levels Bulls Need to Watch": "$68 600, $93 000, $100 000: уровни цен на биткойны, за которыми стоит следить быкам",
+  "Where crypto’s biggest predictions went wrong in 2026": "Где самые большие прогнозы криптовалют в 2026 году оправдались",
+  "Bitcoin mining difficulty posts first annual decline as AI reshapes the industry": "Трудности с добычей биткойнов впервые за год снизились, поскольку ИИ меняет отрасль",
+  "US Bitcoin ETFs post first annual net outflows as investors pull $7.3B": "Американские биткойн-ETF сообщают о первом ежегодном чистом оттоке средств, поскольку инвесторы извлекают 7,3 миллиарда долларов",
+  "Bitcoin starts 2027 below $50K as economist warns of familiar risks": "Биткойн начинает 2027 год ниже 50 тысяч долларов, поскольку экономист предупреждает о знакомых рисках",
+  "Bitcoin sinks to $47,000 as U.S. unleashes fresh attacks on Iran": "Биткоин упал до $47 000 на фоне новых атак США на Иран",
+  "If Senate Banking Committee returns to crypto gatekeeping, here's who the industry faces": "Если банковский комитет Сената вернется к хранению криптовалют, вот с кем столкнется отрасль",
+  "December’s Crypto Losses Finally Slowed, but The Industry’s Security Nightmare Didn’t": "Декабрьские потери криптовалют наконец замедлились, но кошмар безопасности отрасли не исчез",
+  "Bitcoin Crashes Below $48K, Wiping Out $150M in Longs as US-Iran Tensions Escalate": "Биткоин упал ниже $48 тысяч, потеряв $150 миллионов в длинных позициях по мере роста напряженности между США и Ираном"
  },
  "_last_post_header": "🧻 Новости для сортира (у кого есть квартира):",
  "_used_comments": [
