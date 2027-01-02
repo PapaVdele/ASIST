@@ -976,8 +976,8 @@
  },
  "daily_sent": "2027-01-02",
  "final_sent": "2027-01-01",
- "tg_offset": 227452620,
- "last_run": "2027-01-02T07:31:07+00:00",
+ "tg_offset": 227452621,
+ "last_run": "2027-01-02T08:02:33+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -3327,7 +3327,7 @@
   }
  ],
  "fng_last": 12,
- "auto_done": "2027-01-02-10",
+ "auto_done": "2027-01-02-11",
  "magnets_alerted": [],
  "whale_snap": {
   "0x5078C2fBeA2b2aD61bc840Bc023E35Fce56BeDb6": {
