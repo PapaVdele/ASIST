@@ -962,10 +962,10 @@
    "asset": "BTC"
   }
  },
- "daily_sent": "2027-01-01",
+ "daily_sent": "2027-01-02",
  "final_sent": "2027-01-01",
  "tg_offset": 227452620,
- "last_run": "2027-01-02T03:31:09+00:00",
+ "last_run": "2027-01-02T04:01:57+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -1686,7 +1686,7 @@
     10
    ],
    "max_change": 19.761904761904763,
-   "dd_notified": false
+   "dd_notified": true
   },
   "sui": {
    "name": "Sui",
@@ -1748,7 +1748,8 @@
    "vol_ratio": 0.12160158281999346,
    "observe_days": 3,
    "notified": [
-    10
+    10,
+    -10
    ],
    "max_change": 10.738525306695738,
    "dd_notified": false
@@ -1979,7 +1980,7 @@
     10
    ],
    "max_change": 15.50336413794679,
-   "dd_notified": false
+   "dd_notified": true
   },
   "optimism": {
    "name": "Optimism",
@@ -2112,7 +2113,9 @@
    "ath_change": -93.10466,
    "vol_ratio": 0.05099387571130831,
    "observe_days": 2,
-   "notified": [],
+   "notified": [
+    -10
+   ],
    "max_change": 0.9931608682723787,
    "dd_notified": false
   },
@@ -2176,7 +2179,9 @@
    "ath_change": -86.01639,
    "vol_ratio": 0.10302019259285211,
    "observe_days": 2,
-   "notified": [],
+   "notified": [
+    -10
+   ],
    "max_change": 2.5510204081632626,
    "dd_notified": false
   },
@@ -2202,7 +2207,9 @@
    "ath_change": -98.96598,
    "vol_ratio": 0.04797825811052039,
    "observe_days": 2,
-   "notified": [],
+   "notified": [
+    -10
+   ],
    "max_change": 1.345665374358838,
    "dd_notified": false
   },
@@ -2280,7 +2287,9 @@
    "ath_change": -98.22043,
    "vol_ratio": 0.04961716530757397,
    "observe_days": 2,
-   "notified": [],
+   "notified": [
+    -10
+   ],
    "max_change": 1.5819419409254138,
    "dd_notified": false
   },
@@ -2367,7 +2376,9 @@
    "ath_change": -95.49616,
    "vol_ratio": 0.052872963163879766,
    "observe_days": 2,
-   "notified": [],
+   "notified": [
+    -10
+   ],
    "max_change": 1.0939510939510944,
    "dd_notified": false
   },
@@ -2403,7 +2414,9 @@
    "ath_change": -99.53665,
    "vol_ratio": 0.033457713826045635,
    "observe_days": 2,
-   "notified": [],
+   "notified": [
+    -10
+   ],
    "max_change": 3.2610711329621385,
    "dd_notified": false
   },
@@ -2479,7 +2492,9 @@
    "ath_change": -99.19887,
    "vol_ratio": 0.04794458736538155,
    "observe_days": 2,
-   "notified": [],
+   "notified": [
+    -10
+   ],
    "max_change": 2.6751497507407773,
    "dd_notified": false
   },
@@ -2555,7 +2570,9 @@
    "ath_change": -99.64828,
    "vol_ratio": 0.24508904056213449,
    "observe_days": 5,
-   "notified": [],
+   "notified": [
+    -10
+   ],
    "max_change": 0.21216577372619297,
    "dd_notified": false
   },
@@ -2579,7 +2596,9 @@
    "ath_change": -99.50366,
    "vol_ratio": 0.030714912154898896,
    "observe_days": 3,
-   "notified": [],
+   "notified": [
+    -10
+   ],
    "max_change": 0.5566730929993653,
    "dd_notified": false
   },
@@ -2591,7 +2610,9 @@
    "ath_change": -99.99997,
    "vol_ratio": 0.031180481034307282,
    "observe_days": 5,
-   "notified": [],
+   "notified": [
+    -10
+   ],
    "max_change": 0.0,
    "dd_notified": false
   },
@@ -2630,7 +2651,9 @@
    "ath_change": -93.06159,
    "vol_ratio": 0.09154232434228345,
    "observe_days": 2,
-   "notified": [],
+   "notified": [
+    -10
+   ],
    "max_change": 0.3724081269824152,
    "dd_notified": false
   },
@@ -2931,10 +2954,164 @@
    "max_change": 4.83,
    "qscore": null,
    "reason": "стоп -25%"
+  },
+  {
+   "name": "Algorand",
+   "symbol": "ALGO",
+   "opened": "2026-12-22T06:01:22+00:00",
+   "closed": "2027-01-02T04:01:56+00:00",
+   "entry_price": 0.095285,
+   "final_change": 7.96,
+   "max_change": 26.39,
+   "qscore": null,
+   "reason": "фиксация: пик +26.4%, откат до +8.0%"
+  },
+  {
+   "name": "Starknet",
+   "symbol": "STRK",
+   "opened": "2026-12-22T06:01:22+00:00",
+   "closed": "2027-01-02T04:01:56+00:00",
+   "entry_price": 0.04933886,
+   "final_change": 48.28,
+   "max_change": 69.49,
+   "qscore": null,
+   "reason": "фиксация: пик +69.5%, откат до +48.3%"
+  },
+  {
+   "name": "Celestia",
+   "symbol": "TIA",
+   "opened": "2026-12-22T06:01:22+00:00",
+   "closed": "2027-01-02T04:01:56+00:00",
+   "entry_price": 0.226651,
+   "final_change": 4.17,
+   "max_change": 16.26,
+   "qscore": null,
+   "reason": "фиксация: пик +16.3%, откат до +4.2%"
+  },
+  {
+   "name": "Pudgy Penguins",
+   "symbol": "PENGU",
+   "opened": "2026-12-22T06:01:22+00:00",
+   "closed": "2027-01-02T04:01:56+00:00",
+   "entry_price": 0.00308589,
+   "final_change": 8.51,
+   "max_change": 22.14,
+   "qscore": null,
+   "reason": "фиксация: пик +22.1%, откат до +8.5%"
+  },
+  {
+   "name": "Virtuals Protocol",
+   "symbol": "VIRTUAL",
+   "opened": "2026-12-22T06:01:22+00:00",
+   "closed": "2027-01-02T04:01:56+00:00",
+   "entry_price": 0.280863,
+   "final_change": -4.97,
+   "max_change": 17.77,
+   "qscore": null,
+   "reason": "фиксация: пик +17.8%, откат до -5.0%"
+  },
+  {
+   "name": "Plasma",
+   "symbol": "XPL",
+   "opened": "2026-12-22T06:01:22+00:00",
+   "closed": "2027-01-02T04:01:56+00:00",
+   "entry_price": 0.02267491,
+   "final_change": 1.52,
+   "max_change": 15.82,
+   "qscore": null,
+   "reason": "фиксация: пик +15.8%, откат до +1.5%"
+  },
+  {
+   "name": "SkyAI",
+   "symbol": "SKYAI",
+   "opened": "2026-12-23T06:01:26+00:00",
+   "closed": "2027-01-02T04:01:56+00:00",
+   "entry_price": 0.120609,
+   "final_change": -84.16,
+   "max_change": 0.0,
+   "qscore": null,
+   "reason": "стоп -18%"
+  },
+  {
+   "name": "Worldcoin",
+   "symbol": "WLD",
+   "opened": "2026-12-24T09:01:23+00:00",
+   "closed": "2027-01-02T04:01:56+00:00",
+   "entry_price": 0.262724,
+   "final_change": -18.04,
+   "max_change": 1.58,
+   "qscore": null,
+   "reason": "стоп -18%"
+  },
+  {
+   "name": "Dash",
+   "symbol": "DASH",
+   "opened": "2026-12-24T09:01:23+00:00",
+   "closed": "2027-01-02T04:01:56+00:00",
+   "entry_price": 29.36,
+   "final_change": 8.21,
+   "max_change": 24.01,
+   "qscore": null,
+   "reason": "фиксация: пик +24.0%, откат до +8.2%"
+  },
+  {
+   "name": "Falcon Finance",
+   "symbol": "FF",
+   "opened": "2026-12-24T09:01:23+00:00",
+   "closed": "2027-01-02T04:01:56+00:00",
+   "entry_price": 0.04218884,
+   "final_change": -48.6,
+   "max_change": 4.83,
+   "qscore": null,
+   "reason": "стоп -18%"
+  },
+  {
+   "name": "Pons",
+   "symbol": "PONS",
+   "opened": "2026-12-24T09:01:23+00:00",
+   "closed": "2027-01-02T04:01:56+00:00",
+   "entry_price": 0.139814,
+   "final_change": -22.0,
+   "max_change": 3.9,
+   "qscore": null,
+   "reason": "стоп -18%"
+  },
+  {
+   "name": "Jito",
+   "symbol": "JTO",
+   "opened": "2026-12-24T12:01:19+00:00",
+   "closed": "2027-01-02T04:01:56+00:00",
+   "entry_price": 0.158472,
+   "final_change": 1.04,
+   "max_change": 15.33,
+   "qscore": null,
+   "reason": "фиксация: пик +15.3%, откат до +1.0%"
+  },
+  {
+   "name": "Kamino",
+   "symbol": "KMNO",
+   "opened": "2026-12-28T09:01:45+00:00",
+   "closed": "2027-01-02T04:01:56+00:00",
+   "entry_price": 0.01642427,
+   "final_change": 7.64,
+   "max_change": 25.13,
+   "qscore": null,
+   "reason": "фиксация: пик +25.1%, откат до +7.6%"
+  },
+  {
+   "name": "Fluid",
+   "symbol": "FLUID",
+   "opened": "2026-12-31T09:01:27+00:00",
+   "closed": "2027-01-02T04:01:56+00:00",
+   "entry_price": 1.24,
+   "final_change": 0.0,
+   "max_change": 25.0,
+   "qscore": null,
+   "reason": "фиксация: пик +25.0%, откат до +0.0%"
   }
  ],
- "fng_last": 19,
- "auto_done": "2027-01-01-17",
+ "fng_last": 12,
+ "auto_done": "2027-01-02-7",
  "magnets_alerted": [],
  "whale_snap": {
   "0x5078C2fBeA2b2aD61bc840Bc023E35Fce56BeDb6": {
@@ -3594,13 +3771,13 @@
   "📡 квантовое обновление биткойна требует правил кошелька. не пыль."
  ],
  "gold_alerted": "gold-2027-01-01",
- "gold_active_day": "2027-01-01",
+ "gold_active_day": "2027-01-02",
  "forecast": {
-  "date": "2027-01-01",
-  "ts": 1798776132,
-  "price": 49174,
-  "direction": "LONG",
-  "sum": 2.25,
+  "date": "2027-01-02",
+  "ts": 1798862514,
+  "price": 47251,
+  "direction": "FLAT",
+  "sum": 1.75,
   "votes_list": [
    [
     "MACD 1D BTC",
@@ -3652,11 +3829,11 @@
    ],
    [
     "Тренд 7д BTC",
-    0.0
+    -1.0
    ],
    [
     "Taker-агрессия BTC",
-    -0.5
+    0.5
    ],
    [
     "Топы позиций BTC",
@@ -3671,32 +3848,32 @@
    [
     "MACD 1D BTC",
     1.0,
-    "+842.5"
+    "+652.8"
    ],
    [
     "MACD 1H BTC",
     -1.0,
-    "-90.7"
+    "-138.5"
    ],
    [
     "MACD 1D ETH",
     1.0,
-    "+20.3"
+    "+16.6"
    ],
    [
     "MACD 1H ETH",
     -1.0,
-    "-2.5"
+    "-6.5"
    ],
    [
     "MACD 1D SOL",
     1.0,
-    "+0.7"
+    "+0.6"
    ],
    [
     "MACD 1H SOL",
     -1.0,
-    "-0.0"
+    "-0.3"
    ],
    [
     "MACD 1D HYPE",
@@ -3706,37 +3883,37 @@
    [
     "MACD 1H HYPE",
     -1.0,
-    "-0.2"
+    "-0.5"
    ],
    [
     "Fear&Greed",
     1.0,
-    "сейчас 19, вчера 19"
+    "сейчас 12, вчера 19"
    ],
    [
     "Толпа лонг/шорт",
     -1.0,
-    "глобал лонгов 73% по 5 монетам"
+    "глобал лонгов 75% по 5 монетам"
    ],
    [
     "Funding BTC/ETH/SOL",
     0.0,
-    "BTC +0.001%, ETH +0.001%, SOL +0.002%"
+    "BTC -0.007%, ETH +0.001%, SOL -0.011%"
    ],
    [
     "Магнит BTC",
     0.0,
-    "до магнита 42,459$ (+15.8%)"
+    "до магнита 42,459$ (+11.3%)"
    ],
    [
     "Тренд 7д BTC",
-    0.0,
-    "BTC за 7 дней -0.5%"
+    -1.0,
+    "BTC за 7 дней -4.4%"
    ],
    [
     "Taker-агрессия BTC",
-    -0.5,
-    "агрессия покупателей 0.92 (OKX)"
+    0.5,
+    "агрессия покупателей 1.41 (OKX)"
    ],
    [
     "Топы позиций BTC",
@@ -3746,17 +3923,17 @@
    [
     "Киты Hyperliquid",
     1.0,
-    "киты в лонгах на 543.5 млн против шортов 231.4 млн"
+    "киты в лонгах на 432.3 млн против шортов 415.3 млн"
    ]
   ]
  },
  "forecast_stats": {
-  "total": 7,
+  "total": 8,
   "hits": 3,
   "last": {
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "direction": "LONG",
-   "move": -3.73,
+   "move": -3.91,
    "hit": false
   }
  },
@@ -3802,48 +3979,54 @@
    "direction": "LONG",
    "move": -3.73,
    "hit": false
+  },
+  {
+   "date": "2027-01-01",
+   "direction": "LONG",
+   "move": -3.91,
+   "hit": false
   }
  ],
  "vote_stats": {
   "MACD 1D BTC": {
    "hits": 3,
-   "total": 7
+   "total": 8
   },
   "MACD 1H BTC": {
-   "hits": 2,
-   "total": 7
+   "hits": 3,
+   "total": 8
   },
   "MACD 1D ETH": {
    "hits": 3,
-   "total": 7
+   "total": 8
   },
   "MACD 1H ETH": {
-   "hits": 2,
-   "total": 7
+   "hits": 3,
+   "total": 8
   },
   "MACD 1D SOL": {
    "hits": 3,
-   "total": 7
+   "total": 8
   },
   "MACD 1H SOL": {
-   "hits": 0,
-   "total": 7
+   "hits": 1,
+   "total": 8
   },
   "MACD 1D HYPE": {
    "hits": 3,
-   "total": 7
+   "total": 8
   },
   "MACD 1H HYPE": {
-   "hits": 2,
-   "total": 7
+   "hits": 3,
+   "total": 8
   },
   "Fear&Greed": {
    "hits": 3,
-   "total": 7
+   "total": 8
   },
   "Толпа лонг/шорт": {
-   "hits": 4,
-   "total": 7
+   "hits": 5,
+   "total": 8
   },
   "Тренд 7д BTC": {
    "hits": 3,
@@ -3851,54 +4034,66 @@
   },
   "Киты Hyperliquid": {
    "hits": 3,
-   "total": 7
+   "total": 8
   },
   "Taker-агрессия BTC": {
-   "hits": 1,
-   "total": 5
+   "hits": 2,
+   "total": 6
   },
   "Топы позиций BTC": {
    "hits": 1,
    "total": 1
   }
  },
- "report_log": [],
+ "report_log": [
+  {
+   "ts": "2027-01-02 07:01",
+   "task": "daily",
+   "line": "07:01 daily: Ежедневный отчёт по рынку."
+  }
+ ],
  "magnets_auto": {
-  "date": "2027-01-01",
-  "text": "🧲 Автомагниты — реальные ликвидации OKX за 24ч:\n  BTC шорт: 49200–49300$ (0.5M), 49300–49400$ (0.3M), 49400–49500$ (0.3M)\n  BTC лонг: 49200–49300$ (2.9M), 49300–49400$ (1.4M), 49100–49200$ (0.5M)\n  ETH шорт: 1595–1600$ (0.4M), 1590–1595$ (0.3M), 1585–1590$ (0.4M)\n  ETH лонг: 1595–1600$ (0.9M), 1590–1595$ (0.5M), 1600–1605$ (1.2M)\n  SOL шорт: 62–63$ (0.4M)\n  SOL лонг: 60–61$ (0.6M), 59–60$ (0.9M)",
-  "ts": "2027-01-01T04:02:06+00:00",
+  "date": "2027-01-02",
+  "text": "🧲 Автомагниты — реальные ликвидации OKX за 24ч:\n  BTC шорт: 47400–47500$ (0.9M), 49100–49200$ (0.4M), 49200–49300$ (0.9M)\n  BTC лонг: 47200–47300$ (0.7M), 47300–47400$ (0.4M), 47100–47200$ (1.3M)\n  ETH шорт: 1540–1545$ (0.6M), 1545–1550$ (0.5M), 1555–1560$ (0.7M)\n  ETH лонг: 1540–1545$ (1.0M), 1545–1550$ (0.8M), 1535–1540$ (1.3M)\n  SOL шорт: 60–61$ (0.2M)\n  SOL лонг: 58–59$ (1.1M), 57–58$ (1.2M), 59–60$ (0.9M)\n  HYPE лонг: 68–68$ (0.2M)",
+  "ts": "2027-01-02T04:01:49+00:00",
   "levels": {
    "BTC": {
     "шорт": [
-     49200,
-     49300,
-     49400
+     47400,
+     49100,
+     49200
     ],
     "лонг": [
-     49200,
-     49300,
-     49100
+     47200,
+     47300,
+     47100
     ]
    },
    "ETH": {
     "шорт": [
-     1595,
-     1590,
-     1585
+     1540,
+     1545,
+     1555
     ],
     "лонг": [
-     1595,
-     1590,
-     1600
+     1540,
+     1545,
+     1535
     ]
    },
    "SOL": {
     "шорт": [
-     62
+     60
     ],
     "лонг": [
-     60,
+     58,
+     57,
      59
+    ]
+   },
+   "HYPE": {
+    "лонг": [
+     68.0
     ]
    }
   }
@@ -3908,55 +4103,55 @@
   "stats": {
    "MACD 1D BTC": {
     "hits": 1,
-    "total": 2
+    "total": 3
    },
    "MACD 1H BTC": {
-    "hits": 1,
-    "total": 2
+    "hits": 2,
+    "total": 3
    },
    "MACD 1D ETH": {
     "hits": 1,
-    "total": 2
+    "total": 3
    },
    "MACD 1H ETH": {
-    "hits": 1,
-    "total": 2
+    "hits": 2,
+    "total": 3
    },
    "MACD 1D SOL": {
     "hits": 1,
-    "total": 2
+    "total": 3
    },
    "MACD 1H SOL": {
-    "hits": 0,
-    "total": 2
+    "hits": 1,
+    "total": 3
    },
    "MACD 1D HYPE": {
     "hits": 1,
-    "total": 2
+    "total": 3
    },
    "MACD 1H HYPE": {
-    "hits": 1,
-    "total": 2
+    "hits": 2,
+    "total": 3
    },
    "Fear&Greed": {
     "hits": 1,
-    "total": 2
+    "total": 3
    },
    "Толпа лонг/шорт": {
-    "hits": 1,
-    "total": 2
+    "hits": 2,
+    "total": 3
    },
    "Тренд 7д BTC": {
     "hits": 1,
     "total": 2
    },
    "Taker-агрессия BTC": {
-    "hits": 0,
-    "total": 2
+    "hits": 1,
+    "total": 3
    },
    "Киты Hyperliquid": {
     "hits": 1,
-    "total": 2
+    "total": 3
    },
    "Топы позиций BTC": {
     "hits": 1,
@@ -3982,9 +4177,9 @@
  ],
  "month_stats": {
   "month": "2027-01",
-  "total": 1,
+  "total": 2,
   "hits": 0,
-  "moves": 3.73,
+  "moves": 7.64,
   "since": "2027-01-01"
  },
  "vote_month": {
@@ -3993,9 +4188,9 @@
  },
  "year_stats": {
   "year": "2027",
-  "total": 1,
+  "total": 2,
   "hits": 0,
-  "moves": 3.73,
+  "moves": 7.64,
   "since": "2027-01-01"
  },
  "vote_year": {
@@ -4005,25 +4200,79 @@
  "digest_month_posted": "2026-12-31",
  "digest_year_posted": "2026-12-31",
  "signals_cooldown": {
-  "virtual-protocol": "2027-01-01T14:01:20+00:00",
-  "skyai": "2027-01-01T14:01:20+00:00",
-  "falcon-finance-ff": "2027-01-01T14:01:20+00:00",
-  "starknet": "2027-01-01T06:01:30+00:00"
+  "virtual-protocol": "2027-01-02T04:01:56+00:00",
+  "skyai": "2027-01-02T04:01:56+00:00",
+  "falcon-finance-ff": "2027-01-02T04:01:56+00:00",
+  "starknet": "2027-01-02T04:01:56+00:00",
+  "algorand": "2027-01-02T04:01:56+00:00",
+  "celestia": "2027-01-02T04:01:56+00:00",
+  "pudgy-penguins": "2027-01-02T04:01:56+00:00",
+  "plasma": "2027-01-02T04:01:56+00:00",
+  "worldcoin-wld": "2027-01-02T04:01:56+00:00",
+  "dash": "2027-01-02T04:01:56+00:00",
+  "pons": "2027-01-02T04:01:56+00:00",
+  "jito-governance-token": "2027-01-02T04:01:56+00:00",
+  "kamino": "2027-01-02T04:01:56+00:00",
+  "instadapp": "2027-01-02T04:01:56+00:00"
  },
  "signals_learn": {},
  "signals_rej": [],
  "signals_percoin": {
   "virtual-protocol": {
    "w": 3,
-   "l": 0
+   "l": 1
   },
   "skyai": {
    "w": 0,
-   "l": 3
+   "l": 4
   },
   "falcon-finance-ff": {
    "w": 0,
-   "l": 3
+   "l": 4
+  },
+  "algorand": {
+   "w": 1,
+   "l": 0
+  },
+  "starknet": {
+   "w": 1,
+   "l": 0
+  },
+  "celestia": {
+   "w": 1,
+   "l": 0
+  },
+  "pudgy-penguins": {
+   "w": 1,
+   "l": 0
+  },
+  "plasma": {
+   "w": 1,
+   "l": 0
+  },
+  "worldcoin-wld": {
+   "w": 0,
+   "l": 1
+  },
+  "dash": {
+   "w": 1,
+   "l": 0
+  },
+  "pons": {
+   "w": 0,
+   "l": 1
+  },
+  "jito-governance-token": {
+   "w": 1,
+   "l": 0
+  },
+  "kamino": {
+   "w": 1,
+   "l": 0
+  },
+  "instadapp": {
+   "w": 0,
+   "l": 1
   }
  },
  "spot_seen_txids": {
