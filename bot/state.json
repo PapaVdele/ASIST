@@ -977,7 +977,7 @@
  "daily_sent": "2027-01-02",
  "final_sent": "2027-01-01",
  "tg_offset": 227452621,
- "last_run": "2027-01-02T08:31:12+00:00",
+ "last_run": "2027-01-02T09:01:17+00:00",
  "signals_candidates": {
   "dogecoin": {
    "name": "Dogecoin",
@@ -1676,12 +1676,12 @@
    "name": "Ethereum Classic",
    "symbol": "ETC",
    "first_seen": "2027-01-02T06:01:20+00:00",
-   "last_seen": "2027-01-02T06:01:20+00:00",
+   "last_seen": "2027-01-02T09:01:16+00:00",
    "first_price": 4.43,
    "last_price": 4.43,
    "first_vol": 21574427,
-   "last_vol": 21574427,
-   "vol_ratio_max": 0.030520464773313005
+   "last_vol": 21830319,
+   "vol_ratio_max": 0.030895399929694534
   }
  },
  "open_signals": {
@@ -2150,7 +2150,9 @@
    "ath_change": -89.63512,
    "vol_ratio": 0.045136097069594455,
    "observe_days": 2,
-   "notified": [],
+   "notified": [
+    -10
+   ],
    "max_change": 0.2587017873941661,
    "dd_notified": false
   },
@@ -3324,6 +3326,204 @@
    "max_change": 25.0,
    "qscore": null,
    "reason": "фиксация: пик +25.0%, откат до -0.8%"
+  },
+  {
+   "name": "Uniswap",
+   "symbol": "UNI",
+   "opened": "2026-12-22T06:01:22+00:00",
+   "closed": "2027-01-02T09:01:16+00:00",
+   "entry_price": 4.2,
+   "final_change": 6.67,
+   "max_change": 19.76,
+   "qscore": null,
+   "reason": "фиксация: пик +19.8%, откат до +6.7%"
+  },
+  {
+   "name": "Algorand",
+   "symbol": "ALGO",
+   "opened": "2026-12-22T06:01:22+00:00",
+   "closed": "2027-01-02T09:01:16+00:00",
+   "entry_price": 0.095285,
+   "final_change": 9.48,
+   "max_change": 26.39,
+   "qscore": null,
+   "reason": "фиксация: пик +26.4%, откат до +9.5%"
+  },
+  {
+   "name": "Starknet",
+   "symbol": "STRK",
+   "opened": "2026-12-22T06:01:22+00:00",
+   "closed": "2027-01-02T09:01:16+00:00",
+   "entry_price": 0.04933886,
+   "final_change": 47.82,
+   "max_change": 69.49,
+   "qscore": null,
+   "reason": "фиксация: пик +69.5%, откат до +47.8%"
+  },
+  {
+   "name": "Celestia",
+   "symbol": "TIA",
+   "opened": "2026-12-22T06:01:22+00:00",
+   "closed": "2027-01-02T09:01:16+00:00",
+   "entry_price": 0.226651,
+   "final_change": 3.39,
+   "max_change": 16.26,
+   "qscore": null,
+   "reason": "фиксация: пик +16.3%, откат до +3.4%"
+  },
+  {
+   "name": "Pudgy Penguins",
+   "symbol": "PENGU",
+   "opened": "2026-12-22T06:01:22+00:00",
+   "closed": "2027-01-02T09:01:16+00:00",
+   "entry_price": 0.00308589,
+   "final_change": 8.05,
+   "max_change": 22.14,
+   "qscore": null,
+   "reason": "фиксация: пик +22.1%, откат до +8.1%"
+  },
+  {
+   "name": "Virtuals Protocol",
+   "symbol": "VIRTUAL",
+   "opened": "2026-12-22T06:01:22+00:00",
+   "closed": "2027-01-02T09:01:16+00:00",
+   "entry_price": 0.280863,
+   "final_change": -6.28,
+   "max_change": 17.77,
+   "qscore": null,
+   "reason": "фиксация: пик +17.8%, откат до -6.3%"
+  },
+  {
+   "name": "THORChain",
+   "symbol": "RUNE",
+   "opened": "2026-12-22T06:01:22+00:00",
+   "closed": "2027-01-02T09:01:16+00:00",
+   "entry_price": 0.437705,
+   "final_change": 2.28,
+   "max_change": 15.5,
+   "qscore": null,
+   "reason": "фиксация: пик +15.5%, откат до +2.3%"
+  },
+  {
+   "name": "Optimism",
+   "symbol": "OP",
+   "opened": "2026-12-22T06:01:22+00:00",
+   "closed": "2027-01-02T09:01:16+00:00",
+   "entry_price": 0.058685,
+   "final_change": 1.01,
+   "max_change": 14.31,
+   "qscore": null,
+   "reason": "фиксация: пик +14.3%, откат до +1.0%"
+  },
+  {
+   "name": "Plasma",
+   "symbol": "XPL",
+   "opened": "2026-12-22T06:01:22+00:00",
+   "closed": "2027-01-02T09:01:16+00:00",
+   "entry_price": 0.02267491,
+   "final_change": -0.83,
+   "max_change": 15.82,
+   "qscore": null,
+   "reason": "фиксация: пик +15.8%, откат до -0.8%"
+  },
+  {
+   "name": "SkyAI",
+   "symbol": "SKYAI",
+   "opened": "2026-12-23T06:01:26+00:00",
+   "closed": "2027-01-02T09:01:16+00:00",
+   "entry_price": 0.120609,
+   "final_change": -85.37,
+   "max_change": 0.0,
+   "qscore": null,
+   "reason": "стоп -18%"
+  },
+  {
+   "name": "NEAR Protocol",
+   "symbol": "NEAR",
+   "opened": "2026-12-24T09:01:23+00:00",
+   "closed": "2027-01-02T09:01:16+00:00",
+   "entry_price": 2.26,
+   "final_change": 7.08,
+   "max_change": 19.47,
+   "qscore": null,
+   "reason": "фиксация: пик +19.5%, откат до +7.1%"
+  },
+  {
+   "name": "Worldcoin",
+   "symbol": "WLD",
+   "opened": "2026-12-24T09:01:23+00:00",
+   "closed": "2027-01-02T09:01:16+00:00",
+   "entry_price": 0.262724,
+   "final_change": -18.85,
+   "max_change": 1.58,
+   "qscore": null,
+   "reason": "стоп -18%"
+  },
+  {
+   "name": "Dash",
+   "symbol": "DASH",
+   "opened": "2026-12-24T09:01:23+00:00",
+   "closed": "2027-01-02T09:01:16+00:00",
+   "entry_price": 29.36,
+   "final_change": 6.71,
+   "max_change": 24.01,
+   "qscore": null,
+   "reason": "фиксация: пик +24.0%, откат до +6.7%"
+  },
+  {
+   "name": "Falcon Finance",
+   "symbol": "FF",
+   "opened": "2026-12-24T09:01:23+00:00",
+   "closed": "2027-01-02T09:01:16+00:00",
+   "entry_price": 0.04218884,
+   "final_change": -48.89,
+   "max_change": 4.83,
+   "qscore": null,
+   "reason": "стоп -18%"
+  },
+  {
+   "name": "Pons",
+   "symbol": "PONS",
+   "opened": "2026-12-24T09:01:23+00:00",
+   "closed": "2027-01-02T09:01:16+00:00",
+   "entry_price": 0.139814,
+   "final_change": -22.79,
+   "max_change": 3.9,
+   "qscore": null,
+   "reason": "стоп -18%"
+  },
+  {
+   "name": "Jito",
+   "symbol": "JTO",
+   "opened": "2026-12-24T12:01:19+00:00",
+   "closed": "2027-01-02T09:01:16+00:00",
+   "entry_price": 0.158472,
+   "final_change": -0.45,
+   "max_change": 15.33,
+   "qscore": null,
+   "reason": "фиксация: пик +15.3%, откат до -0.5%"
+  },
+  {
+   "name": "Kamino",
+   "symbol": "KMNO",
+   "opened": "2026-12-28T09:01:45+00:00",
+   "closed": "2027-01-02T09:01:16+00:00",
+   "entry_price": 0.01642427,
+   "final_change": 9.21,
+   "max_change": 25.13,
+   "qscore": null,
+   "reason": "фиксация: пик +25.1%, откат до +9.2%"
+  },
+  {
+   "name": "Fluid",
+   "symbol": "FLUID",
+   "opened": "2026-12-31T09:01:27+00:00",
+   "closed": "2027-01-02T09:01:16+00:00",
+   "entry_price": 1.24,
+   "final_change": 0.0,
+   "max_change": 25.0,
+   "qscore": null,
+   "reason": "фиксация: пик +25.0%, откат до +0.0%"
   }
  ],
  "fng_last": 12,
@@ -4628,92 +4828,97 @@
  "digest_month_posted": "2026-12-31",
  "digest_year_posted": "2026-12-31",
  "signals_cooldown": {
-  "virtual-protocol": "2027-01-02T06:01:23+00:00",
-  "skyai": "2027-01-02T06:01:23+00:00",
-  "falcon-finance-ff": "2027-01-02T06:01:23+00:00",
-  "starknet": "2027-01-02T06:01:23+00:00",
-  "algorand": "2027-01-02T06:01:23+00:00",
-  "celestia": "2027-01-02T06:01:23+00:00",
-  "pudgy-penguins": "2027-01-02T06:01:23+00:00",
-  "plasma": "2027-01-02T06:01:23+00:00",
-  "worldcoin-wld": "2027-01-02T06:01:23+00:00",
-  "dash": "2027-01-02T06:01:23+00:00",
-  "pons": "2027-01-02T06:01:23+00:00",
-  "jito-governance-token": "2027-01-02T06:01:23+00:00",
-  "kamino": "2027-01-02T06:01:23+00:00",
-  "instadapp": "2027-01-02T06:01:23+00:00",
-  "uniswap": "2027-01-02T06:01:23+00:00",
-  "thorchain": "2027-01-02T06:01:23+00:00",
-  "optimism": "2027-01-02T06:01:23+00:00"
+  "virtual-protocol": "2027-01-02T09:01:16+00:00",
+  "skyai": "2027-01-02T09:01:16+00:00",
+  "falcon-finance-ff": "2027-01-02T09:01:16+00:00",
+  "starknet": "2027-01-02T09:01:16+00:00",
+  "algorand": "2027-01-02T09:01:16+00:00",
+  "celestia": "2027-01-02T09:01:16+00:00",
+  "pudgy-penguins": "2027-01-02T09:01:16+00:00",
+  "plasma": "2027-01-02T09:01:16+00:00",
+  "worldcoin-wld": "2027-01-02T09:01:16+00:00",
+  "dash": "2027-01-02T09:01:16+00:00",
+  "pons": "2027-01-02T09:01:16+00:00",
+  "jito-governance-token": "2027-01-02T09:01:16+00:00",
+  "kamino": "2027-01-02T09:01:16+00:00",
+  "instadapp": "2027-01-02T09:01:16+00:00",
+  "uniswap": "2027-01-02T09:01:16+00:00",
+  "thorchain": "2027-01-02T09:01:16+00:00",
+  "optimism": "2027-01-02T09:01:16+00:00",
+  "near": "2027-01-02T09:01:16+00:00"
  },
  "signals_learn": {},
  "signals_rej": [],
  "signals_percoin": {
   "virtual-protocol": {
    "w": 3,
-   "l": 2
+   "l": 3
   },
   "skyai": {
    "w": 0,
-   "l": 5
+   "l": 6
   },
   "falcon-finance-ff": {
    "w": 0,
-   "l": 5
+   "l": 6
   },
   "algorand": {
-   "w": 2,
+   "w": 3,
    "l": 0
   },
   "starknet": {
-   "w": 2,
+   "w": 3,
    "l": 0
   },
   "celestia": {
-   "w": 2,
+   "w": 3,
    "l": 0
   },
   "pudgy-penguins": {
-   "w": 2,
+   "w": 3,
    "l": 0
   },
   "plasma": {
    "w": 2,
-   "l": 0
+   "l": 1
   },
   "worldcoin-wld": {
    "w": 0,
-   "l": 2
+   "l": 3
   },
   "dash": {
-   "w": 2,
+   "w": 3,
    "l": 0
   },
   "pons": {
    "w": 0,
-   "l": 2
+   "l": 3
   },
   "jito-governance-token": {
    "w": 1,
-   "l": 1
+   "l": 2
   },
   "kamino": {
-   "w": 2,
+   "w": 3,
    "l": 0
   },
   "instadapp": {
    "w": 0,
-   "l": 2
+   "l": 3
   },
   "uniswap": {
-   "w": 1,
+   "w": 2,
    "l": 0
   },
   "thorchain": {
-   "w": 1,
+   "w": 2,
    "l": 0
   },
   "optimism": {
+   "w": 2,
+   "l": 0
+  },
+  "near": {
    "w": 1,
    "l": 0
   }
